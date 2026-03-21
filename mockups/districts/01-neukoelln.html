@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berlin Streams – Neukölln — Neo-Brutalist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; margin: 0; }
+
+    /* ===== VARIANT CARD WRAPPER ===== */
+    .variant-card {
+      overflow: hidden;
+      transition: background-color 0.4s, color 0.4s;
+    }
+    .variant-card * {
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    /* ===== NEUKOLLN SHARED BRUTALIST STYLES ===== */
+    .nk { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    .nk .nk-mono { font-family: 'IBM Plex Mono', monospace; }
+    .nk .nk-nav { border-bottom-width: 3px; }
+    .nk .nk-btn {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border-width: 2px;
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .nk .nk-btn:hover {
+      transform: translate(-2px, -2px);
+    }
+    .nk .nk-input {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      border-width: 2px;
+      padding: 8px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .nk table { border-collapse: collapse; }
+    .nk th { font-family: 'IBM Plex Mono', monospace; }
+    .nk th, .nk td { border-width: 2px; padding: 8px 12px; text-align: left; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .nk .nk-accordion-header {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      padding: 10px 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      border-width: 2px;
+    }
+    .nk .nk-alert {
+      border-width: 3px;
+      border-left-width: 6px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .nk .nk-contact-img {
+      width: 56px; height: 56px;
+      border-width: 3px;
+    }
+    .nk .nk-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-width: 2px;
+    }
+    .nk .nk-tab {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      padding: 6px 14px;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-width: 2px;
+      cursor: pointer;
+    }
+
+    /* Toggle switch */
+    .toggle-track {
+      width: 56px; height: 28px;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .toggle-thumb {
+      width: 22px; height: 22px;
+      border-radius: 11px;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s;
+      background: white;
+    }
+    .toggle-track.active .toggle-thumb {
+      transform: translateX(28px);
+    }
+
+    /* Wizard steps */
+    .nk .nk-step {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 16px;
+      border-width: 2px;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm" id="topBar">
+    <div>
+      <h1 class="text-xl font-bold text-gray-900">Berlin Streams – Neukölln — Neo-Brutalist</h1>
+      <p class="text-sm text-gray-400 mt-0.5 section-desc">Sharp corners, thick borders, hard shadows, uppercase buttons. Raw and bold.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-sm font-medium text-gray-600" id="modeLabel">Light Mode</span>
+      <div class="toggle-track bg-gray-300" id="darkToggle" onclick="toggleDark()">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION HEADER: NEUKOLLN ===== -->
+  <div class="px-6 pt-6 pb-2">
+    <h2 class="text-lg font-bold text-gray-800 tracking-tight">Neukölln — Neo-Brutalist</h2>
+    <p class="text-sm text-gray-400 section-desc">Sharp corners, thick borders, hard shadows, uppercase buttons. Raw and bold.</p>
+  </div>
+
+  <!-- ===== NEUKOLLN ROW ===== -->
+  <div class="grid grid-cols-3 gap-4 px-6 pb-6" id="nk-row">
+
+    <!-- NK1: INDUSTRIAL (Orange) -->
+    <div class="variant-card nk rounded-lg" id="nk1"
+         style="--accent: #BF360C; --accent-fg: #BF360C; --accent-hover: #A62F0A; --accent-light: #FBE9E7;
+                --bg: #f0f0f0; --surface: #ffffff; --text: #1a1a1a; --text-muted: #6b6b6b;
+                --border: #1a1a1a; --nav-bg: #1a1a1a; --shadow: 4px 4px 0 #1a1a1a;
+                --success: #2e7d32; --success-light: #E8F5E9;
+                --warning: #BF360C; --warning-light: #FFF3E0;
+                --danger: #c62828; --danger-light: #FFEBEE;
+                --info: #1565c0; --info-light: #E3F2FD;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-1">
+        <div class="text-center py-2 mb-2" style="background: var(--accent); color: white;">
+          <span class="font-black text-sm tracking-widest uppercase">Industrial</span>
+          <span class="text-xs ml-2" style="opacity:1;">Electric Orange</span>
+        </div>
+
+        <!-- Nav -->
+        <div class="nk-nav flex items-center justify-between px-3 py-2 mb-3" style="background: var(--nav-bg); border-color: var(--nav-bg);">
+          <span class="text-white font-bold text-sm tracking-wider">CIVICRM</span>
+          <div class="flex gap-2">
+            <span class="text-xs px-2 py-1" style="color: #ffffff;">Contacts</span>
+            <span class="text-xs px-2 py-1" style="color: #9ca3af;">Contributions</span>
+            <span class="text-xs px-2 py-1" style="color: #9ca3af;">Events</span>
+          </div>
+        </div>
+
+        <!-- Contact Header -->
+        <div class="flex items-center gap-3 px-3 mb-3 pb-3" style="border-bottom: 2px solid var(--border);">
+          <div class="nk-contact-img flex-shrink-0 flex items-center justify-center font-black text-lg"
+               style="background: var(--accent); color: white; border-color: var(--border);">MK</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-base" style="color: var(--text);">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted);">Donor · Berlin, DE</div>
+          </div>
+          <span class="nk-badge" style="background: var(--accent); color: white; border-color: var(--border);">Active</span>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-0 px-3 mb-3">
+          <span class="nk-tab" style="background: var(--accent); color: white; border-color: var(--border);">Summary</span>
+          <span class="nk-tab" style="background: var(--surface); color: var(--text); border-color: var(--border);">Contributions</span>
+          <span class="nk-tab" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Events</span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="nk-btn" style="background: var(--accent); color: white; border-color: var(--border); box-shadow: var(--shadow);">Save</button>
+          <button class="nk-btn" style="background: var(--nav-bg); color: white; border-color: var(--border); box-shadow: var(--shadow);">Secondary</button>
+          <button class="nk-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Cancel</button>
+          <button class="nk-btn" style="background: #c62828; color: white; border-color: var(--border);">Delete</button>
+        </div>
+
+        <!-- Mini Table -->
+        <div class="px-3 mb-3">
+          <table class="w-full" style="border-color: var(--border);">
+            <thead>
+              <tr style="background: var(--nav-bg); color: white;">
+                <th style="border-color: var(--border);">Name</th>
+                <th style="border-color: var(--border);">Amount</th>
+                <th style="border-color: var(--border);">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: var(--surface); border-color: var(--border);">
+                <td style="border-color: var(--border);">Donation</td>
+                <td style="border-color: var(--border); color: var(--accent-fg, var(--accent)); font-weight: 600; font-variant-numeric: tabular-nums;">€120.00</td>
+                <td style="border-color: var(--border);">2026-03-01</td>
+              </tr>
+              <tr style="background: var(--bg); border-color: var(--border);">
+                <td style="border-color: var(--border);">Membership</td>
+                <td style="border-color: var(--border); color: var(--accent-fg, var(--accent)); font-weight: 600; font-variant-numeric: tabular-nums;">€50.00</td>
+                <td style="border-color: var(--border);">2026-02-15</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Form -->
+        <div class="px-3 mb-3">
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text);">Email Address</label>
+          <input class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de" />
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1 mt-2" style="color: var(--text);">Membership Type</label>
+          <select class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+            <option>Standard Member</option>
+          </select>
+        </div>
+
+        <!-- Alerts -->
+        <div class="px-3 mb-3 space-y-2">
+          <div class="nk-alert" style="background: var(--success-light); border-color: var(--success); color: var(--success);">Contact saved.</div>
+          <div class="nk-alert" style="background: var(--warning-light); border-color: var(--warning); color: var(--warning);">Check required fields.</div>
+          <div class="nk-alert" style="background: var(--danger-light); border-color: var(--danger); color: var(--danger);">Validation error.</div>
+        </div>
+
+        <!-- Accordion -->
+        <div class="px-3 mb-3">
+          <div class="nk-accordion-header" style="background: var(--nav-bg); color: white; border-color: var(--border);">▸ Address Details</div>
+          <div class="p-3 text-xs" style="background: var(--surface); border: 2px solid var(--border); border-top: 0;">
+            Sonnenallee 42, 12045 Berlin
+          </div>
+        </div>
+
+        <!-- Wizard -->
+        <div class="px-3 mb-3 flex gap-0">
+          <span class="nk-step" style="background: var(--accent); color: white; border-color: var(--border);">1. Details</span>
+          <span class="nk-step" style="background: var(--surface); color: var(--text); border-color: var(--border);">2. Review</span>
+          <span class="nk-step" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">3. Confirm</span>
+        </div>
+
+        <!-- Toast -->
+        <div class="px-3 pb-3">
+          <div class="p-2 text-xs font-bold" style="background: var(--nav-bg); color: white; border-left: 4px solid var(--accent); box-shadow: var(--shadow);">
+            ✓ Record updated
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NK2: CLUB (Magenta) -->
+    <div class="variant-card nk rounded-lg" id="nk2"
+         style="--accent: #AD1457; --accent-fg: #AD1457; --accent-hover: #880E4F; --accent-light: #FCE4EC;
+                --bg: #f5f0f0; --surface: #ffffff; --text: #2a2a2a; --text-muted: #666666;
+                --border: #2a2a2a; --nav-bg: #2a2a2a; --shadow: 3px 3px 0 #2a2a2a;
+                --success: #2e7d32; --success-light: #E8F5E9;
+                --warning: #BF360C; --warning-light: #FFF3E0;
+                --danger: #b71c1c; --danger-light: #FFEBEE;
+                --info: #1565c0; --info-light: #E3F2FD;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-1">
+        <div class="text-center py-2 mb-2" style="background: var(--accent); color: white;">
+          <span class="font-black text-sm tracking-widest uppercase">Club</span>
+          <span class="text-xs ml-2" style="opacity:1;">Hot Magenta</span>
+        </div>
+
+        <!-- Nav -->
+        <div class="nk-nav flex items-center justify-between px-3 py-2 mb-3" style="background: var(--nav-bg); border-color: var(--accent);">
+          <span class="text-white font-bold text-sm tracking-wider">CIVICRM</span>
+          <div class="flex gap-2">
+            <span class="text-xs px-2 py-1" style="color: #ffffff;">Contacts</span>
+            <span class="text-xs px-2 py-1" style="color: #9ca3af;">Contributions</span>
+            <span class="text-xs px-2 py-1" style="color: #9ca3af;">Events</span>
+          </div>
+        </div>
+
+        <!-- Contact Header -->
+        <div class="flex items-center gap-3 px-3 mb-3 pb-3" style="border-bottom: 2px solid var(--border);">
+          <div class="nk-contact-img flex-shrink-0 flex items-center justify-center font-black text-lg"
+               style="background: var(--accent); color: white; border-color: var(--border);">MK</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-base" style="color: var(--text);">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted);">Donor · Berlin, DE</div>
+          </div>
+          <span class="nk-badge" style="background: var(--accent); color: white; border-color: var(--border);">Active</span>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-0 px-3 mb-3">
+          <span class="nk-tab" style="background: var(--accent); color: white; border-color: var(--border);">Summary</span>
+          <span class="nk-tab" style="background: var(--surface); color: var(--text); border-color: var(--border);">Contributions</span>
+          <span class="nk-tab" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Events</span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="nk-btn" style="background: var(--accent); color: white; border-color: var(--border); box-shadow: var(--shadow);">Save</button>
+          <button class="nk-btn" style="background: var(--nav-bg); color: white; border-color: var(--border); box-shadow: var(--shadow);">Secondary</button>
+          <button class="nk-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Cancel</button>
+          <button class="nk-btn" style="background: #c62828; color: white; border-color: var(--border);">Delete</button>
+        </div>
+
+        <!-- Mini Table -->
+        <div class="px-3 mb-3">
+          <table class="w-full" style="border-color: var(--border);">
+            <thead>
+              <tr style="background: var(--nav-bg); color: white;">
+                <th style="border-color: var(--border);">Name</th>
+                <th style="border-color: var(--border);">Amount</th>
+                <th style="border-color: var(--border);">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: var(--surface); border-color: var(--border);">
+                <td style="border-color: var(--border);">Donation</td>
+                <td style="border-color: var(--border); color: var(--accent-fg, var(--accent)); font-weight: 600; font-variant-numeric: tabular-nums;">€120.00</td>
+                <td style="border-color: var(--border);">2026-03-01</td>
+              </tr>
+              <tr style="background: var(--bg); border-color: var(--border);">
+                <td style="border-color: var(--border);">Membership</td>
+                <td style="border-color: var(--border); color: var(--accent-fg, var(--accent)); font-weight: 600; font-variant-numeric: tabular-nums;">€50.00</td>
+                <td style="border-color: var(--border);">2026-02-15</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Form -->
+        <div class="px-3 mb-3">
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text);">Email Address</label>
+          <input class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de" />
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1 mt-2" style="color: var(--text);">Membership Type</label>
+          <select class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+            <option>Standard Member</option>
+          </select>
+        </div>
+
+        <!-- Alerts -->
+        <div class="px-3 mb-3 space-y-2">
+          <div class="nk-alert" style="background: var(--success-light); border-color: var(--success); color: var(--success);">Contact saved.</div>
+          <div class="nk-alert" style="background: var(--warning-light); border-color: var(--warning); color: var(--warning);">Check required fields.</div>
+          <div class="nk-alert" style="background: var(--danger-light); border-color: var(--danger); color: var(--danger);">Validation error.</div>
+        </div>
+
+        <!-- Accordion -->
+        <div class="px-3 mb-3">
+          <div class="nk-accordion-header" style="background: var(--nav-bg); color: white; border-color: var(--border);">▸ Address Details</div>
+          <div class="p-3 text-xs" style="background: var(--surface); border: 2px solid var(--border); border-top: 0;">
+            Sonnenallee 42, 12045 Berlin
+          </div>
+        </div>
+
+        <!-- Wizard -->
+        <div class="px-3 mb-3 flex gap-0">
+          <span class="nk-step" style="background: var(--accent); color: white; border-color: var(--border);">1. Details</span>
+          <span class="nk-step" style="background: var(--surface); color: var(--text); border-color: var(--border);">2. Review</span>
+          <span class="nk-step" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">3. Confirm</span>
+        </div>
+
+        <!-- Toast -->
+        <div class="px-3 pb-3">
+          <div class="p-2 text-xs font-bold" style="background: var(--nav-bg); color: white; border-left: 4px solid var(--accent); box-shadow: var(--shadow);">
+            ✓ Record updated
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NK3: DIGITAL (Lime) -->
+    <div class="variant-card nk rounded-lg" id="nk3"
+         style="--accent: #AAFF00; --accent-hover: #8BCF00; --accent-light: #F4FFE0;
+                --bg: #e8e8e0; --surface: #f5f5f0; --text: #1a1a2e; --text-muted: #5a5a6e;
+                --border: #1a1a2e; --nav-bg: #1a1a2e; --shadow: 4px 4px 0 #1a1a2e;
+                --success: #2e7d32; --success-light: #E8F5E9;
+                --warning: #BF360C; --warning-light: #FFF3E0;
+                --danger: #c62828; --danger-light: #FFEBEE;
+                --info: #1565c0; --info-light: #E3F2FD;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-1">
+        <div class="text-center py-2 mb-2" style="background: var(--nav-bg); color: var(--accent-fg, var(--accent));">
+          <span class="font-black text-sm tracking-widest uppercase" style="font-family: 'IBM Plex Mono', monospace;">Digital</span>
+          <span class="text-xs ml-2" style="opacity:1;">Neon Lime</span>
+        </div>
+
+        <!-- Nav -->
+        <div class="nk-nav flex items-center justify-between px-3 py-2 mb-3" style="background: var(--nav-bg); border-color: var(--accent-fg, var(--accent));">
+          <span class="font-bold text-sm tracking-wider" style="color: var(--accent-fg, var(--accent)); font-family: 'IBM Plex Mono', monospace;">CIVICRM</span>
+          <div class="flex gap-2">
+            <span class="text-xs px-2 py-1" style="color: var(--accent-fg, var(--accent)); font-family: 'IBM Plex Mono', monospace;">Contacts</span>
+            <span class="text-xs px-2 py-1 text-gray-400" style="font-family: 'IBM Plex Mono', monospace;">Contrib</span>
+            <span class="text-xs px-2 py-1 text-gray-400" style="font-family: 'IBM Plex Mono', monospace;">Events</span>
+          </div>
+        </div>
+
+        <!-- Contact Header -->
+        <div class="flex items-center gap-3 px-3 mb-3 pb-3" style="border-bottom: 2px solid var(--border);">
+          <div class="nk-contact-img flex-shrink-0 flex items-center justify-center font-black text-lg"
+               style="background: var(--nav-bg); color: var(--accent-fg, var(--accent)); border-color: var(--accent-fg, var(--accent)); font-family: 'IBM Plex Mono', monospace;">MK</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-base" style="color: var(--text);">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted); font-family: 'IBM Plex Mono', monospace;">Donor · Berlin, DE</div>
+          </div>
+          <span class="nk-badge" style="background: var(--accent); color: var(--text); border-color: var(--border); font-family: 'IBM Plex Mono', monospace;">Active</span>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-0 px-3 mb-3">
+          <span class="nk-tab" style="background: var(--nav-bg); color: var(--accent-fg, var(--accent)); border-color: var(--accent-fg, var(--accent)); font-family: 'IBM Plex Mono', monospace;">Summary</span>
+          <span class="nk-tab" style="background: var(--surface); color: var(--text); border-color: var(--border);">Contributions</span>
+          <span class="nk-tab" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Events</span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="nk-btn" style="background: var(--nav-bg); color: var(--accent-fg, var(--accent)); border-color: var(--accent-fg, var(--accent)); box-shadow: var(--shadow); font-family: 'IBM Plex Mono', monospace;">Save</button>
+          <button class="nk-btn" style="background: var(--accent); color: var(--text); border-color: var(--border); box-shadow: var(--shadow);">Secondary</button>
+          <button class="nk-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Cancel</button>
+          <button class="nk-btn" style="background: #c62828; color: white; border-color: var(--border);">Delete</button>
+        </div>
+
+        <!-- Mini Table -->
+        <div class="px-3 mb-3">
+          <table class="w-full" style="border-color: var(--border);">
+            <thead>
+              <tr style="background: var(--nav-bg); color: var(--accent-fg, var(--accent));">
+                <th style="border-color: var(--accent-fg, var(--accent)); font-family: 'IBM Plex Mono', monospace;">Name</th>
+                <th style="border-color: var(--accent-fg, var(--accent)); font-family: 'IBM Plex Mono', monospace;">Amount</th>
+                <th style="border-color: var(--accent-fg, var(--accent)); font-family: 'IBM Plex Mono', monospace;">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: var(--surface); border-color: var(--border);">
+                <td style="border-color: var(--border);">Donation</td>
+                <td style="border-color: var(--border); color: var(--text); font-weight: 700; font-family: 'IBM Plex Mono', monospace;">€120.00</td>
+                <td style="border-color: var(--border);">2026-03-01</td>
+              </tr>
+              <tr style="background: var(--bg); border-color: var(--border);">
+                <td style="border-color: var(--border);">Membership</td>
+                <td style="border-color: var(--border); color: var(--text); font-weight: 700; font-family: 'IBM Plex Mono', monospace;">€50.00</td>
+                <td style="border-color: var(--border);">2026-02-15</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Form -->
+        <div class="px-3 mb-3">
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text); font-family: 'IBM Plex Mono', monospace;">Email Address</label>
+          <input class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); font-family: 'IBM Plex Mono', monospace;" value="max@example.de" />
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1 mt-2" style="color: var(--text); font-family: 'IBM Plex Mono', monospace;">Membership Type</label>
+          <select class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+            <option>Standard Member</option>
+          </select>
+        </div>
+
+        <!-- Alerts -->
+        <div class="px-3 mb-3 space-y-2">
+          <div class="nk-alert" style="background: var(--success-light); border-color: var(--success); color: var(--success);">Contact saved.</div>
+          <div class="nk-alert" style="background: var(--warning-light); border-color: var(--warning); color: var(--warning);">Check required fields.</div>
+          <div class="nk-alert" style="background: var(--danger-light); border-color: var(--danger); color: var(--danger);">Validation error.</div>
+        </div>
+
+        <!-- Accordion -->
+        <div class="px-3 mb-3">
+          <div class="nk-accordion-header" style="background: var(--nav-bg); color: var(--accent-fg, var(--accent)); border-color: var(--accent-fg, var(--accent)); font-family: 'IBM Plex Mono', monospace;">▸ Address Details</div>
+          <div class="p-3 text-xs" style="background: var(--surface); border: 2px solid var(--border); border-top: 0;">
+            Sonnenallee 42, 12045 Berlin
+          </div>
+        </div>
+
+        <!-- Wizard -->
+        <div class="px-3 mb-3 flex gap-0">
+          <span class="nk-step" style="background: var(--nav-bg); color: var(--accent-fg, var(--accent)); border-color: var(--accent-fg, var(--accent)); font-family: 'IBM Plex Mono', monospace;">1. Details</span>
+          <span class="nk-step" style="background: var(--surface); color: var(--text); border-color: var(--border);">2. Review</span>
+          <span class="nk-step" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">3. Confirm</span>
+        </div>
+
+        <!-- Toast -->
+        <div class="px-3 pb-3">
+          <div class="p-2 text-xs font-bold" style="background: var(--nav-bg); color: var(--accent-fg, var(--accent)); border-left: 4px solid var(--accent); box-shadow: var(--shadow); font-family: 'IBM Plex Mono', monospace;">
+            > record_updated
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isDark = false;
+
+    const darkColors = {
+      nk1: {
+        '--bg': '#141414', '--surface': '#1f1f1f', '--nav-bg': '#0a0a0a', '--text': '#ececec', '--text-muted': '#999999',
+        '--border': '#FF5722', '--shadow': '4px 4px 0 #FF5722',
+        '--accent': '#BF360C', '--accent-fg': '#FF8A65', '--accent-hover': '#A62F0A', '--accent-light': '#2e1508',
+        '--success': '#81c784', '--success-light': '#1b2e1b',
+        '--danger': '#ef5350', '--danger-light': '#2e1515',
+        '--warning': '#ffb74d', '--warning-light': '#2e2010',
+        '--info': '#64b5f6', '--info-light': '#152030',
+      },
+      nk2: {
+        '--bg': '#171216', '--surface': '#241e24', '--text': '#f0e4ef', '--text-muted': '#b09aad',
+        '--border': '#E91E63', '--shadow': '3px 3px 0 #E91E63',
+        '--accent': '#AD1457', '--accent-fg': '#F48FB1', '--accent-hover': '#880E4F', '--accent-light': '#2e1420',
+        '--success': '#81c784', '--success-light': '#1a2c1a',
+        '--danger': '#ef9a9a', '--danger-light': '#331418',
+        '--warning': '#ffcc80', '--warning-light': '#2e2010',
+        '--info': '#90caf9', '--info-light': '#151e30',
+      },
+      nk3: {
+        '--bg': '#111118', '--surface': '#1a1a28', '--nav-bg': '#08080e', '--text': '#e8e8ff', '--text-muted': '#a0a0c0',
+        '--border': '#AAFF00', '--shadow': '4px 4px 0 rgba(170,255,0,0.6)',
+        '--accent': '#3d6800', '--accent-fg': '#CCFF44', '--accent-hover': '#4a7a00', '--accent-light': '#1a2208',
+        '--success': '#69f0ae', '--success-light': '#0e2218',
+        '--danger': '#ef9a9a', '--danger-light': '#2e1010',
+        '--warning': '#ffcc80', '--warning-light': '#2a1e0a',
+        '--info': '#90caf9', '--info-light': '#0a1e2e',
+      },
+    };
+
+    const lightColors = {};
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const id of Object.keys(darkColors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        lightColors[id] = {};
+        for (const prop of Object.keys(darkColors[id])) {
+          lightColors[id][prop] = el.style.getPropertyValue(prop);
+        }
+      }
+    });
+
+    function toggleDark() {
+      isDark = !isDark;
+      const toggle = document.getElementById('darkToggle');
+      const label = document.getElementById('modeLabel');
+
+      toggle.classList.toggle('active', isDark);
+      toggle.style.backgroundColor = isDark ? '#818cf8' : '#d1d5db';
+      label.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+
+      document.body.style.transition = 'background-color 0.4s';
+      document.body.style.backgroundColor = isDark ? '#0f0f0f' : '';
+
+      const topBar = document.getElementById('topBar');
+      topBar.style.transition = 'background-color 0.4s, border-color 0.4s';
+      topBar.style.backgroundColor = isDark ? '#141414' : '';
+      topBar.style.borderColor = isDark ? '#2a2a2a' : '';
+      topBar.querySelector('h1').style.color = isDark ? '#f0f0f0' : '';
+      topBar.querySelector('p').style.color = isDark ? '#777' : '';
+      label.style.color = isDark ? '#bbb' : '';
+
+      document.querySelectorAll('h2').forEach(h => h.style.color = isDark ? '#f0f0f0' : '');
+      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#888' : '');
+
+      const colors = isDark ? darkColors : lightColors;
+      for (const [id, props] of Object.entries(colors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        for (const [prop, value] of Object.entries(props)) {
+          el.style.setProperty(prop, value);
+        }
+        el.style.backgroundColor = `var(--bg)`;
+      }
+
+      // NK dark mode: subtle vignette + accent glow on the card edges
+      document.querySelectorAll('.nk').forEach(card => {
+        const accent = getComputedStyle(card).getPropertyValue('--accent').trim();
+        if (isDark) {
+          card.style.boxShadow = `inset 0 1px 0 0 ${accent}33, 0 0 40px ${accent}08`;
+        } else {
+          card.style.boxShadow = '';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

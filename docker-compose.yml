@@ -1,0 +1,14 @@
+# Simple CiviCRM setup for theme development
+# Usage: docker compose up -d
+# Then: http://localhost:8090 (admin/admin)
+#
+# Mount the streams directory so CSS changes are instant (no copy needed)
+
+services:
+  civicrm:
+    image: ghcr.io/jfilter/civicrm-eu-ngo:latest
+    ports:
+      - "8090:80"
+    volumes:
+      # Mount the extension directly — changes are instant
+      - ./:/home/buildkit/buildkit/build/site/web/ext/berlinstreams:ro

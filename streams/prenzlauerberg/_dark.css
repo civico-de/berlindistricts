@@ -1,0 +1,79 @@
+/* Prenzlauer Berg dark mode */
+
+:root {
+/* COLOUR NAMES */
+  --crm-c-gray-900: #0f172a;
+  --crm-c-gray-800: #1e293b;
+  --crm-c-gray-700: #334155;
+
+/* PRACTICAL COLOURS */
+  --crm-text-color: #e8edf4;
+  --crm-text-dark-color: #e8edf4;
+  --crm-link-color: #34d399;
+  --crm-link-hover-color: #34d399;
+  --crm-focus-color: #34d399;
+  --crm-paper: #0f172a;
+  --crm-page-bg-color: #0b1120;
+  --crm-container-bg-color: rgba(30,41,59,0.8);
+  --crm-border-color: rgba(52,211,153,0.18);
+
+/* EMPHASIS COLOURS */
+  --crm-primary-color: #065F46;
+  --crm-primary-hover-color: #065F46;
+  --crm-secondary-color: #3730a3;
+  --crm-success-color: #4ade80;
+  --crm-warning-color: #fbbf24;
+  --crm-danger-color: #fca5a5;
+  --crm-info-color: #60a5fa;
+
+/* SHADOWS */
+  --crm-shadow-popup: 0 8px 32px rgba(0,0,0,0.4);
+
+/* BACKGROUNDS */
+  --crm-heading-bg-color: var(--crm-c-gray-800);
+
+/* FORM */
+  --crm-form-block-bg-color: var(--crm-container-bg-color);
+  --crm-input-border-color: var(--crm-c-gray-700);
+
+/* TABLES */
+  --crm-table-row-hover-color: var(--crm-c-gray-700);
+
+/* PANELS */
+  --crm-panel-bg-color: var(--crm-container-bg-color);
+
+/* ACCORDIONS */
+  --crm-accordion-header-bg-color: var(--crm-c-gray-800);
+  --crm-accordion-header-bg-active-color: var(--crm-c-gray-700);
+
+/* CONTACT */
+  --crm-contact-header-bg-color: var(--crm-c-gray-800);
+  --crm-contact-block-bg-color: var(--crm-container-bg-color);
+  --crm-contact-panel-bg-color: var(--crm-container-bg-color);
+  --crm-contact-tabs-bg-color: var(--crm-c-gray-800);
+  --crm-contact-tab-hover-bg-color: var(--crm-c-gray-700);
+
+/* DIALOG */
+  --crm-dialog-body-bg-color: var(--crm-container-bg-color);
+  --crm-dialog-header-bg-color: var(--crm-c-gray-800);
+
+/* DASHLET */
+  --crm-dashlet-bg-color: var(--crm-container-bg-color);
+  --crm-dashlet-header-bg-color: var(--crm-c-gray-800);
+
+/* DROPDOWNS */
+  --crm-dropdown-bg-color: var(--crm-c-gray-800);
+  --crm-dropdown2-bg-color: var(--crm-c-gray-800);
+
+/* NOTIFICATIONS */
+  --crm-notify-bg-color: var(--crm-c-gray-800);
+  --crm-notify-danger-color: #fca5a5;
+  --crm-notify-warning-color: #fbbf24;
+  --crm-notify-success-color: #4ade80;
+  --crm-notify-info-color: #60a5fa;
+
+/* WIZARD */
+  --crm-wizard-bg-color: var(--crm-container-bg-color);
+  --crm-wizard-active-bg-color: var(--crm-primary-color);
+  --crm-wizard-active-color: var(--crm-primary-text-color);
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berlin Streams — Preview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: system-ui, sans-serif; background: #f5f5f5; height: 100vh; display: flex; flex-direction: column; }
+
+    .toolbar {
+      display: flex; align-items: center; gap: 12px; padding: 8px 16px;
+      background: #1a1a2e; color: #fff; flex-shrink: 0; flex-wrap: wrap;
+    }
+    .toolbar h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-right: 8px; }
+    .toolbar label { font-size: 12px; color: #aaa; }
+    .toolbar select, .toolbar button {
+      font-family: inherit; font-size: 13px; padding: 4px 10px;
+      border: 1px solid #444; background: #2a2a3e; color: #fff;
+      border-radius: 4px; cursor: pointer;
+    }
+    .toolbar select:hover, .toolbar button:hover { border-color: #888; }
+    .toolbar button.active { background: #4a4a8a; border-color: #6a6aaa; }
+
+    .main { flex: 1; display: flex; min-height: 0; }
+
+    .preview-frame { flex: 1; border: none; background: #fff; }
+
+    .sidebar {
+      width: 320px; background: #1e1e28; color: #ccc; overflow-y: auto;
+      font-size: 12px; padding: 12px; flex-shrink: 0; border-left: 1px solid #333;
+    }
+    .sidebar h2 { font-size: 13px; color: #fff; margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .sidebar h2:first-child { margin-top: 0; }
+    .var-row { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-bottom: 1px solid #2a2a3e; }
+    .var-name { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #9898b8; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .var-value { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #e8e8f4; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .var-swatch { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #444; flex-shrink: 0; }
+
+    .status { font-size: 11px; color: #888; padding: 4px 16px; background: #2a2a3e; border-top: 1px solid #333; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <h1>Berlin Streams</h1>
+
+    <label>Page:</label>
+    <select id="pagePicker">
+      <option value="dashboard">Dashboard</option>
+      <option value="contact">Contact View</option>
+      <option value="search">Search</option>
+      <option value="contributions">Contributions</option>
+      <option value="admin">Admin Panel</option>
+      <option value="settings">Settings</option>
+      <option value="new-contact">New Contact</option>
+    </select>
+
+    <label>Stream:</label>
+    <select id="streamPicker">
+      <option value="">-- Riverlea Default --</option>
+      <optgroup label="Neukölln (Brutalist)">
+        <option value="neukoelln">Neukölln Industrial</option>
+        <option value="neukoelln-club">Neukölln Club</option>
+        <option value="neukoelln-digital">Neukölln Digital</option>
+      </optgroup>
+      <optgroup label="Prenzlauer Berg (Glass)">
+        <option value="prenzlauerberg">Prenzlauer Berg Garden</option>
+        <option value="prenzlauerberg-atelier">Prenzlauer Berg Atelier</option>
+        <option value="prenzlauerberg-nordic">Prenzlauer Berg Nordic</option>
+      </optgroup>
+      <optgroup label="Mitte (Swiss)">
+        <option value="mitte">Mitte Museum</option>
+        <option value="mitte-bauhaus">Mitte Bauhaus</option>
+        <option value="mitte-galerie">Mitte Galerie</option>
+      </optgroup>
+    </select>
+
+    <button id="darkToggle">Dark Mode</button>
+    <button id="varsToggle">Variables</button>
+  </div>
+
+  <div class="main">
+    <iframe id="previewFrame" class="preview-frame"></iframe>
+    <div id="sidebar" class="sidebar" style="display:none;">
+      <h2>CSS Variables</h2>
+      <div id="varList">Loading...</div>
+    </div>
+  </div>
+
+  <div class="status" id="status">Ready — select a page and stream to preview</div>
+
+  <script src="preview.js"></script>
+</body>
+</html>

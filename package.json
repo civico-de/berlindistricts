@@ -1,0 +1,27 @@
+{
+  "name": "berlinstreams",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:a11y": "npx playwright test tests/accessibility.spec.js",
+    "test:visual": "npx playwright test tests/visual-regression.spec.js",
+    "lint": "node tests/lint-streams.js",
+    "generate": "node scripts/generate-streams.js",
+    "screenshots": "npx playwright test tests/visual-regression.spec.js && open screenshots/index.html",
+    "extract": "node scripts/extract-html.js",
+    "extract:css": "node scripts/extract-css.js",
+    "preview": "python3 -m http.server 8788",
+    "audit": "node scripts/audit-custom-css.js",
+    "design": "node scripts/generate-design-pages.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.1",
+    "@playwright/test": "^1.58.2"
+  }
+}

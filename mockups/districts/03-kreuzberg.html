@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berlin Streams – Kreuzberg — Constructivist / Poster</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; margin: 0; }
+
+    /* ===== VARIANT CARD WRAPPER ===== */
+    .variant-card {
+      overflow: hidden;
+      transition: background-color 0.4s, color 0.4s;
+    }
+    .variant-card * {
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    /* ===== KREUZBERG SHARED CONSTRUCTIVIST STYLES ===== */
+    .kb .kb-btn {
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      border-width: 2px;
+      padding: 8px 18px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .kb .kb-btn:hover { transform: translate(-1px, -1px); }
+    .kb .kb-input {
+      border-width: 2px;
+      padding: 8px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .kb table { border-collapse: collapse; width: 100%; }
+    .kb th, .kb td { padding: 8px 12px; text-align: left; font-size: 13px; }
+    .kb th { font-weight: 800; text-transform: uppercase; font-size: 11px; letter-spacing: 0.06em; }
+    .kb .kb-accordion-header {
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      border-bottom-width: 3px;
+    }
+    .kb .kb-alert {
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      border-left-width: 5px;
+      border-left-style: solid;
+    }
+    .kb .kb-contact-img { width: 52px; height: 52px; }
+    .kb .kb-badge {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; padding: 3px 10px;
+    }
+    .kb .kb-tab {
+      padding: 7px 14px; font-weight: 700; font-size: 12px;
+      cursor: pointer; border-bottom-width: 3px; border-bottom-style: solid;
+    }
+    .kb .kb-step {
+      font-size: 11px; font-weight: 800; padding: 6px 14px;
+    }
+    .kb .kb-divider {
+      height: 3px; width: 100%;
+    }
+
+    /* Toggle switch */
+    .toggle-track {
+      width: 56px; height: 28px;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .toggle-thumb {
+      width: 22px; height: 22px;
+      border-radius: 11px;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s;
+      background: white;
+    }
+    .toggle-track.active .toggle-thumb {
+      transform: translateX(28px);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm" id="topBar">
+    <div>
+      <h1 class="text-xl font-bold text-gray-900">Berlin Streams – Kreuzberg — Constructivist / Poster</h1>
+      <p class="text-sm text-gray-400 mt-0.5 section-desc">Bold color blocking, thick dividers, expressive type, political-poster energy. Between brutalist and artistic.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-sm font-medium text-gray-600" id="modeLabel">Light Mode</span>
+      <div class="toggle-track bg-gray-300" id="darkToggle" onclick="toggleDark()">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION HEADER: KREUZBERG ===== -->
+  <div class="px-6 pt-6 pb-2">
+    <h2 class="text-lg font-bold text-gray-800 tracking-tight">Kreuzberg — Constructivist / Poster</h2>
+    <p class="text-sm text-gray-400 section-desc">Bold color blocking, thick dividers, expressive type, political-poster energy. Between brutalist and artistic.</p>
+  </div>
+
+  <!-- ===== KREUZBERG ROW ===== -->
+  <div class="grid grid-cols-3 gap-4 px-6 pb-6" id="kb-row">
+
+    <!-- KB1: PROTEST (Red) -->
+    <div class="variant-card kb rounded-lg" id="kb1"
+         style="--accent: #C62828; --accent-fg: #C62828; --accent-hover: #B71C1C; --accent-light: #FFEBEE;
+                --secondary: #212121; --nav-bg: #212121;
+                --bg: #f5f5f5; --surface: #ffffff; --text: #212121; --text-muted: #686868;
+                --border: #212121; --block-bg: #F44336;
+                --shadow: 3px 3px 0 #212121;
+                --success: #2e7d32; --success-light: #E8F5E9;
+                --warning: #BF360C; --warning-light: #FFF3E0;
+                --danger: #b71c1c; --danger-light: #FFCDD2;
+                --info: #1565c0; --info-light: #E3F2FD;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-1">
+        <div class="py-2 mb-2 px-3" style="background: var(--accent); color: white;">
+          <span class="font-black text-sm tracking-widest uppercase">Protest</span>
+          <span class="text-xs ml-2" style="opacity:1;">Signal Red</span>
+        </div>
+        <!-- Nav -->
+        <div class="flex items-center justify-between px-3 py-2 mb-1" style="background: var(--nav-bg); color: white;">
+          <span class="font-black text-sm tracking-wider">CIVICRM</span>
+          <div class="flex gap-2">
+            <span class="text-xs font-bold" style="color: #ffffff;">Contacts</span>
+            <span class="text-xs" style="color: #b0b0b0;">Contributions</span>
+          </div>
+        </div>
+        <div class="kb-divider mb-3" style="background: var(--accent);"></div>
+        <!-- Contact -->
+        <div class="flex items-center gap-3 px-3 mb-3">
+          <div class="kb-contact-img flex-shrink-0 flex items-center justify-center font-black text-base"
+               style="background: var(--accent); color: white;">MK</div>
+          <div class="flex-1">
+            <div class="font-extrabold text-base">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted);">Activist · Berlin, DE</div>
+          </div>
+          <span class="kb-badge" style="background: var(--accent); color: white;">Active</span>
+        </div>
+        <!-- Tabs -->
+        <div class="flex gap-0 px-3 mb-3">
+          <span class="kb-tab" style="color: var(--accent-fg, var(--accent)); border-color: var(--accent);">Summary</span>
+          <span class="kb-tab" style="color: var(--text); border-color: transparent;">Contributions</span>
+          <span class="kb-tab" style="color: var(--text-muted); border-color: transparent;">Events</span>
+        </div>
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="kb-btn" style="background: var(--accent); color: white; border-color: var(--secondary); box-shadow: var(--shadow);">Save</button>
+          <button class="kb-btn" style="background: var(--nav-bg); color: white; border-color: var(--secondary);">Secondary</button>
+          <button class="kb-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Cancel</button>
+        </div>
+        <!-- Table -->
+        <div class="px-3 mb-3">
+          <table>
+            <thead><tr style="border-bottom: 3px solid var(--accent);">
+              <th style="color: var(--text);">Name</th><th style="color: var(--text);">Amount</th><th style="color: var(--text);">Date</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);"><td>Donation</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 800;">€120</td><td style="color: var(--text-muted);">2026-03-01</td></tr>
+              <tr style="border-bottom: 1px solid #e0e0e0;"><td>Membership</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 800;">€50</td><td style="color: var(--text-muted);">2026-02-15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Form -->
+        <div class="px-3 mb-3">
+          <label class="block text-xs font-extrabold mb-1">Email</label>
+          <input class="kb-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de" />
+        </div>
+        <!-- Alerts -->
+        <div class="px-3 mb-3 space-y-2">
+          <div class="kb-alert" style="background: var(--success-light); border-color: var(--success); color: var(--success);">Saved.</div>
+          <div class="kb-alert" style="background: var(--danger-light); border-color: var(--danger); color: var(--danger);">Error.</div>
+        </div>
+        <!-- Accordion -->
+        <div class="px-3 mb-3">
+          <div class="kb-accordion-header" style="background: var(--accent); color: white; border-color: var(--secondary);">▸ Address Details</div>
+          <div class="p-3 text-xs" style="background: var(--surface); border: 2px solid var(--border); border-top: 0;">Oranienstraße 25, 10999 Berlin</div>
+        </div>
+        <!-- Wizard -->
+        <div class="px-3 mb-3 flex gap-0">
+          <span class="kb-step" style="background: var(--accent); color: white;">1. Details</span>
+          <span class="kb-step" style="background: var(--surface); color: var(--text); border: 2px solid var(--border);">2. Review</span>
+          <span class="kb-step" style="background: var(--surface); color: var(--text-muted); border: 2px solid #ddd;">3. Done</span>
+        </div>
+        <!-- Toast -->
+        <div class="px-3 pb-3">
+          <div class="p-2 text-xs font-bold" style="background: var(--nav-bg); color: white; border-left: 5px solid var(--accent);">Record updated</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KB2: GRAFFITI (Teal) -->
+    <div class="variant-card kb rounded-lg" id="kb2"
+         style="--accent: #00695C; --accent-fg: #00695C; --accent-hover: #004D40; --accent-light: #E0F7FA;
+                --secondary: #263238; --nav-bg: #263238;
+                --bg: #eceff1; --surface: #ffffff; --text: #263238; --text-muted: #546e7a;
+                --border: #263238; --block-bg: #00BCD4;
+                --shadow: 3px 3px 0 #263238;
+                --success: #2e7d32; --success-light: #E8F5E9;
+                --warning: #BF360C; --warning-light: #FFF3E0;
+                --danger: #b71c1c; --danger-light: #FFCDD2;
+                --info: #1565c0; --info-light: #E3F2FD;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-1">
+        <div class="py-2 mb-2 px-3" style="background: var(--accent); color: white;">
+          <span class="font-black text-sm tracking-widest uppercase">Graffiti</span>
+          <span class="text-xs ml-2" style="opacity:1;">Spray Teal</span>
+        </div>
+        <!-- Nav -->
+        <div class="flex items-center justify-between px-3 py-2 mb-1" style="background: var(--nav-bg); color: white;">
+          <span class="font-black text-sm tracking-wider">CIVICRM</span>
+          <div class="flex gap-2">
+            <span class="text-xs font-bold" style="color: #ffffff;">Contacts</span>
+            <span class="text-xs" style="color: #b0b0b0;">Contributions</span>
+          </div>
+        </div>
+        <div class="kb-divider mb-3" style="background: var(--accent);"></div>
+        <!-- Contact -->
+        <div class="flex items-center gap-3 px-3 mb-3">
+          <div class="kb-contact-img flex-shrink-0 flex items-center justify-center font-black text-base"
+               style="background: var(--accent); color: white;">MK</div>
+          <div class="flex-1">
+            <div class="font-extrabold text-base">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted);">Activist · Berlin, DE</div>
+          </div>
+          <span class="kb-badge" style="background: var(--accent); color: white;">Active</span>
+        </div>
+        <!-- Tabs -->
+        <div class="flex gap-0 px-3 mb-3">
+          <span class="kb-tab" style="color: var(--accent-fg, var(--accent)); border-color: var(--accent);">Summary</span>
+          <span class="kb-tab" style="color: var(--text); border-color: transparent;">Contributions</span>
+          <span class="kb-tab" style="color: var(--text-muted); border-color: transparent;">Events</span>
+        </div>
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="kb-btn" style="background: var(--accent); color: white; border-color: var(--secondary); box-shadow: var(--shadow);">Save</button>
+          <button class="kb-btn" style="background: var(--nav-bg); color: white; border-color: var(--secondary);">Secondary</button>
+          <button class="kb-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Cancel</button>
+        </div>
+        <!-- Table -->
+        <div class="px-3 mb-3">
+          <table>
+            <thead><tr style="border-bottom: 3px solid var(--accent);">
+              <th style="color: var(--text);">Name</th><th style="color: var(--text);">Amount</th><th style="color: var(--text);">Date</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);"><td>Donation</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 800;">€120</td><td style="color: var(--text-muted);">2026-03-01</td></tr>
+              <tr style="border-bottom: 1px solid #cfd8dc;"><td>Membership</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 800;">€50</td><td style="color: var(--text-muted);">2026-02-15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Form -->
+        <div class="px-3 mb-3">
+          <label class="block text-xs font-extrabold mb-1">Email</label>
+          <input class="kb-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de" />
+        </div>
+        <!-- Alerts -->
+        <div class="px-3 mb-3 space-y-2">
+          <div class="kb-alert" style="background: var(--success-light); border-color: var(--success); color: var(--success);">Saved.</div>
+          <div class="kb-alert" style="background: var(--danger-light); border-color: var(--danger); color: var(--danger);">Error.</div>
+        </div>
+        <!-- Accordion -->
+        <div class="px-3 mb-3">
+          <div class="kb-accordion-header" style="background: var(--accent); color: white; border-color: var(--nav-bg);">▸ Address Details</div>
+          <div class="p-3 text-xs" style="background: var(--surface); border: 2px solid var(--border); border-top: 0;">Oranienstraße 25, 10999 Berlin</div>
+        </div>
+        <!-- Wizard -->
+        <div class="px-3 mb-3 flex gap-0">
+          <span class="kb-step" style="background: var(--accent); color: white;">1. Details</span>
+          <span class="kb-step" style="background: var(--surface); color: var(--text); border: 2px solid var(--border);">2. Review</span>
+          <span class="kb-step" style="background: var(--surface); color: var(--text-muted); border: 2px solid #cfd8dc;">3. Done</span>
+        </div>
+        <div class="px-3 pb-3">
+          <div class="p-2 text-xs font-bold" style="background: var(--nav-bg); color: white; border-left: 5px solid var(--accent);">Record updated</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KB3: ZINE (Yellow) -->
+    <div class="variant-card kb rounded-lg" id="kb3"
+         style="--accent: #7A5D10; --accent-fg: #7A5D10; --accent-hover: #FFA000; --accent-light: #FFF8E1;
+                --secondary: #1a1a1a; --nav-bg: #1a1a1a;
+                --bg: #f5f2eb; --surface: #fffef8; --text: #1a1a1a; --text-muted: #706858;
+                --border: #1a1a1a; --block-bg: #FFC107;
+                --shadow: 3px 3px 0 #1a1a1a;
+                --success: #2e7d32; --success-light: #E8F5E9;
+                --warning: #BF360C; --warning-light: #FFF3E0;
+                --danger: #b71c1c; --danger-light: #FFCDD2;
+                --info: #1565c0; --info-light: #E3F2FD;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-1">
+        <div class="py-2 mb-2 px-3" style="background: var(--accent); color: white;">
+          <span class="font-black text-sm tracking-widest uppercase">Zine</span>
+          <span class="text-xs ml-2" style="opacity:1;">Punk Yellow</span>
+        </div>
+        <!-- Nav -->
+        <div class="flex items-center justify-between px-3 py-2 mb-1" style="background: var(--nav-bg); color: #ffffff;">
+          <span class="font-black text-sm tracking-wider">CIVICRM</span>
+          <div class="flex gap-2">
+            <span class="text-xs font-bold" style="color: #ffffff;">Contacts</span>
+            <span class="text-xs" style="color: #b0b0b0;">Contributions</span>
+          </div>
+        </div>
+        <div class="kb-divider mb-3" style="background: var(--accent);"></div>
+        <!-- Contact -->
+        <div class="flex items-center gap-3 px-3 mb-3">
+          <div class="kb-contact-img flex-shrink-0 flex items-center justify-center font-black text-base"
+               style="background: var(--accent); color: white;">MK</div>
+          <div class="flex-1">
+            <div class="font-extrabold text-base">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted);">Activist · Berlin, DE</div>
+          </div>
+          <span class="kb-badge" style="background: var(--accent); color: white;">Active</span>
+        </div>
+        <!-- Tabs -->
+        <div class="flex gap-0 px-3 mb-3">
+          <span class="kb-tab" style="color: var(--accent-fg, var(--accent)); border-color: var(--accent);">Summary</span>
+          <span class="kb-tab" style="color: var(--text); border-color: transparent;">Contributions</span>
+          <span class="kb-tab" style="color: var(--text-muted); border-color: transparent;">Events</span>
+        </div>
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="kb-btn" style="background: var(--accent); color: white; border-color: var(--secondary); box-shadow: var(--shadow);">Save</button>
+          <button class="kb-btn" style="background: var(--nav-bg); color: white; border-color: var(--secondary);">Secondary</button>
+          <button class="kb-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Cancel</button>
+        </div>
+        <!-- Table -->
+        <div class="px-3 mb-3">
+          <table>
+            <thead><tr style="border-bottom: 3px solid var(--accent);">
+              <th style="color: var(--text);">Name</th><th style="color: var(--text);">Amount</th><th style="color: var(--text);">Date</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);"><td>Donation</td><td style="font-weight: 800;">€120</td><td style="color: var(--text-muted);">2026-03-01</td></tr>
+              <tr style="border-bottom: 1px solid #d5d0c5;"><td>Membership</td><td style="font-weight: 800;">€50</td><td style="color: var(--text-muted);">2026-02-15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Form -->
+        <div class="px-3 mb-3">
+          <label class="block text-xs font-extrabold mb-1">Email</label>
+          <input class="kb-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de" />
+        </div>
+        <!-- Alerts -->
+        <div class="px-3 mb-3 space-y-2">
+          <div class="kb-alert" style="background: var(--success-light); border-color: var(--success); color: var(--success);">Saved.</div>
+          <div class="kb-alert" style="background: var(--danger-light); border-color: var(--danger); color: var(--danger);">Error.</div>
+        </div>
+        <!-- Accordion -->
+        <div class="px-3 mb-3">
+          <div class="kb-accordion-header" style="background: var(--accent); color: white; border-color: var(--nav-bg);">▸ Address Details</div>
+          <div class="p-3 text-xs" style="background: var(--surface); border: 2px solid var(--border); border-top: 0;">Oranienstraße 25, 10999 Berlin</div>
+        </div>
+        <!-- Wizard + Toast -->
+        <div class="px-3 mb-3 flex gap-0">
+          <span class="kb-step" style="background: var(--accent); color: white;">1. Details</span>
+          <span class="kb-step" style="background: var(--surface); color: var(--text); border: 2px solid var(--border);">2. Review</span>
+          <span class="kb-step" style="background: var(--surface); color: var(--text-muted); border: 2px solid #d5d0c5;">3. Done</span>
+        </div>
+        <div class="px-3 pb-3">
+          <div class="p-2 text-xs font-bold" style="background: var(--nav-bg); color: white; border-left: 5px solid var(--accent);">Record updated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isDark = false;
+
+    const darkColors = {
+      kb1: {
+        '--bg': '#161212', '--surface': '#221a1a', '--nav-bg': '#0e0808', '--text': '#f0e4e4', '--text-muted': '#a89090',
+        '--border': '#F44336', '--secondary': '#b71c1c', '--shadow': '3px 3px 0 #F44336',
+        '--accent-fg': '#ef5350', '--accent': '#c62828', '--accent-hover': '#b71c1c', '--accent-light': '#2e1010', '--block-bg': '#c62828',
+        '--success': '#81c784', '--success-light': '#1a2c1a',
+        '--danger': '#ef9a9a', '--danger-light': '#2e1515',
+        '--warning': '#ffcc80', '--warning-light': '#2e2010',
+        '--info': '#64b5f6', '--info-light': '#152030',
+      },
+      kb2: {
+        '--bg': '#121618', '--surface': '#1c2428', '--nav-bg': '#0a0e10', '--text': '#e4ecee', '--text-muted': '#88a0a6',
+        '--border': '#00BCD4', '--secondary': '#00897b', '--shadow': '3px 3px 0 #00BCD4',
+        '--accent': '#00695c', '--accent-fg': '#4dd0e1', '--accent-hover': '#00897b', '--accent-light': '#08202a', '--block-bg': '#00695c',
+        '--success': '#81c784', '--success-light': '#1a2c1a',
+        '--danger': '#ef9a9a', '--danger-light': '#2e1515',
+        '--warning': '#ffcc80', '--warning-light': '#2e2010',
+        '--info': '#64b5f6', '--info-light': '#152030',
+      },
+      kb3: {
+        '--bg': '#151410', '--surface': '#21201a', '--nav-bg': '#0e0e08', '--text': '#eeeadc', '--text-muted': '#c0b8a0',
+        '--border': '#FFC107', '--secondary': '#6a5200', '--shadow': '3px 3px 0 #FFC107',
+        '--accent': '#6a5200', '--accent-fg': '#FFD54F', '--accent-hover': '#7a6200', '--accent-light': '#2e2a08', '--block-bg': '#6a5200',
+        '--success': '#81c784', '--success-light': '#1a2c1a',
+        '--danger': '#ef9a9a', '--danger-light': '#2e1515',
+        '--warning': '#ffcc80', '--warning-light': '#2e2010',
+        '--info': '#64b5f6', '--info-light': '#152030',
+      },
+    };
+
+    const lightColors = {};
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const id of Object.keys(darkColors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        lightColors[id] = {};
+        for (const prop of Object.keys(darkColors[id])) {
+          lightColors[id][prop] = el.style.getPropertyValue(prop);
+        }
+      }
+    });
+
+    function toggleDark() {
+      isDark = !isDark;
+      const toggle = document.getElementById('darkToggle');
+      const label = document.getElementById('modeLabel');
+
+      toggle.classList.toggle('active', isDark);
+      toggle.style.backgroundColor = isDark ? '#818cf8' : '#d1d5db';
+      label.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+
+      document.body.style.transition = 'background-color 0.4s';
+      document.body.style.backgroundColor = isDark ? '#0f0f0f' : '';
+
+      const topBar = document.getElementById('topBar');
+      topBar.style.transition = 'background-color 0.4s, border-color 0.4s';
+      topBar.style.backgroundColor = isDark ? '#141414' : '';
+      topBar.style.borderColor = isDark ? '#2a2a2a' : '';
+      topBar.querySelector('h1').style.color = isDark ? '#f0f0f0' : '';
+      topBar.querySelector('p').style.color = isDark ? '#777' : '';
+      label.style.color = isDark ? '#bbb' : '';
+
+      document.querySelectorAll('h2').forEach(h => h.style.color = isDark ? '#f0f0f0' : '');
+      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#888' : '');
+
+      const colors = isDark ? darkColors : lightColors;
+      for (const [id, props] of Object.entries(colors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        for (const [prop, value] of Object.entries(props)) {
+          el.style.setProperty(prop, value);
+        }
+        el.style.backgroundColor = `var(--bg)`;
+      }
+
+      // KB: accent glow on edges in dark
+      document.querySelectorAll('.kb').forEach(card => {
+        const accent = getComputedStyle(card).getPropertyValue('--accent').trim();
+        if (isDark) {
+          card.style.boxShadow = `inset 0 1px 0 0 ${accent}44`;
+        } else {
+          card.style.boxShadow = '';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berlin Streams – Mitte — Gallery / Swiss Modern</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; margin: 0; }
+
+    /* ===== VARIANT CARD WRAPPER ===== */
+    .variant-card {
+      overflow: hidden;
+      transition: background-color 0.4s, color 0.4s;
+    }
+    .variant-card * {
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    /* ===== MITTE SHARED GALLERY/SWISS STYLES ===== */
+    .mt .mt-btn {
+      font-weight: 450;
+      padding: 8px 20px;
+      font-size: 13px;
+      border: 1px solid;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .mt .mt-input {
+      border-width: 1px;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .mt table { border-collapse: collapse; width: 100%; }
+    .mt th { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; padding: 10px 12px; text-align: left; }
+    .mt td { padding: 10px 12px; font-size: 13px; }
+    .mt .mt-accordion-header {
+      padding: 12px 14px; font-weight: 500; font-size: 13px;
+      cursor: pointer; border-bottom: 1px solid;
+    }
+    .mt .mt-alert {
+      padding: 12px 14px; font-size: 13px; font-weight: 450;
+      border-left-width: 3px; border-left-style: solid;
+    }
+    .mt .mt-contact-img { width: 48px; height: 48px; }
+    .mt .mt-badge {
+      font-size: 11px; font-weight: 500; padding: 3px 10px;
+      letter-spacing: 0.02em;
+    }
+    .mt .mt-tab {
+      padding: 8px 16px; font-weight: 450; font-size: 12px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .mt .mt-step {
+      font-size: 11px; font-weight: 500; padding: 6px 16px;
+    }
+
+    /* Toggle switch */
+    .toggle-track {
+      width: 56px; height: 28px;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .toggle-thumb {
+      width: 22px; height: 22px;
+      border-radius: 11px;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s;
+      background: white;
+    }
+    .toggle-track.active .toggle-thumb {
+      transform: translateX(28px);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm" id="topBar">
+    <div>
+      <h1 class="text-xl font-bold text-gray-900">Berlin Streams – Mitte — Gallery / Swiss Modern</h1>
+      <p class="text-sm text-gray-400 mt-0.5 section-desc">Ultra-clean, maximum whitespace, thin borders, understated accents. The UI disappears, content speaks.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-sm font-medium text-gray-600" id="modeLabel">Light Mode</span>
+      <div class="toggle-track bg-gray-300" id="darkToggle" onclick="toggleDark()">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION HEADER: MITTE ===== -->
+  <div class="px-6 pt-6 pb-2">
+    <h2 class="text-lg font-bold text-gray-800 tracking-tight">Mitte — Gallery / Swiss Modern</h2>
+    <p class="text-sm text-gray-400 section-desc">Ultra-clean, maximum whitespace, thin borders, understated accents. The UI disappears, content speaks.</p>
+  </div>
+
+  <!-- ===== MITTE ROW ===== -->
+  <div class="grid grid-cols-3 gap-4 px-6 pb-6" id="mt-row">
+
+    <!-- MT1: MUSEUM (Navy) -->
+    <div class="variant-card mt rounded" id="mt1"
+         style="--accent-fg: var(--accent); --nav-bg: #1a237e; --accent: #1a237e; --accent-hover: #0d1551; --accent-light: #E8EAF6;
+                --secondary: #546e7a;
+                --bg: #fafafa; --surface: #ffffff; --text: #212121; --text-muted: #686868;
+                --border: #e0e0e0; --shadow: none;
+                --success: #2e7d32; --success-light: #E8F5E9;
+                --warning: #BF360C; --warning-light: #FFF3E0;
+                --danger: #c62828; --danger-light: #FFEBEE;
+                --info: #1565c0; --info-light: #E3F2FD;
+                --radius: 4px;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-2">
+        <div class="text-center py-2 mb-3" style="background: var(--accent); color: white; border-radius: var(--radius);">
+          <span class="font-medium text-sm">Museum</span>
+          <span class="text-xs ml-2">Deep Navy</span>
+        </div>
+        <!-- Nav -->
+        <div class="flex items-center justify-between px-3 py-2.5 mb-3" style="border-bottom: 1px solid var(--border);">
+          <span class="font-medium text-sm" style="color: var(--accent-fg, var(--accent));">CiviCRM</span>
+          <div class="flex gap-4">
+            <span class="text-xs" style="color: var(--accent-fg, var(--accent)); font-weight: 500;">Contacts</span>
+            <span class="text-xs" style="color: var(--text-muted);">Contributions</span>
+          </div>
+        </div>
+        <!-- Contact -->
+        <div class="flex items-center gap-3 px-3 mb-4">
+          <div class="mt-contact-img flex-shrink-0 flex items-center justify-center text-sm text-white font-medium"
+               style="background: var(--accent); border-radius: var(--radius);">MK</div>
+          <div class="flex-1">
+            <div class="font-medium text-base">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted);">Donor · Berlin</div>
+          </div>
+          <span class="mt-badge" style="border: 1px solid var(--accent); color: var(--accent-fg, var(--accent)); border-radius: var(--radius);">Active</span>
+        </div>
+        <!-- Tabs -->
+        <div class="flex gap-0 px-3 mb-3" style="border-bottom: 1px solid var(--border);">
+          <span class="mt-tab" style="color: var(--accent-fg, var(--accent)); border-bottom: 2px solid var(--accent); margin-bottom: -1px;">Summary</span>
+          <span class="mt-tab" style="color: var(--text-muted);">Contributions</span>
+          <span class="mt-tab" style="color: var(--text-muted);">Events</span>
+        </div>
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="mt-btn" style="background: var(--accent); color: white; border-color: var(--accent); border-radius: var(--radius);">Save</button>
+          <button class="mt-btn" style="background: transparent; color: var(--accent-fg, var(--accent)); border-color: var(--accent); border-radius: var(--radius);">Secondary</button>
+          <button class="mt-btn" style="background: transparent; color: var(--text-muted); border-color: var(--border); border-radius: var(--radius);">Cancel</button>
+        </div>
+        <!-- Table -->
+        <div class="px-3 mb-3">
+          <table>
+            <thead><tr style="border-bottom: 1px solid var(--border);"><th style="color: var(--text-muted);">Name</th><th style="color: var(--text-muted);">Amount</th><th style="color: var(--text-muted);">Date</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);"><td>Donation</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 500;">€120</td><td style="color: var(--text-muted);">2026-03-01</td></tr>
+              <tr><td>Membership</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 500;">€50</td><td style="color: var(--text-muted);">2026-02-15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Form -->
+        <div class="px-3 mb-3">
+          <label class="block text-xs mb-1" style="color: var(--text-muted);">Email Address</label>
+          <input class="mt-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
+        </div>
+        <!-- Alerts -->
+        <div class="px-3 mb-3 space-y-2">
+          <div class="mt-alert" style="background: var(--surface); border-color: var(--success); color: var(--success);">Saved.</div>
+          <div class="mt-alert" style="background: var(--surface); border-color: var(--danger); color: var(--danger);">Error.</div>
+        </div>
+        <!-- Accordion -->
+        <div class="px-3 mb-3">
+          <div class="mt-accordion-header" style="color: var(--text); border-color: var(--border);">▾ Address Details</div>
+          <div class="p-3 text-xs" style="color: var(--text-muted);">Friedrichstraße 100, 10117 Berlin</div>
+        </div>
+        <!-- Wizard -->
+        <div class="px-3 mb-3 flex gap-2">
+          <span class="mt-step" style="background: var(--accent); color: white; border-radius: var(--radius);">1. Details</span>
+          <span class="mt-step" style="border: 1px solid var(--border); color: var(--text); border-radius: var(--radius);">2. Review</span>
+          <span class="mt-step" style="color: var(--text-muted); border-radius: var(--radius);">3. Confirm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MT2: BAUHAUS (Red+Yellow) -->
+    <div class="variant-card mt rounded" id="mt2"
+         style="--accent-fg: var(--accent); --nav-bg: #212121; --accent: #c62828; --accent-hover: #b71c1c; --accent-light: #FFEBEE;
+                --secondary: #fdd835; --secondary-text: #212121;
+                --bg: #fafafa; --surface: #ffffff; --text: #212121; --text-muted: #686868;
+                --border: #e0e0e0; --shadow: none;
+                --success: #2e7d32; --success-light: #E8F5E9;
+                --warning: #BF360C; --warning-light: #FFF3E0;
+                --danger: #c62828; --danger-light: #FFEBEE;
+                --info: #1565c0; --info-light: #E3F2FD;
+                --radius: 4px;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-2">
+        <div class="text-center py-2 mb-3 flex" style="border-radius: var(--radius); overflow: hidden;">
+          <div class="flex-1 py-1" style="background: var(--accent); color: white;"><span class="font-medium text-sm">Bauhaus</span></div>
+          <div class="flex-1 py-1" style="background: var(--secondary); color: var(--secondary-text);"><span class="text-xs">Red + Yellow</span></div>
+        </div>
+        <!-- Nav -->
+        <div class="flex items-center justify-between px-3 py-2.5 mb-3" style="border-bottom: 1px solid var(--border);">
+          <span class="font-medium text-sm" style="color: var(--accent-fg, var(--accent));">CiviCRM</span>
+          <div class="flex gap-4">
+            <span class="text-xs" style="color: var(--accent-fg, var(--accent)); font-weight: 500;">Contacts</span>
+            <span class="text-xs" style="color: var(--text-muted);">Contributions</span>
+          </div>
+        </div>
+        <!-- Contact -->
+        <div class="flex items-center gap-3 px-3 mb-4">
+          <div class="mt-contact-img flex-shrink-0 flex items-center justify-center text-sm text-white font-medium"
+               style="background: var(--accent); border-radius: var(--radius);">MK</div>
+          <div class="flex-1">
+            <div class="font-medium text-base">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted);">Donor · Berlin</div>
+          </div>
+          <span class="mt-badge" style="background: var(--secondary); color: var(--secondary-text); border-radius: var(--radius);">Active</span>
+        </div>
+        <!-- Tabs -->
+        <div class="flex gap-0 px-3 mb-3" style="border-bottom: 1px solid var(--border);">
+          <span class="mt-tab" style="color: var(--accent-fg, var(--accent)); border-bottom: 2px solid var(--accent); margin-bottom: -1px;">Summary</span>
+          <span class="mt-tab" style="color: var(--text-muted);">Contributions</span>
+          <span class="mt-tab" style="color: var(--text-muted);">Events</span>
+        </div>
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="mt-btn" style="background: var(--accent); color: white; border-color: var(--accent); border-radius: var(--radius);">Save</button>
+          <button class="mt-btn" style="background: var(--secondary); color: var(--secondary-text); border-color: var(--secondary); border-radius: var(--radius);">Secondary</button>
+          <button class="mt-btn" style="background: transparent; color: var(--text-muted); border-color: var(--border); border-radius: var(--radius);">Cancel</button>
+        </div>
+        <!-- Table -->
+        <div class="px-3 mb-3">
+          <table>
+            <thead><tr style="border-bottom: 1px solid var(--border);"><th style="color: var(--text-muted);">Name</th><th style="color: var(--text-muted);">Amount</th><th style="color: var(--text-muted);">Date</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);"><td>Donation</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 500;">€120</td><td style="color: var(--text-muted);">2026-03-01</td></tr>
+              <tr><td>Membership</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 500;">€50</td><td style="color: var(--text-muted);">2026-02-15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Form + Alerts + Accordion + Wizard -->
+        <div class="px-3 mb-3">
+          <label class="block text-xs mb-1" style="color: var(--text-muted);">Email Address</label>
+          <input class="mt-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
+        </div>
+        <div class="px-3 mb-3 space-y-2">
+          <div class="mt-alert" style="background: var(--surface); border-color: var(--success); color: var(--success);">Saved.</div>
+          <div class="mt-alert" style="background: var(--surface); border-color: var(--danger); color: var(--danger);">Error.</div>
+        </div>
+        <div class="px-3 mb-3">
+          <div class="mt-accordion-header" style="color: var(--text); border-color: var(--border);">▾ Address Details</div>
+          <div class="p-3 text-xs" style="color: var(--text-muted);">Friedrichstraße 100, 10117 Berlin</div>
+        </div>
+        <div class="px-3 mb-3 flex gap-2">
+          <span class="mt-step" style="background: var(--accent); color: white; border-radius: var(--radius);">1. Details</span>
+          <span class="mt-step" style="background: var(--secondary); color: var(--secondary-text); border-radius: var(--radius);">2. Review</span>
+          <span class="mt-step" style="color: var(--text-muted);">3. Confirm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MT3: GALERIE (Sage) -->
+    <div class="variant-card mt rounded" id="mt3"
+         style="--accent-fg: var(--accent); --nav-bg: #2e2e2e; --accent: #3D5242; --accent-hover: #3a5040; --accent-light: #E8F0E9;
+                --secondary: #8d6e63;
+                --bg: #faf9f7; --surface: #ffffff; --text: #2e2e2e; --text-muted: #696058;
+                --border: #e8e4de; --shadow: none;
+                --success: #5f7a61; --success-light: #E8F0E9;
+                --warning: #c17f3e; --warning-light: #FFF3E0;
+                --danger: #a04040; --danger-light: #FCEAEA;
+                --info: #5a7fa0; --info-light: #E8F0F8;
+                --radius: 4px;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-2">
+        <div class="text-center py-2 mb-3" style="background: var(--accent); color: white; border-radius: var(--radius);">
+          <span class="font-medium text-sm">Galerie</span>
+          <span class="text-xs ml-2">Sage Green</span>
+        </div>
+        <!-- Nav -->
+        <div class="flex items-center justify-between px-3 py-2.5 mb-3" style="border-bottom: 1px solid var(--border);">
+          <span class="font-medium text-sm" style="color: var(--accent-fg, var(--accent));">CiviCRM</span>
+          <div class="flex gap-4">
+            <span class="text-xs" style="color: var(--accent-fg, var(--accent)); font-weight: 500;">Contacts</span>
+            <span class="text-xs" style="color: var(--text-muted);">Contributions</span>
+          </div>
+        </div>
+        <!-- Contact -->
+        <div class="flex items-center gap-3 px-3 mb-4">
+          <div class="mt-contact-img flex-shrink-0 flex items-center justify-center text-sm text-white font-medium"
+               style="background: var(--accent); border-radius: var(--radius);">MK</div>
+          <div class="flex-1">
+            <div class="font-medium text-base">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted);">Donor · Berlin</div>
+          </div>
+          <span class="mt-badge" style="border: 1px solid var(--accent); color: var(--accent-fg, var(--accent)); border-radius: var(--radius);">Active</span>
+        </div>
+        <!-- Tabs -->
+        <div class="flex gap-0 px-3 mb-3" style="border-bottom: 1px solid var(--border);">
+          <span class="mt-tab" style="color: var(--accent-fg, var(--accent)); border-bottom: 2px solid var(--accent); margin-bottom: -1px;">Summary</span>
+          <span class="mt-tab" style="color: var(--text-muted);">Contributions</span>
+          <span class="mt-tab" style="color: var(--text-muted);">Events</span>
+        </div>
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="mt-btn" style="background: var(--accent); color: white; border-color: var(--accent); border-radius: var(--radius);">Save</button>
+          <button class="mt-btn" style="background: transparent; color: var(--accent-fg, var(--accent)); border-color: var(--accent); border-radius: var(--radius);">Secondary</button>
+          <button class="mt-btn" style="background: transparent; color: var(--text-muted); border-color: var(--border); border-radius: var(--radius);">Cancel</button>
+        </div>
+        <!-- Table + Form + Alerts + Accordion + Wizard -->
+        <div class="px-3 mb-3">
+          <table>
+            <thead><tr style="border-bottom: 1px solid var(--border);"><th style="color: var(--text-muted);">Name</th><th style="color: var(--text-muted);">Amount</th><th style="color: var(--text-muted);">Date</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);"><td>Donation</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 500;">€120</td><td style="color: var(--text-muted);">2026-03-01</td></tr>
+              <tr><td>Membership</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 500;">€50</td><td style="color: var(--text-muted);">2026-02-15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-3 mb-3">
+          <label class="block text-xs mb-1" style="color: var(--text-muted);">Email Address</label>
+          <input class="mt-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
+        </div>
+        <div class="px-3 mb-3 space-y-2">
+          <div class="mt-alert" style="background: var(--surface); border-color: var(--success); color: var(--success);">Saved.</div>
+          <div class="mt-alert" style="background: var(--surface); border-color: var(--danger); color: var(--danger);">Error.</div>
+        </div>
+        <div class="px-3 mb-3">
+          <div class="mt-accordion-header" style="color: var(--text); border-color: var(--border);">▾ Address Details</div>
+          <div class="p-3 text-xs" style="color: var(--text-muted);">Friedrichstraße 100, 10117 Berlin</div>
+        </div>
+        <div class="px-3 mb-3 flex gap-2">
+          <span class="mt-step" style="background: var(--accent); color: white; border-radius: var(--radius);">1. Details</span>
+          <span class="mt-step" style="border: 1px solid var(--border); color: var(--text); border-radius: var(--radius);">2. Review</span>
+          <span class="mt-step" style="color: var(--text-muted);">3. Confirm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isDark = false;
+
+    const darkColors = {
+      mt1: {
+        '--bg': '#14141e', '--surface': '#1e1e2a', '--nav-bg': '#0c0c14', '--text': '#e0e0f0', '--text-muted': '#a0a0c0',
+        '--border': '#2e2e42', '--shadow': 'none',
+        '--accent': '#5c6bc0', '--accent-fg': '#9fa8da', '--accent-hover': '#5c6bc0', '--accent-light': '#1a1a30',
+        '--secondary': '#b0bec5',
+        '--success': '#66bb6a', '--success-light': '#0e2218',
+        '--danger': '#ef9a9a', '--danger-light': '#2e1010',
+        '--warning': '#ffa726', '--warning-light': '#2a1e0a',
+        '--info': '#64b5f6', '--info-light': '#0f1e30',
+      },
+      mt2: {
+        '--bg': '#141414', '--surface': '#1f1f1f', '--nav-bg': '#0a0a0a', '--text': '#e8e8e8', '--text-muted': '#a8a8a8',
+        '--border': '#363636', '--shadow': 'none',
+        '--accent': '#b71c1c', '--accent-fg': '#ef9a9a', '--accent-hover': '#c62828', '--accent-light': '#2e1010',
+        '--secondary': '#fdd835', '--secondary-text': '#1a1a1a',
+        '--success': '#66bb6a', '--success-light': '#0e2218',
+        '--danger': '#ef9a9a', '--danger-light': '#2e1010',
+        '--warning': '#ffa726', '--warning-light': '#2a1e0a',
+        '--info': '#64b5f6', '--info-light': '#0f1e30',
+      },
+      mt3: {
+        '--bg': '#141412', '--surface': '#1f1f1c', '--nav-bg': '#0a0a08', '--text': '#e4e2dc', '--text-muted': '#a8a898',
+        '--border': '#323028', '--shadow': 'none',
+        '--accent-fg': '#a5d6a7', '--accent': '#2e7d32', '--accent-hover': '#388e3c', '--accent-light': '#1a2a1a',
+        '--secondary': '#a09080',
+        '--success': '#a5d6a7', '--success-light': '#1a2a1a',
+        '--danger': '#ef9a9a', '--danger-light': '#2e1818',
+        '--warning': '#ffd54f', '--warning-light': '#2a2010',
+        '--info': '#90caf9', '--info-light': '#101e2a',
+      },
+    };
+
+    const lightColors = {};
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const id of Object.keys(darkColors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        lightColors[id] = {};
+        for (const prop of Object.keys(darkColors[id])) {
+          lightColors[id][prop] = el.style.getPropertyValue(prop);
+        }
+      }
+    });
+
+    function toggleDark() {
+      isDark = !isDark;
+      const toggle = document.getElementById('darkToggle');
+      const label = document.getElementById('modeLabel');
+
+      toggle.classList.toggle('active', isDark);
+      toggle.style.backgroundColor = isDark ? '#818cf8' : '#d1d5db';
+      label.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+
+      document.body.style.transition = 'background-color 0.4s';
+      document.body.style.backgroundColor = isDark ? '#0f0f0f' : '';
+
+      const topBar = document.getElementById('topBar');
+      topBar.style.transition = 'background-color 0.4s, border-color 0.4s';
+      topBar.style.backgroundColor = isDark ? '#141414' : '';
+      topBar.style.borderColor = isDark ? '#2a2a2a' : '';
+      topBar.querySelector('h1').style.color = isDark ? '#f0f0f0' : '';
+      topBar.querySelector('p').style.color = isDark ? '#777' : '';
+      label.style.color = isDark ? '#bbb' : '';
+
+      document.querySelectorAll('h2').forEach(h => h.style.color = isDark ? '#f0f0f0' : '');
+      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#888' : '');
+
+      const colors = isDark ? darkColors : lightColors;
+      for (const [id, props] of Object.entries(colors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        for (const [prop, value] of Object.entries(props)) {
+          el.style.setProperty(prop, value);
+        }
+        el.style.backgroundColor = `var(--bg)`;
+      }
+
+      // MT: subtle border glow in dark
+      document.querySelectorAll('.mt').forEach(card => {
+        if (isDark) {
+          card.style.boxShadow = '0 0 0 1px rgba(255,255,255,0.04)';
+        } else {
+          card.style.boxShadow = '';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

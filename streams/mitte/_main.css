@@ -1,0 +1,262 @@
+/*
+    Name: Mitte;
+    Description: Swiss modern theme (Museum variant). Deep navy accent, institutional authority.;
+*/
+
+:root {
+/* COLOUR NAMES */
+  --crm-c-gray-900: #212121;
+  --crm-c-gray-800: #333333;
+  --crm-c-gray-700: #555555;
+  --crm-c-gray-600: #686868;
+  --crm-c-gray-300: #e0e0e0;
+  --crm-c-gray-200: #d9d9d9;
+  --crm-c-gray-100: #ebebeb;
+  --crm-c-gray-050: #fafafa;
+  --crm-c-blue: #E8EAF6;
+  --crm-c-blue-dark: #1a237e;
+  --crm-c-blue-darker: #0d1551;
+  --crm-c-blue-light: #E8EAF6;
+  --crm-c-green: #7ed59f;
+  --crm-c-green-light: #ceebda;
+  --crm-c-green-dark: #1b5e20;
+  --crm-c-red: #991b1b;
+  --crm-c-red-light: #fce4ec;
+  --crm-c-red-dark: #991b1b;
+  --crm-c-amber: #7a5010;
+  --crm-c-amber-light: #fff3e0;
+  --crm-c-yellow: #fdd835;
+  --crm-c-teal: #1a237e;
+
+/* PRACTICAL COLOURS */
+  --crm-text-color: #212121;
+  --crm-text-dark-color: #212121;
+  --crm-link-color: #1a237e;
+  --crm-link-hover-color: #0d1551;
+  --crm-link-decoration-hover: none;
+  --crm-focus-color: #1a237e;
+  --crm-page-bg-color: #fafafa;
+  --crm-container-bg-color: #ffffff;
+  --crm-border-color: #e0e0e0;
+  --crm-drag-bg-color: var(--crm-layer2-bg-color);
+  --crm-code-bg-color: var(--crm-layer2-bg-color);
+
+/* EMPHASIS COLOURS */
+  --crm-primary-color: #1a237e;
+  --crm-primary-hover-color: #0d1551;
+  --crm-primary-text-color: #ffffff;
+  --crm-secondary-color: #546e7a;
+  --crm-secondary-text-color: #ffffff;
+  --crm-success-color: #1b5e20;
+  --crm-success-text-color: #ffffff;
+  --crm-success-light-color: var(--crm-c-green-light);
+  --crm-success-ink-color: #1b5e20;
+  --crm-warning-color: #7a5010;
+  --crm-warning-text-color: #ffffff;
+  --crm-warning-light-color: var(--crm-c-amber-light);
+  --crm-warning-ink-color: #7a5010;
+  --crm-danger-color: #991b1b;
+  --crm-danger-text-color: #ffffff;
+  --crm-danger-light-color: var(--crm-c-red-light);
+  --crm-danger-ink-color: #991b1b;
+  --crm-info-color: #0d47a1;
+  --crm-info-text-color: #ffffff;
+  --crm-info-light-color: var(--crm-c-blue-light);
+  --crm-info-ink-color: #0d47a1;
+
+/* SHADOWS */
+  --crm-shadow-block: none;
+  --crm-shadow-popup: 0 2px 12px rgba(0,0,0,0.08);
+
+/* SIZES */
+  --crm-l-radius: 4px;
+  --crm-padding-inset: var(--crm-padding-medium);
+  --crm-page-padding: var(--crm-l-large-1);
+
+/* TYPOGRAPHY */
+  --crm-font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --crm-font: "Inter", var(--crm-font-system);
+  --crm-heading-bg-color: var(--crm-layer2-bg-color);
+  --crm-heading-color: var(--crm-text-dark-color);
+  --crm-heading-padding: var(--crm-l-medium-2) var(--crm-l-medium);
+  --crm-heading-margin: 0;
+  --crm-heading-radius: 4px;
+
+/* BORDERS */
+  --crm-border: 1px solid var(--crm-border-color);
+
+/* BUTTONS */
+  --crm-btn-txt-transform: inherit;
+  --crm-btn-weight: 450;
+  --crm-btn-radius: 4px;
+  --crm-btn-border: 1px solid;
+  --crm-btn-box-shadow: none;
+  --crm-btn-padding-block: var(--crm-l-medium);
+  --crm-btn-padding-inline: var(--crm-l-reg-2);
+  --crm-btn-small-padding: var(--crm-l-small-1) var(--crm-l-medium-1);
+  --crm-btn-height: 36px;
+
+/* TABLES */
+  --crm-table-outside-border: 0 solid transparent;
+  --crm-table-row-border: var(--crm-border);
+  --crm-table-column-border: 0 solid transparent;
+  --crm-table-header-border-bottom: 1px solid var(--crm-border-color);
+  --crm-table-row-bg-color: var(--crm-container-bg-color);
+  --crm-table-row-hover-color: var(--crm-c-gray-100);
+  --crm-table-sort-color: var(--crm-c-gray-500);
+  --crm-table-nested-padding: 0 0 var(--crm-l-reg) 0;
+  --crm-table-nested-head-border: 2px solid var(--crm-c-gray-300);
+  --crm-table-nested-border: 0 solid transparent;
+
+/* PANELS */
+  --crm-panel-head-margin: var(--crm-l-medium-2);
+  --crm-panel-head-height: 44px;
+
+/* ACCORDIONS */
+  --crm-accordion-icon: "\f105";
+  --crm-accordion-icon-color: unset;
+  --crm-accordion-icon-spacing: var(--crm-l-medium-3);
+  --crm-accordion-gap: 0;
+  --crm-accordion-radius: 4px;
+  --crm-accordion-header-bg-color: var(--crm-layer1-bg-color);
+  --crm-accordion-header-bg-active-color: var(--crm-layer2-bg-color);
+  --crm-accordion-header-color: var(--crm-text-color);
+  --crm-accordion-header-padding: var(--crm-l-medium-2) var(--crm-l-medium-3);
+  --crm-accordion-border: var(--crm-border);
+  --crm-accordion-border-width: unset;
+  --crm-accordion-body-bg-color: transparent;
+  --crm-accordion-body-box-shadow: unset;
+  --crm-accordion2-header-bg-color: var(--crm-primary-color);
+  --crm-accordion2-header-bg-active-color: var(--crm-primary-hover-color);
+  --crm-accordion2-header-weight: bold;
+  --crm-accordion2-header-color: var(--crm-primary-text-color);
+  --crm-accordion2-header-padding: var(--crm-accordion-header-padding);
+  --crm-accordion2-border: 0;
+  --crm-accordion2-body-bg-color: transparent;
+  --crm-accordion2-body-padding: 0;
+
+/* ALERTS */
+  --crm-alert-border-width: 0 0 0 3px;
+  --crm-alert-padding: var(--crm-l-reg) var(--crm-l-reg-2);
+  --crm-alert-success-text-color: var(--crm-success-ink-color);
+  --crm-alert-danger-text-color: var(--crm-danger-ink-color);
+  --crm-alert-info-text-color: var(--crm-info-ink-color);
+
+/* FORM */
+  --crm-form-block-padding: var(--crm-l-reg);
+  --crm-form-block-border-radius: 4px;
+  --crm-input-bg-color: var(--crm-container-bg-color);
+  --crm-input-bg-image: none;
+  --crm-input-border-color: var(--crm-c-gray-300);
+  --crm-input-border-radius: 4px;
+  --crm-input-box-shadow: none;
+  --crm-input-padding: var(--crm-l-xsmall-1) var(--crm-l-medium-1);
+  --crm-input-label-weight: bold;
+  --crm-input-radio-color: var(--crm-primary-color);
+  --crm-input-inline-edit-border: 1px solid var(--crm-c-gray-900);
+  --crm-form-fieldset-border-color: unset;
+  --crm-form-fieldset-border-width: 0;
+  --crm-form-fieldset-padding: 0;
+
+/* TABS */
+  --crm-tabs-bg-color: var(--crm-layer1-bg-color);
+  --crm-tabs-padding: var(--crm-l-medium) var(--crm-l-medium) 0 var(--crm-l-medium);
+  --crm-tabs-border: var(--crm-border);
+  --crm-tabs-radius: 4px;
+  --crm-tab-radius: 4px;
+  --crm-tab-hover-bg-color: var(--crm-paper);
+  --crm-tab-bg-active: var(--crm-container-bg-color);
+  --crm-tab-hang: 0;
+  --crm-tab-padding: var(--crm-l-medium-2) var(--crm-l-reg-1) var(--crm-l-medium);
+  --crm-tab-weight: bold;
+  --crm-tab-count-bg-color: transparent;
+  --crm-tab-count-color: var(--crm-text-color);
+  --crm-tab-active-border: var(--crm-border);
+
+/* CONTACT DASHBOARD */
+  --crm-contact-border: 0 solid transparent;
+  --crm-contact-radius: 4px;
+  --crm-contact-direction: flex;
+  --crm-contact-side-tabs-width: unset;
+  --crm-contact-tabs-flow: row;
+  --crm-contact-tabs-gap: 0;
+  --crm-contact-tabs-bg-color: var(--crm-container-bg-color);
+  --crm-contact-tabs-padding: unset;
+  --crm-contact-tab-bg-color: transparent;
+  --crm-contact-tab-hover-bg-color: var(--crm-layer2-bg-color);
+  --crm-contact-tab-padding: var(--crm-l-reg) var(--crm-l-reg-1);
+  --crm-contact-tab-border: var(--crm-contact-border);
+  --crm-contact-tab-hover-border: unset;
+  --crm-contact-tab-count-bg-color: var(--crm-primary-color);
+  --crm-contact-tab-count-color: var(--crm-text-light-color);
+  --crm-contact-tab-hang: 0;
+  --crm-contact-icon-size: var(--crm-l-medium-2);
+  --crm-contact-box-shadow: 0;
+  --crm-contact-panel-padding: var(--crm-l-reg-2);
+  --crm-contact-edit-border: 1px dashed var(--crm-c-gray-900);
+  --crm-contact-block-padding: var(--crm-l-medium-2);
+  --crm-contact-block-bg-color: var(--crm-container-bg-color);
+  --crm-contact-label-bg-color: var(--crm-container-bg-color);
+  --crm-contact-header-bg-color: #212121;
+  --crm-contact-header2-bg-color: #333333;
+  --crm-contact-header-color: var(--crm-text-light-color);
+  --crm-contact-header-size: var(--crm-l-large);
+  --crm-contact-header-padding: var(--crm-l-reg) var(--crm-l-reg-1);
+  --crm-contact-image-size: 100px;
+  --crm-contact-image-radius: 4px;
+  --crm-contact-image-right: 30px;
+  --crm-contact-image-top: 30px;
+  --crm-contact-image-border: 0;
+
+/* DIALOG */
+  --crm-dialog-bg-color: var(--crm-container-bg-color);
+  --crm-dialog-padding: 0;
+  --crm-dialog-radius: 4px;
+  --crm-dialog-footer-border: var(--crm-border);
+  --crm-dialog-header-bg-color: var(--crm-layer2-bg-color);
+  --crm-dialog-header-color: var(--crm-text-color);
+
+/* DASHLET */
+  --crm-dashlet-border: var(--crm-border);
+  --crm-dashlet-bg-color: var(--crm-container-bg-color);
+  --crm-dashlet-padding: 0;
+  --crm-dashlet-header-bg-color: var(--crm-secondary-color);
+  --crm-dashlet-header-color: var(--crm-text-light-color);
+  --crm-dashlet-header-padding: var(--crm-padding-reg);
+  --crm-dashlet-tabs-border: var(--crm-tabs-border);
+
+/* NOTIFICATIONS */
+  --crm-notify-bg-color: var(--crm-paper);
+  --crm-notify-color: var(--crm-text-color);
+  --crm-notify-radius: 4px;
+  --crm-notify-accent-border-width: 0 0 0 3px;
+  --crm-notify-danger-color: #991b1b;
+  --crm-notify-warning-color: #7a5010;
+  --crm-notify-success-color: #1b5e20;
+  --crm-notify-info-color: #0d47a1;
+
+/* WIZARD */
+  --crm-wizard-width: auto;
+  --crm-wizard-margin: calc(-1 * var(--crm-form-block-padding)) calc(-1 * var(--crm-form-block-padding)) 0;
+  --crm-wizard-height: 50px;
+  --crm-wizard-radius: 4px;
+  --crm-wizard-angle: 0px;
+  --crm-wizard-arrow-thickness: 2px;
+  --crm-wizard-active-color: var(--crm-link-color);
+  --crm-wizard-active-bg-color: var(--crm-page-bg-color);
+  --crm-wizard-border: 1px solid var(--crm-page-bg-color);
+
+/* FRONTEND */
+  --crm-f-fieldset-padding: var(--crm-padding-reg);
+  --crm-f-fieldset-bg-color: var(--crm-container-bg-color);
+  --crm-f-legend-size: var(--crm-l-reg-2);
+  --crm-f-label-position: unset;
+  --crm-f-label-align: left;
+  --crm-f-label-margin: 0;
+  --crm-f-label-width: unset;
+}
+
+/* Tabular numbers for data cells */
+td, .crm-summary-row .crm-label + .crm-content {
+  font-variant-numeric: tabular-nums;
+}

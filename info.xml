@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<extension key="berlinstreams" type="module">
+  <file>berlinstreams</file>
+  <name>Berlin Streams</name>
+  <description>Three Riverlea theme streams inspired by Berlin neighborhoods: Neukölln (neo-brutalist), Prenzlauer Berg (glassmorphism), Mitte (Swiss modern).</description>
+  <license>AGPL-3.0</license>
+  <authors>
+    <author>
+      <name>Berlin Streams contributors</name>
+      <role>Maintainer</role>
+    </author>
+  </authors>
+  <urls>
+    <url desc="Licensing">https://www.gnu.org/licenses/agpl-3.0.html</url>
+  </urls>
+  <releaseDate>2026-03-20</releaseDate>
+  <version>0.1.0-alpha1</version>
+  <develStage>alpha</develStage>
+  <compatibility>
+    <ver>6.10</ver>
+  </compatibility>
+  <requires>
+    <ext>riverlea</ext>
+  </requires>
+  <classloader>
+    <psr0 prefix="CRM_" path="."/>
+    <psr4 prefix="Civi\" path="Civi"/>
+  </classloader>
+  <civix>
+    <namespace>CRM/Berlinstreams</namespace>
+    <format>25.10.2</format>
+  </civix>
+  <mixins>
+    <mixin>mgd-php@1.0.0</mixin>
+  </mixins>
+  <upgrader>CiviMix\Schema\Berlinstreams\AutomaticUpgrader</upgrader>
+</extension>

@@ -1,0 +1,79 @@
+/* Prenzlauer Berg Nordic dark mode */
+
+:root {
+/* COLOUR NAMES */
+  --crm-c-gray-900: #131620;
+  --crm-c-gray-800: #222838;
+  --crm-c-gray-700: #334058;
+
+/* PRACTICAL COLOURS */
+  --crm-text-color: #e8ebf0;
+  --crm-text-dark-color: #e8ebf0;
+  --crm-link-color: #60a5fa;
+  --crm-link-hover-color: #60a5fa;
+  --crm-focus-color: #60a5fa;
+  --crm-paper: #131620;
+  --crm-page-bg-color: #0d1017;
+  --crm-container-bg-color: rgba(34,40,58,0.85);
+  --crm-border-color: rgba(96,165,250,0.15);
+
+/* EMPHASIS COLOURS */
+  --crm-primary-color: #1d4ed8;
+  --crm-primary-hover-color: #1d4ed8;
+  --crm-secondary-color: #5b21b6;
+  --crm-success-color: #4ade80;
+  --crm-warning-color: #fbbf24;
+  --crm-danger-color: #fca5a5;
+  --crm-info-color: #60a5fa;
+
+/* SHADOWS */
+  --crm-shadow-popup: 0 8px 32px rgba(0,0,0,0.3);
+
+/* BACKGROUNDS */
+  --crm-heading-bg-color: var(--crm-c-gray-800);
+
+/* FORM */
+  --crm-form-block-bg-color: var(--crm-container-bg-color);
+  --crm-input-border-color: var(--crm-c-gray-700);
+
+/* TABLES */
+  --crm-table-row-hover-color: var(--crm-c-gray-700);
+
+/* PANELS */
+  --crm-panel-bg-color: var(--crm-container-bg-color);
+
+/* ACCORDIONS */
+  --crm-accordion-header-bg-color: var(--crm-c-gray-800);
+  --crm-accordion-header-bg-active-color: var(--crm-c-gray-700);
+
+/* CONTACT */
+  --crm-contact-header-bg-color: var(--crm-c-gray-800);
+  --crm-contact-block-bg-color: var(--crm-container-bg-color);
+  --crm-contact-panel-bg-color: var(--crm-container-bg-color);
+  --crm-contact-tabs-bg-color: var(--crm-c-gray-800);
+  --crm-contact-tab-hover-bg-color: var(--crm-c-gray-700);
+
+/* DIALOG */
+  --crm-dialog-body-bg-color: var(--crm-container-bg-color);
+  --crm-dialog-header-bg-color: var(--crm-c-gray-800);
+
+/* DASHLET */
+  --crm-dashlet-bg-color: var(--crm-container-bg-color);
+  --crm-dashlet-header-bg-color: var(--crm-c-gray-800);
+
+/* DROPDOWNS */
+  --crm-dropdown-bg-color: var(--crm-c-gray-800);
+  --crm-dropdown2-bg-color: var(--crm-c-gray-800);
+
+/* NOTIFICATIONS */
+  --crm-notify-bg-color: var(--crm-c-gray-800);
+  --crm-notify-danger-color: #fca5a5;
+  --crm-notify-warning-color: #fbbf24;
+  --crm-notify-success-color: #4ade80;
+  --crm-notify-info-color: #60a5fa;
+
+/* WIZARD */
+  --crm-wizard-bg-color: var(--crm-container-bg-color);
+  --crm-wizard-active-bg-color: var(--crm-primary-color);
+  --crm-wizard-active-color: var(--crm-primary-text-color);
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CiviCRM Preview Frame</title>
+
+  <!-- Layer 1: Riverlea core CSS (all components in load order) -->
+  <link id="css-core" rel="stylesheet" href="../extracted/css/riverlea-core.css">
+
+  <!-- Layer 2: Riverlea core dark mode (toggled) -->
+  <link id="css-core-dark" rel="stylesheet" href="../extracted/css/_dark.css" disabled>
+
+  <!-- Layer 3: Page-specific CSS (switched per page) -->
+  <link id="css-page" rel="stylesheet" href="">
+
+  <!-- Layer 4: Stream fonts -->
+  <link id="css-fonts" rel="stylesheet" href="">
+
+  <!-- Layer 5: Stream main CSS (variables + custom) -->
+  <link id="css-stream" rel="stylesheet" href="">
+
+  <!-- Layer 6: Stream dark mode CSS (toggled) -->
+  <link id="css-stream-dark" rel="stylesheet" href="" disabled>
+
+  <style>
+    /* Minimal reset for extracted HTML */
+    body { margin: 0; padding: 16px; }
+  </style>
+</head>
+<body class="path-civicrm">
+  <div id="content-inject">
+    <p style="padding: 40px; color: #888; font-family: system-ui;">
+      Select a page from the toolbar to load CiviCRM HTML.
+    </p>
+  </div>
+</body>
+</html>

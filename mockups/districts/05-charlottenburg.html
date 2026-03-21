@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berlin Streams – Charlottenburg — Salon / Classic Premium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; margin: 0; }
+
+    /* ===== VARIANT CARD WRAPPER ===== */
+    .variant-card {
+      overflow: hidden;
+      transition: background-color 0.4s, color 0.4s;
+    }
+    .variant-card * {
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    /* ===== CHARLOTTENBURG SHARED SALON STYLES ===== */
+    .ch .ch-btn {
+      font-weight: 500;
+      padding: 9px 20px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.02em;
+    }
+    .ch .ch-input {
+      border-width: 1px;
+      padding: 10px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+    .ch table { border-collapse: collapse; width: 100%; }
+    .ch th { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 10px 14px; text-align: left; }
+    .ch td { padding: 10px 14px; font-size: 13px; }
+    .ch .ch-accordion-header {
+      padding: 12px 16px; font-weight: 500; font-size: 13px;
+      cursor: pointer;
+    }
+    .ch .ch-alert {
+      padding: 12px 16px; font-size: 13px; font-weight: 500;
+    }
+    .ch .ch-contact-img { width: 54px; height: 54px; }
+    .ch .ch-badge {
+      font-size: 11px; font-weight: 500; padding: 3px 12px;
+    }
+    .ch .ch-tab {
+      padding: 8px 16px; font-weight: 500; font-size: 12px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .ch .ch-step {
+      font-size: 11px; font-weight: 500; padding: 7px 16px;
+    }
+    .ch .ch-heading {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+
+    /* Toggle switch */
+    .toggle-track {
+      width: 56px; height: 28px;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .toggle-thumb {
+      width: 22px; height: 22px;
+      border-radius: 11px;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s;
+      background: white;
+    }
+    .toggle-track.active .toggle-thumb {
+      transform: translateX(28px);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm" id="topBar">
+    <div>
+      <h1 class="text-xl font-bold text-gray-900">Berlin Streams – Charlottenburg — Salon / Classic Premium</h1>
+      <p class="text-sm text-gray-400 mt-0.5 section-desc">Warm tones, serif headings, fine borders, understated luxury. Opera house meets private banking.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-sm font-medium text-gray-600" id="modeLabel">Light Mode</span>
+      <div class="toggle-track bg-gray-300" id="darkToggle" onclick="toggleDark()">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION HEADER: CHARLOTTENBURG ===== -->
+  <div class="px-6 pt-6 pb-2">
+    <h2 class="text-lg font-bold text-gray-800 tracking-tight">Charlottenburg — Salon / Classic Premium</h2>
+    <p class="text-sm text-gray-400 section-desc">Warm tones, serif headings, fine borders, understated luxury. Opera house meets private banking.</p>
+  </div>
+
+  <!-- ===== CHARLOTTENBURG ROW ===== -->
+  <div class="grid grid-cols-3 gap-4 px-6 pb-6" id="ch-row">
+
+    <!-- CH1: OPERA (Burgundy) -->
+    <div class="variant-card ch rounded-lg" id="ch1"
+         style="--accent-fg: var(--accent); --accent: #7B1F3A; --accent-hover: #5c1529; --accent-light: #F8E8ED;
+                --secondary: #8B7335;
+                --bg: #FAF8F5; --surface: #FFFFFF; --text: #2C2424; --text-muted: #696058;
+                --border: #E8DFD5; --shadow: 0 2px 12px rgba(0,0,0,0.06);
+                --success: #3a6a3a; --success-light: #EEF5EE;
+                --warning: #8B5E20; --warning-light: #FFF5E8;
+                --danger: #9a2020; --danger-light: #FBE8E8;
+                --info: #3a6a9a; --info-light: #E8F0F8;
+                --radius: 6px;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-2">
+        <div class="text-center py-2.5 mb-3" style="background: var(--accent); color: #F8E8ED; border-radius: var(--radius);">
+          <span class="ch-heading font-medium text-sm" style="letter-spacing: 0.08em;">Opera</span>
+          <span class="text-xs ml-2" style="font-family: Inter, sans-serif;">Burgundy</span>
+        </div>
+        <!-- Nav -->
+        <div class="flex items-center justify-between px-3 py-2.5 mb-3" style="border-bottom: 1px solid var(--border);">
+          <span class="ch-heading font-medium text-sm" style="color: var(--accent-fg, var(--accent)); letter-spacing: 0.04em;">CiviCRM</span>
+          <div class="flex gap-4">
+            <span class="text-xs font-medium" style="color: var(--accent-fg, var(--accent));">Contacts</span>
+            <span class="text-xs" style="color: var(--text-muted);">Contributions</span>
+          </div>
+        </div>
+        <!-- Contact -->
+        <div class="flex items-center gap-3 px-3 mb-4" style="padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+          <div class="ch-contact-img flex-shrink-0 flex items-center justify-center text-sm text-white font-medium"
+               style="background: var(--accent); border-radius: var(--radius); border: 2px solid var(--secondary);">MK</div>
+          <div class="flex-1">
+            <div class="ch-heading font-medium text-base" style="color: var(--text); letter-spacing: 0.02em;">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted);">Patron · Berlin</div>
+          </div>
+          <span class="ch-badge" style="background: var(--accent-light); color: var(--accent-fg, var(--accent)); border-radius: var(--radius);">Active</span>
+        </div>
+        <!-- Tabs -->
+        <div class="flex gap-1 px-3 mb-3">
+          <span class="ch-tab" style="background: var(--accent); color: white; border-radius: var(--radius);">Summary</span>
+          <span class="ch-tab" style="color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);">Contributions</span>
+          <span class="ch-tab" style="color: var(--text-muted); border-radius: var(--radius);">Events</span>
+        </div>
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="ch-btn" style="background: var(--accent); color: white; border-radius: var(--radius); box-shadow: var(--shadow);">Save</button>
+          <button class="ch-btn" style="background: var(--secondary); color: white; border-radius: var(--radius);">Secondary</button>
+          <button class="ch-btn" style="background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);">Cancel</button>
+        </div>
+        <!-- Table -->
+        <div class="px-3 mb-3" style="border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+          <table>
+            <thead><tr style="border-bottom: 1px solid var(--border); background: var(--bg);"><th style="color: var(--text-muted);">Name</th><th style="color: var(--text-muted);">Amount</th><th style="color: var(--text-muted);">Date</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);"><td>Donation</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 600;">€120</td><td style="color: var(--text-muted);">2026-03-01</td></tr>
+              <tr><td>Membership</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 600;">€50</td><td style="color: var(--text-muted);">2026-02-15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Form -->
+        <div class="px-3 mb-3">
+          <label class="block text-xs font-medium mb-1" style="color: var(--text);">Email Address</label>
+          <input class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
+        </div>
+        <!-- Alerts -->
+        <div class="px-3 mb-3 space-y-2">
+          <div class="ch-alert" style="background: var(--success-light); color: var(--success); border-radius: var(--radius); border-left: 3px solid var(--success);">Saved.</div>
+          <div class="ch-alert" style="background: var(--danger-light); color: var(--danger); border-radius: var(--radius); border-left: 3px solid var(--danger);">Error.</div>
+        </div>
+        <!-- Accordion -->
+        <div class="px-3 mb-3" style="border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+          <div class="ch-accordion-header" style="background: var(--bg); border-bottom: 1px solid var(--border);">▾ Address Details</div>
+          <div class="p-3 text-xs" style="color: var(--text-muted);">Kurfürstendamm 200, 10719 Berlin</div>
+        </div>
+        <!-- Wizard -->
+        <div class="px-3 mb-3 flex gap-1.5">
+          <span class="ch-step" style="background: var(--accent); color: white; border-radius: var(--radius);">1. Details</span>
+          <span class="ch-step" style="border: 1px solid var(--border); color: var(--text); border-radius: var(--radius);">2. Review</span>
+          <span class="ch-step" style="color: var(--text-muted); border-radius: var(--radius);">3. Confirm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CH2: KURFÜRSTENDAMM (Gold) -->
+    <div class="variant-card ch rounded-lg" id="ch2"
+         style="--accent-fg: var(--accent); --accent: #5A4A20; --accent-hover: #4A3D1A; --accent-light: #F8F2E4;
+                --secondary: #4A4A4A;
+                --bg: #F8F6F1; --surface: #FFFFFF; --text: #2A2520; --text-muted: #696058;
+                --border: #E0D8CC; --shadow: 0 2px 12px rgba(0,0,0,0.06);
+                --success: #3a6a3a; --success-light: #EEF5EE;
+                --warning: #8B5E20; --warning-light: #FFF5E8;
+                --danger: #9a2020; --danger-light: #FBE8E8;
+                --info: #3a6a9a; --info-light: #E8F0F8;
+                --radius: 6px;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-2">
+        <div class="text-center py-2.5 mb-3" style="background: linear-gradient(135deg, #6B5828, #A08840); color: white; border-radius: var(--radius);">
+          <span class="ch-heading font-medium text-sm" style="letter-spacing: 0.08em;">Ku'damm</span>
+          <span class="text-xs ml-2" style="opacity:1;" style="font-family: Inter, sans-serif;">Gold</span>
+        </div>
+        <!-- Nav -->
+        <div class="flex items-center justify-between px-3 py-2.5 mb-3" style="border-bottom: 1px solid var(--border);">
+          <span class="ch-heading font-medium text-sm" style="color: var(--accent-fg, var(--accent)); letter-spacing: 0.04em;">CiviCRM</span>
+          <div class="flex gap-4">
+            <span class="text-xs font-medium" style="color: var(--accent-fg, var(--accent));">Contacts</span>
+            <span class="text-xs" style="color: var(--text-muted);">Contributions</span>
+          </div>
+        </div>
+        <!-- Contact -->
+        <div class="flex items-center gap-3 px-3 mb-4" style="padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+          <div class="ch-contact-img flex-shrink-0 flex items-center justify-center text-sm text-white font-medium"
+               style="background: linear-gradient(135deg, #6B5828, #A08840); border-radius: var(--radius);">MK</div>
+          <div class="flex-1">
+            <div class="ch-heading font-medium text-base" style="color: var(--text); letter-spacing: 0.02em;">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted);">Patron · Berlin</div>
+          </div>
+          <span class="ch-badge" style="background: var(--accent-light); color: var(--accent-fg, var(--accent)); border-radius: var(--radius);">Active</span>
+        </div>
+        <!-- Tabs -->
+        <div class="flex gap-1 px-3 mb-3">
+          <span class="ch-tab" style="background: var(--accent); color: white; border-radius: var(--radius);">Summary</span>
+          <span class="ch-tab" style="color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);">Contributions</span>
+          <span class="ch-tab" style="color: var(--text-muted); border-radius: var(--radius);">Events</span>
+        </div>
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="ch-btn" style="background: var(--accent); color: white; border-radius: var(--radius); box-shadow: var(--shadow);">Save</button>
+          <button class="ch-btn" style="background: var(--secondary); color: white; border-radius: var(--radius);">Secondary</button>
+          <button class="ch-btn" style="background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);">Cancel</button>
+        </div>
+        <!-- Table + Form + Alerts + Accordion + Wizard -->
+        <div class="px-3 mb-3" style="border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+          <table>
+            <thead><tr style="border-bottom: 1px solid var(--border); background: var(--bg);"><th style="color: var(--text-muted);">Name</th><th style="color: var(--text-muted);">Amount</th><th style="color: var(--text-muted);">Date</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);"><td>Donation</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 600;">€120</td><td style="color: var(--text-muted);">2026-03-01</td></tr>
+              <tr><td>Membership</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 600;">€50</td><td style="color: var(--text-muted);">2026-02-15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-3 mb-3">
+          <label class="block text-xs font-medium mb-1" style="color: var(--text);">Email Address</label>
+          <input class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
+        </div>
+        <div class="px-3 mb-3 space-y-2">
+          <div class="ch-alert" style="background: var(--success-light); color: var(--success); border-radius: var(--radius); border-left: 3px solid var(--success);">Saved.</div>
+          <div class="ch-alert" style="background: var(--danger-light); color: var(--danger); border-radius: var(--radius); border-left: 3px solid var(--danger);">Error.</div>
+        </div>
+        <div class="px-3 mb-3" style="border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+          <div class="ch-accordion-header" style="background: var(--bg); border-bottom: 1px solid var(--border);">▾ Address Details</div>
+          <div class="p-3 text-xs" style="color: var(--text-muted);">Kurfürstendamm 200, 10719 Berlin</div>
+        </div>
+        <div class="px-3 mb-3 flex gap-1.5">
+          <span class="ch-step" style="background: var(--accent); color: white; border-radius: var(--radius);">1. Details</span>
+          <span class="ch-step" style="border: 1px solid var(--border); color: var(--text); border-radius: var(--radius);">2. Review</span>
+          <span class="ch-step" style="color: var(--text-muted);">3. Confirm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CH3: VILLA (Forest Green) -->
+    <div class="variant-card ch rounded-lg" id="ch3"
+         style="--accent-fg: var(--accent); --accent: #2E5339; --accent-hover: #1F3A28; --accent-light: #E6F0E8;
+                --secondary: #7A6850;
+                --bg: #FAF8F4; --surface: #FFFFFF; --text: #2A2A25; --text-muted: #696858;
+                --border: #E0DBD0; --shadow: 0 2px 12px rgba(0,0,0,0.06);
+                --success: #2E5339; --success-light: #E6F0E8;
+                --warning: #8B5E20; --warning-light: #FFF5E8;
+                --danger: #8a2020; --danger-light: #FBE8E8;
+                --info: #3a6a9a; --info-light: #E8F0F8;
+                --radius: 6px;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-2">
+        <div class="text-center py-2.5 mb-3" style="background: var(--accent); color: #E6F0E8; border-radius: var(--radius);">
+          <span class="ch-heading font-medium text-sm" style="letter-spacing: 0.08em;">Villa</span>
+          <span class="text-xs ml-2" style="font-family: Inter, sans-serif;">Forest Green</span>
+        </div>
+        <!-- Nav -->
+        <div class="flex items-center justify-between px-3 py-2.5 mb-3" style="border-bottom: 1px solid var(--border);">
+          <span class="ch-heading font-medium text-sm" style="color: var(--accent-fg, var(--accent)); letter-spacing: 0.04em;">CiviCRM</span>
+          <div class="flex gap-4">
+            <span class="text-xs font-medium" style="color: var(--accent-fg, var(--accent));">Contacts</span>
+            <span class="text-xs" style="color: var(--text-muted);">Contributions</span>
+          </div>
+        </div>
+        <!-- Contact -->
+        <div class="flex items-center gap-3 px-3 mb-4" style="padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+          <div class="ch-contact-img flex-shrink-0 flex items-center justify-center text-sm text-white font-medium"
+               style="background: var(--accent); border-radius: var(--radius);">MK</div>
+          <div class="flex-1">
+            <div class="ch-heading font-medium text-base" style="color: var(--text); letter-spacing: 0.02em;">Max Kreuzer</div>
+            <div class="text-xs" style="color: var(--text-muted);">Patron · Berlin</div>
+          </div>
+          <span class="ch-badge" style="background: var(--accent-light); color: var(--accent-fg, var(--accent)); border-radius: var(--radius);">Active</span>
+        </div>
+        <!-- Tabs -->
+        <div class="flex gap-1 px-3 mb-3">
+          <span class="ch-tab" style="background: var(--accent); color: white; border-radius: var(--radius);">Summary</span>
+          <span class="ch-tab" style="color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);">Contributions</span>
+          <span class="ch-tab" style="color: var(--text-muted); border-radius: var(--radius);">Events</span>
+        </div>
+        <!-- Buttons -->
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="ch-btn" style="background: var(--accent); color: white; border-radius: var(--radius); box-shadow: var(--shadow);">Save</button>
+          <button class="ch-btn" style="background: var(--secondary); color: white; border-radius: var(--radius);">Secondary</button>
+          <button class="ch-btn" style="background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);">Cancel</button>
+        </div>
+        <!-- Table + Form + Alerts + Accordion + Wizard -->
+        <div class="px-3 mb-3" style="border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+          <table>
+            <thead><tr style="border-bottom: 1px solid var(--border); background: var(--bg);"><th style="color: var(--text-muted);">Name</th><th style="color: var(--text-muted);">Amount</th><th style="color: var(--text-muted);">Date</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border);"><td>Donation</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 600;">€120</td><td style="color: var(--text-muted);">2026-03-01</td></tr>
+              <tr><td>Membership</td><td style="color: var(--accent-fg, var(--accent)); font-weight: 600;">€50</td><td style="color: var(--text-muted);">2026-02-15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-3 mb-3">
+          <label class="block text-xs font-medium mb-1" style="color: var(--text);">Email Address</label>
+          <input class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
+        </div>
+        <div class="px-3 mb-3 space-y-2">
+          <div class="ch-alert" style="background: var(--success-light); color: var(--success); border-radius: var(--radius); border-left: 3px solid var(--success);">Saved.</div>
+          <div class="ch-alert" style="background: var(--danger-light); color: var(--danger); border-radius: var(--radius); border-left: 3px solid var(--danger);">Error.</div>
+        </div>
+        <div class="px-3 mb-3" style="border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+          <div class="ch-accordion-header" style="background: var(--bg); border-bottom: 1px solid var(--border);">▾ Address Details</div>
+          <div class="p-3 text-xs" style="color: var(--text-muted);">Kurfürstendamm 200, 10719 Berlin</div>
+        </div>
+        <div class="px-3 mb-3 flex gap-1.5">
+          <span class="ch-step" style="background: var(--accent); color: white; border-radius: var(--radius);">1. Details</span>
+          <span class="ch-step" style="border: 1px solid var(--border); color: var(--text); border-radius: var(--radius);">2. Review</span>
+          <span class="ch-step" style="color: var(--text-muted);">3. Confirm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isDark = false;
+
+    const darkColors = {
+      ch1: {
+        '--bg': '#161214', '--surface': '#22181c', '--nav-bg': '#0e080a', '--text': '#f0e4e8', '--text-muted': '#c0a8b0',
+        '--border': '#3a2830', '--shadow': '0 2px 12px rgba(0,0,0,0.3)',
+        '--accent': '#880e4f', '--accent-fg': '#f48fb1', '--accent-hover': '#ad1457', '--accent-light': '#2e1018',
+        '--secondary': '#6B5828',
+        '--success': '#81c784', '--success-light': '#142a14',
+        '--danger': '#ef9a9a', '--danger-light': '#2e1414',
+        '--warning': '#ffd54f', '--warning-light': '#2a2010',
+        '--info': '#90caf9', '--info-light': '#101e30',
+      },
+      ch2: {
+        '--bg': '#14120e', '--surface': '#201e18', '--nav-bg': '#0a0806', '--text': '#f0ead8', '--text-muted': '#c0b8a0',
+        '--border': '#322e22', '--shadow': '0 2px 12px rgba(0,0,0,0.3)',
+        '--accent': '#795548', '--accent-fg': '#d4b87a', '--accent-hover': '#795548', '--accent-light': '#2e2a10',
+        '--secondary': '#707070',
+        '--success': '#81c784', '--success-light': '#142a14',
+        '--danger': '#ef9a9a', '--danger-light': '#2e1414',
+        '--warning': '#ffd54f', '--warning-light': '#2a2010',
+        '--info': '#90caf9', '--info-light': '#101e30',
+      },
+      ch3: {
+        '--bg': '#101410', '--surface': '#1a221a', '--nav-bg': '#080c08', '--text': '#e0ece0', '--text-muted': '#a0c0a0',
+        '--border': '#243024', '--shadow': '0 2px 12px rgba(0,0,0,0.3)',
+        '--accent': '#1b5e20', '--accent-fg': '#81c784', '--accent-hover': '#2e7d32', '--accent-light': '#102a14',
+        '--secondary': '#6b5a40',
+        '--success': '#81c784', '--success-light': '#102a14',
+        '--danger': '#ef9a9a', '--danger-light': '#2e1414',
+        '--warning': '#ffd54f', '--warning-light': '#2a2010',
+        '--info': '#90caf9', '--info-light': '#101e30',
+      },
+    };
+
+    const lightColors = {};
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const id of Object.keys(darkColors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        lightColors[id] = {};
+        for (const prop of Object.keys(darkColors[id])) {
+          lightColors[id][prop] = el.style.getPropertyValue(prop);
+        }
+      }
+    });
+
+    function toggleDark() {
+      isDark = !isDark;
+      const toggle = document.getElementById('darkToggle');
+      const label = document.getElementById('modeLabel');
+
+      toggle.classList.toggle('active', isDark);
+      toggle.style.backgroundColor = isDark ? '#818cf8' : '#d1d5db';
+      label.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+
+      document.body.style.transition = 'background-color 0.4s';
+      document.body.style.backgroundColor = isDark ? '#0f0f0f' : '';
+
+      const topBar = document.getElementById('topBar');
+      topBar.style.transition = 'background-color 0.4s, border-color 0.4s';
+      topBar.style.backgroundColor = isDark ? '#141414' : '';
+      topBar.style.borderColor = isDark ? '#2a2a2a' : '';
+      topBar.querySelector('h1').style.color = isDark ? '#f0f0f0' : '';
+      topBar.querySelector('p').style.color = isDark ? '#777' : '';
+      label.style.color = isDark ? '#bbb' : '';
+
+      document.querySelectorAll('h2').forEach(h => h.style.color = isDark ? '#f0f0f0' : '');
+      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#888' : '');
+
+      const colors = isDark ? darkColors : lightColors;
+      for (const [id, props] of Object.entries(colors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        for (const [prop, value] of Object.entries(props)) {
+          el.style.setProperty(prop, value);
+        }
+        el.style.backgroundColor = `var(--bg)`;
+      }
+
+      // CH: warm inner glow in dark
+      document.querySelectorAll('.ch').forEach(card => {
+        if (isDark) {
+          card.style.boxShadow = 'inset 0 0 60px rgba(255,255,255,0.02), 0 2px 12px rgba(0,0,0,0.3)';
+        } else {
+          card.style.boxShadow = '';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
