@@ -345,7 +345,10 @@ td,
 .crm-container nav.breadcrumb ol li:not(:first-child)::before {
   content: "\203A";
   margin: 0 0.5em;
-  color: var(--crm-secondary-text-color);
+  /* muted via opacity on the mode-aware text ink — there is no dedicated
+     muted-text token, and --crm-secondary-text-color is button ink */
+  color: var(--crm-text-color);
+  opacity: 0.55;
 }
 .crm-container nav.breadcrumb > ol {
   margin: 0.5rem 0;
