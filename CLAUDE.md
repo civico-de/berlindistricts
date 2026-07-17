@@ -192,7 +192,8 @@ back to `../civicrm-core/ext/riverlea` and `~/code/civi/civicrm-core/ext/riverle
 | `npm run check:drift:update` | Refresh the upstream variable snapshot | No |
 | `npm run build` (alias `generate`) | Regenerate streams/, managed/ and streams/fontmap.php from definitions, then validate all CSS with Lightning CSS against browser targets | No |
 | `npm run typecheck` | TypeScript `tsc --noEmit` | No |
-| `npm run fixtures` | Install demo Afform + report fixture routes | Yes |
+| `npm run fixtures` | Theme fixtures: Afform, contribution page, event, sample data, SearchKit demo | Yes |
+| `npm run screenshots:index` | Regenerate screenshots/index.html from existing screenshots | No |
 | `npm run extract:css` | Extract Riverlea core CSS + variable map | No |
 | `npm run extract` | Extract HTML from ~25 CiviCRM pages (incl. public/anonymous) | Yes |
 | `npm run design` | Generate standalone design pages | No* |
@@ -207,18 +208,31 @@ back to `../civicrm-core/ext/riverlea` and `~/code/civi/civicrm-core/ext/riverle
 
 `docker-compose.yml` runs a **civikitchen standalone** instance
 (`ghcr.io/jfilter/civikitchen:standalone`) on port 8080 with the repo
-bind-mounted as extension and riverlea + berlinstreams enabled on first
-boot. Login: `admin`/`admin` at `/civicrm/login`.
+bind-mounted as extension, riverlea + berlinstreams enabled and the
+civikitchen **`verein` profile** applied on first boot (Musterverein e.V.
+with members, memberships, contributions, SEPA — realistic data for
+screenshots). Login: `admin`/`admin` at `/civicrm/login`.
 
 ```bash
-docker compose -p berlinstreams up -d      # boot (first install ~1 min)
-npm run fixtures                           # demo Afform, contribution page, event, permissions
+docker compose -p berlinstreams up -d      # boot (first install + verein profile, a few minutes)
+npm run fixtures                           # theme fixtures on top, see below
 docker compose -p berlinstreams down -v    # full reset (provisioning reruns on next boot)
 ```
+
+`npm run fixtures` layers the theme-specific fixtures on top (idempotent):
+demo Afform, contribution page + price set, public event, profile exposure
++ anonymous permissions, ~24 sample contacts with contributions, an
+enriched demo contact (external_identifier `berlinstreams-demo` — the
+visual spec resolves it for the contact-summary page), and a SearchKit
+saved search + table display + Afform route at
+`/civicrm/berlinstreams-searchkit`.
 
 `cv` inside the container runs as www-data automatically. All scripts and
 specs talk to the instance via `scripts/lib/civi.ts` — overridable with
 `BASE_URL`, `CK_COMPOSE_PROJECT`, `CIVI_ADMIN_USER`/`CIVI_ADMIN_PASS`.
+Sibling experiment: `../berlinnav` (vertical sidebar navigation extension)
+syncs into this instance via its `scripts/dev-sync.sh` (no bind mount —
+recreating the app container would re-run provisioning).
 DressCode (component gallery, optional) is not in the standard extension
 feed; install with:
 `cv ext:download 'dresscode@https://lab.civicrm.org/extensions/dresscode/-/archive/main/dresscode-main.zip'`

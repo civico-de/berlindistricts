@@ -22,6 +22,7 @@
     "test:a11y": "playwright test tests/accessibility.spec.js",
     "test:visual": "playwright test tests/visual-regression.spec.ts",
     "screenshots": "playwright test tests/visual-regression.spec.ts && open screenshots/index.html",
+    "screenshots:index": "bun scripts/generate-screenshot-index.ts",
     "fixtures": "bun scripts/setup-fixtures.ts",
     "sync:riverlea": "bun scripts/sync-riverlea.ts",
     "extract": "bun scripts/extract-html.ts",

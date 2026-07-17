@@ -4,8 +4,10 @@
 # Then:  http://localhost:8080/civicrm/login (admin/admin)
 #
 # The repo is mounted as the extension, so CSS changes are live after
-# `cv flush`. First boot auto-installs CiviCRM and enables riverlea +
-# berlinstreams (provisioning runs once; changed envs need `down -v`).
+# `cv flush`. First boot auto-installs CiviCRM, enables riverlea +
+# berlinstreams and applies the civikitchen "verein" profile (Musterverein
+# with members, memberships, contributions, SEPA — realistic data for
+# screenshots). Provisioning runs once; changed envs need `down -v`.
 
 services:
   app:
@@ -24,6 +26,7 @@ services:
       CIVIKITCHEN_SITE_URL: "http://localhost:8080"
       CIVIKITCHEN_DEMO_USER: admin
       CIVIKITCHEN_ENABLE_EXTENSIONS: "riverlea,berlinstreams"
+      CIVIKITCHEN_PROFILE: "verein"
     volumes:
       - ./:/var/www/html/ext/berlinstreams:ro
   db:
