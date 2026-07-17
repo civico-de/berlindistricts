@@ -423,6 +423,12 @@ ${opt(d.secondary, '--crm-secondary-color')}${opt(d.secondaryText, '--crm-second
   --crm-alert-danger-text-color: ${d.gray900};
   --crm-alert-info-text-color: ${d.gray900};
 
+/* MENUBAR (own vars — Riverlea has none, docs/upstream-issues.md #2) */
+  --crm-menubar-bg: ${d.gray900};
+  --crm-menubar-ink: ${d.textColor};
+  --crm-menubar-accent: ${d.accent};
+  --crm-menubar-dropdown-bg: ${d.gray800};
+
 /* SHADOWS */
   --crm-shadow-popup: ${d.shadowPopup || base.shadowPopup};
 

@@ -33,6 +33,12 @@
   --crm-alert-danger-text-color: #171216;
   --crm-alert-info-text-color: #171216;
 
+/* MENUBAR (own vars — Riverlea has none, docs/upstream-issues.md #2) */
+  --crm-menubar-bg: #171216;
+  --crm-menubar-ink: #f0e6ee;
+  --crm-menubar-accent: #AD1457;
+  --crm-menubar-dropdown-bg: #241e24;
+
 /* SHADOWS */
   --crm-shadow-popup: 3px 3px 0 #AD1457;
 

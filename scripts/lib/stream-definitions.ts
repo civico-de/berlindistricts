@@ -159,6 +159,12 @@ export const THEME_BASES: Record<string, ThemeBase> = {
     wizardRadius: '0',
     wizardAngle: '20px',
     extraVars: (c) => ({
+      // Menubar — own vars, Riverlea has none (docs/upstream-issues.md #2);
+      // the dark template overrides them so the menubar follows dark mode.
+      '--crm-menubar-bg': c.darkest ?? c.gray900,
+      '--crm-menubar-ink': '#ffffff',
+      '--crm-menubar-accent': 'var(--crm-primary-color)',
+      '--crm-menubar-dropdown-bg': 'var(--crm-c-gray-900)',
       '--crm-text-light-color': '#ffffff',
       '--crm-text-color': 'var(--crm-text-dark-color)',
       '--crm-paper': '#ffffff',
@@ -308,29 +314,30 @@ export const THEME_BASES: Record<string, ThemeBase> = {
   border: 2px solid var(--crm-border-color);
 }
 
-/* CiviCRM Menubar: darkest bg, accent hover, brutalist border-bottom */
+/* CiviCRM Menubar: darkest bg, accent hover, brutalist border-bottom.
+   Colors via --crm-menubar-* vars so dark mode can restyle it. */
 #civicrm-menu-nav {
-  background: var(--crm-c-darkest) !important;
-  border-bottom: 3px solid var(--crm-primary-color);
+  background: var(--crm-menubar-bg) !important;
+  border-bottom: 3px solid var(--crm-menubar-accent);
 }
 #civicrm-menu a {
-  color: #ffffff !important;
+  color: var(--crm-menubar-ink) !important;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 #civicrm-menu a:hover,
 #civicrm-menu li:hover > a,
 #civicrm-menu li.menumain-is-active > a {
-  background: var(--crm-primary-color) !important;
+  background: var(--crm-menubar-accent) !important;
   color: #ffffff !important;
 }
 /* Menubar dropdowns */
 #civicrm-menu ul {
-  background: var(--crm-c-gray-900) !important;
-  border: 2px solid var(--crm-c-darkest);
+  background: var(--crm-menubar-dropdown-bg) !important;
+  border: 2px solid var(--crm-menubar-bg);
 }
 #civicrm-menu ul a:hover {
-  background: var(--crm-primary-color) !important;
+  background: var(--crm-menubar-accent) !important;
 }
 
 /* Drupal Claro applies green focus via .page-wrapper *:focus { box-shadow: var(--focus-box-shadow) }
@@ -406,6 +413,11 @@ export const THEME_BASES: Record<string, ThemeBase> = {
     wizardRadius: '9999px',
     wizardAngle: '0px',
     extraVars: (c) => ({
+      // Menubar vars (dark template overrides them, see neukoelln note)
+      '--crm-menubar-bg': 'var(--crm-c-teal-dark)',
+      '--crm-menubar-ink': '#ffffff',
+      '--crm-menubar-accent': c.menubarAccent ?? c.accent,
+      '--crm-menubar-dropdown-bg': 'var(--crm-c-teal-dark)',
       '--crm-text-light-color': '#ffffff',
       '--crm-text-color': 'var(--crm-text-dark-color)',
       '--crm-paper': '#ffffff',
@@ -552,28 +564,29 @@ export const THEME_BASES: Record<string, ThemeBase> = {
   color: #ffffff;
 }
 
-/* CiviCRM Menubar: dark accent, clean */
+/* CiviCRM Menubar: dark accent, clean.
+   Colors via --crm-menubar-* vars so dark mode can restyle it. */
 #civicrm-menu-nav {
-  background: var(--crm-c-teal-dark) !important;
-  border-bottom: 2px solid ${c.menubarAccent ?? c.accent};
+  background: var(--crm-menubar-bg) !important;
+  border-bottom: 2px solid var(--crm-menubar-accent);
 }
 #civicrm-menu a {
-  color: #ffffff !important;
+  color: var(--crm-menubar-ink) !important;
 }
 #civicrm-menu a:hover,
 #civicrm-menu li:hover > a,
 #civicrm-menu li.menumain-is-active > a {
-  background: ${c.menubarAccent ?? c.accent} !important;
+  background: var(--crm-menubar-accent) !important;
   color: #ffffff !important;
 }
 /* Menubar dropdowns */
 #civicrm-menu ul {
-  background: var(--crm-c-teal-dark) !important;
-  border: 1px solid ${c.menubarAccent ?? c.accent};
+  background: var(--crm-menubar-dropdown-bg) !important;
+  border: 1px solid var(--crm-menubar-accent);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
 }
 #civicrm-menu ul a:hover {
-  background: ${c.menubarAccent ?? c.accent} !important;
+  background: var(--crm-menubar-accent) !important;
 }
 
 /* Drupal Claro: neutralize green focus ring on CiviCRM */
