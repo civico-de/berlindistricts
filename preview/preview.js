@@ -52,7 +52,7 @@ async function loadPage(pageName) {
 
   try {
     const resp = await fetch(`../extracted/html/${pageName}.html`);
-    if (!resp.ok) throw new Error(`${resp.status} — run: node scripts/extract-html.js`);
+    if (!resp.ok) throw new Error(`${resp.status} — run: npm run extract`);
     const html = await resp.text();
 
     // Parse the extracted HTML and inject the body content
@@ -88,7 +88,7 @@ async function loadPage(pageName) {
           <h2 style="color:#c00;">HTML not found</h2>
           <p style="color:#666;">Could not load <code>extracted/html/${pageName}.html</code></p>
           <p style="color:#888; margin-top:12px;">Run the extraction script first:</p>
-          <pre style="background:#f0f0f0; padding:12px; border-radius:4px; margin-top:8px;">node scripts/extract-html.js</pre>
+          <pre style="background:#f0f0f0; padding:12px; border-radius:4px; margin-top:8px;">npm run extract</pre>
         </div>
       `;
     }

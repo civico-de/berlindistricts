@@ -25,6 +25,10 @@
   --crm-warning-color: #fbbf24;
   --crm-danger-color: #fca5a5;
   --crm-info-color: #60a5fa;
+  --crm-success-text-color: #0f172a;
+  --crm-warning-text-color: #0f172a;
+  --crm-danger-text-color: #0f172a;
+  --crm-info-text-color: #0f172a;
 
 /* SHADOWS */
   --crm-shadow-popup: 0 8px 32px rgba(0,0,0,0.4);

@@ -21,10 +21,15 @@
   --crm-primary-color: #2e7d32;
   --crm-primary-hover-color: #2e7d32;
   --crm-secondary-color: #a09080;
+  --crm-secondary-text-color: #141412;
   --crm-success-color: #a5d6a7;
   --crm-warning-color: #ffcc80;
   --crm-danger-color: #ef9a9a;
   --crm-info-color: #90caf9;
+  --crm-success-text-color: #141412;
+  --crm-warning-text-color: #141412;
+  --crm-danger-text-color: #141412;
+  --crm-info-text-color: #141412;
 
 /* SHADOWS */
   --crm-shadow-popup: 0 4px 20px rgba(0,0,0,0.25);

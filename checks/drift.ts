@@ -1,0 +1,103 @@
+/**
+ * Drift check: diffs the Riverlea core variable inventory against a
+ * committed snapshot (checks/snapshots/riverlea-vars.json).
+ *
+ * After a CiviCRM upgrade this reports which variables upstream added
+ * or removed — and errors if a removed variable is still set or
+ * referenced by one of our streams (dead override).
+ *
+ * Update the snapshot after reviewing: npm run check:drift:update
+ */
+
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
+import { resolve } from 'path';
+import { extractVarsFromFile, listStreams, readStream } from './lib/css-vars';
+import { civicrmVersionFor, findRiverleaSource, SNAPSHOTS_DIR } from './lib/paths';
+import { finding, type CheckResult, type Finding } from './lib/report';
+
+const SNAPSHOT_FILE = resolve(SNAPSHOTS_DIR, 'riverlea-vars.json');
+
+interface Snapshot {
+  civicrmVersion: string | null;
+  capturedAt: string;
+  light: string[];
+  dark: string[];
+}
+
+function currentInventory(riverlea: string): { light: string[]; dark: string[] } {
+  return {
+    light: [...extractVarsFromFile(resolve(riverlea, 'core/css/_variables.css')).keys()].sort(),
+    dark: [...extractVarsFromFile(resolve(riverlea, 'core/css/_dark.css')).keys()].sort(),
+  };
+}
+
+export function run(opts: { update?: boolean } = {}): CheckResult {
+  const findings: Finding[] = [];
+  const riverlea = findRiverleaSource();
+
+  if (!riverlea) {
+    findings.push(finding('warn', 'riverlea', 'Riverlea source checkout not found (set RIVERLEA_SRC); skipping drift check.'));
+    return { name: 'drift', findings };
+  }
+
+  const version = civicrmVersionFor(riverlea);
+  const current = currentInventory(riverlea);
+
+  if (opts.update) {
+    const snapshot: Snapshot = {
+      civicrmVersion: version,
+      capturedAt: new Date().toISOString(),
+      ...current,
+    };
+    mkdirSync(SNAPSHOTS_DIR, { recursive: true });
+    writeFileSync(SNAPSHOT_FILE, JSON.stringify(snapshot, null, 2) + '\n');
+    findings.push(finding('info', 'snapshot', `Snapshot updated: ${current.light.length} light + ${current.dark.length} dark variables (CiviCRM ${version ?? '?'})`));
+    return { name: 'drift', findings };
+  }
+
+  if (!existsSync(SNAPSHOT_FILE)) {
+    findings.push(finding('warn', 'snapshot', 'No snapshot yet — run "npm run check:drift:update" once and commit checks/snapshots/riverlea-vars.json'));
+    return { name: 'drift', findings };
+  }
+
+  const snapshot: Snapshot = JSON.parse(readFileSync(SNAPSHOT_FILE, 'utf8'));
+  findings.push(finding('info', 'snapshot', `Comparing CiviCRM ${version ?? '?'} against snapshot from CiviCRM ${snapshot.civicrmVersion ?? '?'} (${snapshot.capturedAt.slice(0, 10)})`));
+
+  // Which variables do our streams actually set or reference?
+  const usedByStream = new Map<string, string[]>();
+  for (const id of listStreams()) {
+    const stream = readStream(id);
+    const css = [stream.main, stream.dark, stream.fonts].filter(Boolean).join('\n');
+    for (const m of css.matchAll(/--crm-[a-z0-9-]+/g)) {
+      const list = usedByStream.get(m[0]) ?? [];
+      if (!list.includes(id)) list.push(id);
+      usedByStream.set(m[0], list);
+    }
+  }
+
+  for (const [mode, snapVars, curVars] of [
+    ['light', snapshot.light, current.light],
+    ['dark', snapshot.dark, current.dark],
+  ] as const) {
+    const snapSet = new Set(snapVars);
+    const curSet = new Set(curVars);
+
+    for (const v of curVars) {
+      if (!snapSet.has(v)) {
+        findings.push(finding('info', mode, `New upstream variable: ${v} — consider covering it in the streams`));
+      }
+    }
+    for (const v of snapVars) {
+      if (!curSet.has(v)) {
+        const users = usedByStream.get(v);
+        if (users) {
+          findings.push(finding('error', mode, `Upstream removed ${v}, but it is still set/referenced by: ${users.join(', ')}`));
+        } else {
+          findings.push(finding('warn', mode, `Upstream removed ${v} (not used by our streams)`));
+        }
+      }
+    }
+  }
+
+  return { name: 'drift', findings };
+}

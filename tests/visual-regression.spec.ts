@@ -1,6 +1,9 @@
 // @ts-check
-import { test, expect } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { execSync } from 'child_process';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 /**
  * Visual Regression Tests for Berlin Streams
@@ -12,11 +15,13 @@ import { execSync } from 'child_process';
  *   - civikitchen Docker running (docker compose up -d)
  *   - berlinstreams extension symlinked into the container
  *   - Riverlea extension enabled
+ *   - optional: npm run fixtures (Afform demo), DressCode extension
  *
- * Run: npx playwright test tests/visual-regression.spec.js
+ * Run: npm run test:visual
  */
 
 const BASE_URL = process.env.BASE_URL || 'http://localhost:8080';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // All stream variant IDs
 const STREAMS = [
@@ -25,8 +30,16 @@ const STREAMS = [
   'mitte', 'mitte-bauhaus', 'mitte-galerie',
 ];
 
+interface PageDef {
+  name: string;
+  path: string;
+  desc: string;
+  /** Skip (instead of fail) when the route/fixture is missing. */
+  optional?: boolean;
+}
+
 // CiviCRM pages to screenshot — chosen to exercise the most CSS variables
-const PAGES = [
+const PAGES: PageDef[] = [
   { name: 'dashboard', path: '/civicrm/dashboard?reset=1', desc: 'Dashboard with dashlets' },
   { name: 'contact', path: '/civicrm/contact/view?reset=1&cid=1', desc: 'Contact summary page' },
   { name: 'search', path: '/civicrm/contact/search?reset=1', desc: 'Contact search (SearchKit)' },
@@ -34,32 +47,43 @@ const PAGES = [
   { name: 'admin', path: '/civicrm/admin?reset=1', desc: 'Admin panel with accordions' },
   { name: 'settings', path: '/civicrm/admin/setting/preferences/display?reset=1', desc: 'Display settings (theme selector)' },
   { name: 'new-contact', path: '/civicrm/contact/add?reset=1&ct=Individual', desc: 'New contact form' },
+  // SearchKit / FormBuilder / Afform
+  { name: 'searchkit-admin', path: '/civicrm/admin/search', desc: 'SearchKit admin listing (Angular)' },
+  { name: 'searchkit-create', path: '/civicrm/admin/search#/create/Contact', desc: 'SearchKit builder (Angular)' },
+  { name: 'formbuilder', path: '/civicrm/admin/afform', desc: 'FormBuilder listing (Angular)' },
+  { name: 'afform-demo', path: '/civicrm/berlinstreams-demo', desc: 'Afform fixture with common field types', optional: true },
+  // Component gallery
+  { name: 'dresscode', path: '/civicrm/dresscode', desc: 'DressCode component gallery', optional: true },
+  // Public-facing pages (theme_frontend applies)
+  { name: 'public-contribution', path: '/civicrm/contribute/transact?reset=1&id=1', desc: 'Public contribution page', optional: true },
+  { name: 'public-event-info', path: '/civicrm/event/info?reset=1&id=1', desc: 'Public event info', optional: true },
+  { name: 'public-event-register', path: '/civicrm/event/register?reset=1&id=1', desc: 'Public event registration', optional: true },
 ];
 
-const DARK_MODES = ['light', 'dark'];
+const DARK_MODES = ['light', 'dark'] as const;
 
 // ===== HELPERS =====
 
-function execDocker(cmd, timeout = 30000) {
+function execDocker(cmd: string, timeout = 30000): string {
   try {
     return execSync(
       `docker compose -f /Users/user/code/civi/civikitchen/docker-compose.yml exec -T civicrm bash -c "${cmd}"`,
       { encoding: 'utf-8', timeout }
     );
   } catch (e) {
-    console.error(`Docker command failed: ${cmd}`, e.message);
+    console.error(`Docker command failed: ${cmd}`, (e as Error).message);
     throw e;
   }
 }
 
-function cvCommand(cmd) {
+function cvCommand(cmd: string): string {
   return execDocker(`cd /home/buildkit/buildkit/build/site/web && cv ${cmd}`);
 }
 
-async function login(page) {
+async function login(page: Page): Promise<void> {
   await page.goto(`${BASE_URL}/user/login`);
   // Get admin password
-  let password;
+  let password: string;
   try {
     const output = execDocker('civibuild show site');
     const match = output.match(/ADMIN_PASS:\s*(.+)/);
@@ -73,19 +97,18 @@ async function login(page) {
   await page.waitForLoadState('networkidle');
 }
 
-async function setTheme(streamName) {
-  // Use CiviCRM API to set the active theme — use ev to avoid JSON quoting issues
+function setTheme(streamName: string): void {
+  // Backend AND frontend, so public pages are covered too
   cvCommand(`ev 'Civi::settings()->set("theme_backend", "${streamName}"); Civi::settings()->set("theme_frontend", "${streamName}"); echo "theme set to ${streamName}\\n";'`);
 }
 
-async function setDarkMode(mode) {
-  // mode: 'light', 'dark', or 'inherit'
+function setDarkMode(mode: string): void {
   cvCommand(`ev 'Civi::settings()->set("riverlea_dark_mode_backend", "${mode}"); Civi::settings()->set("riverlea_dark_mode_frontend", "${mode}"); echo "dark mode set to ${mode}\\n";'`);
 }
 
-async function waitForCiviCRM(page) {
+async function waitForCiviCRM(page: Page): Promise<void> {
   try {
-    await page.waitForSelector('.crm-container, #crm-container, .crm-search-results, .af-form', { timeout: 15000 });
+    await page.waitForSelector('.crm-container, #crm-container, .crm-search-results, af-form, .af-form, #bootstrap-theme', { timeout: 15000 });
   } catch {
     // Some pages may not have standard container
   }
@@ -100,14 +123,12 @@ test.describe.configure({ mode: 'serial' });
 test.beforeAll(async () => {
   console.log('Setting up Berlin Streams visual regression tests...');
 
-  // Check Docker is running
   try {
     execDocker('echo ok', 5000);
   } catch {
     throw new Error('civikitchen Docker is not running. Start with: cd civikitchen && docker compose up -d');
   }
 
-  // Check if berlinstreams is installed
   try {
     const extList = cvCommand('ext:list --local 2>&1');
     if (!extList.includes('berlinstreams')) {
@@ -115,15 +136,14 @@ test.beforeAll(async () => {
       cvCommand('ext:enable berlinstreams');
     }
   } catch (e) {
-    console.log('Warning: Could not check extension status:', e.message);
+    console.log('Warning: Could not check extension status:', (e as Error).message);
   }
 
-  // Check if riverlea is active
   try {
     const streams = cvCommand('api4 RiverleaStream.get +s name 2>&1');
     console.log('Available streams:', streams.trim());
   } catch (e) {
-    console.log('Warning: Could not list streams:', e.message);
+    console.log('Warning: Could not list streams:', (e as Error).message);
   }
 });
 
@@ -136,17 +156,16 @@ for (const stream of STREAMS) {
       test.beforeAll(async () => {
         console.log(`\nSetting theme: ${stream}, dark mode: ${darkMode}`);
         try {
-          await setTheme(stream);
-          await setDarkMode(darkMode);
-          // Flush cache after theme change
+          setTheme(stream);
+          setDarkMode(darkMode);
           cvCommand('flush');
         } catch (e) {
-          console.log(`Warning: Could not set theme/mode: ${e.message}`);
+          console.log(`Warning: Could not set theme/mode: ${(e as Error).message}`);
         }
       });
 
-      for (const page_def of PAGES) {
-        test(`${page_def.name}`, async ({ page }) => {
+      for (const pageDef of PAGES) {
+        test(`${pageDef.name}`, async ({ page }) => {
           // Login if needed
           const isLoggedIn = await page.goto(`${BASE_URL}/civicrm`).then(
             async () => {
@@ -159,27 +178,25 @@ for (const stream of STREAMS) {
             await login(page);
           }
 
-          // Navigate to page
-          await page.goto(`${BASE_URL}${page_def.path}`);
+          await page.goto(`${BASE_URL}${pageDef.path}`);
           await page.waitForLoadState('networkidle');
           await waitForCiviCRM(page);
 
-          // Screenshot
-          const filename = `screenshots/${stream}/${darkMode}/${page_def.name}.png`;
-          await page.screenshot({
-            path: filename,
-            fullPage: true,
-            type: 'png',
-          });
+          const hasCrm = await page
+            .locator('.crm-container, #crm-container, body.page-civicrm, af-form, .af-form, #bootstrap-theme')
+            .count();
+          if (hasCrm === 0 && pageDef.optional) {
+            test.skip(true, `${pageDef.name}: route/fixture missing (run "npm run fixtures" or install the extension)`);
+            return;
+          }
+
+          const filename = `screenshots/${stream}/${darkMode}/${pageDef.name}.png`;
+          await page.screenshot({ path: filename, fullPage: true, type: 'png' });
 
           // Basic checks
-          // 1. Page loaded (no error page)
           const title = await page.title();
           expect(title).not.toContain('Error');
           expect(title).not.toContain('404');
-
-          // 2. CiviCRM content is present
-          const hasCrm = await page.locator('.crm-container, #crm-container, body.page-civicrm').count();
           expect(hasCrm).toBeGreaterThan(0);
         });
       }
@@ -190,9 +207,6 @@ for (const stream of STREAMS) {
 // ===== INDEX PAGE GENERATOR =====
 
 test('Generate screenshot index', async () => {
-  const fs = require('fs');
-  const path = require('path');
-
   const screenshotsDir = path.resolve(__dirname, '../screenshots');
   if (!fs.existsSync(screenshotsDir)) {
     console.log('No screenshots directory found, skipping index generation');

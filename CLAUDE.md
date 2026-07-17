@@ -5,23 +5,32 @@ Custom CiviCRM themes (Riverlea "streams") inspired by Berlin districts.
 ## Quick Start
 
 ```bash
-# 1. Start Docker (CiviCRM on localhost:8080)
+# 0. Install dependencies (Bun is the package manager & TS runtime)
+bun install
+
+# 1. Run all checks (no Docker needed; wants a civicrm-core checkout, see below)
+npm run check
+
+# 2. Start Docker (CiviCRM on localhost:8080)
 #    Container "civicrm-buildkit" must be running
 
-# 2. Extract Riverlea base CSS (no Docker needed)
+# 3. Extract Riverlea base CSS (no Docker needed)
 npm run extract:css
 
-# 3. Extract HTML from 15 CiviCRM pages (needs Docker)
+# 4. Install fixtures (demo Afform etc.), then extract HTML from ~25 CiviCRM pages
+npm run fixtures
 npm run extract
 
-# 4. Generate standalone design pages
+# 5. Generate standalone design pages
 npm run design              # default: neukoelln
 npm run design -- mitte     # or any other stream
 
-# 5. Start local server + open design pages
+# 6. Start local server + open design pages
 python3 -m http.server 8789
 # Open: http://localhost:8789/design/neukoelln/index.html
 ```
+
+Tooling is TypeScript, executed directly with Bun (`bun <script>.ts`); Playwright specs run on the official Playwright runner. `npm run typecheck` runs `tsc --noEmit`.
 
 ## Architecture
 
@@ -43,35 +52,41 @@ Stream Dark Mode (_dark.css)       → ~20 color overrides for dark mode
 
 ```
 berlinstreams/
-├── streams/                    # CiviCRM stream themes
+├── streams/                    # CiviCRM stream themes (mostly GENERATED, see below)
 │   ├── neukoelln/              # Each stream has:
-│   │   ├── _main.css           #   438 CSS variables (light mode)
-│   │   ├── _dark.css           #   ~20 color overrides (dark mode)
+│   │   ├── _main.css           #   CSS variables + custom CSS (light mode)
+│   │   ├── _dark.css           #   color overrides (dark mode)
 │   │   ├── fonts.css           #   @font-face declarations
 │   │   └── fonts/              #   .woff2 font files
 │   ├── neukoelln-club/
-│   ├── neukoelln-digital/
-│   ├── prenzlauerberg/
 │   ├── ...
 │   └── mitte-galerie/
-├── managed/                    # CiviCRM managed entities (stream registration)
+├── managed/                    # CiviCRM managed entities (GENERATED stream registration)
+├── scripts/
+│   ├── lib/stream-definitions.ts  # ★ SOURCE OF TRUTH: theme bases + palettes
+│   ├── lib/generate-css.ts        # pure CSS/managed-record templates
+│   ├── generate-streams.ts        # writes streams/ + managed/ from definitions
+│   ├── setup-fixtures.ts          # installs demo Afform etc. in Docker
+│   ├── extract-html.ts            # extracts ~25 CiviCRM pages (incl. public, anonymous)
+│   └── *.js                       # older ESM tools (extract-css, design pages, …)
+├── checks/                     # Static checks (npm run check), see "Checks" below
+│   ├── run.ts                  #   runner (--only <name>, --json, exit 1 on errors)
+│   ├── consistency.ts / coverage.ts / references.ts
+│   ├── contrast.ts / custom-css.ts / drift.ts
+│   ├── lib/                    #   shared: paths, css-vars, color math, report model
+│   └── snapshots/riverlea-vars.json  # committed upstream variable inventory
 ├── mockups/                    # Design mockups (pure HTML, no CiviCRM)
-│   ├── districts/              #   10 split design variants (3 sub-variants each)
-│   ├── codex/                  #   10+5 district theme mockups (2026 designs)
-│   └── *.html                  #   Original combined mockup files
-├── scripts/                    # Build & development tools
-├── tests/                      # Playwright tests
+├── tests/                      # Playwright: visual-regression, accessibility (mockups + live)
 ├── extracted/                  # (gitignored) Extracted CSS + HTML
-│   ├── css/                    #   Riverlea core CSS + variable map
-│   └── html/                   #   15 CiviCRM page snapshots
 ├── design/                     # (gitignored) Standalone design pages
-│   └── neukoelln/              #   15 pages with stream CSS applied
 ├── preview/                    # Preview system (iframe-based)
 ├── screenshots/                # Visual regression screenshots
 ├── berlinstreams.php           # Extension entry point (font loading hook)
 ├── info.xml                    # CiviCRM extension metadata
 └── docker-compose.yml          # Simple Docker setup
 ```
+
+**Generated vs. hand-maintained:** `streams/*/_dark.css`, all `managed/*.mgd.php` and most `_main.css` files are generated from `scripts/lib/stream-definitions.ts` — edit the definitions, then `npm run generate`. Exception: `neukoelln/_main.css` and `prenzlauerberg/_main.css` are hand-maintained originals (marked `handcraftedMain` in the definitions); the generator never overwrites them.
 
 ## Development Workflow
 
@@ -81,9 +96,9 @@ berlinstreams/
 # Check which variables Riverlea has and what your stream covers
 node scripts/dump-all-variables.js neukoelln
 
-# Audit an existing stream for redundant !important overrides
-npm run audit
-npm run audit -- streams/prenzlauerberg/_main.css
+# Audit all streams for redundant !important overrides / missing coverage
+npm run check:custom-css
+npm run check:coverage
 ```
 
 ### 2. Extract CiviCRM HTML for design reference
@@ -138,28 +153,53 @@ docker exec civicrm-buildkit bash -c \
 # Browse: http://localhost:8080/civicrm/dashboard?reset=1
 ```
 
-### 5. Run tests
+### 5. Run checks & tests
 
 ```bash
-npm run lint                # Validate stream CSS variables
-npm run test:a11y           # Accessibility tests on mockups
+npm run check               # All static checks (see "Checks" below)
+npm run test:a11y           # axe on the static mockups
+playwright test tests/accessibility-live.spec.ts   # axe on the live instance (needs Docker)
 npm run test:visual         # Screenshot all streams (needs Docker)
 ```
+
+## Checks
+
+`npm run check` runs all static checks (`checks/run.ts`); findings have
+severities **error** (breaks `check`, exit 1), **warn** and **info**.
+`--json` gives machine-readable output for CI. Individual checks:
+
+| Check | What it finds |
+|-------|---------------|
+| `check:consistency` | definitions ↔ streams/ ↔ managed/ ↔ `$fontMap` in berlinstreams.php out of sync |
+| `check:coverage` | too few Riverlea variables overridden (benchmark: core + Walbrook), missing critical/dark vars, missing font files |
+| `check:references` | `var(--crm-…)` referenced but defined neither in stream nor upstream (typos, removed vars) |
+| `check:contrast` | WCAG 2.1 contrast of declared token pairs (text/page, buttons, status colors, focus) per stream × light/dark, computed over the effective cascade incl. Riverlea core |
+| `check:custom-css` | custom CSS after `:root` that could be a variable; unexplained `!important` |
+| `check:drift` | upstream variable inventory changed vs. committed snapshot; **error** if a removed variable is still used by our streams |
+
+Drift workflow after a CiviCRM upgrade: run `npm run check:drift`, review
+findings, then `npm run check:drift:update` and commit the snapshot.
+
+The checks locate the Riverlea source via `RIVERLEA_SRC` env var, falling
+back to `../civicrm-core/ext/riverlea` and `~/code/civi/civicrm-core/ext/riverlea`.
 
 ## npm Scripts Reference
 
 | Script | Description | Needs Docker? |
 |--------|-------------|:---:|
+| `npm run check` | All static checks (add `-- --json` for CI) | No |
+| `npm run check:<name>` | Single check (see table above) | No |
+| `npm run check:drift:update` | Refresh the upstream variable snapshot | No |
+| `npm run generate` | Regenerate streams + managed records from definitions | No |
+| `npm run typecheck` | TypeScript `tsc --noEmit` | No |
+| `npm run fixtures` | Install demo Afform + report fixture routes | Yes |
 | `npm run extract:css` | Extract Riverlea core CSS + variable map | No |
-| `npm run extract` | Extract HTML from 15 CiviCRM pages | Yes |
+| `npm run extract` | Extract HTML from ~25 CiviCRM pages (incl. public/anonymous) | Yes |
 | `npm run design` | Generate standalone design pages | No* |
 | `npm run design -- [stream]` | Design pages for specific stream | No* |
-| `npm run audit` | Audit stream CSS for redundant overrides | No |
-| `npm run lint` | Validate stream variable coverage | No |
-| `npm run generate` | Regenerate stream CSS from definitions | No |
 | `npm run preview` | Start HTTP server for preview system | No |
-| `npm run test:a11y` | Accessibility tests on mockups | No |
-| `npm run test:visual` | Visual regression screenshots | Yes |
+| `npm run test:a11y` | axe accessibility tests on mockups | No |
+| `npm run test:visual` | Visual regression screenshots (incl. SearchKit, FormBuilder, Afform, DressCode, public pages) | Yes |
 
 *Design pages need Docker running to load CSS/fonts from localhost:8080
 

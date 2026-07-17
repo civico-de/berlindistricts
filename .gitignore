@@ -2,3 +2,6 @@ node_modules/
 extracted/
 design/
 test-results/
+screenshots/
+.playwright-mcp/
+.DS_Store
