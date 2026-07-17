@@ -14,11 +14,12 @@
   --crm-c-gray-100: #ebebeb;
   --crm-c-gray-050: #e8e8e0;
   --crm-c-blue: #F4FFE0;
-  --crm-c-blue-dark: #4a7a00;
-  --crm-c-blue-darker: #3a6a00;
+  --crm-c-blue-mid: #456f00;
+  --crm-c-blue-dark: #456f00;
+  --crm-c-blue-darker: #3a5f00;
   --crm-c-blue-light: #F4FFE0;
   --crm-c-green: #7ed59f;
-  --crm-c-green-light: #ceebda;
+  --crm-c-green-light: #e8f6ee;
   --crm-c-green-dark: #2e7d32;
   --crm-c-red: #991b1b;
   --crm-c-red-light: #fce4ec;
@@ -26,15 +27,15 @@
   --crm-c-amber: #7a5010;
   --crm-c-amber-light: #fff3e0;
   --crm-c-yellow: #fdd835;
-  --crm-c-teal: #4a7a00;
+  --crm-c-teal: #456f00;
+  --crm-c-teal-dark: #3a5f00;
 
 /* PRACTICAL COLOURS */
-  --crm-text-color: #1a1a2e;
   --crm-text-dark-color: #1a1a2e;
-  --crm-link-color: #4a7a00;
-  --crm-link-hover-color: #3a6a00;
+  --crm-link-color: #456f00;
+  --crm-link-hover-color: #3a5f00;
   --crm-link-decoration-hover: underline;
-  --crm-focus-color: #4a7a00;
+  --crm-focus-color: #456f00;
   --crm-page-bg-color: #e8e8e0;
   --crm-container-bg-color: #f5f5f0;
   --crm-border-color: #1a1a2e;
@@ -42,8 +43,8 @@
   --crm-code-bg-color: var(--crm-layer2-bg-color);
 
 /* EMPHASIS COLOURS */
-  --crm-primary-color: #4a7a00;
-  --crm-primary-hover-color: #3a6a00;
+  --crm-primary-color: #456f00;
+  --crm-primary-hover-color: #3a5f00;
   --crm-primary-text-color: #ffffff;
   --crm-secondary-color: #1a1a2e;
   --crm-secondary-text-color: #ffffff;
@@ -61,7 +62,6 @@
   --crm-danger-ink-color: #991b1b;
   --crm-info-color: #0d47a1;
   --crm-info-text-color: #ffffff;
-  --crm-info-light-color: var(--crm-c-blue-light);
   --crm-info-ink-color: #0d47a1;
 
 /* SHADOWS */
@@ -87,10 +87,8 @@
 
 /* BUTTONS */
   --crm-btn-txt-transform: uppercase;
-  --crm-btn-weight: 600;
   --crm-btn-radius: 0px;
   --crm-btn-border: 2px solid var(--crm-border-color);
-  --crm-btn-box-shadow: none;
   --crm-btn-padding-block: var(--crm-l-medium);
   --crm-btn-padding-inline: var(--crm-l-reg-2);
   --crm-btn-small-padding: var(--crm-l-small-1) var(--crm-l-medium-1);
@@ -103,9 +101,7 @@
   --crm-table-header-border-bottom: 3px solid var(--crm-border-color);
   --crm-table-row-bg-color: var(--crm-container-bg-color);
   --crm-table-row-hover-color: var(--crm-c-gray-100);
-  --crm-table-sort-color: var(--crm-c-gray-500);
   --crm-table-nested-padding: 0 0 var(--crm-l-reg) 0;
-  --crm-table-nested-head-border: 2px solid var(--crm-c-gray-300);
   --crm-table-nested-border: 0 solid transparent;
 
 /* PANELS */
@@ -118,9 +114,6 @@
   --crm-accordion-icon-spacing: var(--crm-l-medium-3);
   --crm-accordion-gap: 0;
   --crm-accordion-radius: 0px;
-  --crm-accordion-header-bg-color: var(--crm-layer1-bg-color);
-  --crm-accordion-header-bg-active-color: var(--crm-layer2-bg-color);
-  --crm-accordion-header-color: var(--crm-text-color);
   --crm-accordion-header-padding: var(--crm-l-medium-2) var(--crm-l-medium-3);
   --crm-accordion-border: var(--crm-border);
   --crm-accordion-border-width: unset;
@@ -136,7 +129,7 @@
   --crm-accordion2-body-padding: 0;
 
 /* ALERTS */
-  --crm-alert-border-width: 0 0 0 4px;
+  --crm-alert-border-width: 0 0 0 6px;
   --crm-alert-padding: var(--crm-l-reg) var(--crm-l-reg-2);
   --crm-alert-success-text-color: var(--crm-success-ink-color);
   --crm-alert-danger-text-color: var(--crm-danger-ink-color);
@@ -146,15 +139,11 @@
   --crm-form-block-padding: var(--crm-l-reg);
   --crm-form-block-border-radius: 0px;
   --crm-input-bg-color: var(--crm-container-bg-color);
-  --crm-input-bg-image: none;
-  --crm-input-border-color: var(--crm-c-gray-300);
   --crm-input-border-radius: 0px;
   --crm-input-box-shadow: none;
   --crm-input-padding: var(--crm-l-xsmall-1) var(--crm-l-medium-1);
   --crm-input-label-weight: bold;
   --crm-input-radio-color: var(--crm-primary-color);
-  --crm-input-inline-edit-border: 1px solid var(--crm-c-gray-900);
-  --crm-form-fieldset-border-color: unset;
   --crm-form-fieldset-border-width: 0;
   --crm-form-fieldset-padding: 0;
 
@@ -174,21 +163,13 @@
   --crm-tab-active-border: var(--crm-border);
 
 /* CONTACT DASHBOARD */
-  --crm-contact-border: 0 solid transparent;
   --crm-contact-radius: 0px;
-  --crm-contact-direction: grid;
-  --crm-contact-side-tabs-width: 200px;
-  --crm-contact-tabs-flow: column;
+  --crm-contact-direction: flex;
+  --crm-contact-side-tabs-width: unset;
+  --crm-contact-tabs-flow: row;
   --crm-contact-tabs-gap: 0;
-  --crm-contact-tabs-bg-color: var(--crm-container-bg-color);
-  --crm-contact-tabs-padding: unset;
   --crm-contact-tab-bg-color: transparent;
-  --crm-contact-tab-hover-bg-color: var(--crm-layer2-bg-color);
-  --crm-contact-tab-padding: var(--crm-l-reg) var(--crm-l-reg-1);
-  --crm-contact-tab-border: var(--crm-contact-border);
-  --crm-contact-tab-hover-border: unset;
   --crm-contact-tab-count-bg-color: var(--crm-primary-color);
-  --crm-contact-tab-count-color: var(--crm-text-light-color);
   --crm-contact-tab-hang: 0;
   --crm-contact-icon-size: var(--crm-l-medium-2);
   --crm-contact-box-shadow: 0;
@@ -197,12 +178,8 @@
   --crm-contact-block-padding: var(--crm-l-medium-2);
   --crm-contact-block-bg-color: var(--crm-container-bg-color);
   --crm-contact-label-bg-color: var(--crm-container-bg-color);
-  --crm-contact-header-bg-color: #1a1a2e;
-  --crm-contact-header2-bg-color: #2a2a3e;
-  --crm-contact-header-color: var(--crm-text-light-color);
   --crm-contact-header-size: var(--crm-l-large);
   --crm-contact-header-padding: var(--crm-l-reg) var(--crm-l-reg-1);
-  --crm-contact-image-size: 100px;
   --crm-contact-image-radius: 0px;
   --crm-contact-image-right: 30px;
   --crm-contact-image-top: 30px;
@@ -213,27 +190,18 @@
   --crm-dialog-padding: 0;
   --crm-dialog-radius: 0px;
   --crm-dialog-footer-border: var(--crm-border);
-  --crm-dialog-header-bg-color: var(--crm-layer2-bg-color);
-  --crm-dialog-header-color: var(--crm-text-color);
 
 /* DASHLET */
   --crm-dashlet-border: var(--crm-border);
   --crm-dashlet-bg-color: var(--crm-container-bg-color);
   --crm-dashlet-padding: 0;
   --crm-dashlet-header-bg-color: var(--crm-secondary-color);
-  --crm-dashlet-header-color: var(--crm-text-light-color);
+  --crm-dashlet-header-color: var(--crm-secondary-text-color);
   --crm-dashlet-header-padding: var(--crm-padding-reg);
   --crm-dashlet-tabs-border: var(--crm-tabs-border);
 
 /* NOTIFICATIONS */
-  --crm-notify-bg-color: var(--crm-paper);
-  --crm-notify-color: var(--crm-text-color);
   --crm-notify-radius: 0px;
-  --crm-notify-accent-border-width: 0 0 0 3px;
-  --crm-notify-danger-color: #991b1b;
-  --crm-notify-warning-color: #7a5010;
-  --crm-notify-success-color: #2e7d32;
-  --crm-notify-info-color: #0d47a1;
 
 /* WIZARD */
   --crm-wizard-width: auto;
@@ -242,8 +210,6 @@
   --crm-wizard-radius: 0;
   --crm-wizard-angle: 20px;
   --crm-wizard-arrow-thickness: 2px;
-  --crm-wizard-active-color: var(--crm-link-color);
-  --crm-wizard-active-bg-color: var(--crm-page-bg-color);
   --crm-wizard-border: 1px solid var(--crm-page-bg-color);
 
 /* FRONTEND */
@@ -254,9 +220,267 @@
   --crm-f-label-align: left;
   --crm-f-label-margin: 0;
   --crm-f-label-width: unset;
+
+/* FAMILY DESIGN (extraVars) */
+  --crm-text-light-color: #ffffff;
+  --crm-text-color: var(--crm-text-dark-color);
+  --crm-paper: #ffffff;
+  --crm-inverse-bg-color: var(--crm-c-gray-900);
+  --crm-primary-hover-text-color: #ffffff;
+  --crm-primary-ink-color: #456f00;
+  --crm-secondary-hover-color: #1a1a2e;
+  --crm-secondary-hover-text-color: #ffffff;
+  --crm-secondary-ink-color: #1a1a2e;
+  --crm-info-light-color: var(--crm-c-gray-100);
+  --crm-shadow-bottom: none;
+  --crm-btn-font: "IBM Plex Sans", var(--crm-font-system);
+  --crm-btn-cancel-bg-color: var(--crm-paper);
+  --crm-btn-cancel-text-color: var(--crm-text-dark-color);
+  --crm-table-header-bg-color: var(--crm-c-gray-900);
+  --crm-table-header-color: #ffffff;
+  --crm-table-row-alternate-mix: 4%;
+  --crm-table-sort-color: #ffffff;
+  --crm-table-sort-active-color: var(--crm-primary-color);
+  --crm-panel-shadow: none;
+  --crm-accordion-header-bg-color: var(--crm-c-gray-900);
+  --crm-accordion-header-bg-active-color: var(--crm-c-gray-800);
+  --crm-accordion-header-color: #ffffff;
+  --crm-accordion-header-border-width: 0 0 2px 0;
+  --crm-accordion2-header-border: 0;
+  --crm-accordion2-header-border-width: 0;
+  --crm-accordion2-border-width: 0;
+  --crm-alert-success-border-color: var(--crm-success-color);
+  --crm-alert-warning-border-color: var(--crm-warning-color);
+  --crm-alert-warning-text-color: var(--crm-warning-ink-color);
+  --crm-alert-info-border-color: var(--crm-info-color);
+  --crm-alert-danger-border-color: var(--crm-danger-color);
+  --crm-form-block-box-shadow: none;
+  --crm-form-fieldset-border-color: var(--crm-c-gray-300);
+  --crm-form-checkbox-list-bg-color: var(--crm-c-gray-100);
+  --crm-input-border-color: var(--crm-border-color);
+  --crm-input-toggle-enabled-bg: var(--crm-primary-color);
+  --crm-tabs-gap: 0;
+  --crm-contact-border: var(--crm-border);
+  --crm-contact-tabs-bg-color: var(--crm-c-gray-900);
+  --crm-contact-tabs-padding: 0;
+  --crm-contact-tabs-radius: 0;
+  --crm-contact-tab-hover-bg-color: var(--crm-c-gray-800);
+  --crm-contact-tab-padding: var(--crm-l-medium-2) var(--crm-l-reg);
+  --crm-contact-tab-border: 0 solid transparent;
+  --crm-contact-tab-hover-border: 0 solid transparent;
+  --crm-contact-tab-count-color: #ffffff;
+  --crm-contact-tab-width: auto;
+  --crm-contact-tab-radius: 0px;
+  --crm-contact-panel-border: var(--crm-border);
+  --crm-contact-panel-radius: 0;
+  --crm-contact-block-radius: 0px;
+  --crm-contact-header-bg-color: var(--crm-paper);
+  --crm-contact-header2-bg-color: var(--crm-paper);
+  --crm-contact-header-color: var(--crm-text-color);
+  --crm-contact-image-size: 56px;
+  --crm-dialog-inner-shadow: none;
+  --crm-dialog-header-bg-color: var(--crm-c-gray-900);
+  --crm-dialog-header-color: #ffffff;
+  --crm-dialog-header-radius: 0px;
+  --crm-dialog-header-border-color: transparent;
+  --crm-dashlet-box-shadow: none;
+  --crm-dashlet-dashlets-bg-color: var(--crm-page-bg-color);
+  --crm-dashlet-header-border: var(--crm-border);
+  --crm-dashlet-header-border-width: 0 0 2px 0;
+  --crm-dashlet-content-padding: var(--crm-l-medium) 0;
+  --crm-dashlet-radius: 0px;
+  --crm-dropdown-radius: 0px;
+  --crm-dropdown-bg-color: var(--crm-c-gray-900);
+  --crm-dropdown-hover-text-color: var(--crm-text-light-color);
+  --crm-dropdown-hover-bg-color: var(--crm-primary-color);
+  --crm-dropdown-border: var(--crm-border);
+  --crm-dropdown2-color: var(--crm-text-light-color);
+  --crm-notify-bg-color: var(--crm-c-gray-900);
+  --crm-notify-color: #ffffff;
+  --crm-notify-accent-border-width: 0 0 0 4px;
+  --crm-notify-danger-color: #ef5350;
+  --crm-notify-warning-color: #ffb74d;
+  --crm-notify-success-color: #81c784;
+  --crm-notify-info-color: #64b5f6;
+  --crm-wizard-active-color: var(--crm-text-light-color);
+  --crm-wizard-active-bg-color: var(--crm-link-color);
+  --crm-wizard-bg-color: var(--crm-page-bg-color);
+  --crm-wizard-box-shadow: none;
+  --crm-filter-bg-color: var(--crm-c-gray-100);
+  --crm-filter-item-bg-color: var(--crm-layer1-bg-color);
+  --crm-filter-item-shadow: none;
+  --crm-f-box-shadow: none;
+  --crm-f-fieldset-box-shadow: none;
+  --crm-f-input-radius: 0px;
+  --crm-f-form-focus-outline-color: var(--crm-primary-color);
+  --crm-f-form-focus-border-color: var(--crm-primary-color);
+  --crm-f-form-focus-border-width: 0 0 0 4px;
+  --crm-f-form-error-outline-color: var(--crm-danger-color);
+  --crm-f-form-error-border-color: var(--crm-danger-color);
+  --crm-f-form-error-border-width: 0 0 0 4px;
+  --crm-f-logo-align: left;
 }
 
-/* Tabular numbers for data cells */
-td, .crm-summary-row .crm-label + .crm-content {
+/* Tabular numbers for data-heavy content — no variable available */
+td,
+.crm-summary-row .crm-label + .crm-content,
+.crm-container table tbody td {
   font-variant-numeric: tabular-nums;
+}
+
+/* A11y baseline: links inside prose/help/alert boxes must be
+   distinguishable without relying on color (axe: link-in-text-block) */
+.crm-container p a,
+.crm-container .help a,
+#help a,
+.crm-container .description a,
+.crm-container .messages a,
+.crm-container .crm-status a,
+.crm-container .status a,
+#civicrm-footer a,
+#bootstrap-theme .help a,
+.crm-container table.form-layout a,
+.crm-container table.form-layout-compressed a,
+.crm-container table.contact_information-section a {
+  text-decoration: underline;
+}
+
+/* Core's Blog.tpl inlines "#civicrm-news-feed .crm-news-feed-item-preview
+   { color: #8d8d8d }" — unreadable on themed/dark accordion headers, and
+   as an inline <style> with ID selector it loads after and outranks any
+   class-based theme rule. Outrank it back (1,2,x vs 1,1,0) and pair the
+   text with the accordion-header surface ink.
+   (Upstream issue candidate: Blog.tpl should use --crm-* variables.) */
+#civicrm-news-feed details.crm-accordion-bold summary,
+#civicrm-news-feed details.crm-accordion-bold summary span {
+  color: var(--crm-accordion-header-color);
+}
+
+/* Accordion BODIES must use text ink — Riverlea lets the details element
+   inherit the header ink, which breaks open bodies for themes with light
+   ink on dark headers (white body text on light background). */
+.crm-container details.crm-accordion-bold > .crm-accordion-body {
+  color: var(--crm-text-color);
+}
+
+/* Links inside tinted boxes (help/alerts/messages) inherit the box's
+   ink color — the global link color is not contrast-managed against
+   alert backgrounds (dark mode: 1.02:1). Underline above marks them. */
+.crm-container .help a,
+#help a,
+.crm-container .messages a,
+.crm-container .alert a,
+#bootstrap-theme .help a {
+  color: inherit;
+}
+
+/* Labels: uppercase + tracking — brutalist signature, no variable available */
+.crm-container label,
+.crm-container .crm-label,
+.crm-container td.label {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 12px;
+}
+
+/* Buttons: brutalist hard shadow, bold weight, uppercase tracking.
+   Riverlea _buttons.css hardcodes box-shadow:none (line 28) and omits
+   font-weight/font-family vars. We override with matching specificity. */
+.crm-container .btn,
+#bootstrap-theme .btn,
+.crm-container button,
+.crm-container .crm-button,
+.crm-container a.button,
+.crm-container a.button:link,
+.crm-container a.button:visited,
+.crm-container [type="button"],
+.crm-container [type="reset"],
+.crm-container [type="submit"],
+.crm-container .nav.nav-pills li.navitem a {
+  box-shadow: 3px 3px 0 var(--crm-c-gray-900) !important;
+  font-weight: 600;
+  font-family: var(--crm-btn-font);
+  letter-spacing: 0.04em;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+.crm-container .btn:hover,
+#bootstrap-theme .btn:hover,
+.crm-container button:hover,
+.crm-container .crm-button:hover,
+.crm-container a.button:hover,
+.crm-container [type="submit"]:hover {
+  box-shadow: 5px 5px 0 var(--crm-c-gray-900) !important;
+  transform: translate(-1px, -1px);
+}
+/* Cancel button: white bg, same brutalist treatment */
+.crm-container .crm-button-type-cancel,
+.crm-container .cancel.crm-button,
+.crm-container button.cancel,
+.crm-container .crm-button-type-back {
+  background: var(--crm-paper);
+  color: var(--crm-text-dark-color);
+  box-shadow: 3px 3px 0 var(--crm-c-gray-900);
+  border: 2px solid var(--crm-border-color);
+}
+
+/* CiviCRM Menubar: darkest bg, accent hover, brutalist border-bottom */
+#civicrm-menu-nav {
+  background: var(--crm-c-darkest) !important;
+  border-bottom: 3px solid var(--crm-primary-color);
+}
+#civicrm-menu a {
+  color: #ffffff !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+#civicrm-menu a:hover,
+#civicrm-menu li:hover > a,
+#civicrm-menu li.menumain-is-active > a {
+  background: var(--crm-primary-color) !important;
+  color: #ffffff !important;
+}
+/* Menubar dropdowns */
+#civicrm-menu ul {
+  background: var(--crm-c-gray-900) !important;
+  border: 2px solid var(--crm-c-darkest);
+}
+#civicrm-menu ul a:hover {
+  background: var(--crm-primary-color) !important;
+}
+
+/* Drupal Claro applies green focus via .page-wrapper *:focus { box-shadow: var(--focus-box-shadow) }
+   We neutralize it on CiviCRM pages by resetting the focus styles entirely.
+   Riverlea's own focus handling (border-color change on inputs) still works. */
+.page-wrapper .crm-container *:focus,
+.page-wrapper #crm-main-content-wrapper *:focus {
+  box-shadow: none !important;
+  outline: none !important;
+}
+/* Restore focus indicator on inputs/buttons only (accessibility) */
+.crm-container input:focus,
+.crm-container textarea:focus,
+.crm-container select:focus {
+  border-color: var(--crm-primary-color) !important;
+}
+/* Riverlea _base.css: remove blue -webkit-focus-ring-color outline on links */
+.crm-container a:focus {
+  outline: none !important;
+}
+
+/* Active tab: accent with white text */
+.crm-container .ui-tabs-nav li.ui-tabs-active {
+  background: var(--crm-primary-color) !important;
+  border-color: var(--crm-border-color);
+}
+.crm-container .ui-tabs-active a,
+.crm-container .ui-tabs ul.ui-tabs-nav li.ui-tabs-active a.ui-tabs-anchor,
+.crm-container .ui-tabs-active a * {
+  color: #ffffff;
+}
+
+/* Contact dashboard tabs: white text on dark bar (contact-specific) */
+.crm-contact-page .crm-contact-tabs-list a,
+.crm-contact-page .crm-contact-tabs-list a * {
+  color: #ffffff;
 }

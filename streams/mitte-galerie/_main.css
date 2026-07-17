@@ -14,11 +14,12 @@
   --crm-c-gray-100: #ebebeb;
   --crm-c-gray-050: #faf9f7;
   --crm-c-blue: #E8F0E9;
+  --crm-c-blue-mid: #3D5242;
   --crm-c-blue-dark: #3D5242;
   --crm-c-blue-darker: #2e4032;
   --crm-c-blue-light: #E8F0E9;
   --crm-c-green: #7ed59f;
-  --crm-c-green-light: #ceebda;
+  --crm-c-green-light: #e8f6ee;
   --crm-c-green-dark: #3D5242;
   --crm-c-red: #7a2020;
   --crm-c-red-light: #fce4ec;
@@ -27,6 +28,7 @@
   --crm-c-amber-light: #fff3e0;
   --crm-c-yellow: #fdd835;
   --crm-c-teal: #3D5242;
+  --crm-c-teal-dark: #2e4032;
 
 /* PRACTICAL COLOURS */
   --crm-text-color: #2e2e2e;
@@ -87,10 +89,8 @@
 
 /* BUTTONS */
   --crm-btn-txt-transform: inherit;
-  --crm-btn-weight: 450;
   --crm-btn-radius: 4px;
   --crm-btn-border: 1px solid;
-  --crm-btn-box-shadow: none;
   --crm-btn-padding-block: var(--crm-l-medium);
   --crm-btn-padding-inline: var(--crm-l-reg-2);
   --crm-btn-small-padding: var(--crm-l-small-1) var(--crm-l-medium-1);
@@ -105,7 +105,6 @@
   --crm-table-row-hover-color: var(--crm-c-gray-100);
   --crm-table-sort-color: var(--crm-c-gray-500);
   --crm-table-nested-padding: 0 0 var(--crm-l-reg) 0;
-  --crm-table-nested-head-border: 2px solid var(--crm-c-gray-300);
   --crm-table-nested-border: 0 solid transparent;
 
 /* PANELS */
@@ -146,14 +145,12 @@
   --crm-form-block-padding: var(--crm-l-reg);
   --crm-form-block-border-radius: 4px;
   --crm-input-bg-color: var(--crm-container-bg-color);
-  --crm-input-bg-image: none;
   --crm-input-border-color: var(--crm-c-gray-300);
   --crm-input-border-radius: 4px;
   --crm-input-box-shadow: none;
   --crm-input-padding: var(--crm-l-xsmall-1) var(--crm-l-medium-1);
   --crm-input-label-weight: bold;
   --crm-input-radio-color: var(--crm-primary-color);
-  --crm-input-inline-edit-border: 1px solid var(--crm-c-gray-900);
   --crm-form-fieldset-border-color: unset;
   --crm-form-fieldset-border-width: 0;
   --crm-form-fieldset-padding: 0;
@@ -221,7 +218,7 @@
   --crm-dashlet-bg-color: var(--crm-container-bg-color);
   --crm-dashlet-padding: 0;
   --crm-dashlet-header-bg-color: var(--crm-secondary-color);
-  --crm-dashlet-header-color: var(--crm-text-light-color);
+  --crm-dashlet-header-color: var(--crm-secondary-text-color);
   --crm-dashlet-header-padding: var(--crm-padding-reg);
   --crm-dashlet-tabs-border: var(--crm-tabs-border);
 
@@ -256,7 +253,55 @@
   --crm-f-label-width: unset;
 }
 
-/* Tabular numbers for data cells */
-td, .crm-summary-row .crm-label + .crm-content {
+/* Tabular numbers for data-heavy content — no variable available */
+td,
+.crm-summary-row .crm-label + .crm-content,
+.crm-container table tbody td {
   font-variant-numeric: tabular-nums;
+}
+
+/* A11y baseline: links inside prose/help/alert boxes must be
+   distinguishable without relying on color (axe: link-in-text-block) */
+.crm-container p a,
+.crm-container .help a,
+#help a,
+.crm-container .description a,
+.crm-container .messages a,
+.crm-container .crm-status a,
+.crm-container .status a,
+#civicrm-footer a,
+#bootstrap-theme .help a,
+.crm-container table.form-layout a,
+.crm-container table.form-layout-compressed a,
+.crm-container table.contact_information-section a {
+  text-decoration: underline;
+}
+
+/* Core's Blog.tpl inlines "#civicrm-news-feed .crm-news-feed-item-preview
+   { color: #8d8d8d }" — unreadable on themed/dark accordion headers, and
+   as an inline <style> with ID selector it loads after and outranks any
+   class-based theme rule. Outrank it back (1,2,x vs 1,1,0) and pair the
+   text with the accordion-header surface ink.
+   (Upstream issue candidate: Blog.tpl should use --crm-* variables.) */
+#civicrm-news-feed details.crm-accordion-bold summary,
+#civicrm-news-feed details.crm-accordion-bold summary span {
+  color: var(--crm-accordion-header-color);
+}
+
+/* Accordion BODIES must use text ink — Riverlea lets the details element
+   inherit the header ink, which breaks open bodies for themes with light
+   ink on dark headers (white body text on light background). */
+.crm-container details.crm-accordion-bold > .crm-accordion-body {
+  color: var(--crm-text-color);
+}
+
+/* Links inside tinted boxes (help/alerts/messages) inherit the box's
+   ink color — the global link color is not contrast-managed against
+   alert backgrounds (dark mode: 1.02:1). Underline above marks them. */
+.crm-container .help a,
+#help a,
+.crm-container .messages a,
+.crm-container .alert a,
+#bootstrap-theme .help a {
+  color: inherit;
 }

@@ -9,12 +9,16 @@ export const MANAGED_DIR = resolve(REPO_ROOT, 'managed');
 export const SNAPSHOTS_DIR = resolve(REPO_ROOT, 'checks/snapshots');
 
 /**
- * Locate a Riverlea source checkout. Override with RIVERLEA_SRC env var.
- * Riverlea lives inside civicrm-core at ext/riverlea.
+ * Locate a Riverlea source. Priority:
+ *   1. RIVERLEA_SRC env var
+ *   2. extracted/riverlea-src — synced from the running container via
+ *      `npm run sync:riverlea` (matches the actually deployed version)
+ *   3. civicrm-core checkouts (may be older / on a work branch)
  */
 export function findRiverleaSource(): string | null {
   const candidates = [
     process.env.RIVERLEA_SRC,
+    resolve(REPO_ROOT, 'extracted/riverlea-src'),
     resolve(REPO_ROOT, '../civicrm-core/ext/riverlea'),
     resolve(homedir(), 'code/civi/civicrm-core/ext/riverlea'),
   ].filter((c): c is string => !!c);
@@ -26,8 +30,14 @@ export function findRiverleaSource(): string | null {
   return null;
 }
 
-/** CiviCRM version of the checkout the Riverlea source belongs to. */
+/** CiviCRM version the Riverlea source belongs to. */
 export function civicrmVersionFor(riverleaPath: string): string | null {
+  // Synced cache carries an explicit VERSION marker …
+  const marker = resolve(riverleaPath, 'VERSION');
+  if (existsSync(marker)) {
+    return readFileSync(marker, 'utf8').trim() || null;
+  }
+  // … checkouts derive it from civicrm-core's version.xml.
   const versionXml = resolve(riverleaPath, '../../xml/version.xml');
   if (!existsSync(versionXml)) {
     return null;

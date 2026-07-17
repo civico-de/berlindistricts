@@ -40,6 +40,10 @@ const PAIRS: Pair[] = [
   { fg: '--crm-danger-text-color', bg: '--crm-danger-color', min: 4.5, what: 'danger button/badge' },
   { fg: '--crm-info-text-color', bg: '--crm-info-color', min: 4.5, what: 'info button/badge' },
   { fg: '--crm-focus-color', bg: '--crm-container-bg-color', min: 3.0, what: 'focus indicator' },
+  { fg: '--crm-alert-success-text-color', bg: '--crm-alert-success-bg-color', min: 4.5, what: 'success alert/help box' },
+  { fg: '--crm-alert-warning-text-color', bg: '--crm-alert-warning-bg-color', min: 4.5, what: 'warning alert' },
+  { fg: '--crm-alert-danger-text-color', bg: '--crm-alert-danger-bg-color', min: 4.5, what: 'danger alert' },
+  { fg: '--crm-alert-info-text-color', bg: '--crm-alert-info-bg-color', min: 4.5, what: 'info alert' },
 ];
 
 type VarMap = Map<string, string>;

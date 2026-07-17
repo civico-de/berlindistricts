@@ -86,7 +86,7 @@ berlinstreams/
 └── docker-compose.yml          # Simple Docker setup
 ```
 
-**Generated vs. hand-maintained:** `streams/*/_dark.css`, all `managed/*.mgd.php`, `streams/fontmap.php` (font hook map) and most `_main.css` files are generated from `scripts/lib/stream-definitions.ts` — edit the definitions, then `npm run build`. Exception: `neukoelln/_main.css` and `prenzlauerberg/_main.css` are hand-maintained originals (marked `handcraftedMain` in the definitions); the build never overwrites them (but still validates them).
+**Everything in `streams/` and `managed/` is generated** from `scripts/lib/stream-definitions.ts` — edit the definitions, then `npm run build`. The former hand-maintained originals (neukoelln, prenzlauerberg) are fully folded into the definitions: family-wide design decisions live in the base's `extraVars`/`customCSS` (all variants of a base inherit them), original-specific fine-tuning in the variant's `extraVars`, and per-variant colors in the palettes (including optional slots like `gray500`, `greenLight`, `darkest`, `menubarAccent`). Redundant copies of Riverlea core defaults were dropped; the fold-in was verified declaration-by-declaration over the resolved cascade.
 
 ## Development Workflow
 
@@ -222,6 +222,13 @@ specs talk to the instance via `scripts/lib/civi.ts` — overridable with
 DressCode (component gallery, optional) is not in the standard extension
 feed; install with:
 `cv ext:download 'dresscode@https://lab.civicrm.org/extensions/dresscode/-/archive/main/dresscode-main.zip'`
+
+## Upstream-Befunde
+
+Beim Theming/Testen gefundene Riverlea-/Core-Probleme (mit lokalen
+Workarounds) sind in **[docs/upstream-issues.md](docs/upstream-issues.md)**
+dokumentiert. Neue Funde dort ergänzen; nach Upstream-Fix den Workaround
+zurückbauen und den Eintrag als erledigt markieren.
 
 ## Stream CSS Variables
 

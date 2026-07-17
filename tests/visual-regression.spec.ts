@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { assertInstanceUp, BASE_URL, CRM_CONTENT_SELECTOR, cv, ensureLoggedIn, flush, setDarkMode, setTheme, waitForCiviCRM } from '../scripts/lib/civi';
+import { assertInstanceUp, CRM_CONTENT_SELECTOR, cv, flush, gotoAuthed, setDarkMode, setTheme, waitForCiviCRM } from '../scripts/lib/civi';
 
 /**
  * Visual Regression Tests for Berlin Streams
@@ -62,8 +62,6 @@ const DARK_MODES = ['light', 'dark'] as const;
 
 // ===== SETUP =====
 
-test.describe.configure({ mode: 'serial' });
-
 test.beforeAll(async () => {
   console.log('Setting up Berlin Streams visual regression tests...');
 
@@ -106,10 +104,7 @@ for (const stream of STREAMS) {
 
       for (const pageDef of PAGES) {
         test(`${pageDef.name}`, async ({ page }) => {
-          await ensureLoggedIn(page);
-
-          await page.goto(`${BASE_URL}${pageDef.path}`);
-          await page.waitForLoadState('networkidle');
+          await gotoAuthed(page, pageDef.path);
           await waitForCiviCRM(page);
 
           const hasCrm = await page.locator(CRM_CONTENT_SELECTOR).count();

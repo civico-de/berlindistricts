@@ -69,22 +69,63 @@ export async function login(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle');
 }
 
-/** Ensure the page context is logged in (idempotent). */
-export async function ensureLoggedIn(page: Page): Promise<void> {
-  await page.goto(`${BASE_URL}/civicrm`);
+/** Where global-setup stores the authenticated session for reuse. */
+export const STORAGE_STATE = 'tests/.auth/admin.json';
+
+/**
+ * Navigate to a page as an authenticated user. Contexts normally start
+ * authenticated via storageState (see tests/global-setup.ts); if the
+ * session expired we land on the login form, log in and retry once.
+ */
+export async function gotoAuthed(page: Page, path: string): Promise<void> {
+  await page.goto(`${BASE_URL}${path}`);
   await page.waitForLoadState('networkidle');
   const onLoginForm = await page.locator('form input[type="password"]').isVisible().catch(() => false);
   if (onLoginForm) {
     await login(page);
+    await page.goto(`${BASE_URL}${path}`);
+    await page.waitForLoadState('networkidle');
   }
 }
 
+/**
+ * Wait until the page is genuinely settled — no fixed sleeps:
+ *  1. a CiviCRM content container appeared,
+ *  2. AngularJS reports stability (empty $http/$timeout queues; the same
+ *     signal Protractor used) — no-op on non-Angular pages,
+ *  3. web fonts finished loading (screenshot stability with woff2 faces),
+ *  4. two animation frames flushed (layout painted).
+ */
 export async function waitForCiviCRM(page: Page): Promise<void> {
   try {
     await page.waitForSelector(CRM_CONTENT_SELECTOR, { timeout: 15000 });
   } catch {
     // Some pages may not have a standard container
   }
-  // Extra wait for dynamic content (SearchKit, Angular)
-  await page.waitForTimeout(2000);
+  await page
+    .evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          const done = () => resolve();
+          setTimeout(done, 5000); // safety cap: never hang on $interval pollers
+          const w = window as unknown as {
+            angular?: { getTestability?: (el: Element) => { whenStable: (cb: () => void) => void } };
+          };
+          const root = document.querySelector('.ng-scope') ?? document.body;
+          try {
+            if (w.angular?.getTestability) {
+              w.angular.getTestability(root).whenStable(done);
+              return;
+            }
+          } catch {
+            // element not in an Angular app — nothing to wait for
+          }
+          done();
+        })
+    )
+    .catch(() => {});
+  await page.evaluate(() => (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts?.ready).catch(() => {});
+  await page
+    .evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))))
+    .catch(() => {});
 }

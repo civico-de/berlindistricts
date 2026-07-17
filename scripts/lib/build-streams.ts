@@ -1,7 +1,6 @@
 /**
  * Writes streams/ + managed/ from the definitions — the "generate" half
- * of the build. Pure function of scripts/lib/stream-definitions.ts,
- * except the handcrafted _main.css files, which are never overwritten.
+ * of the build. streams/ is a pure function of stream-definitions.ts.
  */
 
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'fs';
@@ -59,11 +58,7 @@ export function writeStreams(): void {
     const mainCSS = generateMainCSS(variant);
     const darkCSS = generateDarkCSS(variant);
 
-    if (variant.handcraftedMain) {
-      console.log(`⏭  ${variantId}: _main.css is hand-maintained, not overwritten`);
-    } else {
-      writeFileSync(join(streamDir, '_main.css'), mainCSS);
-    }
+    writeFileSync(join(streamDir, '_main.css'), mainCSS);
     writeFileSync(join(streamDir, '_dark.css'), darkCSS);
 
     const mgd = generateManagedEntity(variantId, variant);

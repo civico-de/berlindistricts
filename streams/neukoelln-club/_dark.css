@@ -28,6 +28,10 @@
   --crm-warning-text-color: #171216;
   --crm-danger-text-color: #171216;
   --crm-info-text-color: #171216;
+  --crm-alert-success-text-color: #171216;
+  --crm-alert-warning-text-color: #171216;
+  --crm-alert-danger-text-color: #171216;
+  --crm-alert-info-text-color: #171216;
 
 /* SHADOWS */
   --crm-shadow-popup: 3px 3px 0 #AD1457;
@@ -63,6 +67,7 @@
 /* DASHLET */
   --crm-dashlet-bg-color: var(--crm-container-bg-color);
   --crm-dashlet-header-bg-color: var(--crm-c-gray-800);
+  --crm-dashlet-header-color: #f0e6ee;
 
 /* DROPDOWNS */
   --crm-dropdown-bg-color: var(--crm-c-gray-800);

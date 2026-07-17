@@ -23,6 +23,7 @@
     "test:visual": "playwright test tests/visual-regression.spec.ts",
     "screenshots": "playwright test tests/visual-regression.spec.ts && open screenshots/index.html",
     "fixtures": "bun scripts/setup-fixtures.ts",
+    "sync:riverlea": "bun scripts/sync-riverlea.ts",
     "extract": "bun scripts/extract-html.ts",
     "extract:css": "bun scripts/extract-css.ts",
     "design": "node scripts/generate-design-pages.js",

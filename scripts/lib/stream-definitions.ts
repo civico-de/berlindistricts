@@ -21,10 +21,10 @@ export interface ThemeBase {
   border: string;
   shadowBlock: string;
   shadowPopup: string;
+  inputBoxShadow: string;
+  contactBoxShadow: string;
   btnTransform: string;
-  btnWeight: string;
   btnBorder: string;
-  btnShadow: string;
   tableOutsideBorder: string;
   tableRowBorder: string;
   tableColumnBorder: string;
@@ -42,7 +42,10 @@ export interface ThemeBase {
   contactImageBorder: string;
   wizardRadius: string;
   wizardAngle: string;
-  extraCSS?: string;
+  /** Family design vars appended at the end of :root (later wins). */
+  extraVars?: (c: LightPalette) => Record<string, string>;
+  /** Scoped custom CSS after :root — only for what variables cannot do. */
+  customCSS?: (c: LightPalette) => string;
 }
 
 export interface LightPalette {
@@ -64,6 +67,21 @@ export interface LightPalette {
   warning: string;
   danger: string;
   info: string;
+  /* Optional fine-tuning slots (template falls back to shared defaults). */
+  darkest?: string;
+  menubarAccent?: string;
+  green?: string;
+  greenLight?: string;
+  redLight?: string;
+  amberLight?: string;
+  yellowLight?: string;
+  gray500?: string;
+  gray400?: string;
+  gray300?: string;
+  gray200?: string;
+  gray100?: string;
+  gray050?: string;
+  gray025?: string;
 }
 
 export interface DarkPalette {
@@ -95,12 +113,8 @@ export interface StreamVariant {
   description: string;
   light: LightPalette;
   dark: DarkPalette;
-  /**
-   * The stream's _main.css is hand-maintained (richer comments, extra
-   * custom CSS beyond what the generator emits). The generator must NOT
-   * overwrite it; edits happen directly in streams/<id>/_main.css.
-   */
-  handcraftedMain?: boolean;
+  /** Original-specific fine-tuning appended after the base extraVars. */
+  extraVars?: Record<string, string>;
 }
 
 // ======================================================================
@@ -123,19 +137,19 @@ export const THEME_BASES: Record<string, ThemeBase> = {
     border: '2px solid var(--crm-border-color)',
     shadowBlock: 'none',
     shadowPopup: '4px 4px 0 var(--crm-c-gray-900)',
+    inputBoxShadow: 'none',
+    contactBoxShadow: '0',
     btnTransform: 'uppercase',
-    btnWeight: '600',
     btnBorder: '2px solid var(--crm-border-color)',
-    btnShadow: 'none',
     tableOutsideBorder: '2px solid var(--crm-border-color)',
     tableRowBorder: '2px solid var(--crm-border-color)',
     tableColumnBorder: '2px solid var(--crm-border-color)',
     tableHeaderBorder: '3px solid var(--crm-border-color)',
     contactImageRadius: '0px',
-    contactDirection: 'grid',
-    contactSideTabsWidth: '200px',
-    contactTabsFlow: 'column',
-    alertBorderWidth: '0 0 0 4px',
+    contactDirection: 'flex',
+    contactSideTabsWidth: 'unset',
+    contactTabsFlow: 'row',
+    alertBorderWidth: '0 0 0 6px',
     accordionBodyShadow: 'none',
     linkDecorationHover: 'underline',
     pagePadding: '0',
@@ -144,6 +158,216 @@ export const THEME_BASES: Record<string, ThemeBase> = {
     contactImageBorder: '3px solid var(--crm-border-color)',
     wizardRadius: '0',
     wizardAngle: '20px',
+    extraVars: (c) => ({
+      '--crm-text-light-color': '#ffffff',
+      '--crm-text-color': 'var(--crm-text-dark-color)',
+      '--crm-paper': '#ffffff',
+      '--crm-inverse-bg-color': 'var(--crm-c-gray-900)',
+      '--crm-primary-hover-text-color': '#ffffff',
+      '--crm-primary-ink-color': c.accent,
+      '--crm-secondary-hover-color': c.darkest ?? c.gray900,
+      '--crm-secondary-hover-text-color': '#ffffff',
+      '--crm-secondary-ink-color': c.gray900,
+      '--crm-info-light-color': 'var(--crm-c-gray-100)',
+      '--crm-shadow-bottom': 'none',
+      '--crm-btn-font': '"IBM Plex Sans", var(--crm-font-system)',
+      '--crm-btn-cancel-bg-color': 'var(--crm-paper)',
+      '--crm-btn-cancel-text-color': 'var(--crm-text-dark-color)',
+      '--crm-table-header-bg-color': 'var(--crm-c-gray-900)',
+      '--crm-table-header-color': '#ffffff',
+      '--crm-table-row-alternate-mix': '4%',
+      '--crm-table-sort-color': '#ffffff',
+      '--crm-table-sort-active-color': 'var(--crm-primary-color)',
+      '--crm-panel-shadow': 'none',
+      '--crm-accordion-header-bg-color': 'var(--crm-c-gray-900)',
+      '--crm-accordion-header-bg-active-color': 'var(--crm-c-gray-800)',
+      '--crm-accordion-header-color': '#ffffff',
+      '--crm-accordion-header-border-width': '0 0 2px 0',
+      '--crm-accordion2-header-border': '0',
+      '--crm-accordion2-header-border-width': '0',
+      '--crm-accordion2-border-width': '0',
+      '--crm-alert-success-border-color': 'var(--crm-success-color)',
+      '--crm-alert-warning-border-color': 'var(--crm-warning-color)',
+      '--crm-alert-warning-text-color': 'var(--crm-warning-ink-color)',
+      '--crm-alert-info-border-color': 'var(--crm-info-color)',
+      '--crm-alert-danger-border-color': 'var(--crm-danger-color)',
+      '--crm-form-block-box-shadow': 'none',
+      '--crm-form-fieldset-border-color': 'var(--crm-c-gray-300)',
+      '--crm-form-checkbox-list-bg-color': 'var(--crm-c-gray-100)',
+      '--crm-input-border-color': 'var(--crm-border-color)',
+      '--crm-input-toggle-enabled-bg': 'var(--crm-primary-color)',
+      '--crm-tabs-gap': '0',
+      '--crm-contact-border': 'var(--crm-border)',
+      '--crm-contact-tabs-bg-color': 'var(--crm-c-gray-900)',
+      '--crm-contact-tabs-padding': '0',
+      '--crm-contact-tabs-radius': '0',
+      '--crm-contact-tab-hover-bg-color': 'var(--crm-c-gray-800)',
+      '--crm-contact-tab-padding': 'var(--crm-l-medium-2) var(--crm-l-reg)',
+      '--crm-contact-tab-border': '0 solid transparent',
+      '--crm-contact-tab-hover-border': '0 solid transparent',
+      '--crm-contact-tab-count-color': '#ffffff',
+      '--crm-contact-tab-width': 'auto',
+      '--crm-contact-tab-radius': '0px',
+      '--crm-contact-panel-border': 'var(--crm-border)',
+      '--crm-contact-panel-radius': '0',
+      '--crm-contact-block-radius': '0px',
+      '--crm-contact-header-bg-color': 'var(--crm-paper)',
+      '--crm-contact-header2-bg-color': 'var(--crm-paper)',
+      '--crm-contact-header-color': 'var(--crm-text-color)',
+      '--crm-contact-image-size': '56px',
+      '--crm-dialog-inner-shadow': 'none',
+      '--crm-dialog-header-bg-color': 'var(--crm-c-gray-900)',
+      '--crm-dialog-header-color': '#ffffff',
+      '--crm-dialog-header-radius': '0px',
+      '--crm-dialog-header-border-color': 'transparent',
+      '--crm-dashlet-box-shadow': 'none',
+      '--crm-dashlet-dashlets-bg-color': 'var(--crm-page-bg-color)',
+      '--crm-dashlet-header-border': 'var(--crm-border)',
+      '--crm-dashlet-header-border-width': '0 0 2px 0',
+      '--crm-dashlet-content-padding': 'var(--crm-l-medium) 0',
+      '--crm-dashlet-radius': '0px',
+      '--crm-dropdown-radius': '0px',
+      '--crm-dropdown-bg-color': 'var(--crm-c-gray-900)',
+      '--crm-dropdown-hover-text-color': 'var(--crm-text-light-color)',
+      '--crm-dropdown-hover-bg-color': 'var(--crm-primary-color)',
+      '--crm-dropdown-border': 'var(--crm-border)',
+      '--crm-dropdown2-color': 'var(--crm-text-light-color)',
+      '--crm-notify-bg-color': 'var(--crm-c-gray-900)',
+      '--crm-notify-color': '#ffffff',
+      '--crm-notify-accent-border-width': '0 0 0 4px',
+      '--crm-notify-danger-color': '#ef5350',
+      '--crm-notify-warning-color': '#ffb74d',
+      '--crm-notify-success-color': '#81c784',
+      '--crm-notify-info-color': '#64b5f6',
+      '--crm-wizard-active-color': 'var(--crm-text-light-color)',
+      '--crm-wizard-active-bg-color': 'var(--crm-link-color)',
+      '--crm-wizard-bg-color': 'var(--crm-page-bg-color)',
+      '--crm-wizard-box-shadow': 'none',
+      '--crm-filter-bg-color': 'var(--crm-c-gray-100)',
+      '--crm-filter-item-bg-color': 'var(--crm-layer1-bg-color)',
+      '--crm-filter-item-shadow': 'none',
+      '--crm-f-box-shadow': 'none',
+      '--crm-f-fieldset-box-shadow': 'none',
+      '--crm-f-input-radius': '0px',
+      '--crm-f-form-focus-outline-color': 'var(--crm-primary-color)',
+      '--crm-f-form-focus-border-color': 'var(--crm-primary-color)',
+      '--crm-f-form-focus-border-width': '0 0 0 4px',
+      '--crm-f-form-error-outline-color': 'var(--crm-danger-color)',
+      '--crm-f-form-error-border-color': 'var(--crm-danger-color)',
+      '--crm-f-form-error-border-width': '0 0 0 4px',
+      '--crm-f-logo-align': 'left',
+    }),
+    customCSS: () => `
+/* Labels: uppercase + tracking — brutalist signature, no variable available */
+.crm-container label,
+.crm-container .crm-label,
+.crm-container td.label {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 12px;
+}
+
+/* Buttons: brutalist hard shadow, bold weight, uppercase tracking.
+   Riverlea _buttons.css hardcodes box-shadow:none (line 28) and omits
+   font-weight/font-family vars. We override with matching specificity. */
+.crm-container .btn,
+#bootstrap-theme .btn,
+.crm-container button,
+.crm-container .crm-button,
+.crm-container a.button,
+.crm-container a.button:link,
+.crm-container a.button:visited,
+.crm-container [type="button"],
+.crm-container [type="reset"],
+.crm-container [type="submit"],
+.crm-container .nav.nav-pills li.navitem a {
+  box-shadow: 3px 3px 0 var(--crm-c-gray-900) !important;
+  font-weight: 600;
+  font-family: var(--crm-btn-font);
+  letter-spacing: 0.04em;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+.crm-container .btn:hover,
+#bootstrap-theme .btn:hover,
+.crm-container button:hover,
+.crm-container .crm-button:hover,
+.crm-container a.button:hover,
+.crm-container [type="submit"]:hover {
+  box-shadow: 5px 5px 0 var(--crm-c-gray-900) !important;
+  transform: translate(-1px, -1px);
+}
+/* Cancel button: white bg, same brutalist treatment */
+.crm-container .crm-button-type-cancel,
+.crm-container .cancel.crm-button,
+.crm-container button.cancel,
+.crm-container .crm-button-type-back {
+  background: var(--crm-paper);
+  color: var(--crm-text-dark-color);
+  box-shadow: 3px 3px 0 var(--crm-c-gray-900);
+  border: 2px solid var(--crm-border-color);
+}
+
+/* CiviCRM Menubar: darkest bg, accent hover, brutalist border-bottom */
+#civicrm-menu-nav {
+  background: var(--crm-c-darkest) !important;
+  border-bottom: 3px solid var(--crm-primary-color);
+}
+#civicrm-menu a {
+  color: #ffffff !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+#civicrm-menu a:hover,
+#civicrm-menu li:hover > a,
+#civicrm-menu li.menumain-is-active > a {
+  background: var(--crm-primary-color) !important;
+  color: #ffffff !important;
+}
+/* Menubar dropdowns */
+#civicrm-menu ul {
+  background: var(--crm-c-gray-900) !important;
+  border: 2px solid var(--crm-c-darkest);
+}
+#civicrm-menu ul a:hover {
+  background: var(--crm-primary-color) !important;
+}
+
+/* Drupal Claro applies green focus via .page-wrapper *:focus { box-shadow: var(--focus-box-shadow) }
+   We neutralize it on CiviCRM pages by resetting the focus styles entirely.
+   Riverlea's own focus handling (border-color change on inputs) still works. */
+.page-wrapper .crm-container *:focus,
+.page-wrapper #crm-main-content-wrapper *:focus {
+  box-shadow: none !important;
+  outline: none !important;
+}
+/* Restore focus indicator on inputs/buttons only (accessibility) */
+.crm-container input:focus,
+.crm-container textarea:focus,
+.crm-container select:focus {
+  border-color: var(--crm-primary-color) !important;
+}
+/* Riverlea _base.css: remove blue -webkit-focus-ring-color outline on links */
+.crm-container a:focus {
+  outline: none !important;
+}
+
+/* Active tab: accent with white text */
+.crm-container .ui-tabs-nav li.ui-tabs-active {
+  background: var(--crm-primary-color) !important;
+  border-color: var(--crm-border-color);
+}
+.crm-container .ui-tabs-active a,
+.crm-container .ui-tabs ul.ui-tabs-nav li.ui-tabs-active a.ui-tabs-anchor,
+.crm-container .ui-tabs-active a * {
+  color: #ffffff;
+}
+
+/* Contact dashboard tabs: white text on dark bar (contact-specific) */
+.crm-contact-page .crm-contact-tabs-list a,
+.crm-contact-page .crm-contact-tabs-list a * {
+  color: #ffffff;
+}`,
   },
   prenzlauerberg: {
     font: '"Geist", "Inter", var(--crm-font-system)',
@@ -160,34 +384,211 @@ export const THEME_BASES: Record<string, ThemeBase> = {
     border: '1px solid var(--crm-border-color)',
     shadowBlock: '0 4px 24px rgba(0,0,0,0.06)',
     shadowPopup: '0 8px 32px rgba(0,0,0,0.12)',
+    inputBoxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
+    contactBoxShadow: 'var(--crm-shadow-block)',
     btnTransform: 'inherit',
-    btnWeight: '500',
     btnBorder: '0 solid transparent',
-    btnShadow: '0 1px 3px rgba(0,0,0,0.08)',
-    tableOutsideBorder: '0 solid transparent',
+    tableOutsideBorder: 'var(--crm-border)',
     tableRowBorder: 'var(--crm-border)',
     tableColumnBorder: '0 solid transparent',
-    tableHeaderBorder: '1px solid var(--crm-border-color)',
+    tableHeaderBorder: '2px solid var(--crm-border-color)',
     contactImageRadius: '9999px',
     contactDirection: 'flex',
     contactSideTabsWidth: 'unset',
     contactTabsFlow: 'row',
-    alertBorderWidth: '0',
-    accordionBodyShadow: 'unset',
-    linkDecorationHover: 'none',
+    alertBorderWidth: '0 0 0 3px',
+    accordionBodyShadow: 'inset 0 2px 6px rgba(0, 0, 0, 0.04)',
+    linkDecorationHover: 'underline',
     pagePadding: 'var(--crm-l-large-1)',
     paddingInset: 'var(--crm-padding-medium)',
     headingRadius: '12px',
     contactImageBorder: '0',
     wizardRadius: '9999px',
     wizardAngle: '0px',
-    extraCSS: `
+    extraVars: (c) => ({
+      '--crm-text-light-color': '#ffffff',
+      '--crm-text-color': 'var(--crm-text-dark-color)',
+      '--crm-paper': '#ffffff',
+      '--crm-border-color': 'var(--crm-c-gray-300)',
+      '--crm-primary-hover-text-color': '#ffffff',
+      '--crm-primary-ink-color': c.accent,
+      '--crm-secondary-hover-color': c.gray900,
+      '--crm-secondary-hover-text-color': '#ffffff',
+      '--crm-secondary-ink-color': c.gray800,
+      '--crm-info-light-color': 'var(--crm-c-gray-100)',
+      '--crm-shadow-bottom': '0 2px 8px rgba(0, 0, 0, 0.06)',
+      '--crm-heading-bg-color': 'var(--crm-c-green-light)',
+      '--crm-heading-color': 'var(--crm-primary-ink-color)',
+      '--crm-heading-padding': 'var(--crm-l-small-1) var(--crm-l-medium-1)',
+      '--crm-heading-margin': 'var(--crm-l-medium) 0',
+      '--crm-btn-radius': '9999px',
+      '--crm-btn-font': '"Geist", "Inter", var(--crm-font-system)',
+      '--crm-btn-cancel-bg-color': 'var(--crm-c-gray-200)',
+      '--crm-btn-cancel-text-color': 'var(--crm-text-dark-color)',
+      '--crm-table-header-bg-color': 'var(--crm-c-gray-050)',
+      '--crm-table-row-bg-color': 'var(--crm-paper)',
+      '--crm-table-row-alternate-mix': '3%',
+      '--crm-table-row-hover-color': 'var(--crm-c-green-light)',
+      '--crm-table-sort-active-color': 'var(--crm-primary-color)',
+      '--crm-table-nested-padding': 'var(--crm-l-reg) var(--crm-l-medium)',
+      '--crm-table-nested-border': 'var(--crm-border)',
+      '--crm-panel-head-margin': '0',
+      '--crm-panel-head-height': '37px',
+      '--crm-accordion-icon': '"\\f0da"',
+      '--crm-accordion-icon-color': 'inherit',
+      '--crm-accordion-icon-spacing': 'var(--crm-l-medium)',
+      '--crm-accordion-gap': 'var(--crm-l-xsmall-2) 0 0',
+      '--crm-accordion-header-bg-color': 'var(--crm-secondary-color)',
+      '--crm-accordion-header-bg-active-color': 'var(--crm-c-gray-800)',
+      '--crm-accordion-header-color': 'var(--crm-secondary-text-color)',
+      '--crm-accordion-header-padding': 'var(--crm-l-small) var(--crm-l-medium)',
+      '--crm-accordion-border-width': '0 1px 1px 1px',
+      '--crm-accordion-body-bg-color': 'unset',
+      '--crm-accordion2-header-bg-color': 'unset',
+      '--crm-accordion2-header-bg-active-color': 'unset',
+      '--crm-accordion2-header-weight': 'normal',
+      '--crm-accordion2-header-color': 'var(--crm-text-color)',
+      '--crm-accordion2-header-padding': 'var(--crm-l-small) var(--crm-l-medium)',
+      '--crm-accordion2-border': 'unset',
+      '--crm-accordion2-body-bg-color': 'unset',
+      '--crm-accordion2-body-padding': 'var(--crm-l-small)',
+      '--crm-alert-padding': 'var(--crm-l-medium) var(--crm-l-medium-2)',
+      '--crm-alert-success-border-color': 'var(--crm-success-color)',
+      '--crm-alert-warning-border-color': 'var(--crm-warning-color)',
+      '--crm-alert-warning-text-color': 'var(--crm-warning-ink-color)',
+      '--crm-alert-info-border-color': 'var(--crm-info-color)',
+      '--crm-alert-danger-border-color': 'var(--crm-danger-color)',
+      '--crm-form-block-padding': 'var(--crm-l-medium)',
+      '--crm-form-fieldset-border-color': 'var(--crm-c-gray-300)',
+      '--crm-form-fieldset-border-width': '1px 0 0 0',
+      '--crm-form-fieldset-padding': 'var(--crm-padding-reg) var(--crm-padding-small)',
+      '--crm-form-checkbox-list-bg-color': 'var(--crm-c-green-light)',
+      '--crm-input-bg-color': 'var(--crm-paper)',
+      '--crm-input-border-radius': '8px',
+      '--crm-input-label-weight': '500',
+      '--crm-input-toggle-enabled-bg': 'var(--crm-primary-color)',
+      '--crm-tabs-bg-color': 'var(--crm-c-gray-100)',
+      '--crm-tabs-padding': 'var(--crm-l-small)',
+      '--crm-tab-hover-bg-color': 'color-mix(in srgb, var(--crm-layer1-bg-color) 75%, #000 25%)',
+      '--crm-tab-padding': 'var(--crm-l-small-3) var(--crm-l-medium) var(--crm-l-small) var(--crm-l-medium)',
+      '--crm-tab-weight': '500',
+      '--crm-tab-count-bg-color': 'var(--crm-primary-color)',
+      '--crm-tab-count-color': '#ffffff',
+      '--crm-tab-radius': '9999px',
+      '--crm-tab-active-border': '0 solid transparent',
+      '--crm-contact-border': 'var(--crm-border)',
+      '--crm-contact-tabs-gap': 'var(--crm-tabs-gap)',
+      '--crm-contact-tabs-bg-color': 'var(--crm-tabs-bg-color)',
+      '--crm-contact-tabs-padding': 'var(--crm-tabs-padding)',
+      '--crm-contact-tab-bg-color': 'var(--crm-tab-bg-color)',
+      '--crm-contact-tab-hover-bg-color': 'var(--crm-tab-hover-bg-color)',
+      '--crm-contact-tab-padding': 'var(--crm-l-small-3) var(--crm-l-medium-2)',
+      '--crm-contact-tab-border': '0 solid transparent',
+      '--crm-contact-tab-hover-border': '0 solid transparent',
+      '--crm-contact-tab-count-bg-color': 'rgba(0, 0, 0, 0.1)',
+      '--crm-contact-tab-count-color': 'var(--crm-text-color)',
+      '--crm-contact-tab-width': 'auto',
+      '--crm-contact-tab-radius': '9999px',
+      '--crm-contact-icon-size': 'var(--crm-l-reg)',
+      '--crm-contact-panel-padding': 'var(--crm-l-medium)',
+      '--crm-contact-edit-border': '1px dashed var(--crm-border-color)',
+      '--crm-contact-block-padding': '0',
+      '--crm-contact-block-bg-color': 'unset',
+      '--crm-contact-label-bg-color': 'var(--crm-layer1-bg-color)',
+      '--crm-contact-header-bg-color': 'var(--crm-paper)',
+      '--crm-contact-header2-bg-color': 'transparent',
+      '--crm-contact-header-color': 'var(--crm-text-color)',
+      '--crm-contact-header-size': 'var(--crm-l-reg-3)',
+      '--crm-contact-header-padding': '0 0 var(--crm-l-reg) 0',
+      '--crm-contact-image-right': 'var(--crm-contact-panel-padding)',
+      '--crm-contact-image-top': 'unset',
+      '--crm-dialog-bg-color': 'var(--crm-paper)',
+      '--crm-dialog-padding': 'var(--crm-l-small)',
+      '--crm-dialog-header-bg-color': 'var(--crm-secondary-color)',
+      '--crm-dialog-header-color': 'var(--crm-secondary-text-color)',
+      '--crm-dialog-header-border-color': 'transparent',
+      '--crm-dashlet-padding': 'var(--crm-l-small-2)',
+      '--crm-dashlet-box-shadow': 'var(--crm-shadow-block)',
+      '--crm-dashlet-dashlets-bg-color': 'var(--crm-page-bg-color)',
+      '--crm-dashlet-header-color': 'var(--crm-secondary-text-color)',
+      '--crm-dashlet-header-padding': 'var(--crm-l-small)',
+      '--crm-dashlet-tabs-border': '0',
+      '--crm-wizard-width': 'fit-content',
+      '--crm-wizard-margin': '0.5rem auto',
+      '--crm-wizard-height': '30px',
+      '--crm-wizard-arrow-thickness': '1px',
+      '--crm-wizard-active-color': 'var(--crm-text-light-color)',
+      '--crm-wizard-active-bg-color': 'var(--crm-primary-color)',
+      '--crm-wizard-border': 'var(--crm-border)',
+      '--crm-wizard-box-shadow': 'var(--crm-shadow-block)',
+      '--crm-filter-bg-color': 'var(--crm-c-green-light)',
+      '--crm-filter-item-bg-color': 'var(--crm-layer1-bg-color)',
+      '--crm-filter-item-shadow': '0 1px 3px rgba(0, 0, 0, 0.06)',
+      '--crm-f-label-weight': '500',
+      '--crm-f-input-radius': '8px',
+      '--crm-f-form-focus-outline-color': 'var(--crm-primary-color)',
+      '--crm-f-form-focus-border-color': 'var(--crm-primary-color)',
+      '--crm-f-form-focus-border-width': '0 0 0 3px',
+      '--crm-f-form-error-outline-color': 'var(--crm-danger-color)',
+      '--crm-f-form-error-border-color': 'var(--crm-danger-color)',
+      '--crm-f-form-error-border-width': '0 0 0 3px',
+    }),
+    customCSS: (c) => `
 /* Glassmorphism: backdrop blur on key surfaces */
 .crm-container .panel,
 .crm-container .crm-form-block,
 .ui-dialog .ui-dialog-content {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+/* Active tab: accent background */
+.crm-container .ui-tabs-nav li.ui-tabs-active {
+  background: var(--crm-primary-color) !important;
+}
+.crm-container .ui-tabs-active a,
+.crm-container .ui-tabs ul.ui-tabs-nav li.ui-tabs-active a.ui-tabs-anchor,
+.crm-container .ui-tabs-active a * {
+  color: #ffffff;
+}
+
+/* CiviCRM Menubar: dark accent, clean */
+#civicrm-menu-nav {
+  background: var(--crm-c-teal-dark) !important;
+  border-bottom: 2px solid ${c.menubarAccent ?? c.accent};
+}
+#civicrm-menu a {
+  color: #ffffff !important;
+}
+#civicrm-menu a:hover,
+#civicrm-menu li:hover > a,
+#civicrm-menu li.menumain-is-active > a {
+  background: ${c.menubarAccent ?? c.accent} !important;
+  color: #ffffff !important;
+}
+/* Menubar dropdowns */
+#civicrm-menu ul {
+  background: var(--crm-c-teal-dark) !important;
+  border: 1px solid ${c.menubarAccent ?? c.accent};
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+#civicrm-menu ul a:hover {
+  background: ${c.menubarAccent ?? c.accent} !important;
+}
+
+/* Drupal Claro: neutralize green focus ring on CiviCRM */
+.page-wrapper .crm-container *:focus,
+.page-wrapper #crm-main-content-wrapper *:focus {
+  box-shadow: none !important;
+  outline: none !important;
+}
+.crm-container input:focus,
+.crm-container textarea:focus,
+.crm-container select:focus {
+  border-color: var(--crm-primary-color) !important;
+}
+.crm-container a:focus {
+  outline: none !important;
 }`,
   },
   mitte: {
@@ -198,10 +599,10 @@ export const THEME_BASES: Record<string, ThemeBase> = {
     border: '1px solid var(--crm-border-color)',
     shadowBlock: 'none',
     shadowPopup: '0 2px 12px rgba(0,0,0,0.08)',
+    inputBoxShadow: 'none',
+    contactBoxShadow: '0',
     btnTransform: 'inherit',
-    btnWeight: '450',
     btnBorder: '1px solid',
-    btnShadow: 'none',
     tableOutsideBorder: '0 solid transparent',
     tableRowBorder: 'var(--crm-border)',
     tableColumnBorder: '0 solid transparent',
@@ -232,14 +633,16 @@ export const VARIANTS: Record<string, StreamVariant> = {
     base: 'neukoelln',
     label: 'Neukölln',
     description: 'Neo-brutalist theme (Industrial variant). Electric orange accent with IBM Plex Sans.',
-    handcraftedMain: true,
     light: {
       accent: '#BF360C', accentHover: '#A62F0A', accentLight: '#FBE9E7',
       pageBg: '#f0f0f0', containerBg: '#ffffff',
       textColor: '#1a1a1a', textMuted: '#6b6b6b', borderColor: '#1a1a1a',
       gray900: '#1a1a1a', gray800: '#2d2d2d', gray700: '#4a4a4a',
+      gray500: '#8a8a8a', gray400: '#a0a0a0', gray025: '#f5f5f5',
+      darkest: '#0a0a0a',
       secondary: '#1a1a1a',
-      success: '#1b5e20', warning: '#7a5010', danger: '#991b1b', info: '#0d47a1',
+      success: '#2d5a35', warning: '#7a5010', danger: '#991b1b', info: '#1a1a1a',
+      green: '#4a7a5a', greenLight: '#e8efe8', yellowLight: '#fff8e1',
     },
     dark: {
       accent: '#BF360C', accentFg: '#FF8A65', accentLight: '#2e1508',
@@ -276,7 +679,7 @@ export const VARIANTS: Record<string, StreamVariant> = {
     label: 'Neukölln Digital',
     description: 'Neo-brutalist theme (Digital variant). Neon lime accent, cyberpunk/hacker aesthetic.',
     light: {
-      accent: '#4a7a00', accentHover: '#3a6a00', accentLight: '#F4FFE0',
+      accent: '#456f00', accentHover: '#3a5f00', accentLight: '#F4FFE0',
       pageBg: '#e8e8e0', containerBg: '#f5f5f0',
       textColor: '#1a1a2e', textMuted: '#5a5a6e', borderColor: '#1a1a2e',
       gray900: '#1a1a2e', gray800: '#2a2a3e', gray700: '#4a4a5e',
@@ -298,14 +701,22 @@ export const VARIANTS: Record<string, StreamVariant> = {
     base: 'prenzlauerberg',
     label: 'Prenzlauer Berg',
     description: 'Glassmorphism theme (Garden variant). Emerald accent with Geist font.',
-    handcraftedMain: true,
     light: {
       accent: '#065F46', accentHover: '#064E3B', accentLight: '#D1FAE5',
-      pageBg: '#f1f5f9', containerBg: 'rgba(255,255,255,0.85)',
-      textColor: '#334155', textMuted: '#475569', borderColor: 'rgba(226,232,240,0.6)',
+      pageBg: '#f0fdf4', containerBg: 'rgba(255,255,255,0.85)',
+      textColor: '#1e293b', textMuted: '#64748b', borderColor: 'rgba(226,232,240,0.6)',
       gray900: '#1e293b', gray800: '#334155', gray700: '#475569',
-      secondary: '#4f46e5',
+      gray500: '#94a3b8', gray400: '#94a3b8', gray300: '#cbd5e1',
+      gray200: '#e2e8f0', gray100: '#f1f5f9', gray050: '#f8fafc', gray025: '#fafbfd',
+      darkest: '#0f172a', menubarAccent: '#047857',
+      secondary: '#334155',
       success: '#047857', warning: '#92400e', danger: '#991b1b', info: '#1e40af',
+      greenLight: '#ECFDF5', redLight: '#FEF2F2', amberLight: '#FFFBEB', yellowLight: '#FEFCE8',
+    },
+    extraVars: {
+      '--crm-c-blue-light': '#ECFDF5',
+      '--crm-info-color': '#1e293b',
+      '--crm-info-ink-color': '#1e293b',
     },
     dark: {
       accent: '#065F46', accentFg: '#34d399', accentLight: '#0a2e20',

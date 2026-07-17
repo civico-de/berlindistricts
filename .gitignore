@@ -5,3 +5,5 @@ test-results/
 screenshots/
 .playwright-mcp/
 .DS_Store
+screenshots-before/
+tests/.auth/

@@ -3,7 +3,7 @@
  * Kept side-effect free so checks and comparison tools can import it.
  */
 
-import { THEME_BASES, type StreamVariant } from './stream-definitions';
+import { THEME_BASES, type StreamVariant, type ThemeBase } from './stream-definitions';
 
 /** Emit `  <name>: <value>;\n` when value is set, else nothing. */
 function opt(value: string | undefined, name: string): string {
@@ -18,7 +18,7 @@ export function generateMainCSS(variant: StreamVariant): string {
   // NOT included in _main.css because river.css is served via AssetBuilder
   // and relative font URLs don't resolve from that context.
 
-  return `/*
+  return dedupeRootVars(`/*
     Name: ${variant.label};
     Description: ${variant.description};
 */
@@ -29,24 +29,26 @@ export function generateMainCSS(variant: StreamVariant): string {
   --crm-c-gray-800: ${c.gray800};
   --crm-c-gray-700: ${c.gray700};
   --crm-c-gray-600: ${c.textMuted};
-  --crm-c-gray-300: ${c.borderColor === c.gray900 ? '#c4c4c4' : '#e0e0e0'};
-  --crm-c-gray-200: #d9d9d9;
-  --crm-c-gray-100: #ebebeb;
-  --crm-c-gray-050: ${c.pageBg};
-  --crm-c-blue: ${c.accentLight};
+  --crm-c-gray-300: ${c.gray300 ?? (c.borderColor === c.gray900 ? '#c4c4c4' : '#e0e0e0')};
+  --crm-c-gray-200: ${c.gray200 ?? '#d9d9d9'};
+  --crm-c-gray-100: ${c.gray100 ?? '#ebebeb'};
+  --crm-c-gray-050: ${c.gray050 ?? c.pageBg};
+${opt(c.gray500, '--crm-c-gray-500')}${opt(c.gray400, '--crm-c-gray-400')}${opt(c.gray025, '--crm-c-gray-025')}${opt(c.darkest, '--crm-c-darkest')}  --crm-c-blue: ${c.accentLight};
+  --crm-c-blue-mid: ${c.accent};
   --crm-c-blue-dark: ${c.accent};
   --crm-c-blue-darker: ${c.accentHover};
   --crm-c-blue-light: ${c.accentLight};
-  --crm-c-green: #7ed59f;
-  --crm-c-green-light: #ceebda;
+  --crm-c-green: ${c.green ?? '#7ed59f'};
+  --crm-c-green-light: ${c.greenLight ?? '#e8f6ee'};
   --crm-c-green-dark: ${c.success};
   --crm-c-red: ${c.danger};
-  --crm-c-red-light: #fce4ec;
+  --crm-c-red-light: ${c.redLight ?? '#fce4ec'};
   --crm-c-red-dark: ${c.danger};
   --crm-c-amber: ${c.warning};
-  --crm-c-amber-light: #fff3e0;
+  --crm-c-amber-light: ${c.amberLight ?? '#fff3e0'};
   --crm-c-yellow: #fdd835;
-  --crm-c-teal: ${c.accent};
+${opt(c.yellowLight, '--crm-c-yellow-light')}  --crm-c-teal: ${c.accent};
+  --crm-c-teal-dark: ${c.accentHover};
 
 /* PRACTICAL COLOURS */
   --crm-text-color: ${c.textColor};
@@ -107,10 +109,8 @@ export function generateMainCSS(variant: StreamVariant): string {
 
 /* BUTTONS */
   --crm-btn-txt-transform: ${base.btnTransform};
-  --crm-btn-weight: ${base.btnWeight};
   --crm-btn-radius: ${base.radius};
   --crm-btn-border: ${base.btnBorder};
-  --crm-btn-box-shadow: ${base.btnShadow};
   --crm-btn-padding-block: var(--crm-l-medium);
   --crm-btn-padding-inline: var(--crm-l-reg-2);
   --crm-btn-small-padding: var(--crm-l-small-1) var(--crm-l-medium-1);
@@ -125,7 +125,6 @@ export function generateMainCSS(variant: StreamVariant): string {
   --crm-table-row-hover-color: var(--crm-c-gray-100);
   --crm-table-sort-color: var(--crm-c-gray-500);
   --crm-table-nested-padding: 0 0 var(--crm-l-reg) 0;
-  --crm-table-nested-head-border: 2px solid var(--crm-c-gray-300);
   --crm-table-nested-border: 0 solid transparent;
 
 /* PANELS */
@@ -166,14 +165,12 @@ export function generateMainCSS(variant: StreamVariant): string {
   --crm-form-block-padding: var(--crm-l-reg);
   --crm-form-block-border-radius: ${base.radius};
   --crm-input-bg-color: var(--crm-container-bg-color);
-  --crm-input-bg-image: none;
   --crm-input-border-color: var(--crm-c-gray-300);
   --crm-input-border-radius: ${base.radius};
-  --crm-input-box-shadow: ${base.shadowBlock === 'none' ? 'none' : 'inset 0 1px 2px rgba(0,0,0,0.05)'};
+  --crm-input-box-shadow: ${base.inputBoxShadow};
   --crm-input-padding: var(--crm-l-xsmall-1) var(--crm-l-medium-1);
   --crm-input-label-weight: bold;
   --crm-input-radio-color: var(--crm-primary-color);
-  --crm-input-inline-edit-border: 1px solid var(--crm-c-gray-900);
   --crm-form-fieldset-border-color: unset;
   --crm-form-fieldset-border-width: 0;
   --crm-form-fieldset-padding: 0;
@@ -211,7 +208,7 @@ export function generateMainCSS(variant: StreamVariant): string {
   --crm-contact-tab-count-color: var(--crm-text-light-color);
   --crm-contact-tab-hang: 0;
   --crm-contact-icon-size: var(--crm-l-medium-2);
-  --crm-contact-box-shadow: ${base.shadowBlock === 'none' ? '0' : 'inset 0 3px 18px -5px rgba(0,0,0,0.15)'};
+  --crm-contact-box-shadow: ${base.contactBoxShadow};
   --crm-contact-panel-padding: var(--crm-l-reg-2);
   --crm-contact-edit-border: 1px dashed var(--crm-c-gray-900);
   --crm-contact-block-padding: var(--crm-l-medium-2);
@@ -241,7 +238,7 @@ export function generateMainCSS(variant: StreamVariant): string {
   --crm-dashlet-bg-color: var(--crm-container-bg-color);
   --crm-dashlet-padding: 0;
   --crm-dashlet-header-bg-color: var(--crm-secondary-color);
-  --crm-dashlet-header-color: var(--crm-text-light-color);
+  --crm-dashlet-header-color: var(--crm-secondary-text-color);
   --crm-dashlet-header-padding: var(--crm-padding-reg);
   --crm-dashlet-tabs-border: var(--crm-tabs-border);
 
@@ -274,13 +271,99 @@ export function generateMainCSS(variant: StreamVariant): string {
   --crm-f-label-align: left;
   --crm-f-label-margin: 0;
   --crm-f-label-width: unset;
-}
+${extraVarLines(base, variant)}}
 
-/* Tabular numbers for data cells */
-td, .crm-summary-row .crm-label + .crm-content {
+/* Tabular numbers for data-heavy content — no variable available */
+td,
+.crm-summary-row .crm-label + .crm-content,
+.crm-container table tbody td {
   font-variant-numeric: tabular-nums;
 }
-${base.extraCSS ? `${base.extraCSS}\n` : ''}`;
+
+/* A11y baseline: links inside prose/help/alert boxes must be
+   distinguishable without relying on color (axe: link-in-text-block) */
+.crm-container p a,
+.crm-container .help a,
+#help a,
+.crm-container .description a,
+.crm-container .messages a,
+.crm-container .crm-status a,
+.crm-container .status a,
+#civicrm-footer a,
+#bootstrap-theme .help a,
+.crm-container table.form-layout a,
+.crm-container table.form-layout-compressed a,
+.crm-container table.contact_information-section a {
+  text-decoration: underline;
+}
+
+/* Core's Blog.tpl inlines "#civicrm-news-feed .crm-news-feed-item-preview
+   { color: #8d8d8d }" — unreadable on themed/dark accordion headers, and
+   as an inline <style> with ID selector it loads after and outranks any
+   class-based theme rule. Outrank it back (1,2,x vs 1,1,0) and pair the
+   text with the accordion-header surface ink.
+   (Upstream issue candidate: Blog.tpl should use --crm-* variables.) */
+#civicrm-news-feed details.crm-accordion-bold summary,
+#civicrm-news-feed details.crm-accordion-bold summary span {
+  color: var(--crm-accordion-header-color);
+}
+
+/* Accordion BODIES must use text ink — Riverlea lets the details element
+   inherit the header ink, which breaks open bodies for themes with light
+   ink on dark headers (white body text on light background). */
+.crm-container details.crm-accordion-bold > .crm-accordion-body {
+  color: var(--crm-text-color);
+}
+
+/* Links inside tinted boxes (help/alerts/messages) inherit the box's
+   ink color — the global link color is not contrast-managed against
+   alert backgrounds (dark mode: 1.02:1). Underline above marks them. */
+.crm-container .help a,
+#help a,
+.crm-container .messages a,
+.crm-container .alert a,
+#bootstrap-theme .help a {
+  color: inherit;
+}
+${base.customCSS ? `\n${base.customCSS(variant.light).trim()}\n` : ''}`);
+}
+
+/**
+ * Drop custom-property declarations that are shadowed by a later
+ * declaration of the same name inside the first :root block (extraVars
+ * legitimately override template lines; the shadowed line is dead).
+ */
+export function dedupeRootVars(css: string): string {
+  const rootStart = css.indexOf(':root {');
+  const rootEnd = css.indexOf('\n}', rootStart);
+  const head = css.slice(0, rootStart);
+  const root = css.slice(rootStart, rootEnd);
+  const tail = css.slice(rootEnd);
+
+  const lines = root.split('\n');
+  const seen = new Set<string>();
+  const kept: string[] = [];
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const m = lines[i].match(/^\s*(--[a-z0-9-]+)\s*:/);
+    if (m) {
+      if (seen.has(m[1])) {
+        continue;
+      }
+      seen.add(m[1]);
+    }
+    kept.push(lines[i]);
+  }
+  return head + kept.reverse().join('\n') + tail;
+}
+
+/** Family design vars (base) + original-specific fine-tuning (variant). */
+function extraVarLines(base: ThemeBase, variant: StreamVariant): string {
+  const merged = { ...(base.extraVars?.(variant.light) ?? {}), ...(variant.extraVars ?? {}) };
+  const entries = Object.entries(merged);
+  if (entries.length === 0) {
+    return '';
+  }
+  return '\n/* FAMILY DESIGN (extraVars) */\n' + entries.map(([k, v]) => `  ${k}: ${v};\n`).join('');
 }
 
 /**
@@ -323,6 +406,10 @@ ${opt(d.secondary, '--crm-secondary-color')}${opt(d.secondaryText, '--crm-second
   --crm-warning-text-color: ${d.gray900};
   --crm-danger-text-color: ${d.gray900};
   --crm-info-text-color: ${d.gray900};
+  --crm-alert-success-text-color: ${d.gray900};
+  --crm-alert-warning-text-color: ${d.gray900};
+  --crm-alert-danger-text-color: ${d.gray900};
+  --crm-alert-info-text-color: ${d.gray900};
 
 /* SHADOWS */
   --crm-shadow-popup: ${d.shadowPopup || base.shadowPopup};
@@ -358,6 +445,7 @@ ${opt(d.secondary, '--crm-secondary-color')}${opt(d.secondaryText, '--crm-second
 /* DASHLET */
   --crm-dashlet-bg-color: var(--crm-container-bg-color);
   --crm-dashlet-header-bg-color: var(--crm-c-gray-800);
+  --crm-dashlet-header-color: ${d.textColor};
 
 /* DROPDOWNS */
   --crm-dropdown-bg-color: var(--crm-c-gray-800);
