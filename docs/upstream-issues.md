@@ -17,6 +17,7 @@ Gefunden auf: CiviCRM 6.16.0 / Riverlea 6.16.0 (civikitchen-standalone).
 | 6 | offen | Riverlea `_tabs.css` | Active-Tab-Textfarbe für Themes kaum überschreibbar |
 | 7 | offen | Core Kontaktformular | 2 Icon-Links ohne zugänglichen Namen (axe link-name) |
 | 8 | offen | standaloneusers `standalone.css` | Breadcrumb-Separator klebt am Folge-Crumb |
+| 9 | offen | Riverlea `StyleLoader` | Asset-Cache-Buster ignoriert Datei-mtimes |
 
 ## 1. Riverlea: keine Variablen für Button-Schatten/-Gewicht/-Font
 
@@ -103,4 +104,18 @@ gerendert wird „Home »CiviCRM".
 **Vorschlag upstream:** Abstände als `margin`/`padding` am `::before`
 statt als Spaces im `content`-String.
 **Workaround:** Shared-Block im Generator ersetzt den Separator
-(`\203A` mit `margin: 0 0.5em`, Farbe `--crm-secondary-text-color`).
+(`\203A` mit `margin: 0 0.5em`, mode-aware Text-Ink mit Opacity).
+
+## 9. Riverlea StyleLoader: Cache-Buster ignoriert Datei-mtimes
+
+Die river.css-Asset-URL wird nur mit `modified_date` des Stream-Entities
+gebustet. Bei dateibasierten Streams (Entwicklung, gemountete Extension)
+ändert ein CSS-Edit die URL nicht — Browser servieren nach `cv flush`
+weiter den alten Stand aus dem HTTP-Cache, was wie „Änderung wirkt nicht"
+aussieht.
+
+**Vorschlag upstream:** `filemtime()` der Stream-Dateien in die
+Asset-Params einbeziehen (wie AssetBuilder-üblich).
+**Workaround:** `npm run flush` (scripts/flush.ts) bumpt zusätzlich die
+`modified_date` aller Streams; berlinnav bustet sein Dark-Asset selbst
+per filemtime.

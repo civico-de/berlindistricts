@@ -140,10 +140,13 @@ Each design page has:
 ### 4. Live testing in Docker
 
 The repo is bind-mounted into the container — no sync step, changes are
-live after a flush:
+live after a flush. Use `npm run flush` (NOT plain `cv flush`): it also
+bumps the streams' modified_date, without which the asset URLs stay stable
+and BROWSERS keep serving the old CSS from HTTP cache
+(docs/upstream-issues.md #9):
 
 ```bash
-docker compose -p berlinstreams exec -T app bash -c "cd /var/www/html && cv flush"
+npm run flush
 
 # Set the active theme
 docker compose -p berlinstreams exec -T app bash -c \
