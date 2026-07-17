@@ -363,6 +363,18 @@ td,
   color: var(--crm-text-color);
 }
 
+/* Standalone breadcrumb: core separates crumbs with content " \BB " —
+   the trailing space of generated inline content collapses, rendering
+   "Home »CiviCRM". Explicit margins instead, separator in muted ink. */
+.crm-container nav.breadcrumb ol li:not(:first-child)::before {
+  content: "\203A";
+  margin: 0 0.5em;
+  color: var(--crm-secondary-text-color);
+}
+.crm-container nav.breadcrumb > ol {
+  margin: 0.5rem 0;
+}
+
 /* Links inside tinted boxes (help/alerts/messages) inherit the box's
    ink color — the global link color is not contrast-managed against
    alert backgrounds (dark mode: 1.02:1). Underline above marks them. */

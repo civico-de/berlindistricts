@@ -16,6 +16,7 @@ Gefunden auf: CiviCRM 6.16.0 / Riverlea 6.16.0 (civikitchen-standalone).
 | 5 | offen | Core Dashboard | `nested-interactive` im News-Dashlet-Markup |
 | 6 | offen | Riverlea `_tabs.css` | Active-Tab-Textfarbe für Themes kaum überschreibbar |
 | 7 | offen | Core Kontaktformular | 2 Icon-Links ohne zugänglichen Namen (axe link-name) |
+| 8 | offen | standaloneusers `standalone.css` | Breadcrumb-Separator klebt am Folge-Crumb |
 
 ## 1. Riverlea: keine Variablen für Button-Schatten/-Gewicht/-Font
 
@@ -91,3 +92,15 @@ Theme. Beim Melden mit frischem axe-Lauf die konkreten Elemente ermitteln
 **Workaround:** keiner nötig/möglich per CSS — die Live-a11y-Suite blockt
 nur auf CSS-beeinflussbare Regeln (Allowlist im Spec) und loggt
 Markup-Befunde als `(upstream-markup)`.
+
+## 8. standaloneusers: Breadcrumb-Separator klebt am nächsten Crumb
+
+`ext/standaloneusers/css/standalone.css` trennt Breadcrumbs mit
+`li:not(:first-child)::before { content: " \BB " }`. Das abschließende
+Leerzeichen von generiertem Inline-Content kollabiert im Browser →
+gerendert wird „Home »CiviCRM".
+
+**Vorschlag upstream:** Abstände als `margin`/`padding` am `::before`
+statt als Spaces im `content`-String.
+**Workaround:** Shared-Block im Generator ersetzt den Separator
+(`\203A` mit `margin: 0 0.5em`, Farbe `--crm-secondary-text-color`).
