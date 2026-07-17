@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Extract Riverlea core CSS and build a variable map.
  *
@@ -8,18 +8,23 @@
  * variable map that tells you what each --crm-* variable does and
  * which component files reference it.
  *
- * Usage: node scripts/extract-css.js
+ * Usage: npm run extract:css
  * Output: extracted/css/
  */
 
-import { readFileSync, writeFileSync, copyFileSync, existsSync, mkdirSync } from 'fs';
-import { resolve, dirname, basename } from 'path';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
+import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
+import { findRiverleaSource } from '../checks/lib/paths';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const RIVERLEA_CSS = resolve(__dirname, '../../civicrm-core/ext/riverlea/core/css');
+const riverlea = findRiverleaSource();
+if (!riverlea) {
+  console.error('Riverlea source checkout not found — set RIVERLEA_SRC or clone civicrm-core.');
+  process.exit(1);
+}
+const RIVERLEA_CSS = resolve(riverlea, 'core/css');
 const OUT_DIR = resolve(__dirname, '../extracted/css');
 
 // Exact order from StyleLoader::CORE_FILES
@@ -56,7 +61,6 @@ const PAGE_CSS = [
 function main() {
   if (!existsSync(RIVERLEA_CSS)) {
     console.error(`Riverlea core CSS not found at: ${RIVERLEA_CSS}`);
-    console.error('Expected: civicrm-core/ext/riverlea/core/css/ alongside berlinstreams');
     process.exit(1);
   }
 
@@ -110,17 +114,18 @@ function main() {
   // 5. Summary
   console.log('\n--- Summary ---');
   console.log(`Variables found: ${variableMap.variables.length}`);
-  const cats = {};
+  const cats: Record<string, number> = {};
   for (const v of variableMap.variables) {
-    cats[v.category] = (cats[v.category] || 0) + 1;
+    const cat = v.category ?? 'other';
+    cats[cat] = (cats[cat] || 0) + 1;
   }
   for (const [cat, count] of Object.entries(cats).sort((a, b) => b[1] - a[1])) {
     console.log(`  ${cat}: ${count}`);
   }
 }
 
-function buildVariableMap(variablesCSS, coreCss) {
-  const variables = [];
+function buildVariableMap(variablesCSS: string, coreCss: string) {
+  const variables: Array<{ name: string; defaultValue: string; usedIn?: string[]; category?: string }> = [];
 
   // Parse variable declarations from _variables.css
   const varRegex = /--crm[a-zA-Z0-9_-]+/g;
@@ -174,7 +179,7 @@ function buildVariableMap(variablesCSS, coreCss) {
   };
 }
 
-function categorize(name) {
+function categorize(name: string): string {
   if (/color|bg|ink|paper/.test(name)) return 'colors';
   if (/font|heading|text/.test(name)) return 'typography';
   if (/radius|padding|margin|width|height|gap|size/.test(name)) return 'layout';

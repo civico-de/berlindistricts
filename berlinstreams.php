@@ -9,6 +9,8 @@ use CRM_Berlinstreams_ExtensionUtil as E;
  *
  * Adds font CSS for Berlin Streams themes. We use coreResourceList instead
  * of alterBundle because it fires reliably when CiviCRM resources are assembled.
+ * The stream => fonts.css map is generated into streams/fontmap.php by
+ * scripts/build.ts, so it can never drift from the stream definitions.
  */
 function berlinstreams_civicrm_coreResourceList(&$list, $region) {
   if ($region !== 'html-header') {
@@ -20,15 +22,8 @@ function berlinstreams_civicrm_coreResourceList(&$list, $region) {
   $isFrontend = $config->userSystem->isFrontEndPage();
   $themeKey = Civi::settings()->get($isFrontend ? 'theme_frontend' : 'theme_backend');
 
-  // Map stream names to font CSS files
-  $fontMap = [
-    'neukoelln' => 'streams/neukoelln/fonts.css',
-    'neukoelln-club' => 'streams/neukoelln/fonts.css',
-    'neukoelln-digital' => 'streams/neukoelln/fonts.css',
-    'prenzlauerberg' => 'streams/prenzlauerberg/fonts.css',
-    'prenzlauerberg-atelier' => 'streams/prenzlauerberg/fonts.css',
-    'prenzlauerberg-nordic' => 'streams/prenzlauerberg/fonts.css',
-  ];
+  $fontMapFile = E::path('streams/fontmap.php');
+  $fontMap = file_exists($fontMapFile) ? include $fontMapFile : [];
 
   if (isset($fontMap[$themeKey])) {
     $url = E::url($fontMap[$themeKey]);

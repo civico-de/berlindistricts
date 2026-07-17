@@ -6,7 +6,8 @@
   "description": "Berlin Streams — Riverlea theme streams for CiviCRM, with generator, checks and browser tests",
   "license": "AGPL-3.0",
   "scripts": {
-    "generate": "bun scripts/generate-streams.ts",
+    "build": "bun scripts/build.ts",
+    "generate": "bun scripts/build.ts",
     "check": "bun checks/run.ts",
     "check:consistency": "bun checks/run.ts --only consistency",
     "check:coverage": "bun checks/run.ts --only coverage",
@@ -23,7 +24,7 @@
     "screenshots": "playwright test tests/visual-regression.spec.ts && open screenshots/index.html",
     "fixtures": "bun scripts/setup-fixtures.ts",
     "extract": "bun scripts/extract-html.ts",
-    "extract:css": "node scripts/extract-css.js",
+    "extract:css": "bun scripts/extract-css.ts",
     "design": "node scripts/generate-design-pages.js",
     "preview": "python3 -m http.server 8788"
   },
@@ -31,6 +32,8 @@
     "@axe-core/playwright": "^4.11.1",
     "@playwright/test": "^1.58.2",
     "@types/node": "^26.1.1",
+    "browserslist": "^4.28.6",
+    "lightningcss": "^1.32.0",
     "stylelint": "^17.14.0",
     "stylelint-config-standard": "^40.0.0",
     "typescript": "^7.0.2"

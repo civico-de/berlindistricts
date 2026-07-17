@@ -65,7 +65,7 @@ berlinstreams/
 ├── scripts/
 │   ├── lib/stream-definitions.ts  # ★ SOURCE OF TRUTH: theme bases + palettes
 │   ├── lib/generate-css.ts        # pure CSS/managed-record templates
-│   ├── generate-streams.ts        # writes streams/ + managed/ from definitions
+│   ├── build.ts                   # writes streams/ + managed/ + fontmap, validates CSS
 │   ├── setup-fixtures.ts          # installs demo Afform etc. in Docker
 │   ├── extract-html.ts            # extracts ~25 CiviCRM pages (incl. public, anonymous)
 │   └── *.js                       # older ESM tools (extract-css, design pages, …)
@@ -86,7 +86,7 @@ berlinstreams/
 └── docker-compose.yml          # Simple Docker setup
 ```
 
-**Generated vs. hand-maintained:** `streams/*/_dark.css`, all `managed/*.mgd.php` and most `_main.css` files are generated from `scripts/lib/stream-definitions.ts` — edit the definitions, then `npm run generate`. Exception: `neukoelln/_main.css` and `prenzlauerberg/_main.css` are hand-maintained originals (marked `handcraftedMain` in the definitions); the generator never overwrites them.
+**Generated vs. hand-maintained:** `streams/*/_dark.css`, all `managed/*.mgd.php`, `streams/fontmap.php` (font hook map) and most `_main.css` files are generated from `scripts/lib/stream-definitions.ts` — edit the definitions, then `npm run build`. Exception: `neukoelln/_main.css` and `prenzlauerberg/_main.css` are hand-maintained originals (marked `handcraftedMain` in the definitions); the build never overwrites them (but still validates them).
 
 ## Development Workflow
 
@@ -94,7 +94,7 @@ berlinstreams/
 
 ```bash
 # Check which variables Riverlea has and what your stream covers
-node scripts/dump-all-variables.js neukoelln
+bun scripts/dump-all-variables.ts neukoelln
 
 # Audit all streams for redundant !important overrides / missing coverage
 npm run check:custom-css
@@ -190,7 +190,7 @@ back to `../civicrm-core/ext/riverlea` and `~/code/civi/civicrm-core/ext/riverle
 | `npm run check` | All static checks (add `-- --json` for CI) | No |
 | `npm run check:<name>` | Single check (see table above) | No |
 | `npm run check:drift:update` | Refresh the upstream variable snapshot | No |
-| `npm run generate` | Regenerate streams + managed records from definitions | No |
+| `npm run build` (alias `generate`) | Regenerate streams/, managed/ and streams/fontmap.php from definitions, then validate all CSS with Lightning CSS against browser targets | No |
 | `npm run typecheck` | TypeScript `tsc --noEmit` | No |
 | `npm run fixtures` | Install demo Afform + report fixture routes | Yes |
 | `npm run extract:css` | Extract Riverlea core CSS + variable map | No |

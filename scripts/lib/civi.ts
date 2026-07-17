@@ -19,7 +19,12 @@ export const CRM_CONTENT_SELECTOR =
   '.crm-container, #crm-container, .crm-search-results, af-form, .af-form, #bootstrap-theme';
 
 export function execDocker(cmd: string, opts: { timeout?: number; input?: string } = {}): string {
-  // JSON.stringify quoting: fine as long as cmd contains no $ or backticks.
+  // JSON.stringify escapes " and \ like a double-quoted shell string, but
+  // NOT $ and backticks — the shell would expand those. Reject them early
+  // instead of silently mangling the command.
+  if (/[$`]/.test(cmd)) {
+    throw new Error(`execDocker: command must not contain $ or backticks (pass data via opts.input): ${cmd}`);
+  }
   return execSync(
     `docker compose -p ${COMPOSE_PROJECT} exec -T app bash -c ${JSON.stringify(cmd)}`,
     { encoding: 'utf-8', timeout: opts.timeout ?? 60000, input: opts.input }

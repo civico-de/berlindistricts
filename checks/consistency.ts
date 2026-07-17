@@ -5,7 +5,7 @@
  *   scripts/lib/stream-definitions.ts  (VARIANTS)
  *   streams/<id>/                      (_main.css, _dark.css, fonts)
  *   managed/RiverleaStream_*.mgd.php   (registration)
- *   berlinstreams.php                  ($fontMap in the fonts hook)
+ *   streams/fontmap.php                (generated map for the fonts hook)
  */
 
 import { existsSync, readFileSync } from 'fs';
@@ -17,8 +17,12 @@ import { MANAGED_DIR, REPO_ROOT } from './lib/paths';
 import { finding, type CheckResult, type Finding } from './lib/report';
 
 function parseFontMap(): Map<string, string> {
-  const php = readFileSync(resolve(REPO_ROOT, 'berlinstreams.php'), 'utf8');
   const map = new Map<string, string>();
+  const file = resolve(REPO_ROOT, 'streams/fontmap.php');
+  if (!existsSync(file)) {
+    return map; // reported below via missing font-map entries
+  }
+  const php = readFileSync(file, 'utf8');
   const regex = /'([\w-]+)'\s*=>\s*'(streams\/[^']+)'/g;
   let m: RegExpExecArray | null;
   while ((m = regex.exec(php)) !== null) {
@@ -69,18 +73,18 @@ export function run(): CheckResult {
         findings.push(finding('error', id, 'Base declares fontFaces but neither the stream nor its base stream has a fonts.css'));
       }
       if (!fontMap.has(id)) {
-        findings.push(finding('error', id, 'Stream uses custom fonts but has no entry in the $fontMap of berlinstreams.php — fonts will not load'));
+        findings.push(finding('error', id, 'Stream uses custom fonts but has no entry in streams/fontmap.php — rebuild (npm run build), fonts will not load'));
       }
     }
   }
 
-  // $fontMap entries must point at existing files and known streams
+  // Font-map entries must point at existing files and known streams
   for (const [id, path] of fontMap) {
     if (!variantIds.has(id)) {
-      findings.push(finding('warn', id, `$fontMap in berlinstreams.php contains unknown stream "${id}"`));
+      findings.push(finding('warn', id, `streams/fontmap.php contains unknown stream "${id}" — rebuild (npm run build)`));
     }
     if (!existsSync(resolve(REPO_ROOT, path))) {
-      findings.push(finding('error', id, `$fontMap points at missing file: ${path}`));
+      findings.push(finding('error', id, `streams/fontmap.php points at missing file: ${path}`));
     }
   }
 

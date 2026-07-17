@@ -11,7 +11,7 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
-import { extractVarsFromFile, listStreams, readStream } from './lib/css-vars';
+import { extractVars, extractVarsFromFile, listStreams, readStream } from './lib/css-vars';
 import { civicrmVersionFor, findRiverleaSource, SNAPSHOTS_DIR } from './lib/paths';
 import { finding, type CheckResult, type Finding } from './lib/report';
 
@@ -63,15 +63,25 @@ export function run(opts: { update?: boolean } = {}): CheckResult {
   const snapshot: Snapshot = JSON.parse(readFileSync(SNAPSHOT_FILE, 'utf8'));
   findings.push(finding('info', 'snapshot', `Comparing CiviCRM ${version ?? '?'} against snapshot from CiviCRM ${snapshot.civicrmVersion ?? '?'} (${snapshot.capturedAt.slice(0, 10)})`));
 
-  // Which variables do our streams actually set or reference?
+  // Which variables do our streams actually set (declarations) or
+  // reference (var() usages)? Deliberately NOT a raw text match, so
+  // mentions in comments don't count.
   const usedByStream = new Map<string, string[]>();
+  const note = (name: string, id: string) => {
+    const list = usedByStream.get(name) ?? [];
+    if (!list.includes(id)) list.push(id);
+    usedByStream.set(name, list);
+  };
   for (const id of listStreams()) {
     const stream = readStream(id);
-    const css = [stream.main, stream.dark, stream.fonts].filter(Boolean).join('\n');
-    for (const m of css.matchAll(/--crm-[a-z0-9-]+/g)) {
-      const list = usedByStream.get(m[0]) ?? [];
-      if (!list.includes(id)) list.push(id);
-      usedByStream.set(m[0], list);
+    for (const css of [stream.main, stream.dark, stream.fonts]) {
+      if (!css) continue;
+      for (const name of extractVars(css).keys()) {
+        note(name, id);
+      }
+      for (const m of css.matchAll(/var\(\s*(--crm-[a-z0-9-]+)/g)) {
+        note(m[1], id);
+      }
     }
   }
 

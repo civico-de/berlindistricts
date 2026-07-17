@@ -40,6 +40,12 @@ if (only && !CHECKS[only]) {
   console.error(`Unknown check "${only}". Available: ${Object.keys(CHECKS).join(', ')}`);
   process.exit(2);
 }
+if (update && only !== 'drift') {
+  // Guard: a full run with --update would silently refresh the snapshot
+  // and thereby swallow the very drift it should report.
+  console.error('--update is only valid together with "--only drift".');
+  process.exit(2);
+}
 
 const MARKER = { error: '✖', warn: '⚠', info: 'ℹ' } as const;
 

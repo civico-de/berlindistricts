@@ -2,10 +2,10 @@
  * Berlin Streams — theme definitions.
  *
  * THEME_BASES hold structural design tokens shared across variants,
- * VARIANTS pair a base with light/dark color palettes. The generator
- * (scripts/generate-streams.ts) renders these into _main.css/_dark.css
- * and the managed RiverleaStream records; checks/ (contrast, consistency)
- * read them as data.
+ * VARIANTS pair a base with light/dark color palettes. The build
+ * (scripts/build.ts via lib/build-streams.ts) renders these into
+ * _main.css/_dark.css, the managed RiverleaStream records and
+ * streams/fontmap.php; checks/ (contrast, consistency) read them as data.
  */
 
 export interface FontFace {

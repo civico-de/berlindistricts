@@ -1,27 +1,32 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Dump all Riverlea CSS variables with defaults, grouped by category.
  * Shows which ones a given stream already defines vs. missing.
  *
- * Usage: node scripts/dump-all-variables.js [stream-name]
+ * Usage: bun scripts/dump-all-variables.ts [stream-name]
  *   Default: neukoelln
  *
  * Output: A complete variable template ready to fill in.
  */
 
-import { readFileSync, existsSync, writeFileSync } from 'fs';
-import { resolve, dirname } from 'path';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
+import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
+import { findRiverleaSource } from '../checks/lib/paths';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const streamName = process.argv[2] || 'neukoelln';
-const variablesPath = resolve(__dirname, '../../civicrm-core/ext/riverlea/core/css/_variables.css');
+const riverlea = findRiverleaSource();
+if (!riverlea) {
+  console.error('Riverlea source checkout not found — set RIVERLEA_SRC or clone civicrm-core.');
+  process.exit(1);
+}
+const variablesPath = resolve(riverlea, 'core/css/_variables.css');
 const streamPath = resolve(__dirname, `../streams/${streamName}/_main.css`);
 const outPath = resolve(__dirname, '../extracted/variable-template.css');
 
-function parseVariables(css) {
+function parseVariables(css: string) {
   const vars = new Map();
   const lines = css.split('\n');
   let currentComment = '';
@@ -50,7 +55,7 @@ function parseVariables(css) {
   return vars;
 }
 
-function parseStreamVars(css) {
+function parseStreamVars(css: string) {
   const vars = new Map();
   const lines = css.split('\n');
   for (const line of lines) {
