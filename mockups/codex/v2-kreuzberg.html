@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berlin Streams – Kreuzberg / Signal Grid</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Public Sans', system-ui, sans-serif; margin: 0; }
+
+    .variant-card {
+      overflow: hidden;
+      transition: background-color 0.35s, color 0.35s, box-shadow 0.35s;
+    }
+    .variant-card * {
+      transition: background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .kg { font-family: 'Archivo', system-ui, sans-serif; }
+    .kg .kg-mono { font-family: 'IBM Plex Mono', monospace; }
+    .kg .kg-btn {
+      font-family: 'Archivo', system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 12px;
+      font-weight: 700;
+      border: 2px solid;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .kg .kg-btn:hover { transform: translate(-1px, -1px); }
+    .kg .kg-input {
+      font-family: 'Archivo', system-ui, sans-serif;
+      font-size: 14px;
+      padding: 9px 12px;
+      border: 2px solid;
+      outline: none;
+    }
+    .kg .kg-tab {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border: 2px solid;
+    }
+    .kg .kg-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border: 2px solid;
+    }
+    .kg .kg-alert {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-left: 5px solid;
+    }
+    .kg .kg-accordion-header {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 10px 12px;
+      border: 2px solid;
+    }
+    .kg th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      text-align: left;
+      border: 2px solid;
+    }
+    .kg td {
+      font-size: 13px;
+      padding: 10px 12px;
+      border: 2px solid;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toggle-track {
+      width: 56px;
+      height: 28px;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .toggle-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 11px;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s;
+      background: white;
+    }
+    .toggle-track.active .toggle-thumb {
+      transform: translateX(28px);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <div class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm" id="topBar">
+    <div>
+      <h1 class="text-xl font-bold text-gray-900">Berlin Streams – Kreuzberg / Signal Grid</h1>
+      <p class="text-sm text-gray-500 mt-0.5 section-desc">Signal Grid / Soft Brutalism — loud campaign utility with Archivo + IBM Plex Mono</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-sm font-medium text-gray-600" id="modeLabel">Light Mode</span>
+      <div class="toggle-track bg-gray-300" id="darkToggle" onclick="toggleDark()">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-6 pt-6 pb-6">
+    <div class="max-w-2xl mx-auto">
+
+    <div class="variant-card kg rounded-xl" id="kg2026"
+         style="--accent: #FF6B2C; --accent-2: #FFD166; --accent-light: #FFF0E6;
+                --bg: #F4EEE5; --surface: #FFFFFF; --surface-2: #FFF7EF; --text: #17130F; --text-muted: #6F6358;
+                --border: #17130F; --shadow: 5px 5px 0 #17130F;
+                --success: #2D7A54; --success-light: #E8F6EE;
+                --warning: #B76A10; --warning-light: #FFF4E5;
+                --danger: #BF2D1F; --danger-light: #FDECEA;
+                background-color: var(--bg); color: var(--text);">
+      <div class="p-1.5">
+        <div class="text-center py-2 mb-2" style="background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: var(--text); border: 2px solid var(--border); box-shadow: var(--shadow);">
+          <span class="font-black text-sm tracking-widest uppercase">Kreuzberg</span>
+          <span class="kg-mono text-xs ml-2">Signal Grid / 2026</span>
+        </div>
+
+        <div class="flex items-center justify-between px-3 py-2 mb-3" style="background: var(--text); border: 2px solid var(--border); box-shadow: var(--shadow);">
+          <span class="text-white font-bold text-sm tracking-wider">CIVICRM</span>
+          <div class="flex gap-2">
+            <span class="kg-mono text-xs px-2 py-1" style="color: var(--accent-2);">Search</span>
+            <span class="kg-mono text-xs px-2 py-1" style="color: var(--accent);">Contacts</span>
+            <span class="kg-mono text-xs px-2 py-1 text-gray-400">Contributions</span>
+            <span class="kg-mono text-xs px-2 py-1 text-gray-400">Events</span>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 px-3 mb-3 pb-3" style="border-bottom: 2px solid var(--border);">
+          <div class="w-14 h-14 flex-shrink-0 flex items-center justify-center font-black text-lg" style="background: var(--accent); color: white; border: 2px solid var(--border); box-shadow: var(--shadow);">MK</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-base">Max Kreuzer</div>
+            <div class="text-xs mt-1" style="color: var(--text-muted);">Individual Contact · donor + member · Berlin, DE</div>
+            <div class="flex flex-wrap gap-2 mt-2">
+              <span class="kg-badge" style="background: var(--accent); color: white; border-color: var(--border);">Active</span>
+              <span class="kg-badge" style="background: var(--surface); color: var(--text); border-color: var(--border);">2026 Campaign</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="kg-mono text-xs" style="color: var(--text-muted);">Last touch</div>
+            <div class="font-bold text-sm">18 Mar 2026</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-0 px-3 mb-3">
+          <span class="kg-tab" style="background: var(--accent); color: white; border-color: var(--border);">Summary</span>
+          <span class="kg-tab" style="background: var(--surface); color: var(--text); border-color: var(--border);">Activities</span>
+          <span class="kg-tab" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Memberships</span>
+          <span class="kg-tab" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Cases</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2 px-3 mb-3">
+          <button class="kg-btn" style="background: var(--accent); color: white; border-color: var(--border); box-shadow: var(--shadow);">Save Contact</button>
+          <button class="kg-btn" style="background: var(--text); color: white; border-color: var(--border); box-shadow: var(--shadow);">Log Activity</button>
+          <button class="kg-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Add Contribution</button>
+          <button class="kg-btn" style="background: var(--surface-2); color: var(--text); border-color: var(--border);">More Actions</button>
+        </div>
+
+        <div class="px-3 mb-3">
+          <table class="w-full">
+            <thead>
+              <tr style="background: var(--text); color: white;">
+                <th style="border-color: var(--border);">Recent Contribution</th>
+                <th style="border-color: var(--border);">Amount</th>
+                <th style="border-color: var(--border);">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: var(--surface);">
+                <td style="border-color: var(--border);">Spring campaign</td>
+                <td style="border-color: var(--border); color: var(--accent); font-weight: 700;">EUR 120.00</td>
+                <td style="border-color: var(--border);">2026-03-01</td>
+              </tr>
+              <tr style="background: var(--surface-2);">
+                <td style="border-color: var(--border);">Membership renewal</td>
+                <td style="border-color: var(--border); color: var(--accent); font-weight: 700;">EUR 50.00</td>
+                <td style="border-color: var(--border);">2026-02-15</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-3 mb-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div>
+              <label class="kg-mono block text-xs mb-1" style="color: var(--text);">Email Address</label>
+              <input class="kg-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de">
+            </div>
+            <div>
+              <label class="kg-mono block text-xs mb-1" style="color: var(--text);">Membership Type</label>
+              <select class="kg-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+                <option>Standard Member</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-3 mb-3 space-y-2">
+          <div class="kg-alert" style="background: var(--success-light); border-color: var(--success); color: var(--success);">Contact saved and mail preference updated.</div>
+          <div class="kg-alert" style="background: var(--warning-light); border-color: var(--warning); color: var(--warning);">Reminder: open campaign task due tomorrow.</div>
+        </div>
+
+        <div class="px-3 mb-3">
+          <div class="kg-accordion-header" style="background: var(--text); color: white; border-color: var(--border);">▾ Address + Custom Fields</div>
+          <div class="p-3 text-xs" style="background: var(--surface); border: 2px solid var(--border); border-top: 0;">
+            Sonnenallee 42, 12045 Berlin<br>
+            Source: Street fundraiser / Preference: SMS + Email
+          </div>
+        </div>
+
+        <div class="px-3 mb-3 flex flex-wrap gap-0">
+          <span class="kg-badge" style="background: var(--accent); color: white; border-color: var(--border); padding: 6px 12px;">1. Contact</span>
+          <span class="kg-badge" style="background: var(--surface); color: var(--text); border-color: var(--border); padding: 6px 12px;">2. Contribution</span>
+          <span class="kg-badge" style="background: var(--surface); color: var(--text-muted); border-color: var(--border); padding: 6px 12px;">3. Review</span>
+        </div>
+
+        <div class="px-3 pb-3">
+          <div class="p-2 text-xs font-bold uppercase tracking-wider" style="background: var(--text); color: white; border-left: 4px solid var(--accent); box-shadow: var(--shadow);">
+            Saved to CiviCRM / campaign queue synced
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+
+  <script>
+    let isDark = false;
+
+    const darkColors = {
+      kg2026: {
+        '--bg': '#0F0D0C',
+        '--surface': '#191513',
+        '--surface-2': '#241C18',
+        '--text': '#F6EFE8',
+        '--text-muted': '#B9AA9A',
+        '--border': '#F6EFE8',
+        '--shadow': '0 0 0 transparent',
+        '--accent-light': '#2B1710',
+        '--success-light': '#102118',
+        '--warning-light': '#24190D',
+        '--danger-light': '#281311'
+      }
+    };
+
+    const lightColors = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const id of Object.keys(darkColors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        lightColors[id] = {};
+        for (const prop of Object.keys(darkColors[id])) {
+          lightColors[id][prop] = el.style.getPropertyValue(prop);
+        }
+      }
+    });
+
+    function toggleDark() {
+      isDark = !isDark;
+      const toggle = document.getElementById('darkToggle');
+      const label = document.getElementById('modeLabel');
+      const topBar = document.getElementById('topBar');
+
+      toggle.classList.toggle('active', isDark);
+      toggle.style.backgroundColor = isDark ? '#818cf8' : '#d1d5db';
+      label.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+      label.style.color = isDark ? '#b6c0cc' : '';
+
+      document.body.style.transition = 'background-color 0.35s';
+      document.body.style.backgroundColor = isDark ? '#0B0D10' : '';
+
+      topBar.style.transition = 'background-color 0.35s, border-color 0.35s';
+      topBar.style.backgroundColor = isDark ? '#14181d' : '';
+      topBar.style.borderColor = isDark ? '#2b3138' : '';
+      topBar.querySelector('h1').style.color = isDark ? '#f3f6f9' : '';
+      topBar.querySelector('p').style.color = isDark ? '#8f9aa5' : '';
+
+      document.querySelectorAll('.section-desc').forEach((p) => {
+        p.style.color = isDark ? '#8f9aa5' : '';
+      });
+
+      const colors = isDark ? darkColors : lightColors;
+      for (const [id, props] of Object.entries(colors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        for (const [prop, value] of Object.entries(props)) {
+          el.style.setProperty(prop, value);
+        }
+        el.style.backgroundColor = 'var(--bg)';
+      }
+
+      const kg = document.getElementById('kg2026');
+      if (kg) {
+        kg.style.boxShadow = isDark ? 'inset 0 0 0 1px rgba(255,255,255,0.04), 0 0 44px rgba(255,107,44,0.08)' : '';
+      }
+    }
+  </script>
+</body>
+</html>

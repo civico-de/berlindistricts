@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berlin Streams – Moabit / Civic Blueprint</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Red+Hat+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Public Sans', system-ui, sans-serif; margin: 0; }
+
+    .variant-card {
+      overflow: hidden;
+      transition: background-color 0.35s, color 0.35s, box-shadow 0.35s;
+    }
+    .variant-card * {
+      transition: background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .mb { font-family: 'Public Sans', system-ui, sans-serif; }
+    .mb .mb-display { font-family: 'Red Hat Display', system-ui, sans-serif; }
+    .mb .mb-mono { font-family: 'IBM Plex Mono', monospace; }
+    .mb .mb-btn {
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 8px 14px;
+      border: 1px solid;
+      cursor: pointer;
+      border-radius: 12px;
+    }
+    .mb .mb-input {
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 14px;
+      padding: 10px 12px;
+      border: 1px solid;
+      border-radius: 12px;
+      outline: none;
+    }
+    .mb .mb-tab {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid;
+    }
+    .mb .mb-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid;
+    }
+    .mb .mb-alert {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 12px;
+      border: 1px solid;
+      border-left-width: 4px;
+      border-radius: 12px;
+    }
+    .mb .mb-accordion-header {
+      font-family: 'Red Hat Display', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 10px 12px;
+      border: 1px solid;
+      border-radius: 14px 14px 0 0;
+    }
+    .mb th {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid;
+    }
+    .mb td {
+      font-size: 13px;
+      padding: 11px 12px;
+      border-bottom: 1px solid;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toggle-track {
+      width: 56px;
+      height: 28px;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .toggle-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 11px;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s;
+      background: white;
+    }
+    .toggle-track.active .toggle-thumb {
+      transform: translateX(28px);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <div class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm" id="topBar">
+    <div>
+      <h1 class="text-xl font-bold text-gray-900">Berlin Streams – Moabit / Civic Blueprint</h1>
+      <p class="text-sm text-gray-500 mt-0.5 section-desc">Civic Blueprint — civic-infrastructure baseline with Red Hat Display + IBM Plex Mono</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-sm font-medium text-gray-600" id="modeLabel">Light Mode</span>
+      <div class="toggle-track bg-gray-300" id="darkToggle" onclick="toggleDark()">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-6 pt-6 pb-6">
+    <div class="max-w-2xl mx-auto">
+
+    <div class="variant-card mb rounded-xl" id="mb2026"
+         style="--accent: #4D73F8; --accent-2: #5CCFE6; --accent-light: #E9EEFF;
+                --bg: #F1F6FF; --surface: #FFFFFF; --surface-2: #F6F9FF; --text: #162541; --text-muted: #6C7A94;
+                --border: #CDD8EC; --shadow: 0 18px 34px rgba(77, 115, 248, 0.10);
+                --success: #2F7B60; --success-light: #EAF6F1;
+                --warning: #8A6115; --warning-light: #FBF4E5;
+                --danger: #B04339; --danger-light: #F9ECEA;
+                background-color: var(--bg); background-image: linear-gradient(rgba(77,115,248,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(77,115,248,0.05) 1px, transparent 1px); background-size: 18px 18px; color: var(--text);">
+      <div class="p-1.5">
+        <div class="text-center py-2 mb-2 rounded-xl" style="background: linear-gradient(90deg, #ffffff, var(--accent-light)); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow);">
+          <span class="mb-display text-base font-semibold">Moabit</span>
+          <span class="mb-mono text-xs ml-2">Civic Blueprint / 2026</span>
+        </div>
+
+        <div class="flex items-center justify-between px-4 py-3 mb-3 rounded-xl" style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);">
+          <div>
+            <div class="mb-mono text-[10px] uppercase tracking-[0.18em]" style="color: var(--text-muted);">CiviCRM</div>
+            <div class="mb-display text-lg font-semibold leading-none mt-1">Case + Service View</div>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <span class="px-3 py-1 rounded-lg" style="background: var(--accent-light); color: var(--accent);">Dashboard</span>
+            <span class="px-3 py-1 rounded-lg" style="background: var(--surface-2); color: var(--text-muted);">Contacts</span>
+            <span class="px-3 py-1 rounded-lg" style="background: var(--surface-2); color: var(--text-muted);">Cases</span>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 px-4 mb-3 pb-3" style="border-bottom: 1px solid var(--border);">
+          <div class="w-14 h-14 rounded-xl flex-shrink-0 flex items-center justify-center text-lg font-semibold" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; box-shadow: var(--shadow);">HK</div>
+          <div class="flex-1 min-w-0">
+            <div class="mb-display text-xl font-semibold leading-none">Hanna Krause</div>
+            <div class="text-xs mt-1" style="color: var(--text-muted);">Case manager · housing support · Berlin, DE</div>
+            <div class="flex flex-wrap gap-2 mt-2">
+              <span class="mb-badge" style="background: var(--accent-light); color: var(--accent); border-color: rgba(77,115,248,0.18);">Open Case</span>
+              <span class="mb-badge" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Priority Medium</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="mb-mono text-xs" style="color: var(--text-muted);">SLA</div>
+            <div class="font-semibold text-sm">18h left</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 px-4 mb-3">
+          <span class="mb-tab" style="background: var(--accent); color: white; border-color: var(--accent);">Summary</span>
+          <span class="mb-tab" style="background: var(--surface); color: var(--text); border-color: var(--border);">Activities</span>
+          <span class="mb-tab" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Cases</span>
+          <span class="mb-tab" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Documents</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2 px-4 mb-3">
+          <button class="mb-btn" style="background: var(--accent); color: white; border-color: var(--accent); box-shadow: var(--shadow);">Save Record</button>
+          <button class="mb-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Open Case</button>
+          <button class="mb-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Assign Worker</button>
+          <button class="mb-btn" style="background: var(--surface-2); color: var(--text-muted); border-color: var(--border);">More</button>
+        </div>
+
+        <div class="px-4 mb-3 rounded-xl" style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);">
+          <table class="w-full">
+            <thead>
+              <tr>
+                <th style="border-color: var(--border); color: var(--text-muted);">Recent Activity</th>
+                <th style="border-color: var(--border); color: var(--text-muted);">Owner</th>
+                <th style="border-color: var(--border); color: var(--text-muted);">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border-color: var(--border);">Housing consultation logged</td>
+                <td style="border-color: var(--border); color: var(--accent); font-weight: 600;">HK</td>
+                <td style="border-color: var(--border);">2026-03-19</td>
+              </tr>
+              <tr>
+                <td style="border-color: var(--border);">Document request sent</td>
+                <td style="border-color: var(--border); color: var(--accent); font-weight: 600;">SK</td>
+                <td style="border-color: var(--border);">2026-03-17</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-4 mb-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div>
+              <label class="mb-mono block text-xs mb-1" style="color: var(--text-muted);">Email Address</label>
+              <input class="mb-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="hanna.krause@example.de">
+            </div>
+            <div>
+              <label class="mb-mono block text-xs mb-1" style="color: var(--text-muted);">Assigned Team</label>
+              <select class="mb-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+                <option>Housing Support North</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 mb-3 space-y-2">
+          <div class="mb-alert" style="background: var(--success-light); border-color: var(--success); color: var(--success);">Case updated and follow-up task assigned.</div>
+          <div class="mb-alert" style="background: var(--warning-light); border-color: var(--warning); color: var(--warning);">One required document still missing.</div>
+        </div>
+
+        <div class="px-4 mb-3">
+          <div class="mb-accordion-header" style="background: var(--surface-2); color: var(--text); border-color: var(--border);">▾ Case Metadata + Address</div>
+          <div class="p-3 text-xs rounded-b-xl" style="background: var(--surface); border: 1px solid var(--border); border-top: 0;">
+            Turmstrasse 86, 10551 Berlin<br>
+            Queue: intake review / Risk: low / Language: DE + EN
+          </div>
+        </div>
+
+        <div class="px-4 mb-3 flex flex-wrap gap-2">
+          <span class="mb-badge" style="background: var(--accent); color: white; border-color: var(--accent); padding: 7px 12px;">1. Intake</span>
+          <span class="mb-badge" style="background: var(--accent-light); color: var(--accent); border-color: rgba(77,115,248,0.18); padding: 7px 12px;">2. Review</span>
+          <span class="mb-badge" style="background: var(--surface); color: var(--text-muted); border-color: var(--border); padding: 7px 12px;">3. Resolve</span>
+        </div>
+
+        <div class="px-4 pb-3">
+          <div class="p-3 text-xs rounded-xl" style="background: linear-gradient(90deg, var(--accent-light), #ffffff); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow);">
+            Record synced / timeline updated / service task queued
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+
+  <script>
+    let isDark = false;
+
+    const darkColors = {
+      mb2026: {
+        '--bg': '#0F141C',
+        '--surface': '#161D28',
+        '--surface-2': '#1D2531',
+        '--text': '#EDF3FB',
+        '--text-muted': '#9EABC0',
+        '--border': '#35445B',
+        '--shadow': '0 18px 34px rgba(0,0,0,0.28)',
+        '--accent-light': '#192338',
+        '--success-light': '#102019',
+        '--warning-light': '#221B10',
+        '--danger-light': '#271513'
+      }
+    };
+
+    const lightColors = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const id of Object.keys(darkColors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        lightColors[id] = {};
+        for (const prop of Object.keys(darkColors[id])) {
+          lightColors[id][prop] = el.style.getPropertyValue(prop);
+        }
+      }
+    });
+
+    function toggleDark() {
+      isDark = !isDark;
+      const toggle = document.getElementById('darkToggle');
+      const label = document.getElementById('modeLabel');
+      const topBar = document.getElementById('topBar');
+
+      toggle.classList.toggle('active', isDark);
+      toggle.style.backgroundColor = isDark ? '#818cf8' : '#d1d5db';
+      label.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+      label.style.color = isDark ? '#b6c0cc' : '';
+
+      document.body.style.transition = 'background-color 0.35s';
+      document.body.style.backgroundColor = isDark ? '#0B0D10' : '';
+
+      topBar.style.transition = 'background-color 0.35s, border-color 0.35s';
+      topBar.style.backgroundColor = isDark ? '#14181d' : '';
+      topBar.style.borderColor = isDark ? '#2b3138' : '';
+      topBar.querySelector('h1').style.color = isDark ? '#f3f6f9' : '';
+      topBar.querySelector('p').style.color = isDark ? '#8f9aa5' : '';
+
+      document.querySelectorAll('.section-desc').forEach((p) => {
+        p.style.color = isDark ? '#8f9aa5' : '';
+      });
+
+      const colors = isDark ? darkColors : lightColors;
+      for (const [id, props] of Object.entries(colors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        for (const [prop, value] of Object.entries(props)) {
+          el.style.setProperty(prop, value);
+        }
+        el.style.backgroundColor = 'var(--bg)';
+      }
+
+      const mb = document.getElementById('mb2026');
+      if (mb) {
+        mb.style.boxShadow = isDark ? 'inset 0 0 0 1px rgba(255,255,255,0.04), 0 12px 32px rgba(77,115,248,0.16)' : '';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berlin Streams – Charlottenburg / Editorial Salon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Public Sans', system-ui, sans-serif; margin: 0; }
+
+    .variant-card {
+      overflow: hidden;
+      transition: background-color 0.35s, color 0.35s, box-shadow 0.35s;
+    }
+    .variant-card * {
+      transition: background-color 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .ch { font-family: 'Public Sans', system-ui, sans-serif; }
+    .ch .ch-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .ch .ch-btn {
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 9px 16px;
+      border: 1px solid;
+      cursor: pointer;
+      border-radius: 999px;
+    }
+    .ch .ch-input {
+      font-family: 'Public Sans', system-ui, sans-serif;
+      font-size: 14px;
+      padding: 10px 14px;
+      border: 1px solid;
+      border-radius: 999px;
+      outline: none;
+    }
+    .ch .ch-tab {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    .ch .ch-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .ch .ch-alert {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 11px 14px;
+      border-left: 3px solid;
+      border-radius: 14px;
+    }
+    .ch .ch-accordion-header {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 16px 16px 0 0;
+    }
+    .ch th {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid;
+    }
+    .ch td {
+      font-size: 13px;
+      padding: 11px 12px;
+      border-bottom: 1px solid;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toggle-track {
+      width: 56px;
+      height: 28px;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .toggle-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 11px;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s;
+      background: white;
+    }
+    .toggle-track.active .toggle-thumb {
+      transform: translateX(28px);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <div class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm" id="topBar">
+    <div>
+      <h1 class="text-xl font-bold text-gray-900">Berlin Streams – Charlottenburg / Editorial Salon</h1>
+      <p class="text-sm text-gray-500 mt-0.5 section-desc">Editorial Salon / Gallery Ledger — refined donor UI with Cormorant Garamond + Public Sans</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-sm font-medium text-gray-600" id="modeLabel">Light Mode</span>
+      <div class="toggle-track bg-gray-300" id="darkToggle" onclick="toggleDark()">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="px-6 pt-6 pb-6">
+    <div class="max-w-2xl mx-auto">
+
+    <div class="variant-card ch rounded-xl" id="ch2026"
+         style="--accent: #8F5D46; --accent-2: #D7BB9B; --accent-light: #F6ECE5;
+                --bg: #FBF5F0; --surface: #FFFFFF; --surface-2: #F7EFE8; --text: #2C221C; --text-muted: #7D6C61;
+                --border: #D8CABE; --shadow: 0 18px 32px rgba(99, 74, 57, 0.12);
+                --success: #376C52; --success-light: #EBF4EE;
+                --warning: #A86A2F; --warning-light: #FBF1E5;
+                --danger: #A7473D; --danger-light: #F9EAE8;
+                background-color: var(--bg); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);">
+      <div class="p-1.5">
+        <div class="text-center py-2 mb-2 rounded-2xl" style="background: linear-gradient(90deg, var(--accent-light), #fffaf5); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow);">
+          <span class="ch-serif text-xl font-semibold">Charlottenburg</span>
+          <span class="text-xs uppercase tracking-[0.22em] ml-2" style="color: var(--text-muted);">Editorial Salon / 2026</span>
+        </div>
+
+        <div class="flex items-center justify-between px-4 py-3 mb-3 rounded-2xl" style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);">
+          <div>
+            <div class="text-xs uppercase tracking-[0.18em]" style="color: var(--text-muted);">CiviCRM</div>
+            <div class="ch-serif text-xl leading-none mt-1">Donor Profile</div>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full" style="background: var(--surface-2); color: var(--accent);">Contacts</span>
+            <span class="px-3 py-1 rounded-full" style="background: var(--surface-2); color: var(--text-muted);">Contributions</span>
+            <span class="px-3 py-1 rounded-full" style="background: var(--surface-2); color: var(--text-muted);">Memberships</span>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 px-4 mb-3 pb-3" style="border-bottom: 1px solid var(--border);">
+          <div class="w-14 h-14 rounded-2xl flex-shrink-0 flex items-center justify-center text-lg font-semibold" style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; box-shadow: var(--shadow);">EV</div>
+          <div class="flex-1 min-w-0">
+            <div class="ch-serif text-2xl leading-none">Eva Vollmer</div>
+            <div class="text-xs mt-1" style="color: var(--text-muted);">Organization Contact · patron + board invitee · Berlin, DE</div>
+            <div class="flex flex-wrap gap-2 mt-2">
+              <span class="ch-badge" style="background: var(--accent-light); color: var(--accent);">Major Donor</span>
+              <span class="ch-badge" style="background: var(--surface-2); color: var(--text-muted);">Stewardship Active</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs uppercase tracking-[0.14em]" style="color: var(--text-muted);">Lifetime</div>
+            <div class="font-semibold text-sm">EUR 84,300</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 px-4 mb-3">
+          <span class="ch-tab" style="background: var(--accent); color: white;">Summary</span>
+          <span class="ch-tab" style="background: var(--surface-2); color: var(--text);">Contributions</span>
+          <span class="ch-tab" style="background: var(--surface-2); color: var(--text-muted);">Relationships</span>
+          <span class="ch-tab" style="background: var(--surface-2); color: var(--text-muted);">Notes</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2 px-4 mb-3">
+          <button class="ch-btn" style="background: var(--accent); color: white; border-color: var(--accent); box-shadow: var(--shadow);">Save Profile</button>
+          <button class="ch-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Add Activity</button>
+          <button class="ch-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Schedule Meeting</button>
+          <button class="ch-btn" style="background: var(--surface-2); color: var(--text-muted); border-color: var(--border);">Actions</button>
+        </div>
+
+        <div class="px-4 mb-3 rounded-2xl" style="background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);">
+          <table class="w-full">
+            <thead>
+              <tr>
+                <th style="border-color: var(--border); color: var(--text-muted);">Recent Stewardship</th>
+                <th style="border-color: var(--border); color: var(--text-muted);">Value</th>
+                <th style="border-color: var(--border); color: var(--text-muted);">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border-color: var(--border);">Archive fund pledge</td>
+                <td style="border-color: var(--border); color: var(--accent); font-weight: 600;">EUR 12,000</td>
+                <td style="border-color: var(--border);">2026-03-08</td>
+              </tr>
+              <tr>
+                <td style="border-color: var(--border);">Curator dinner</td>
+                <td style="border-color: var(--border); color: var(--accent); font-weight: 600;">Hosted</td>
+                <td style="border-color: var(--border);">2026-02-26</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-4 mb-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs uppercase tracking-[0.18em] mb-1" style="color: var(--text-muted);">Email Address</label>
+              <input class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="eva.vollmer@example.de">
+            </div>
+            <div>
+              <label class="block text-xs uppercase tracking-[0.18em] mb-1" style="color: var(--text-muted);">Relationship Manager</label>
+              <select class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+                <option>Sarah Klein</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 mb-3 space-y-2">
+          <div class="ch-alert" style="background: var(--success-light); border-color: var(--success); color: var(--success);">Thank-you letter scheduled for tomorrow.</div>
+          <div class="ch-alert" style="background: var(--warning-light); border-color: var(--warning); color: var(--warning);">Board briefing note still in draft.</div>
+        </div>
+
+        <div class="px-4 mb-3">
+          <div class="ch-accordion-header ch-serif" style="background: var(--surface-2); color: var(--text); border: 1px solid var(--border);">▾ Address + Preferences</div>
+          <div class="p-3 text-xs rounded-b-2xl" style="background: var(--surface); border: 1px solid var(--border); border-top: 0;">
+            Kaiserdamm 18, 14057 Berlin<br>
+            Preferred contact: email first / Event interest: patron evenings
+          </div>
+        </div>
+
+        <div class="px-4 mb-3 flex flex-wrap gap-2">
+          <span class="ch-badge" style="background: var(--accent); color: white; padding: 7px 12px;">1. Profile</span>
+          <span class="ch-badge" style="background: var(--surface-2); color: var(--text); padding: 7px 12px;">2. Stewardship</span>
+          <span class="ch-badge" style="background: var(--surface-2); color: var(--text-muted); padding: 7px 12px;">3. Confirm</span>
+        </div>
+
+        <div class="px-4 pb-3">
+          <div class="p-3 text-xs rounded-2xl" style="background: linear-gradient(90deg, var(--accent-light), #fffaf7); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow);">
+            Profile updated / stewardship task created / reminder synced to timeline
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+
+  <script>
+    let isDark = false;
+
+    const darkColors = {
+      ch2026: {
+        '--bg': '#141110',
+        '--surface': '#1E1917',
+        '--surface-2': '#27211E',
+        '--text': '#F4EEE8',
+        '--text-muted': '#BCAEA3',
+        '--border': '#433832',
+        '--shadow': '0 18px 34px rgba(0,0,0,0.34)',
+        '--accent-light': '#2A1E1A',
+        '--success-light': '#112018',
+        '--warning-light': '#251A12',
+        '--danger-light': '#291514'
+      }
+    };
+
+    const lightColors = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      for (const id of Object.keys(darkColors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        lightColors[id] = {};
+        for (const prop of Object.keys(darkColors[id])) {
+          lightColors[id][prop] = el.style.getPropertyValue(prop);
+        }
+      }
+    });
+
+    function toggleDark() {
+      isDark = !isDark;
+      const toggle = document.getElementById('darkToggle');
+      const label = document.getElementById('modeLabel');
+      const topBar = document.getElementById('topBar');
+
+      toggle.classList.toggle('active', isDark);
+      toggle.style.backgroundColor = isDark ? '#818cf8' : '#d1d5db';
+      label.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+      label.style.color = isDark ? '#b6c0cc' : '';
+
+      document.body.style.transition = 'background-color 0.35s';
+      document.body.style.backgroundColor = isDark ? '#0B0D10' : '';
+
+      topBar.style.transition = 'background-color 0.35s, border-color 0.35s';
+      topBar.style.backgroundColor = isDark ? '#14181d' : '';
+      topBar.style.borderColor = isDark ? '#2b3138' : '';
+      topBar.querySelector('h1').style.color = isDark ? '#f3f6f9' : '';
+      topBar.querySelector('p').style.color = isDark ? '#8f9aa5' : '';
+
+      document.querySelectorAll('.section-desc').forEach((p) => {
+        p.style.color = isDark ? '#8f9aa5' : '';
+      });
+
+      const colors = isDark ? darkColors : lightColors;
+      for (const [id, props] of Object.entries(colors)) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        for (const [prop, value] of Object.entries(props)) {
+          el.style.setProperty(prop, value);
+        }
+        el.style.backgroundColor = 'var(--bg)';
+      }
+
+      const ch = document.getElementById('ch2026');
+      if (ch) {
+        ch.style.boxShadow = isDark ? 'inset 0 0 56px rgba(255,255,255,0.02), 0 10px 28px rgba(0,0,0,0.28)' : 'inset 0 1px 0 rgba(255,255,255,0.7)';
+      }
+    }
+  </script>
+</body>
+</html>
