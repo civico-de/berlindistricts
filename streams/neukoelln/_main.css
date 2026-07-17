@@ -354,6 +354,18 @@ td,
   text-decoration: underline;
 }
 
+/* Icon-only controls caught by the underline rules above (help "?" icons,
+   hover buttons like clear-attachment): an underline beneath a bare icon
+   is visual noise — their accessible name comes from aria-label/title,
+   which the live axe suite checks (link-name). The [class] bump lifts
+   these exemptions (0,3,1) above every underline context, including
+   table.form-layout a (0,2,2) and #help a (via the id-prefixed line). */
+.crm-container a.helpicon[class],
+#help a.helpicon[class],
+.crm-container a.crm-hover-button[class] {
+  text-decoration: none;
+}
+
 /* Core's Blog.tpl inlines "#civicrm-news-feed .crm-news-feed-item-preview
    { color: #8d8d8d }" — unreadable on themed/dark accordion headers, and
    as an inline <style> with ID selector it loads after and outranks any

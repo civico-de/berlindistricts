@@ -13,6 +13,7 @@
 import { assertInstanceUp, cv, flush } from './lib/civi';
 
 assertInstanceUp();
-cv('sql "UPDATE civicrm_riverlea_stream SET modified_date = NOW();"');
+// cv sql takes the statement on stdin, not as an argument
+cv('sql', { input: 'UPDATE civicrm_riverlea_stream SET modified_date = NOW();' });
 flush();
 console.log('✅ Flushed + stream timestamps bumped — asset URLs changed, browsers refetch on normal reload.');
