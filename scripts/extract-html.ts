@@ -20,17 +20,14 @@
  * Output: extracted/html/
  */
 
-import { execSync } from 'child_process';
 import { mkdirSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { chromium, type Page } from 'playwright';
+import { assertInstanceUp, BASE_URL, CRM_CONTENT_SELECTOR, flush, login, setTheme, waitForCiviCRM } from './lib/civi';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-
-const BASE_URL = process.env.BASE_URL || 'http://localhost:8080';
 const OUT_DIR = resolve(__dirname, '../extracted/html');
-const CONTAINER = process.env.CONTAINER || 'civicrm-buildkit';
 
 interface PageDef {
   name: string;
@@ -74,47 +71,11 @@ const PAGES: PageDef[] = [
   { name: 'public-afform-demo', path: '/civicrm/berlinstreams-demo', frontend: true, optional: true },
 ];
 
-function execDocker(cmd: string, timeout = 30000): string {
-  try {
-    return execSync(`docker exec ${CONTAINER} bash -c "${cmd}"`, { encoding: 'utf-8', timeout });
-  } catch (e) {
-    console.error(`Docker command failed: ${cmd}`, (e as Error).message);
-    throw e;
-  }
-}
-
-async function login(page: Page): Promise<void> {
-  await page.goto(`${BASE_URL}/user/login`);
-  let password: string;
-  try {
-    const output = execDocker('civibuild show site');
-    const match = output.match(/ADMIN_PASS:\s*(.+)/);
-    password = match ? match[1].trim() : 'admin';
-  } catch {
-    password = 'admin';
-  }
-  await page.fill('input[name="name"]', 'admin');
-  await page.fill('input[name="pass"]', password);
-  await page.getByRole('button', { name: 'Log in' }).click();
-  await page.waitForLoadState('networkidle');
-}
-
-async function waitForCiviCRM(page: Page): Promise<void> {
-  try {
-    await page.waitForSelector('.crm-container, #crm-container, .crm-search-results, af-form, .af-form, #bootstrap-theme', { timeout: 15000 });
-  } catch {
-    // Some pages may not have standard container
-  }
-  await page.waitForTimeout(2000);
-}
-
 async function extractPage(page: Page, p: PageDef): Promise<boolean> {
   await page.goto(`${BASE_URL}${p.path}`);
   await waitForCiviCRM(page);
 
-  const hasCrm = await page
-    .locator('.crm-container, #crm-container, af-form, .af-form, #bootstrap-theme')
-    .count();
+  const hasCrm = await page.locator(CRM_CONTENT_SELECTOR).count();
   if (hasCrm === 0 && p.optional) {
     console.warn(`  ⏭  ${p.name}: no CiviCRM content found (fixture/extension missing?) — skipped`);
     return false;
@@ -168,19 +129,13 @@ async function extractPage(page: Page, p: PageDef): Promise<boolean> {
 
 async function main(): Promise<void> {
   console.log('Checking Docker...');
-  try {
-    execDocker('echo ok', 5000);
-  } catch {
-    console.error(`Docker container "${CONTAINER}" is not running.`);
-    process.exit(1);
-  }
+  assertInstanceUp();
 
   // Set theme to default (no stream) to get bare Riverlea HTML
-  console.log('Setting theme to default Riverlea...');
+  console.log('Setting theme to default...');
   try {
-    execDocker(
-      'cd /home/buildkit/buildkit/build/site/web && cv ev \'Civi::settings()->set("theme_backend", "greenwich"); echo "theme reset\\n";\''
-    );
+    setTheme('default');
+    flush();
   } catch (e) {
     console.warn('Could not reset theme:', (e as Error).message);
   }

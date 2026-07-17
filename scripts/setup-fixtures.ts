@@ -3,28 +3,16 @@
  * Install test fixtures in the Docker CiviCRM instance so that the
  * extraction and screenshot suites can cover Afform and public pages.
  *
- * Currently installs:
+ * Installs (idempotent):
  *   - a demo Afform ("berlinstreams-demo") with common field types,
  *     reachable at /civicrm/berlinstreams-demo (also anonymously)
- *
- * Also reports whether the routes used by optional fixture pages exist
- * (contribution page 1, event 1, profile 1, DressCode extension).
+ *   - a contribution page and a public event with online registration,
+ *     if the instance has none (fresh standalone installs are empty)
  *
  * Usage: npm run fixtures
  */
 
-import { execSync } from 'child_process';
-
-const CONTAINER = process.env.CONTAINER || 'civicrm-buildkit';
-const SITE = '/home/buildkit/buildkit/build/site/web';
-
-function cv(cmd: string, input?: string): string {
-  return execSync(`docker exec -i ${CONTAINER} bash -c "cd ${SITE} && cv ${cmd}"`, {
-    encoding: 'utf-8',
-    timeout: 60000,
-    input,
-  });
-}
+import { assertInstanceUp, cv } from './lib/civi';
 
 const AFFORM_LAYOUT = `<af-form ctrl="afform">
   <af-entity data="{contact_type: 'Individual', source: 'berlinstreams-demo'}" type="Contact" name="Individual1" label="Individual 1" actions="{create: true, update: false}" security="RBAC" />
@@ -40,8 +28,13 @@ const AFFORM_LAYOUT = `<af-form ctrl="afform">
   <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()">Submit</button>
 </af-form>`;
 
+function api4(entityAction: string, params: object): unknown {
+  const out = cv(`api4 ${entityAction} --in=json`, { input: JSON.stringify(params) });
+  return JSON.parse(out);
+}
+
 function installAfform(): void {
-  const params = {
+  api4('Afform.save', {
     records: [
       {
         name: 'berlinstreamsDemo',
@@ -54,57 +47,169 @@ function installAfform(): void {
       },
     ],
     layoutFormat: 'html',
-  };
-  const out = cv("api4 Afform.save --in=json", JSON.stringify(params));
+  });
   console.log('✅ Afform fixture "berlinstreams-demo" installed');
-  if (process.env.VERBOSE) console.log(out);
 }
 
-function reportRoute(label: string, apiCall: string, hint: string): void {
-  try {
-    const out = cv(apiCall);
-    const rows = JSON.parse(out);
-    if (Array.isArray(rows) && rows.length > 0) {
-      console.log(`✅ ${label}: found (${JSON.stringify(rows[0]).slice(0, 80)}…)`);
+function ensureContributionPage(): void {
+  let pageId: number;
+  const rows = api4('ContributionPage.get', { select: ['id', 'title'], limit: 1 }) as Array<{ id: number }>;
+  if (rows.length > 0) {
+    pageId = rows[0].id;
+    console.log(`✅ Contribution page exists: ${JSON.stringify(rows[0])}`);
+  } else {
+    const created = api4('ContributionPage.create', {
+      values: {
+        title: 'Berlin Streams Demo Spende',
+        financial_type_id: 1,
+        is_active: true,
+        is_monetary: true,
+        is_pay_later: true,
+        pay_later_text: 'Ich überweise den Betrag',
+        pay_later_receipt: 'Bitte überweisen Sie den Betrag.',
+        is_email_receipt: false,
+        intro_text: '<p>Fixture page for theme testing — public contribution form.</p>',
+      },
+    }) as Array<{ id: number }>;
+    pageId = created[0].id;
+    console.log(`✅ Contribution page created: id ${pageId} (page lists assume id 1)`);
+  }
+
+  // Without a price set the public form fatals (isMembershipPriceSet() on null)
+  const linked = api4('PriceSetEntity.get', {
+    where: [['entity_table', '=', 'civicrm_contribution_page'], ['entity_id', '=', pageId]],
+    limit: 1,
+  }) as unknown[];
+  if (linked.length > 0) {
+    console.log('✅ Price set already attached to the contribution page');
+    return;
+  }
+  const priceSet = api4('PriceSet.create', {
+    values: {
+      name: 'berlinstreams_demo_amounts',
+      title: 'Berlin Streams Demo Amounts',
+      extends: [2], // CiviContribute
+      financial_type_id: 1,
+      is_active: true,
+      is_quick_config: true,
+    },
+  }) as Array<{ id: number }>;
+  const priceField = api4('PriceField.create', {
+    values: {
+      price_set_id: priceSet[0].id,
+      name: 'contribution_amount',
+      label: 'Spendenbetrag',
+      html_type: 'Radio',
+      is_active: true,
+      is_required: true,
+    },
+  }) as Array<{ id: number }>;
+  for (const [amount, label, isDefault] of [[10, '10 €', false], [25, '25 €', true], [50, '50 €', false]] as const) {
+    api4('PriceFieldValue.create', {
+      values: {
+        price_field_id: priceField[0].id,
+        name: `amount_${amount}`,
+        label,
+        amount,
+        financial_type_id: 1,
+        is_active: true,
+        is_default: isDefault,
+      },
+    });
+  }
+  api4('PriceSetEntity.create', {
+    values: {
+      entity_table: 'civicrm_contribution_page',
+      entity_id: pageId,
+      price_set_id: priceSet[0].id,
+    },
+  });
+  console.log(`✅ Price set attached to contribution page ${pageId} (10/25/50 €)`);
+}
+
+function ensureProfilePage(): void {
+  // /civicrm/profile/create?gid=1 needs the profile exposed as standalone
+  // form (UFJoin module "Profile") …
+  const joins = api4('UFJoin.get', {
+    where: [['module', '=', 'Profile'], ['uf_group_id', '=', 1]],
+    limit: 1,
+  }) as unknown[];
+  if (joins.length === 0) {
+    api4('UFJoin.create', {
+      values: { module: 'Profile', uf_group_id: 1, is_active: true, weight: 1 },
+    });
+    console.log('✅ Profile 1 exposed as standalone form (UFJoin module Profile)');
+  } else {
+    console.log('✅ Profile 1 already exposed as standalone form');
+  }
+
+  // … and anonymous visitors need the profile permissions.
+  const roles = api4('Role.get', {
+    select: ['id', 'permissions'],
+    where: [['name', '=', 'everyone']],
+  }) as Array<{ id: number; permissions: string[] }>;
+  if (roles.length > 0) {
+    const needed = ['profile create', 'profile listings and forms'];
+    const missing = needed.filter((p) => !roles[0].permissions.includes(p));
+    if (missing.length > 0) {
+      api4('Role.update', {
+        where: [['id', '=', roles[0].id]],
+        values: { permissions: [...roles[0].permissions, ...missing] },
+      });
+      console.log(`✅ Granted to everyone role: ${missing.join(', ')}`);
     } else {
-      console.warn(`⚠️  ${label}: not found — ${hint}`);
+      console.log('✅ everyone role already has profile permissions');
+    }
+  }
+}
+
+function ensureEvent(): void {
+  const rows = api4('Event.get', { select: ['id', 'title'], limit: 1 }) as unknown[];
+  if (rows.length > 0) {
+    console.log(`✅ Event exists: ${JSON.stringify(rows[0])}`);
+    return;
+  }
+  const start = new Date();
+  start.setMonth(start.getMonth() + 1);
+  const created = api4('Event.create', {
+    values: {
+      title: 'Berlin Streams Demo Event',
+      event_type_id: 1,
+      start_date: start.toISOString().slice(0, 10) + ' 18:00:00',
+      is_active: true,
+      is_public: true,
+      is_online_registration: true,
+      is_monetary: false,
+      summary: 'Fixture event for theme testing — public info + registration pages.',
+    },
+  }) as Array<{ id: number }>;
+  console.log(`✅ Event created: id ${created[0]?.id} (page lists assume id 1)`);
+}
+
+function reportDressCode(): void {
+  try {
+    const rows = api4('Extension.get', {
+      select: ['key', 'status'],
+      where: [['key', '=', 'dresscode']],
+    }) as Array<{ status: string }>;
+    if (rows.length > 0 && rows[0].status === 'installed') {
+      console.log('✅ DressCode extension installed (component gallery at /civicrm/dresscode)');
+    } else {
+      console.warn('⚠️  DressCode not installed — component-gallery page will be skipped. Install: cv ext:download dresscode');
     }
   } catch (e) {
-    console.warn(`⚠️  ${label}: could not check (${(e as Error).message.split('\n')[0]})`);
+    console.warn(`⚠️  DressCode check failed: ${(e as Error).message.split('\n')[0]}`);
   }
 }
 
 function main(): void {
-  try {
-    cv('ev \'echo "ok\\n";\'');
-  } catch {
-    console.error(`Docker container "${CONTAINER}" is not running.`);
-    process.exit(1);
-  }
-
+  assertInstanceUp();
   installAfform();
-
-  reportRoute(
-    'Contribution page id 1 (public-contribution fixture)',
-    'api4 ContributionPage.get \'{"select":["id","title"],"where":[["id","=",1]]}\'',
-    'create a contribution page or adjust the id in the page lists'
-  );
-  reportRoute(
-    'Event id 1 (public-event fixtures)',
-    'api4 Event.get \'{"select":["id","title"],"where":[["id","=",1]]}\'',
-    'create an event or adjust the id in the page lists'
-  );
-  reportRoute(
-    'Profile gid 1 (public-profile fixture)',
-    'api4 UFGroup.get \'{"select":["id","title"],"where":[["id","=",1]]}\'',
-    'adjust the gid in the page lists'
-  );
-  reportRoute(
-    'DressCode extension (component gallery)',
-    'api4 Extension.get \'{"select":["key","status"],"where":[["key","=","dresscode"]]}\'',
-    'install from https://civicrm.org/extensions/dresscode for the component-gallery page'
-  );
-
+  ensureContributionPage();
+  ensureEvent();
+  ensureProfilePage();
+  reportDressCode();
+  cv('flush');
   console.log('\nFixtures done. Re-run "npm run extract" / "npm run test:visual" to include them.');
 }
 

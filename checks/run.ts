@@ -18,13 +18,15 @@ import * as coverage from './coverage';
 import * as customCss from './custom-css';
 import * as drift from './drift';
 import * as references from './references';
+import * as stylelintCheck from './stylelint';
 
-const CHECKS: Record<string, (opts: { update?: boolean }) => CheckResult> = {
+const CHECKS: Record<string, (opts: { update?: boolean }) => CheckResult | Promise<CheckResult>> = {
   consistency: consistency.run,
   coverage: coverage.run,
   references: references.run,
   contrast: contrast.run,
   'custom-css': customCss.run,
+  stylelint: stylelintCheck.run,
   drift: (opts) => drift.run(opts),
 };
 
@@ -44,7 +46,7 @@ const MARKER = { error: '✖', warn: '⚠', info: 'ℹ' } as const;
 const results: CheckResult[] = [];
 for (const [name, fn] of Object.entries(CHECKS)) {
   if (only && name !== only) continue;
-  results.push(fn({ update }));
+  results.push(await fn({ update }));
 }
 
 const errors = count(results, 'error');

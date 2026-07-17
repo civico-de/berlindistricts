@@ -1,9 +1,9 @@
 // @ts-check
-import { expect, test, type Page } from '@playwright/test';
-import { execSync } from 'child_process';
+import { expect, test } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { assertInstanceUp, BASE_URL, CRM_CONTENT_SELECTOR, cv, ensureLoggedIn, flush, setDarkMode, setTheme, waitForCiviCRM } from '../scripts/lib/civi';
 
 /**
  * Visual Regression Tests for Berlin Streams
@@ -20,7 +20,6 @@ import { fileURLToPath } from 'url';
  * Run: npm run test:visual
  */
 
-const BASE_URL = process.env.BASE_URL || 'http://localhost:8080';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // All stream variant IDs
@@ -62,60 +61,6 @@ const PAGES: PageDef[] = [
 
 const DARK_MODES = ['light', 'dark'] as const;
 
-// ===== HELPERS =====
-
-function execDocker(cmd: string, timeout = 30000): string {
-  try {
-    return execSync(
-      `docker compose -f /Users/user/code/civi/civikitchen/docker-compose.yml exec -T civicrm bash -c "${cmd}"`,
-      { encoding: 'utf-8', timeout }
-    );
-  } catch (e) {
-    console.error(`Docker command failed: ${cmd}`, (e as Error).message);
-    throw e;
-  }
-}
-
-function cvCommand(cmd: string): string {
-  return execDocker(`cd /home/buildkit/buildkit/build/site/web && cv ${cmd}`);
-}
-
-async function login(page: Page): Promise<void> {
-  await page.goto(`${BASE_URL}/user/login`);
-  // Get admin password
-  let password: string;
-  try {
-    const output = execDocker('civibuild show site');
-    const match = output.match(/ADMIN_PASS:\s*(.+)/);
-    password = match ? match[1].trim() : 'admin';
-  } catch {
-    password = 'admin';
-  }
-  await page.fill('input[name="name"]', 'admin');
-  await page.fill('input[name="pass"]', password);
-  await page.getByRole('button', { name: 'Log in' }).click();
-  await page.waitForLoadState('networkidle');
-}
-
-function setTheme(streamName: string): void {
-  // Backend AND frontend, so public pages are covered too
-  cvCommand(`ev 'Civi::settings()->set("theme_backend", "${streamName}"); Civi::settings()->set("theme_frontend", "${streamName}"); echo "theme set to ${streamName}\\n";'`);
-}
-
-function setDarkMode(mode: string): void {
-  cvCommand(`ev 'Civi::settings()->set("riverlea_dark_mode_backend", "${mode}"); Civi::settings()->set("riverlea_dark_mode_frontend", "${mode}"); echo "dark mode set to ${mode}\\n";'`);
-}
-
-async function waitForCiviCRM(page: Page): Promise<void> {
-  try {
-    await page.waitForSelector('.crm-container, #crm-container, .crm-search-results, af-form, .af-form, #bootstrap-theme', { timeout: 15000 });
-  } catch {
-    // Some pages may not have standard container
-  }
-  // Extra wait for dynamic content (SearchKit, Angular)
-  await page.waitForTimeout(2000);
-}
-
 // ===== SETUP =====
 
 test.describe.configure({ mode: 'serial' });
@@ -123,24 +68,20 @@ test.describe.configure({ mode: 'serial' });
 test.beforeAll(async () => {
   console.log('Setting up Berlin Streams visual regression tests...');
 
-  try {
-    execDocker('echo ok', 5000);
-  } catch {
-    throw new Error('civikitchen Docker is not running. Start with: cd civikitchen && docker compose up -d');
-  }
+  assertInstanceUp();
 
   try {
-    const extList = cvCommand('ext:list --local 2>&1');
+    const extList = cv('ext:list --local 2>&1');
     if (!extList.includes('berlinstreams')) {
       console.log('Installing berlinstreams extension...');
-      cvCommand('ext:enable berlinstreams');
+      cv('ext:enable berlinstreams');
     }
   } catch (e) {
     console.log('Warning: Could not check extension status:', (e as Error).message);
   }
 
   try {
-    const streams = cvCommand('api4 RiverleaStream.get +s name 2>&1');
+    const streams = cv('api4 RiverleaStream.get +s name 2>&1');
     console.log('Available streams:', streams.trim());
   } catch (e) {
     console.log('Warning: Could not list streams:', (e as Error).message);
@@ -158,7 +99,7 @@ for (const stream of STREAMS) {
         try {
           setTheme(stream);
           setDarkMode(darkMode);
-          cvCommand('flush');
+          flush();
         } catch (e) {
           console.log(`Warning: Could not set theme/mode: ${(e as Error).message}`);
         }
@@ -166,25 +107,13 @@ for (const stream of STREAMS) {
 
       for (const pageDef of PAGES) {
         test(`${pageDef.name}`, async ({ page }) => {
-          // Login if needed
-          const isLoggedIn = await page.goto(`${BASE_URL}/civicrm`).then(
-            async () => {
-              await page.waitForLoadState('networkidle');
-              return await page.locator('text=/log out|sign out/i').isVisible().catch(() => false);
-            }
-          ).catch(() => false);
-
-          if (!isLoggedIn) {
-            await login(page);
-          }
+          await ensureLoggedIn(page);
 
           await page.goto(`${BASE_URL}${pageDef.path}`);
           await page.waitForLoadState('networkidle');
           await waitForCiviCRM(page);
 
-          const hasCrm = await page
-            .locator('.crm-container, #crm-container, body.page-civicrm, af-form, .af-form, #bootstrap-theme')
-            .count();
+          const hasCrm = await page.locator(CRM_CONTENT_SELECTOR).count();
           if (hasCrm === 0 && pageDef.optional) {
             test.skip(true, `${pageDef.name}: route/fixture missing (run "npm run fixtures" or install the extension)`);
             return;

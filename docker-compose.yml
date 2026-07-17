@@ -1,14 +1,40 @@
-# Simple CiviCRM setup for theme development
-# Usage: docker compose up -d
-# Then: http://localhost:8090 (admin/admin)
+# CiviCRM instance for theme development & tests (civikitchen standalone).
 #
-# Mount the streams directory so CSS changes are instant (no copy needed)
+# Usage: docker compose -p berlinstreams up -d
+# Then:  http://localhost:8080/civicrm/login (admin/admin)
+#
+# The repo is mounted as the extension, so CSS changes are live after
+# `cv flush`. First boot auto-installs CiviCRM and enables riverlea +
+# berlinstreams (provisioning runs once; changed envs need `down -v`).
 
 services:
-  civicrm:
-    image: ghcr.io/jfilter/civicrm-eu-ngo:latest
+  app:
+    image: ghcr.io/jfilter/civikitchen:standalone
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
-      - "8090:80"
+      - "8080:80"
+    environment:
+      CIVICRM_AUTO_INSTALL: "1"
+      CIVICRM_DB_HOST: db
+      CIVICRM_DB_NAME: civicrm
+      CIVICRM_DB_USER: civicrm
+      CIVICRM_DB_PASSWORD: civicrm
+      CIVIKITCHEN_SITE_URL: "http://localhost:8080"
+      CIVIKITCHEN_DEMO_USER: admin
+      CIVIKITCHEN_ENABLE_EXTENSIONS: "riverlea,berlinstreams"
     volumes:
-      # Mount the extension directly — changes are instant
-      - ./:/home/buildkit/buildkit/build/site/web/ext/berlinstreams:ro
+      - ./:/var/www/html/ext/berlinstreams:ro
+  db:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: civicrm
+      MYSQL_USER: civicrm
+      MYSQL_PASSWORD: civicrm
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

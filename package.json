@@ -13,6 +13,7 @@
     "check:references": "bun checks/run.ts --only references",
     "check:contrast": "bun checks/run.ts --only contrast",
     "check:custom-css": "bun checks/run.ts --only custom-css",
+    "check:stylelint": "bun checks/run.ts --only stylelint",
     "check:drift": "bun checks/run.ts --only drift",
     "check:drift:update": "bun checks/run.ts --only drift --update",
     "typecheck": "tsc --noEmit",
@@ -30,6 +31,8 @@
     "@axe-core/playwright": "^4.11.1",
     "@playwright/test": "^1.58.2",
     "@types/node": "^26.1.1",
+    "stylelint": "^17.14.0",
+    "stylelint-config-standard": "^40.0.0",
     "typescript": "^7.0.2"
   }
 }

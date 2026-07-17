@@ -11,8 +11,8 @@ bun install
 # 1. Run all checks (no Docker needed; wants a civicrm-core checkout, see below)
 npm run check
 
-# 2. Start Docker (CiviCRM on localhost:8080)
-#    Container "civicrm-buildkit" must be running
+# 2. Start Docker (civikitchen standalone, CiviCRM on localhost:8080)
+docker compose -p berlinstreams up -d
 
 # 3. Extract Riverlea base CSS (no Docker needed)
 npm run extract:css
@@ -103,15 +103,18 @@ npm run check:coverage
 
 ### 2. Extract CiviCRM HTML for design reference
 
-Requires Docker container `civicrm-buildkit` running on port 8080.
+Requires the Docker instance (see "Docker Setup") on port 8080.
 
 ```bash
-# Extract 15 CiviCRM pages as HTML snapshots
+# Install fixtures once (Afform demo, contribution page + price set,
+# event, profile exposure + anonymous permissions), then extract
+npm run fixtures
 npm run extract
 
-# Pages extracted: dashboard, contact, search, contributions, admin,
-# settings, new-contact, event-search, event-manage, membership,
-# cases, mailing, reports, api-explorer, profiles
+# ~25 pages: dashboard, contact, searches, admin, forms, reports,
+# api-explorer, SearchKit admin+builder, FormBuilder, Afform fixture,
+# DressCode gallery, and public pages (contribution, event info/register,
+# profile, Afform) captured in an ANONYMOUS browser context
 ```
 
 ### 3. Generate design pages
@@ -134,23 +137,19 @@ Each design page has:
 - Toolbar with page picker + dark mode toggle
 - Works with browser DevTools for live CSS variable editing
 
-### 4. Deploy to Docker for live testing
+### 4. Live testing in Docker
+
+The repo is bind-mounted into the container — no sync step, changes are
+live after a flush:
 
 ```bash
-# Sync stream files to the Docker mount
-rsync -av streams/neukoelln/ \
-  /Users/user/code/civi/civikitchen/extensions/berlinstreams/streams/neukoelln/
-
-# Flush CiviCRM cache
-docker exec civicrm-buildkit bash -c \
-  "cd /home/buildkit/buildkit/build/site/web && cv flush"
+docker compose -p berlinstreams exec -T app bash -c "cd /var/www/html && cv flush"
 
 # Set the active theme
-docker exec civicrm-buildkit bash -c \
-  "cd /home/buildkit/buildkit/build/site/web && \
-   cv ev 'Civi::settings()->set(\"theme_backend\", \"neukoelln\");'"
+docker compose -p berlinstreams exec -T app bash -c \
+  "cd /var/www/html && cv ev 'Civi::settings()->set(\"theme_backend\", \"neukoelln\");'"
 
-# Browse: http://localhost:8080/civicrm/dashboard?reset=1
+# Browse: http://localhost:8080/civicrm/dashboard?reset=1 (admin/admin)
 ```
 
 ### 5. Run checks & tests
@@ -175,6 +174,7 @@ severities **error** (breaks `check`, exit 1), **warn** and **info**.
 | `check:references` | `var(--crm-…)` referenced but defined neither in stream nor upstream (typos, removed vars) |
 | `check:contrast` | WCAG 2.1 contrast of declared token pairs (text/page, buttons, status colors, focus) per stream × light/dark, computed over the effective cascade incl. Riverlea core |
 | `check:custom-css` | custom CSS after `:root` that could be a variable; unexplained `!important` |
+| `check:stylelint` | standard CSS validation via stylelint (syntax, unknown properties/values, duplicates); rules in `.stylelintrc.json` — stylistic rules are off, only error-finders on |
 | `check:drift` | upstream variable inventory changed vs. committed snapshot; **error** if a removed variable is still used by our streams |
 
 Drift workflow after a CiviCRM upgrade: run `npm run check:drift`, review
@@ -205,24 +205,23 @@ back to `../civicrm-core/ext/riverlea` and `~/code/civi/civicrm-core/ext/riverle
 
 ## Docker Setup
 
-The extension is volume-mounted from `civikitchen/extensions/berlinstreams/`. Changes to files in this mount are visible immediately after `cv flush`.
+`docker-compose.yml` runs a **civikitchen standalone** instance
+(`ghcr.io/jfilter/civikitchen:standalone`) on port 8080 with the repo
+bind-mounted as extension and riverlea + berlinstreams enabled on first
+boot. Login: `admin`/`admin` at `/civicrm/login`.
 
 ```bash
-# Check Docker is running
-docker ps | grep civicrm-buildkit
-
-# Container path for the extension
-/home/buildkit/extensions-mount/berlinstreams/  # symlinked to ext/
-
-# Flush cache after CSS changes
-docker exec civicrm-buildkit bash -c \
-  "cd /home/buildkit/buildkit/build/site/web && cv flush"
+docker compose -p berlinstreams up -d      # boot (first install ~1 min)
+npm run fixtures                           # demo Afform, contribution page, event, permissions
+docker compose -p berlinstreams down -v    # full reset (provisioning reruns on next boot)
 ```
 
-Alternative simple setup (untested):
-```bash
-docker compose up -d   # uses docker-compose.yml with ghcr.io/jfilter/civicrm-eu-ngo
-```
+`cv` inside the container runs as www-data automatically. All scripts and
+specs talk to the instance via `scripts/lib/civi.ts` — overridable with
+`BASE_URL`, `CK_COMPOSE_PROJECT`, `CIVI_ADMIN_USER`/`CIVI_ADMIN_PASS`.
+DressCode (component gallery, optional) is not in the standard extension
+feed; install with:
+`cv ext:download 'dresscode@https://lab.civicrm.org/extensions/dresscode/-/archive/main/dresscode-main.zip'`
 
 ## Stream CSS Variables
 
