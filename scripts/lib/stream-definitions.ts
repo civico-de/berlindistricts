@@ -340,6 +340,27 @@ export const THEME_BASES: Record<string, ThemeBase> = {
   background: var(--crm-menubar-accent) !important;
 }
 
+/* Berlin Nav sidebar (rules are inert without the berlinnav extension —
+   its html classes only exist when it is active): brutalist treatment. */
+html.berlinnav-vertical #civicrm-menu-nav {
+  border-bottom: none;
+  border-right: 3px solid var(--crm-menubar-accent);
+}
+html.berlinnav-vertical #civicrm-menu > li > a {
+  border-left: 4px solid transparent;
+}
+html.berlinnav-vertical #civicrm-menu > li:hover > a,
+html.berlinnav-vertical #civicrm-menu > li.menumain-is-active > a {
+  border-left-color: #ffffff;
+}
+html.berlinnav-vertical #civicrm-menu ul {
+  border: 2px solid var(--crm-menubar-accent);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
+}
+html.berlinnav-vertical #berlinnav-toggle {
+  border-top: 2px solid var(--crm-menubar-accent);
+}
+
 /* Drupal Claro applies green focus via .page-wrapper *:focus { box-shadow: var(--focus-box-shadow) }
    We neutralize it on CiviCRM pages by resetting the focus styles entirely.
    Riverlea's own focus handling (border-color change on inputs) still works. */
@@ -587,6 +608,27 @@ export const THEME_BASES: Record<string, ThemeBase> = {
 }
 #civicrm-menu ul a:hover {
   background: var(--crm-menubar-accent) !important;
+}
+
+/* Berlin Nav sidebar (rules are inert without the berlinnav extension —
+   its html classes only exist when it is active): glass treatment. */
+html.berlinnav-vertical #civicrm-menu-nav {
+  border-bottom: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+html.berlinnav-vertical #civicrm-menu > li > a {
+  border-radius: 8px;
+  margin: 2px 8px;
+}
+html.berlinnav-vertical #civicrm-menu ul {
+  border-radius: 0 12px 12px 0;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+html.berlinnav-vertical #berlinnav-toggle {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 /* Drupal Claro: neutralize green focus ring on CiviCRM */

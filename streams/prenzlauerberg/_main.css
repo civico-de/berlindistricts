@@ -425,6 +425,27 @@ td,
   background: var(--crm-menubar-accent) !important;
 }
 
+/* Berlin Nav sidebar (rules are inert without the berlinnav extension —
+   its html classes only exist when it is active): glass treatment. */
+html.berlinnav-vertical #civicrm-menu-nav {
+  border-bottom: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+html.berlinnav-vertical #civicrm-menu > li > a {
+  border-radius: 8px;
+  margin: 2px 8px;
+}
+html.berlinnav-vertical #civicrm-menu ul {
+  border-radius: 0 12px 12px 0;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+html.berlinnav-vertical #berlinnav-toggle {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
 /* Drupal Claro: neutralize green focus ring on CiviCRM */
 .page-wrapper .crm-container *:focus,
 .page-wrapper #crm-main-content-wrapper *:focus {

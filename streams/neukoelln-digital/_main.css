@@ -481,6 +481,27 @@ td,
   background: var(--crm-menubar-accent) !important;
 }
 
+/* Berlin Nav sidebar (rules are inert without the berlinnav extension —
+   its html classes only exist when it is active): brutalist treatment. */
+html.berlinnav-vertical #civicrm-menu-nav {
+  border-bottom: none;
+  border-right: 3px solid var(--crm-menubar-accent);
+}
+html.berlinnav-vertical #civicrm-menu > li > a {
+  border-left: 4px solid transparent;
+}
+html.berlinnav-vertical #civicrm-menu > li:hover > a,
+html.berlinnav-vertical #civicrm-menu > li.menumain-is-active > a {
+  border-left-color: #ffffff;
+}
+html.berlinnav-vertical #civicrm-menu ul {
+  border: 2px solid var(--crm-menubar-accent);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
+}
+html.berlinnav-vertical #berlinnav-toggle {
+  border-top: 2px solid var(--crm-menubar-accent);
+}
+
 /* Drupal Claro applies green focus via .page-wrapper *:focus { box-shadow: var(--focus-box-shadow) }
    We neutralize it on CiviCRM pages by resetting the focus styles entirely.
    Riverlea's own focus handling (border-color change on inputs) still works. */
