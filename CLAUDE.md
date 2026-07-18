@@ -212,12 +212,13 @@ back to `../civicrm-core/ext/riverlea` and `~/code/civi/civicrm-core/ext/riverle
 `docker-compose.yml` runs a **civikitchen standalone** instance
 (`ghcr.io/jfilter/civikitchen:standalone`) on port 8080 with the repo
 bind-mounted as extension, riverlea + berlinstreams enabled and the
-civikitchen **`verein` profile** applied on first boot (Musterverein e.V.
-with members, memberships, contributions, SEPA — realistic data for
+civikitchen **`verein,mailing` profiles** applied in order on first boot
+(Musterverein e.V. with members, memberships, contributions, SEPA, plus
+CiviMail/Mosaico with newsletter demo data — realistic data for
 screenshots). Login: `admin`/`admin` at `/civicrm/login`.
 
 ```bash
-docker compose -p berlinstreams up -d      # boot (first install + verein profile, a few minutes)
+docker compose -p berlinstreams up -d      # boot (first install + profiles, a few minutes)
 npm run fixtures                           # theme fixtures on top, see below
 docker compose -p berlinstreams down -v    # full reset (provisioning reruns on next boot)
 ```
