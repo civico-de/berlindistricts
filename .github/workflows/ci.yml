@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # civikitchen auto-installs CiviCRM, enables riverlea + berlinstreams
+      # and runs the profile provisioning. --wait blocks until the app
+      # healthcheck passes (the entrypoint finishes install before httpd).
+      - name: Start CiviCRM stack
+        run: docker compose up -d --wait --quiet-pull
+
+      - name: Lint (cklint + ckconform)
+        run: |
+          docker compose exec -T -u www-data app bash -c \
+            'cd /var/www/html/ext/berlinstreams && cklint --all && ckconform'
+
+      - name: PHPStan
+        run: |
+          docker compose exec -T -u www-data app bash -c \
+            'cd /var/www/html/ext/berlinstreams && phpstan analyse'
+
+      - name: App logs on failure
+        if: failure()
+        run: docker compose logs app | tail -200

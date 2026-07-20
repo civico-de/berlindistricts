@@ -11,8 +11,10 @@ use CRM_Berlinstreams_ExtensionUtil as E;
  * of alterBundle because it fires reliably when CiviCRM resources are assembled.
  * The stream => fonts.css map is generated into streams/fontmap.php by
  * scripts/build.ts, so it can never drift from the stream definitions.
+ *
+ * @param array<string, mixed> $list
  */
-function berlinstreams_civicrm_coreResourceList(&$list, $region) {
+function berlinstreams_civicrm_coreResourceList(array &$list, string $region): void {
   if ($region !== 'html-header') {
     return;
   }
@@ -23,9 +25,10 @@ function berlinstreams_civicrm_coreResourceList(&$list, $region) {
   $themeKey = Civi::settings()->get($isFrontend ? 'theme_frontend' : 'theme_backend');
 
   $fontMapFile = E::path('streams/fontmap.php');
-  $fontMap = file_exists($fontMapFile) ? include $fontMapFile : [];
+  /** @var array<string, string> $fontMap */
+  $fontMap = is_string($fontMapFile) && file_exists($fontMapFile) ? include $fontMapFile : [];
 
-  if (isset($fontMap[$themeKey])) {
+  if (is_string($themeKey) && isset($fontMap[$themeKey])) {
     $url = E::url($fontMap[$themeKey]);
     CRM_Core_Resources::singleton()->addStyleUrl($url, -90, $region);
   }

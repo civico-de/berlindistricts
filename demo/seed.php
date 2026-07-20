@@ -110,7 +110,8 @@ function seed_ensureContributionPage(): void {
     'values' => [
       'name' => 'berlinstreams_demo_amounts',
       'title' => 'Berlin Streams Demo Amounts',
-      'extends' => [2], // CiviContribute
+  // CiviContribute
+      'extends' => [2],
       'financial_type_id' => 1,
       'is_active' => TRUE,
       'is_quick_config' => TRUE,
@@ -227,7 +228,8 @@ function seed_ensureEvent(): void {
   echo "Event created: id {$created[0]['id']} (page lists assume id 1)\n";
 }
 
-/** ASCII slug for fixture e-mail addresses (Ayşe → ayse). */
+/**
+ * ASCII slug for fixture e-mail addresses (Ayşe → ayse). */
 function seed_slug(string $s): string {
   $normalized = Normalizer::normalize($s, Normalizer::FORM_D);
   $noAccents = preg_replace('/\p{Mn}/u', '', $normalized);
@@ -312,7 +314,8 @@ function seed_ensureSampleData(): void {
   $amounts = [10, 25, 50, 75, 120];
   $contributions = [];
   foreach (array_slice($contacts, 0, $individualsCount) as $i => $c) {
-    $n = ($i % 3) + 1; // 1-3 contributions each
+    // 1-3 contributions each
+    $n = ($i % 3) + 1;
     for ($k = 0; $k < $n; $k++) {
       $d = new DateTime('now');
       $d->modify('-' . ($i * 17 + $k * 45) . ' days');
@@ -321,7 +324,8 @@ function seed_ensureSampleData(): void {
         'financial_type_id' => 1,
         'total_amount' => $amounts[($i + $k) % count($amounts)],
         'receive_date' => $d->format('Y-m-d'),
-        'contribution_status_id' => (($i + $k) % 6 === 5) ? 2 : 1, // mostly Completed, some Pending
+      // mostly Completed, some Pending
+        'contribution_status_id' => (($i + $k) % 6 === 5) ? 2 : 1,
         'source' => SEED_SAMPLE_SOURCE,
       ];
     }
@@ -368,7 +372,8 @@ function seed_ensureSearchkitDemo(): void {
         'orderBy' => new stdClass(),
         'where' => [['is_deleted', '=', FALSE]],
       ],
-    ]],
+    ],
+    ],
     'match' => ['name'],
   ]);
 
@@ -393,7 +398,8 @@ function seed_ensureSearchkitDemo(): void {
           ['type' => 'field', 'key' => 'created_date', 'label' => 'Erstellt', 'sortable' => TRUE],
         ],
       ],
-    ]],
+    ],
+    ],
     'match' => ['name'],
   ]);
 
@@ -411,7 +417,8 @@ function seed_ensureSearchkitDemo(): void {
   <crm-search-display-table search-name="berlinstreams_contacts" display-name="berlinstreams_contacts_table"></crm-search-display-table>
 </div>
 HTML,
-    ]],
+    ],
+    ],
     'layoutFormat' => 'html',
   ]);
   echo "SearchKit fixture installed (/civicrm/berlinstreams-searchkit)\n";
