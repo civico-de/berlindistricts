@@ -3,6 +3,11 @@
  * Install test fixtures in the Docker CiviCRM instance so that the
  * extraction and screenshot suites can cover Afform and public pages.
  *
+ * Note: demo/seed.php is a PHP port of these fixtures, runnable via
+ * `cv scr demo/seed.php` inside a bootstrapped CiviCRM (no Docker/cv
+ * shelling) — it is the CANONICAL version for hosted demo installs.
+ * Keep both in sync when changing fixture logic.
+ *
  * Installs (idempotent):
  *   - a demo Afform ("berlinstreams-demo") with common field types,
  *     reachable at /civicrm/berlinstreams-demo (also anonymously)
