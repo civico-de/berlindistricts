@@ -46,6 +46,57 @@ HTML;
 
 const SEED_SAMPLE_SOURCE = 'berlinstreams-sample';
 
+/**
+ * Assert an APIv4 result row is an array — rows always are at runtime, this
+ * only narrows the type at the phpstan boundary (Result offsets are mixed).
+ *
+ * @return array<string, mixed>
+ */
+function seed_row(mixed $row): array {
+  if (!is_array($row)) {
+    throw new \RuntimeException('Unexpected non-array APIv4 result row.');
+  }
+  $out = [];
+  foreach ($row as $key => $value) {
+    if (!is_string($key)) {
+      throw new \RuntimeException('Expected string-keyed APIv4 result row.');
+    }
+    $out[$key] = $value;
+  }
+  return $out;
+}
+
+/**
+ * Extract an integer id from an APIv4 result row.
+ */
+function seed_id(mixed $row): int {
+  $id = seed_row($row)['id'] ?? NULL;
+  if (!is_int($id)) {
+    throw new \RuntimeException('Expected integer id in APIv4 result row.');
+  }
+  return $id;
+}
+
+/**
+ * Extract a list of string permissions from a Role APIv4 result row.
+ *
+ * @return list<string>
+ */
+function seed_permissions(mixed $row): array {
+  $permissions = seed_row($row)['permissions'] ?? [];
+  if (!is_array($permissions)) {
+    throw new \RuntimeException('Expected array permissions in APIv4 result row.');
+  }
+  $out = [];
+  foreach ($permissions as $p) {
+    if (!is_string($p)) {
+      throw new \RuntimeException('Expected string permission in APIv4 result row.');
+    }
+    $out[] = $p;
+  }
+  return $out;
+}
+
 function seed_installAfform(): void {
   civicrm_api4('Afform', 'save', [
     'checkPermissions' => FALSE,
@@ -72,7 +123,7 @@ function seed_ensureContributionPage(): void {
     'limit' => 1,
   ]);
   if (count($rows) > 0) {
-    $pageId = $rows[0]['id'];
+    $pageId = seed_id($rows[0]);
     echo "Contribution page exists: id {$pageId}\n";
   }
   else {
@@ -90,7 +141,7 @@ function seed_ensureContributionPage(): void {
         'intro_text' => '<p>Fixture page for theme testing — public contribution form.</p>',
       ],
     ]);
-    $pageId = $created[0]['id'];
+    $pageId = seed_id($created[0]);
     echo "Contribution page created: id {$pageId} (page lists assume id 1)\n";
   }
 
@@ -120,7 +171,7 @@ function seed_ensureContributionPage(): void {
   $priceField = civicrm_api4('PriceField', 'create', [
     'checkPermissions' => FALSE,
     'values' => [
-      'price_set_id' => $priceSet[0]['id'],
+      'price_set_id' => seed_id($priceSet[0]),
       'name' => 'contribution_amount',
       'label' => 'Spendenbetrag',
       'html_type' => 'Radio',
@@ -137,7 +188,7 @@ function seed_ensureContributionPage(): void {
     civicrm_api4('PriceFieldValue', 'create', [
       'checkPermissions' => FALSE,
       'values' => [
-        'price_field_id' => $priceField[0]['id'],
+        'price_field_id' => seed_id($priceField[0]),
         'name' => "amount_{$amount}",
         'label' => $label,
         'amount' => $amount,
@@ -152,7 +203,7 @@ function seed_ensureContributionPage(): void {
     'values' => [
       'entity_table' => 'civicrm_contribution_page',
       'entity_id' => $pageId,
-      'price_set_id' => $priceSet[0]['id'],
+      'price_set_id' => seed_id($priceSet[0]),
     ],
   ]);
   echo "Price set attached to contribution page {$pageId} (10/25/50 €)\n";
@@ -184,13 +235,14 @@ function seed_ensureProfilePage(): void {
     'where' => [['name', '=', 'everyone']],
   ]);
   if (count($roles) > 0) {
+    $rolePermissions = seed_permissions($roles[0]);
     $needed = ['profile create', 'profile listings and forms'];
-    $missing = array_values(array_filter($needed, fn($p) => !in_array($p, $roles[0]['permissions'], TRUE)));
+    $missing = array_values(array_filter($needed, fn($p) => !in_array($p, $rolePermissions, TRUE)));
     if (count($missing) > 0) {
       civicrm_api4('Role', 'update', [
         'checkPermissions' => FALSE,
-        'where' => [['id', '=', $roles[0]['id']]],
-        'values' => ['permissions' => array_merge($roles[0]['permissions'], $missing)],
+        'where' => [['id', '=', seed_id($roles[0])]],
+        'values' => ['permissions' => array_merge($rolePermissions, $missing)],
       ]);
       echo 'Granted to everyone role: ' . implode(', ', $missing) . "\n";
     }
@@ -207,7 +259,7 @@ function seed_ensureEvent(): void {
     'limit' => 1,
   ]);
   if (count($rows) > 0) {
-    echo "Event exists: id {$rows[0]['id']}\n";
+    echo 'Event exists: id ' . seed_id($rows[0]) . "\n";
     return;
   }
   $start = new DateTime('now');
@@ -225,14 +277,24 @@ function seed_ensureEvent(): void {
       'summary' => 'Fixture event for theme testing — public info + registration pages.',
     ],
   ]);
-  echo "Event created: id {$created[0]['id']} (page lists assume id 1)\n";
+  echo 'Event created: id ' . seed_id($created[0]) . " (page lists assume id 1)\n";
 }
 
 /**
  * ASCII slug for fixture e-mail addresses (Ayşe → ayse). */
 function seed_slug(string $s): string {
   $normalized = Normalizer::normalize($s, Normalizer::FORM_D);
+  if ($normalized === FALSE) {
+    // Normalization failure (malformed input) — fall back to the raw
+    // string rather than fatally erroring the seed.
+    $normalized = $s;
+  }
   $noAccents = preg_replace('/\p{Mn}/u', '', $normalized);
+  if ($noAccents === NULL) {
+    // preg_replace only returns null on a regex engine error; fall back to
+    // the un-stripped (but still normalized) string.
+    $noAccents = $normalized;
+  }
   $noAccents = str_replace('ß', 'ss', $noAccents);
   return mb_strtolower($noAccents);
 }
@@ -280,10 +342,12 @@ function seed_ensureSampleData(): void {
   foreach ($orgs as [$name, $city]) {
     $records[] = ['contact_type' => 'Organization', 'organization_name' => $name, 'source' => SEED_SAMPLE_SOURCE];
   }
-  $contacts = civicrm_api4('Contact', 'save', [
+  // array_map('seed_row', ...) narrows the Result rows from mixed to
+  // array<string, mixed> at this phpstan boundary (see seed_row()).
+  $contacts = array_map('seed_row', civicrm_api4('Contact', 'save', [
     'checkPermissions' => FALSE,
     'records' => $records,
-  ])->getArrayCopy();
+  ])->getArrayCopy());
   $cities = array_merge(
     array_map(fn($i) => $i[2], $individuals),
     array_map(fn($o) => $o[1], $orgs)
@@ -334,24 +398,25 @@ function seed_ensureSampleData(): void {
 
   // Enrich the demo contact for a populated contact summary.
   $demo = $contacts[0];
+  $demoId = seed_id($demo);
   civicrm_api4('Contact', 'update', [
     'checkPermissions' => FALSE,
-    'where' => [['id', '=', $demo['id']]],
+    'where' => [['id', '=', $demoId]],
     'values' => ['external_identifier' => 'berlinstreams-demo', 'job_title' => 'Quartiersmanagerin', 'birth_date' => '1987-06-15'],
   ]);
   civicrm_api4('Phone', 'save', [
     'checkPermissions' => FALSE,
-    'records' => [['contact_id' => $demo['id'], 'phone' => '030 12345678', 'location_type_id' => 1, 'phone_type_id' => 1, 'is_primary' => TRUE]],
+    'records' => [['contact_id' => $demoId, 'phone' => '030 12345678', 'location_type_id' => 1, 'phone_type_id' => 1, 'is_primary' => TRUE]],
   ]);
   civicrm_api4('Activity', 'save', [
     'checkPermissions' => FALSE,
     'records' => [
-      ['activity_type_id' => 1, 'subject' => 'Kennenlernen im Kiezbüro', 'status_id' => 2, 'source_contact_id' => $demo['id'], 'target_contact_id' => [$demo['id']]],
-      ['activity_type_id' => 2, 'subject' => 'Rückruf wegen Spendenquittung', 'status_id' => 1, 'source_contact_id' => $demo['id'], 'target_contact_id' => [$demo['id']]],
-      ['activity_type_id' => 3, 'subject' => 'Einladung Sommerfest verschickt', 'status_id' => 2, 'source_contact_id' => $demo['id'], 'target_contact_id' => [$demo['id']]],
+      ['activity_type_id' => 1, 'subject' => 'Kennenlernen im Kiezbüro', 'status_id' => 2, 'source_contact_id' => $demoId, 'target_contact_id' => [$demoId]],
+      ['activity_type_id' => 2, 'subject' => 'Rückruf wegen Spendenquittung', 'status_id' => 1, 'source_contact_id' => $demoId, 'target_contact_id' => [$demoId]],
+      ['activity_type_id' => 3, 'subject' => 'Einladung Sommerfest verschickt', 'status_id' => 2, 'source_contact_id' => $demoId, 'target_contact_id' => [$demoId]],
     ],
   ]);
-  echo 'Seeded ' . count($contacts) . ' sample contacts, ' . count($contributions) . " contributions, demo contact id {$demo['id']}\n";
+  echo 'Seeded ' . count($contacts) . ' sample contacts, ' . count($contributions) . " contributions, demo contact id {$demoId}\n";
 }
 
 /**
@@ -382,7 +447,7 @@ function seed_ensureSearchkitDemo(): void {
     'records' => [[
       'name' => 'berlinstreams_contacts_table',
       'label' => 'Berlin Streams Kontakte',
-      'saved_search_id' => $search[0]['id'],
+      'saved_search_id' => seed_id($search[0]),
       'type' => 'table',
       'settings' => [
         'actions' => TRUE,

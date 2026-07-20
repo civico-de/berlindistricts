@@ -6,10 +6,9 @@ parameters:
 	# their PHPDocs (a documented "array" can be a PEAR_Error).
 	treatPhpDocTypesAsCertain: false
 	paths:
-		# demo/seed.php (cv scr fixture script) is not yet level-10 clean —
-		# add it here once its APIv4 result handling is typed.
 		- managed
 		- berlinstreams.php
+		- demo/seed.php
 	scanFiles:
 		- berlinstreams.civix.php
 	bootstrapFiles:
