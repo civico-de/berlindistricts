@@ -281,7 +281,7 @@ function seed_ensureSampleData(): void {
   $contacts = civicrm_api4('Contact', 'save', [
     'checkPermissions' => FALSE,
     'records' => $records,
-  ]);
+  ])->getArrayCopy();
   $cities = array_merge(
     array_map(fn($i) => $i[2], $individuals),
     array_map(fn($o) => $o[1], $orgs)
