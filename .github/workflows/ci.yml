@@ -34,3 +34,37 @@ jobs:
       - name: App logs on failure
         if: failure()
         run: docker compose logs app | tail -200
+
+  checks:
+    name: checks harness + typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # The checks/ harness (consistency, coverage, references, contrast,
+      # custom-css, stylelint, drift) is pure static analysis over the generated
+      # themes — no CiviCRM instance needed. It existed for months without any
+      # workflow calling it, which is why the repo's 78 CSS and 28 TS files went
+      # unchecked while CI reported green on 14 PHP files.
+      - name: checks
+        run: bun checks/run.ts
+
+      - name: typecheck
+        run: bun tsc --noEmit
+
+      - name: Install Playwright browsers
+        run: bun playwright install --with-deps chromium
+
+      # Only the mockup specs: global-setup tolerates a missing instance and
+      # writes an empty session for exactly this case. visual-regression and
+      # accessibility-live both need a running CiviCRM and abort with a clear
+      # message, so they stay a local task rather than a job that has never run.
+      - name: Accessibility (mockups)
+        run: bun playwright test tests/accessibility.spec.js
