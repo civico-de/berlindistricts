@@ -68,3 +68,17 @@ jobs:
       # message, so they stay a local task rather than a job that has never run.
       - name: Accessibility (mockups)
         run: bun playwright test tests/accessibility.spec.js
+
+      # Without these a CI failure is a stack trace and nothing else. The trace
+      # replays the run step by step; test-results/ holds the raw traces, videos
+      # and screenshots, playwright-report/ the browsable HTML.
+      - name: Playwright artefacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-berlinstreams
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore
