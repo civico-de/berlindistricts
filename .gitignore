@@ -7,3 +7,9 @@ screenshots/
 .DS_Store
 screenshots-before/
 tests/.auth/
+
+# composer install output; regenerated from composer.lock
+/vendor/
+
+# TypeScript's incremental build cache (named after the tsconfig)
+*.tsbuildinfo
