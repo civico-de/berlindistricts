@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "description": "Berlin Streams — Riverlea theme streams for CiviCRM, with generator, checks and browser tests",
-  "license": "AGPL-3.0",
+  "license": "UNLICENSED",
   "scripts": {
     "build": "bun scripts/build.ts",
     "generate": "bun scripts/build.ts",
