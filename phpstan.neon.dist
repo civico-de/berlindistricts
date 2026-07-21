@@ -11,6 +11,12 @@ parameters:
 		- demo/seed.php
 	scanFiles:
 		- berlinstreams.civix.php
+	scanDirectories:
+		# Core ships APIv4 entities from its bundled extensions, not only from
+		# Civi/Api4 proper — Civi\Api4\Contribution lives in civi_contribute,
+		# MailingJob in civi_mail. Without this every call on such an entity is
+		# class.notFound and the whole fluent chain after it degrades to mixed.
+		- /var/www/html/core/ext
 	bootstrapFiles:
 		- phpstanBootstrap.php
 	# ignoreErrors: only ever narrowly scoped (identifier + path + count) and
