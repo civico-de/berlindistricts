@@ -1,31 +1,27 @@
-# Not a thin caller yet — and the two reasons are written down here because
-# everything below is deliberately shaped like civikitchen's reusable
-# extension-ci.yml, so the switch is a deletion rather than a rewrite:
+# Thin caller: the actual pipeline lives in civikitchen's reusable
+# extension-ci.yml (compose stack → cklint + ckconform → phpunit under
+# ckcoverage → phpstan → template-drift check), so it is defined once instead
+# of drifting between copy-pasted workflows. civikitchen is public — no
+# cross-repo token needed.
 #
-#   1. ckcoverage. The shared `ci` job always runs `ckcoverage tests/phpunit`,
-#      and ckcoverage exits 2 when the repo has no phpunit config — which this
-#      repo has on purpose (tests=optional in .ckconform: the PHP side is one
-#      17-line hook, the behaviour lives in the checks/ harness). No input
-#      turns that step off.
-#   2. The `bun` input. This repo is Bun-only (bun.lock, no package-lock.json),
-#      and `bun` — the input that runs the shared frontend steps with Bun — is
-#      on civikitchen main but not in the released @v1 the fleet pins.
-#      `js_tests` alone would run `npm ci`, which has no lockfile to read here.
+# Two inputs beyond the template's caller, which is why this file is declared
+# template_custom in .ckconform:
 #
-# When both are gone this whole file becomes:
+#   * js_tests — the checks/ harness (consistency, coverage, references,
+#     contrast, custom-css, stylelint, drift) plus tsc hide behind the `test`
+#     script, which is the script this input runs. That is where this repo's
+#     behaviour is verified; the PHP side is one 17-line coreResourceList hook.
+#   * bun — this repo is Bun-only (bun.lock, no package-lock.json), so the
+#     frontend steps have to run with Bun instead of npm.
 #
-#   jobs:
-#     ci:
-#       uses: jfilter/civikitchen/.github/workflows/extension-ci.yml@v1
-#       with:
-#         key: berlinstreams
-#         js_tests: true      # runs `bun run test` — see package.json
-#         bun: true
+# There is no PHPUnit suite here (tests=optional in .ckconform), and since
+# v1.2.0 ckcoverage honours that: no phpunit config, no coverage step.
 #
-# until then the jobs below run the same gates, in the same CI stack
-# (.docker/docker-compose.ci.yml), through the same package.json script
-# contract (`test` / `test:e2e`). The browser suite lives in the scheduled
-# compat.yml, where the standards want it.
+# The @v1 pin is the versioned contract: workflow, template, ck* tools and
+# images are released together, so this ref and the image tag in
+# .docker/docker-compose.ci.yml move as one. Fixes arrive without a PR here;
+# a breaking change has to announce itself as @v2. See civikitchen's
+# docs/releases.md.
 name: CI
 
 on:
@@ -38,78 +34,9 @@ permissions:
   contents: read
 
 jobs:
-  # What the shared workflow's `template` job does: the tooling files
-  # civikitchen owns must not drift, and deviations are declared in .ckconform
-  # (template_custom), not left to be discovered. Pinned to @v1, the same
-  # contract the CI image tag follows.
-  template:
-    name: template drift
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/checkout@v5
-        with:
-          repository: jfilter/civikitchen
-          ref: v1
-          path: .civikitchen-ci
-
-      - name: Check template drift (ckinit --check)
-        run: php .civikitchen-ci/tools/ckinit.php --check .
-
-  php:
-    name: lint + phpstan
-    runs-on: ubuntu-latest
-    env:
-      # The template CI stack: app + db, no ports, no profiles — the one the
-      # shared workflow boots by default. The dev stacks (docker-compose.yml
-      # here and in .docker/) are for theme work, not for CI.
-      CK_COMPOSE_FILE: .docker/docker-compose.ci.yml
-    steps:
-      - uses: actions/checkout@v5
-
-      # Booting is itself the install test: the entrypoint installs CiviCRM and
-      # enables berlinstreams, which pulls in riverlea as a requirement.
-      - name: Start CiviCRM stack
-        id: stack
-        run: docker compose -f "$CK_COMPOSE_FILE" up -d --wait --quiet-pull
-
-      # Independent gates, as upstream: a red lint must not hide phpstan's
-      # result, or the errors behind it accumulate unseen.
-      - name: Lint (cklint + ckconform)
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
-        run: |
-          docker compose -f "$CK_COMPOSE_FILE" exec -T -u www-data app bash -c \
-            'cd /var/www/html/ext/berlinstreams && cklint --all && ckconform'
-
-      - name: PHPStan
-        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
-        run: |
-          docker compose -f "$CK_COMPOSE_FILE" exec -T -u www-data app bash -c \
-            'cd /var/www/html/ext/berlinstreams && phpstan analyse --no-progress'
-
-      - name: App logs on failure
-        if: failure()
-        run: docker compose -f "$CK_COMPOSE_FILE" logs app | tail -200
-
-  # The checks/ harness (consistency, coverage, references, contrast,
-  # custom-css, stylelint, drift) plus tsc: pure static analysis over the
-  # generated themes, no CiviCRM instance needed. Both hide behind the `test`
-  # script, which is the contract the shared workflow's js_tests input calls —
-  # so the day this becomes a caller, this job disappears and nothing stops
-  # being checked.
-  checks:
-    name: checks harness + typecheck
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: checks + typecheck (bun run test)
-        run: bun run test
+  ci:
+    uses: jfilter/civikitchen/.github/workflows/extension-ci.yml@v1
+    with:
+      key: berlinstreams
+      js_tests: true      # runs `bun run test` — see package.json
+      bun: true

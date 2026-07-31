@@ -10,14 +10,7 @@ tests=optional -- config/mgd-only extension, verified by the checks/ harness
 # One template-managed file this repo cannot take as-is, plus two it
 # deliberately does not have at all.
 #
-# ci.yml: the frontend half is no longer the obstacle — extension-ci.yml has
-# js_tests/bun/playwright inputs now, and package.json declares the `test` and
-# `test:e2e` scripts they call. Two things still block the thin caller, both
-# named at the top of ci.yml: the shared `ci` job always runs `ckcoverage
-# tests/phpunit`, which exits 2 without a phpunit config (there is none here —
-# see tests=optional above), and the `bun` input exists on civikitchen main but
-# not in the released @v1 the fleet pins, while this repo is Bun-only
-# (bun.lock, no package-lock.json for `npm ci` to read). Until both are gone,
-# ci.yml runs the same gates itself — in the same CI stack, including the
-# ckinit --check drift gate the shared workflow's template job provides.
-template_custom=.github/workflows/ci.yml,phpunit.xml.dist,tests/phpunit/bootstrap.php -- generator-driven theme repo: no PHPUnit suite, so no phpunit config/bootstrap to carry, and the shared caller's unconditional ckcoverage step plus its @v1-missing `bun` input keep ci.yml repo-local for now
+# ci.yml is a thin caller like everyone else's; it only differs from the
+# template's by the two frontend inputs it passes (js_tests, bun — see the
+# header there).
+template_custom=.github/workflows/ci.yml,phpunit.xml.dist,tests/phpunit/bootstrap.php -- generator-driven theme repo: no PHPUnit suite, so no phpunit config/bootstrap to carry; ci.yml is a caller with frontend inputs (js_tests, bun)
