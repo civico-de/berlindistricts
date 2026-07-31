@@ -6,3 +6,17 @@ copyright=civico GmbH
 # One 17-line coreResourceList hook; behaviour is covered by the TypeScript
 # harness in checks/ (incl. its own coverage check), not by PHPUnit.
 tests=optional -- config/mgd-only extension, verified by the checks/ harness
+
+# Two template-managed files this repo cannot take as-is.
+#
+# ci.yml: there is no PHPUnit suite (see tests=optional above), so the shared
+# extension-ci caller's ckcoverage step would fail on an empty measurement; and
+# the pipeline's real work — the checks/ harness, tsc, Playwright — has no
+# equivalent upstream. The lint half still runs cklint + ckconform + phpstan in
+# the same civikitchen stack the shared workflow uses.
+#
+# phpcs.xml.dist: the repo is generator-driven — streams/ and managed/ are
+# written by scripts/build.ts and must not be style-checked as hand-written
+# code, and checks/, scripts/ and tests/ are TypeScript tooling, not extension
+# PHP.
+template_custom=.github/workflows/ci.yml,phpcs.xml.dist -- generator-driven theme repo: no PHPUnit suite for the shared caller to run (its work is the checks/ harness + Playwright), and phpcs must skip the generated streams/ + managed/ output and the TS tooling
