@@ -17,3 +17,4 @@ tests/.auth/
 # Local-only compose overlays: they carry machine-specific paths and must never
 # be committed (one was, and it broke CI by bind-mounting a developer home dir).
 docker-compose.override.yml
+.phpunit.result.cache

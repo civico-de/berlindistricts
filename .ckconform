@@ -14,4 +14,4 @@ tests=optional -- config/mgd-only extension, verified by the checks/ harness
 # the pipeline's real work — the checks/ harness, tsc, Playwright — has no
 # equivalent upstream. The lint half still runs cklint + ckconform + phpstan in
 # the same civikitchen stack the shared workflow uses.
-template_custom=.github/workflows/ci.yml -- generator-driven theme repo: no PHPUnit suite for the shared caller to run (its work is the checks/ harness + Playwright)
+template_custom=.github/workflows/ci.yml,phpunit.xml.dist,tests/phpunit/bootstrap.php -- generator-driven theme repo: no PHPUnit suite, so no phpunit config/bootstrap to carry; CI is the checks/ harness + Playwright, not the shared caller
