@@ -1,0 +1,67 @@
+# The slow half of the pipeline, on a schedule instead of on every push — the
+# shape docs/extension-standards.md ("Compatibility: test the range you claim")
+# prescribes. Browsers, a JS tree and a suite that drives a page are the most
+# expensive thing here, and a PR should not wait on them.
+#
+# Same caveat as ci.yml: the shared workflow cannot run this repo yet (its `ci`
+# job always runs ckcoverage, which needs a phpunit config this repo
+# deliberately has not, and its `bun` input is not in the released @v1), so the
+# browser job is spelled out. Target state, one input away:
+#
+#   jobs:
+#     compat:
+#       uses: jfilter/civikitchen/.github/workflows/extension-ci.yml@v1
+#       with:
+#         key: berlinstreams
+#         playwright: true       # runs `bun run test:e2e`
+#         bun: true
+#         check_template: false  # ci.yml already checks drift on every push
+#
+# Only the mockup spec runs here, and it needs no CiviCRM: playwright.config.js
+# serves mockups/ over python3's http.server, and tests/global-setup.ts writes
+# an empty session when it finds no instance. visual-regression and
+# accessibility-live do need a live stack and stay a local task — the shared
+# job would boot one, which changes nothing for this spec either way.
+name: Compatibility
+
+on:
+  schedule:
+    - cron: '0 5 * * 1'   # Mondays, after the weekly image rebuild
+  workflow_dispatch:      # and on demand, before a release
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: accessibility (mockups)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: bun playwright install --with-deps chromium
+
+      - name: Accessibility (bun run test:e2e)
+        run: bun run test:e2e
+
+      # Without these a CI failure is a stack trace and nothing else. The trace
+      # replays the run step by step; test-results/ holds the raw traces, videos
+      # and screenshots, playwright-report/ the browsable HTML.
+      - name: Playwright artefacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-berlinstreams
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore

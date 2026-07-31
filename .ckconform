@@ -7,11 +7,17 @@ copyright=civico GmbH
 # harness in checks/ (incl. its own coverage check), not by PHPUnit.
 tests=optional -- config/mgd-only extension, verified by the checks/ harness
 
-# One template-managed file this repo cannot take as-is.
+# One template-managed file this repo cannot take as-is, plus two it
+# deliberately does not have at all.
 #
-# ci.yml: there is no PHPUnit suite (see tests=optional above), so the shared
-# extension-ci caller's ckcoverage step would fail on an empty measurement; and
-# the pipeline's real work — the checks/ harness, tsc, Playwright — has no
-# equivalent upstream. The lint half still runs cklint + ckconform + phpstan in
-# the same civikitchen stack the shared workflow uses.
-template_custom=.github/workflows/ci.yml,phpunit.xml.dist,tests/phpunit/bootstrap.php -- generator-driven theme repo: no PHPUnit suite, so no phpunit config/bootstrap to carry; CI is the checks/ harness + Playwright, not the shared caller
+# ci.yml: the frontend half is no longer the obstacle — extension-ci.yml has
+# js_tests/bun/playwright inputs now, and package.json declares the `test` and
+# `test:e2e` scripts they call. Two things still block the thin caller, both
+# named at the top of ci.yml: the shared `ci` job always runs `ckcoverage
+# tests/phpunit`, which exits 2 without a phpunit config (there is none here —
+# see tests=optional above), and the `bun` input exists on civikitchen main but
+# not in the released @v1 the fleet pins, while this repo is Bun-only
+# (bun.lock, no package-lock.json for `npm ci` to read). Until both are gone,
+# ci.yml runs the same gates itself — in the same CI stack, including the
+# ckinit --check drift gate the shared workflow's template job provides.
+template_custom=.github/workflows/ci.yml,phpunit.xml.dist,tests/phpunit/bootstrap.php -- generator-driven theme repo: no PHPUnit suite, so no phpunit config/bootstrap to carry, and the shared caller's unconditional ckcoverage step plus its @v1-missing `bun` input keep ci.yml repo-local for now

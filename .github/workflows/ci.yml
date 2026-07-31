@@ -1,3 +1,31 @@
+# Not a thin caller yet — and the two reasons are written down here because
+# everything below is deliberately shaped like civikitchen's reusable
+# extension-ci.yml, so the switch is a deletion rather than a rewrite:
+#
+#   1. ckcoverage. The shared `ci` job always runs `ckcoverage tests/phpunit`,
+#      and ckcoverage exits 2 when the repo has no phpunit config — which this
+#      repo has on purpose (tests=optional in .ckconform: the PHP side is one
+#      17-line hook, the behaviour lives in the checks/ harness). No input
+#      turns that step off.
+#   2. The `bun` input. This repo is Bun-only (bun.lock, no package-lock.json),
+#      and `bun` — the input that runs the shared frontend steps with Bun — is
+#      on civikitchen main but not in the released @v1 the fleet pins.
+#      `js_tests` alone would run `npm ci`, which has no lockfile to read here.
+#
+# When both are gone this whole file becomes:
+#
+#   jobs:
+#     ci:
+#       uses: jfilter/civikitchen/.github/workflows/extension-ci.yml@v1
+#       with:
+#         key: berlinstreams
+#         js_tests: true      # runs `bun run test` — see package.json
+#         bun: true
+#
+# until then the jobs below run the same gates, in the same CI stack
+# (.docker/docker-compose.ci.yml), through the same package.json script
+# contract (`test` / `test:e2e`). The browser suite lives in the scheduled
+# compat.yml, where the standards want it.
 name: CI
 
 on:
@@ -10,31 +38,66 @@ permissions:
   contents: read
 
 jobs:
-  lint:
+  # What the shared workflow's `template` job does: the tooling files
+  # civikitchen owns must not drift, and deviations are declared in .ckconform
+  # (template_custom), not left to be discovered. Pinned to @v1, the same
+  # contract the CI image tag follows.
+  template:
+    name: template drift
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
-      # civikitchen auto-installs CiviCRM, enables riverlea + berlinstreams
-      # and runs the profile provisioning. --wait blocks until the app
-      # healthcheck passes (the entrypoint finishes install before httpd).
-      - name: Start CiviCRM stack
-        run: docker compose up -d --wait --quiet-pull
+      - uses: actions/checkout@v5
+        with:
+          repository: jfilter/civikitchen
+          ref: v1
+          path: .civikitchen-ci
 
+      - name: Check template drift (ckinit --check)
+        run: php .civikitchen-ci/tools/ckinit.php --check .
+
+  php:
+    name: lint + phpstan
+    runs-on: ubuntu-latest
+    env:
+      # The template CI stack: app + db, no ports, no profiles — the one the
+      # shared workflow boots by default. The dev stacks (docker-compose.yml
+      # here and in .docker/) are for theme work, not for CI.
+      CK_COMPOSE_FILE: .docker/docker-compose.ci.yml
+    steps:
+      - uses: actions/checkout@v5
+
+      # Booting is itself the install test: the entrypoint installs CiviCRM and
+      # enables berlinstreams, which pulls in riverlea as a requirement.
+      - name: Start CiviCRM stack
+        id: stack
+        run: docker compose -f "$CK_COMPOSE_FILE" up -d --wait --quiet-pull
+
+      # Independent gates, as upstream: a red lint must not hide phpstan's
+      # result, or the errors behind it accumulate unseen.
       - name: Lint (cklint + ckconform)
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
         run: |
-          docker compose exec -T -u www-data app bash -c \
+          docker compose -f "$CK_COMPOSE_FILE" exec -T -u www-data app bash -c \
             'cd /var/www/html/ext/berlinstreams && cklint --all && ckconform'
 
       - name: PHPStan
+        if: ${{ !cancelled() && steps.stack.outcome == 'success' }}
         run: |
-          docker compose exec -T -u www-data app bash -c \
-            'cd /var/www/html/ext/berlinstreams && phpstan analyse'
+          docker compose -f "$CK_COMPOSE_FILE" exec -T -u www-data app bash -c \
+            'cd /var/www/html/ext/berlinstreams && phpstan analyse --no-progress'
 
       - name: App logs on failure
         if: failure()
-        run: docker compose logs app | tail -200
+        run: docker compose -f "$CK_COMPOSE_FILE" logs app | tail -200
 
+  # The checks/ harness (consistency, coverage, references, contrast,
+  # custom-css, stylelint, drift) plus tsc: pure static analysis over the
+  # generated themes, no CiviCRM instance needed. Both hide behind the `test`
+  # script, which is the contract the shared workflow's js_tests input calls —
+  # so the day this becomes a caller, this job disappears and nothing stops
+  # being checked.
   checks:
     name: checks harness + typecheck
     runs-on: ubuntu-latest
@@ -48,37 +111,5 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # The checks/ harness (consistency, coverage, references, contrast,
-      # custom-css, stylelint, drift) is pure static analysis over the generated
-      # themes — no CiviCRM instance needed. It existed for months without any
-      # workflow calling it, which is why the repo's 78 CSS and 28 TS files went
-      # unchecked while CI reported green on 14 PHP files.
-      - name: checks
-        run: bun checks/run.ts
-
-      - name: typecheck
-        run: bun tsc --noEmit
-
-      - name: Install Playwright browsers
-        run: bun playwright install --with-deps chromium
-
-      # Only the mockup specs: global-setup tolerates a missing instance and
-      # writes an empty session for exactly this case. visual-regression and
-      # accessibility-live both need a running CiviCRM and abort with a clear
-      # message, so they stay a local task rather than a job that has never run.
-      - name: Accessibility (mockups)
-        run: bun playwright test tests/accessibility.spec.js
-
-      # Without these a CI failure is a stack trace and nothing else. The trace
-      # replays the run step by step; test-results/ holds the raw traces, videos
-      # and screenshots, playwright-report/ the browsable HTML.
-      - name: Playwright artefacts on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-berlinstreams
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 14
-          if-no-files-found: ignore
+      - name: checks + typecheck (bun run test)
+        run: bun run test
