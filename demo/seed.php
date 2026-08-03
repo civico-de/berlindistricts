@@ -123,6 +123,8 @@ function seed_ensureContributionPage(): void {
     'select' => ['id', 'title'],
     'limit' => 1,
   ]);
+  // @mago-expect lint:no-else-clause
+  // Both branches set $pageId; the function continues, so no guard clause.
   if (count($rows) > 0) {
     $pageId = seed_id($rows[0]);
     echo "Contribution page exists: id {$pageId}\n";
@@ -218,6 +220,8 @@ function seed_ensureProfilePage(): void {
     'where' => [['module', '=', 'Profile'], ['uf_group_id', '=', 1]],
     'limit' => 1,
   ]);
+  // @mago-expect lint:no-else-clause
+  // Status echo per branch; the permission block below still has to run.
   if (count($joins) === 0) {
     civicrm_api4('UFJoin', 'create', [
       'checkPermissions' => FALSE,
@@ -239,6 +243,8 @@ function seed_ensureProfilePage(): void {
     $rolePermissions = seed_permissions($roles[0]);
     $needed = ['profile create', 'profile listings and forms'];
     $missing = array_values(array_filter($needed, fn ($p) => !in_array($p, $rolePermissions, TRUE)));
+    // @mago-expect lint:no-else-clause
+    // Symmetric status echo, nested in an if — nothing to return early from.
     if (count($missing) > 0) {
       civicrm_api4('Role', 'update', [
         'checkPermissions' => FALSE,
@@ -307,6 +313,8 @@ function seed_slug(string $s): string {
  * with phone, activities and contributions for a populated contact summary
  * (external_identifier "berlinstreams-demo", resolved by the visual spec).
  */
+// @mago-expect lint:halstead
+// Straight-line fixture data; splitting it is a refactor without test cover.
 function seed_ensureSampleData(): void {
   $existing = civicrm_api4('Contact', 'get', [
     'checkPermissions' => FALSE,
@@ -374,6 +382,8 @@ function seed_ensureSampleData(): void {
   $individualsCount = count($individuals);
   $emailRecords = [];
   foreach ($contacts as $i => $c) {
+    // @mago-expect lint:no-else-clause
+    // Either/or $email inside a loop body; a guard clause would skip the row.
     if ($i < $individualsCount) {
       $email =
         seed_slug($individuals[$i][0]) . '.' . str_replace(' ', '-', seed_slug($individuals[$i][1])) . '@example.org';
@@ -432,15 +442,16 @@ function seed_ensureSampleData(): void {
       'birth_date' => '1987-06-15',
     ],
   ]);
+  $demoPhone = [
+    'contact_id' => $demoId,
+    'phone' => '030 12345678',
+    'location_type_id' => 1,
+    'phone_type_id' => 1,
+    'is_primary' => TRUE,
+  ];
   civicrm_api4('Phone', 'save', [
     'checkPermissions' => FALSE,
-    'records' => [[
-      'contact_id' => $demoId,
-      'phone' => '030 12345678',
-      'location_type_id' => 1,
-      'phone_type_id' => 1,
-      'is_primary' => TRUE,
-    ]],
+    'records' => [$demoPhone],
   ]);
   civicrm_api4('Activity', 'save', [
     'checkPermissions' => FALSE,
@@ -468,13 +479,12 @@ function seed_ensureSampleData(): void {
       ],
     ],
   ]);
-  echo
-    'Seeded '
-      . count($contacts)
-      . ' sample contacts, '
-      . count($contributions)
-      . " contributions, demo contact id {$demoId}\n"
-  ;
+  printf(
+    "Seeded %d sample contacts, %d contributions, demo contact id %s\n",
+    count($contacts),
+    count($contributions),
+    $demoId,
+  );
 }
 
 /**
@@ -483,75 +493,78 @@ function seed_ensureSampleData(): void {
  * actions, pager) at /civicrm/berlinstreams-searchkit.
  */
 function seed_ensureSearchkitDemo(): void {
+  $savedSearch = [
+    'name' => 'berlinstreams_contacts',
+    'label' => 'Berlin Streams Kontakte',
+    'api_entity' => 'Contact',
+    'api_params' => [
+      'version' => 4,
+      'select' => [
+        'id',
+        'sort_name',
+        'contact_type:label',
+        'email_primary.email',
+        'address_primary.city',
+        'created_date',
+      ],
+      'orderBy' => new stdClass(),
+      'where' => [['is_deleted', '=', FALSE]],
+    ],
+  ];
   $search = civicrm_api4('SavedSearch', 'save', [
     'checkPermissions' => FALSE,
-    'records' => [[
-      'name' => 'berlinstreams_contacts',
-      'label' => 'Berlin Streams Kontakte',
-      'api_entity' => 'Contact',
-      'api_params' => [
-        'version' => 4,
-        'select' => [
-          'id',
-          'sort_name',
-          'contact_type:label',
-          'email_primary.email',
-          'address_primary.city',
-          'created_date',
-        ],
-        'orderBy' => new stdClass(),
-        'where' => [['is_deleted', '=', FALSE]],
-      ],
-    ]],
+    'records' => [$savedSearch],
     'match' => ['name'],
   ]);
 
+  $searchDisplay = [
+    'name' => 'berlinstreams_contacts_table',
+    'label' => 'Berlin Streams Kontakte',
+    'saved_search_id' => seed_id($search[0]),
+    'type' => 'table',
+    'settings' => [
+      'actions' => TRUE,
+      'limit' => 15,
+      'classes' => ['table', 'table-striped'],
+      'pager' => ['show_count' => TRUE, 'expose_limit' => TRUE],
+      'sort' => [['sort_name', 'ASC']],
+      'columns' => [
+        [
+          'type' => 'field',
+          'key' => 'sort_name',
+          'label' => 'Name',
+          'sortable' => TRUE,
+          'link' => ['entity' => 'Contact', 'action' => 'view', 'join' => '', 'target' => ''],
+        ],
+        ['type' => 'field', 'key' => 'contact_type:label', 'label' => 'Typ', 'sortable' => TRUE],
+        ['type' => 'field', 'key' => 'email_primary.email', 'label' => 'E-Mail', 'sortable' => TRUE],
+        ['type' => 'field', 'key' => 'address_primary.city', 'label' => 'Stadt', 'sortable' => TRUE],
+        ['type' => 'field', 'key' => 'created_date', 'label' => 'Erstellt', 'sortable' => TRUE],
+      ],
+    ],
+  ];
   civicrm_api4('SearchDisplay', 'save', [
     'checkPermissions' => FALSE,
-    'records' => [[
-      'name' => 'berlinstreams_contacts_table',
-      'label' => 'Berlin Streams Kontakte',
-      'saved_search_id' => seed_id($search[0]),
-      'type' => 'table',
-      'settings' => [
-        'actions' => TRUE,
-        'limit' => 15,
-        'classes' => ['table', 'table-striped'],
-        'pager' => ['show_count' => TRUE, 'expose_limit' => TRUE],
-        'sort' => [['sort_name', 'ASC']],
-        'columns' => [
-          [
-            'type' => 'field',
-            'key' => 'sort_name',
-            'label' => 'Name',
-            'sortable' => TRUE,
-            'link' => ['entity' => 'Contact', 'action' => 'view', 'join' => '', 'target' => ''],
-          ],
-          ['type' => 'field', 'key' => 'contact_type:label', 'label' => 'Typ', 'sortable' => TRUE],
-          ['type' => 'field', 'key' => 'email_primary.email', 'label' => 'E-Mail', 'sortable' => TRUE],
-          ['type' => 'field', 'key' => 'address_primary.city', 'label' => 'Stadt', 'sortable' => TRUE],
-          ['type' => 'field', 'key' => 'created_date', 'label' => 'Erstellt', 'sortable' => TRUE],
-        ],
-      ],
-    ]],
+    'records' => [$searchDisplay],
     'match' => ['name'],
   ]);
 
+  $searchAfform = [
+    'name' => 'berlinstreamsSearchkit',
+    'title' => 'Berlin Streams SearchKit Demo',
+    'description' => 'Fixture: SearchKit table display for theme testing',
+    'type' => 'search',
+    'server_route' => 'civicrm/berlinstreams-searchkit',
+    'permission' => ['access CiviCRM'],
+    'layout' => <<<'HTML'
+      <div af-fieldset="">
+        <crm-search-display-table search-name="berlinstreams_contacts" display-name="berlinstreams_contacts_table"></crm-search-display-table>
+      </div>
+      HTML,
+  ];
   civicrm_api4('Afform', 'save', [
     'checkPermissions' => FALSE,
-    'records' => [[
-      'name' => 'berlinstreamsSearchkit',
-      'title' => 'Berlin Streams SearchKit Demo',
-      'description' => 'Fixture: SearchKit table display for theme testing',
-      'type' => 'search',
-      'server_route' => 'civicrm/berlinstreams-searchkit',
-      'permission' => ['access CiviCRM'],
-      'layout' => <<<'HTML'
-        <div af-fieldset="">
-          <crm-search-display-table search-name="berlinstreams_contacts" display-name="berlinstreams_contacts_table"></crm-search-display-table>
-        </div>
-        HTML,
-    ]],
+    'records' => [$searchAfform],
     'layoutFormat' => 'html',
   ]);
   echo "SearchKit fixture installed (/civicrm/berlinstreams-searchkit)\n";
