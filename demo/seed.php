@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types = 1);
+
 /**
  * Demo/fixture seed for hosted CiviCRM demos.
  *

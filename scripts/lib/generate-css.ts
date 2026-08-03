@@ -512,6 +512,8 @@ export function generateManagedEntity(variantId: string, variant: StreamVariant)
   const className = managedClassName(variantId);
   return `<?php
 
+declare(strict_types = 1);
+
 use CRM_Berlinstreams_ExtensionUtil as E;
 
 return [

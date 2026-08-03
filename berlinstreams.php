@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types = 1);
+
 require_once 'berlinstreams.civix.php';
 
 use CRM_Berlinstreams_ExtensionUtil as E;
