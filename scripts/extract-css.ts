@@ -107,7 +107,7 @@ function main() {
   const variableMap = buildVariableMap(variablesCSS, coreCss);
   writeFileSync(
     resolve(OUT_DIR, 'riverlea-variable-map.json'),
-    JSON.stringify(variableMap, null, 2)
+    JSON.stringify(variableMap, null, 2),
   );
   console.log(`Wrote riverlea-variable-map.json (${variableMap.variables.length} variables)`);
 
@@ -125,7 +125,12 @@ function main() {
 }
 
 function buildVariableMap(variablesCSS: string, coreCss: string) {
-  const variables: Array<{ name: string; defaultValue: string; usedIn?: string[]; category?: string }> = [];
+  const variables: Array<{
+    name: string;
+    defaultValue: string;
+    usedIn?: string[];
+    category?: string;
+  }> = [];
 
   // Parse variable declarations from _variables.css
   const varRegex = /--crm[a-zA-Z0-9_-]+/g;

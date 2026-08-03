@@ -24,7 +24,15 @@ import { mkdirSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { chromium, type Page } from 'playwright';
-import { assertInstanceUp, BASE_URL, CRM_CONTENT_SELECTOR, flush, login, setTheme, waitForCiviCRM } from './lib/civi';
+import {
+  assertInstanceUp,
+  BASE_URL,
+  CRM_CONTENT_SELECTOR,
+  flush,
+  login,
+  setTheme,
+  waitForCiviCRM,
+} from './lib/civi';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = resolve(__dirname, '../extracted/html');
@@ -64,11 +72,36 @@ const PAGES: PageDef[] = [
   // Component gallery (DressCode extension, if installed)
   { name: 'dresscode', path: '/civicrm/dresscode', optional: true },
   // Public-facing pages — captured anonymously
-  { name: 'public-contribution', path: '/civicrm/contribute/transact?reset=1&id=1', frontend: true, optional: true },
-  { name: 'public-event-info', path: '/civicrm/event/info?reset=1&id=1', frontend: true, optional: true },
-  { name: 'public-event-register', path: '/civicrm/event/register?reset=1&id=1', frontend: true, optional: true },
-  { name: 'public-profile', path: '/civicrm/profile/create?gid=1&reset=1', frontend: true, optional: true },
-  { name: 'public-afform-demo', path: '/civicrm/berlinstreams-demo', frontend: true, optional: true },
+  {
+    name: 'public-contribution',
+    path: '/civicrm/contribute/transact?reset=1&id=1',
+    frontend: true,
+    optional: true,
+  },
+  {
+    name: 'public-event-info',
+    path: '/civicrm/event/info?reset=1&id=1',
+    frontend: true,
+    optional: true,
+  },
+  {
+    name: 'public-event-register',
+    path: '/civicrm/event/register?reset=1&id=1',
+    frontend: true,
+    optional: true,
+  },
+  {
+    name: 'public-profile',
+    path: '/civicrm/profile/create?gid=1&reset=1',
+    frontend: true,
+    optional: true,
+  },
+  {
+    name: 'public-afform-demo',
+    path: '/civicrm/berlinstreams-demo',
+    frontend: true,
+    optional: true,
+  },
 ];
 
 async function extractPage(page: Page, p: PageDef): Promise<boolean> {
@@ -118,12 +151,17 @@ async function extractPage(page: Page, p: PageDef): Promise<boolean> {
   const stylesheets = await page.evaluate(() =>
     Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
       .map((l) => l.getAttribute('href'))
-      .filter(Boolean)
+      .filter(Boolean),
   );
 
   writeFileSync(resolve(OUT_DIR, `${p.name}.html`), html);
-  writeFileSync(resolve(OUT_DIR, `${p.name}.stylesheets.json`), JSON.stringify(stylesheets, null, 2));
-  console.log(`  Saved ${p.name}.html (${(html.length / 1024).toFixed(0)}KB, ${stylesheets.length} stylesheets)`);
+  writeFileSync(
+    resolve(OUT_DIR, `${p.name}.stylesheets.json`),
+    JSON.stringify(stylesheets, null, 2),
+  );
+  console.log(
+    `  Saved ${p.name}.html (${(html.length / 1024).toFixed(0)}KB, ${stylesheets.length} stylesheets)`,
+  );
   return true;
 }
 

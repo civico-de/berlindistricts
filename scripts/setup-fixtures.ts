@@ -58,7 +58,9 @@ function installAfform(): void {
 
 function ensureContributionPage(): void {
   let pageId: number;
-  const rows = api4('ContributionPage.get', { select: ['id', 'title'], limit: 1 }) as Array<{ id: number }>;
+  const rows = api4('ContributionPage.get', { select: ['id', 'title'], limit: 1 }) as Array<{
+    id: number;
+  }>;
   if (rows.length > 0) {
     pageId = rows[0].id;
     console.log(`✅ Contribution page exists: ${JSON.stringify(rows[0])}`);
@@ -82,7 +84,10 @@ function ensureContributionPage(): void {
 
   // Without a price set the public form fatals (isMembershipPriceSet() on null)
   const linked = api4('PriceSetEntity.get', {
-    where: [['entity_table', '=', 'civicrm_contribution_page'], ['entity_id', '=', pageId]],
+    where: [
+      ['entity_table', '=', 'civicrm_contribution_page'],
+      ['entity_id', '=', pageId],
+    ],
     limit: 1,
   }) as unknown[];
   if (linked.length > 0) {
@@ -109,7 +114,11 @@ function ensureContributionPage(): void {
       is_required: true,
     },
   }) as Array<{ id: number }>;
-  for (const [amount, label, isDefault] of [[10, '10 €', false], [25, '25 €', true], [50, '50 €', false]] as const) {
+  for (const [amount, label, isDefault] of [
+    [10, '10 €', false],
+    [25, '25 €', true],
+    [50, '50 €', false],
+  ] as const) {
     api4('PriceFieldValue.create', {
       values: {
         price_field_id: priceField[0].id,
@@ -136,7 +145,10 @@ function ensureProfilePage(): void {
   // /civicrm/profile/create?gid=1 needs the profile exposed as standalone
   // form (UFJoin module "Profile") …
   const joins = api4('UFJoin.get', {
-    where: [['module', '=', 'Profile'], ['uf_group_id', '=', 1]],
+    where: [
+      ['module', '=', 'Profile'],
+      ['uf_group_id', '=', 1],
+    ],
     limit: 1,
   }) as unknown[];
   if (joins.length === 0) {
@@ -193,7 +205,11 @@ function ensureEvent(): void {
 
 /** ASCII slug for fixture e-mail addresses (Ayşe → ayse). */
 function slug(s: string): string {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').toLowerCase();
+  return s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/ß/g, 'ss')
+    .toLowerCase();
 }
 
 const SAMPLE_SOURCE = 'berlinstreams-sample';
@@ -217,29 +233,46 @@ function ensureSampleData(): void {
   }
 
   const INDIVIDUALS: Array<[string, string, string]> = [
-    ['Bertha', 'Beispiel', 'Berlin'], ['Ayşe', 'Demir', 'Berlin'],
-    ['Jonas', 'Krüger', 'Berlin'], ['Fatima', 'Haddad', 'Berlin'],
-    ['Ole', 'Petersen', 'Hamburg'], ['Marta', 'Kowalska', 'Berlin'],
-    ['Deniz', 'Yılmaz', 'Berlin'], ['Clara', 'Schmidt', 'Potsdam'],
-    ['Viktor', 'Iwanow', 'Leipzig'], ['Nguyen', 'Thi Lan', 'Berlin'],
-    ['Karim', 'El-Sayed', 'Berlin'], ['Ida', 'Lindgren', 'Berlin'],
-    ['Pavel', 'Novák', 'Dresden'], ['Sofia', 'Rossi', 'Berlin'],
-    ['Tarek', 'Aziz', 'Berlin'], ['Helga', 'Brandt', 'Cottbus'],
-    ['Milan', 'Petrović', 'Berlin'], ['Yuki', 'Tanaka', 'Berlin'],
-    ['Amara', 'Okafor', 'Berlin'], ['Sven', 'Johansson', 'Rostock'],
+    ['Bertha', 'Beispiel', 'Berlin'],
+    ['Ayşe', 'Demir', 'Berlin'],
+    ['Jonas', 'Krüger', 'Berlin'],
+    ['Fatima', 'Haddad', 'Berlin'],
+    ['Ole', 'Petersen', 'Hamburg'],
+    ['Marta', 'Kowalska', 'Berlin'],
+    ['Deniz', 'Yılmaz', 'Berlin'],
+    ['Clara', 'Schmidt', 'Potsdam'],
+    ['Viktor', 'Iwanow', 'Leipzig'],
+    ['Nguyen', 'Thi Lan', 'Berlin'],
+    ['Karim', 'El-Sayed', 'Berlin'],
+    ['Ida', 'Lindgren', 'Berlin'],
+    ['Pavel', 'Novák', 'Dresden'],
+    ['Sofia', 'Rossi', 'Berlin'],
+    ['Tarek', 'Aziz', 'Berlin'],
+    ['Helga', 'Brandt', 'Cottbus'],
+    ['Milan', 'Petrović', 'Berlin'],
+    ['Yuki', 'Tanaka', 'Berlin'],
+    ['Amara', 'Okafor', 'Berlin'],
+    ['Sven', 'Johansson', 'Rostock'],
   ];
   const ORGS: Array<[string, string]> = [
-    ['Kiezbüro Neukölln e.V.', 'Berlin'], ['Kulturhaus Mitte gGmbH', 'Berlin'],
-    ['Nachbarschaftsgarten Pankow', 'Berlin'], ['Stadtteilinitiative Wedding', 'Berlin'],
+    ['Kiezbüro Neukölln e.V.', 'Berlin'],
+    ['Kulturhaus Mitte gGmbH', 'Berlin'],
+    ['Nachbarschaftsgarten Pankow', 'Berlin'],
+    ['Stadtteilinitiative Wedding', 'Berlin'],
   ];
 
   const contacts = api4('Contact.save', {
     records: [
       ...INDIVIDUALS.map(([first, last]) => ({
-        contact_type: 'Individual', first_name: first, last_name: last, source: SAMPLE_SOURCE,
+        contact_type: 'Individual',
+        first_name: first,
+        last_name: last,
+        source: SAMPLE_SOURCE,
       })),
       ...ORGS.map(([name]) => ({
-        contact_type: 'Organization', organization_name: name, source: SAMPLE_SOURCE,
+        contact_type: 'Organization',
+        organization_name: name,
+        source: SAMPLE_SOURCE,
       })),
     ],
   }) as Array<{ id: number }>;
@@ -248,15 +281,19 @@ function ensureSampleData(): void {
   api4('Email.save', {
     records: contacts.map((c, i) => ({
       contact_id: c.id,
-      email: i < INDIVIDUALS.length
-        ? `${slug(INDIVIDUALS[i][0])}.${slug(INDIVIDUALS[i][1]).replace(/ /g, '-')}@example.org`
-        : `info@${slug(ORGS[i - INDIVIDUALS.length][0]).replace(/[^a-z0-9]+/g, '-')}.example.org`,
+      email:
+        i < INDIVIDUALS.length
+          ? `${slug(INDIVIDUALS[i][0])}.${slug(INDIVIDUALS[i][1]).replace(/ /g, '-')}@example.org`
+          : `info@${slug(ORGS[i - INDIVIDUALS.length][0]).replace(/[^a-z0-9]+/g, '-')}.example.org`,
       is_primary: true,
     })),
   });
   api4('Address.save', {
     records: contacts.map((c, i) => ({
-      contact_id: c.id, city: cities[i], location_type_id: 1, is_primary: true,
+      contact_id: c.id,
+      city: cities[i],
+      location_type_id: 1,
+      is_primary: true,
     })),
   });
 
@@ -285,19 +322,51 @@ function ensureSampleData(): void {
   const demo = contacts[0];
   api4('Contact.update', {
     where: [['id', '=', demo.id]],
-    values: { external_identifier: 'berlinstreams-demo', job_title: 'Quartiersmanagerin', birth_date: '1987-06-15' },
+    values: {
+      external_identifier: 'berlinstreams-demo',
+      job_title: 'Quartiersmanagerin',
+      birth_date: '1987-06-15',
+    },
   });
   api4('Phone.save', {
-    records: [{ contact_id: demo.id, phone: '030 12345678', location_type_id: 1, phone_type_id: 1, is_primary: true }],
+    records: [
+      {
+        contact_id: demo.id,
+        phone: '030 12345678',
+        location_type_id: 1,
+        phone_type_id: 1,
+        is_primary: true,
+      },
+    ],
   });
   api4('Activity.save', {
     records: [
-      { activity_type_id: 1, subject: 'Kennenlernen im Kiezbüro', status_id: 2, source_contact_id: demo.id, target_contact_id: [demo.id] },
-      { activity_type_id: 2, subject: 'Rückruf wegen Spendenquittung', status_id: 1, source_contact_id: demo.id, target_contact_id: [demo.id] },
-      { activity_type_id: 3, subject: 'Einladung Sommerfest verschickt', status_id: 2, source_contact_id: demo.id, target_contact_id: [demo.id] },
+      {
+        activity_type_id: 1,
+        subject: 'Kennenlernen im Kiezbüro',
+        status_id: 2,
+        source_contact_id: demo.id,
+        target_contact_id: [demo.id],
+      },
+      {
+        activity_type_id: 2,
+        subject: 'Rückruf wegen Spendenquittung',
+        status_id: 1,
+        source_contact_id: demo.id,
+        target_contact_id: [demo.id],
+      },
+      {
+        activity_type_id: 3,
+        subject: 'Einladung Sommerfest verschickt',
+        status_id: 2,
+        source_contact_id: demo.id,
+        target_contact_id: [demo.id],
+      },
     ],
   });
-  console.log(`✅ Seeded ${contacts.length} sample contacts, ${contributions.length} contributions, demo contact id ${demo.id}`);
+  console.log(
+    `✅ Seeded ${contacts.length} sample contacts, ${contributions.length} contributions, demo contact id ${demo.id}`,
+  );
 }
 
 /**
@@ -307,56 +376,75 @@ function ensureSampleData(): void {
  */
 function ensureSearchkitDemo(): void {
   const search = api4('SavedSearch.save', {
-    records: [{
-      name: 'berlinstreams_contacts',
-      label: 'Berlin Streams Kontakte',
-      api_entity: 'Contact',
-      api_params: {
-        version: 4,
-        select: ['id', 'sort_name', 'contact_type:label', 'email_primary.email', 'address_primary.city', 'created_date'],
-        orderBy: {},
-        where: [['is_deleted', '=', false]],
+    records: [
+      {
+        name: 'berlinstreams_contacts',
+        label: 'Berlin Streams Kontakte',
+        api_entity: 'Contact',
+        api_params: {
+          version: 4,
+          select: [
+            'id',
+            'sort_name',
+            'contact_type:label',
+            'email_primary.email',
+            'address_primary.city',
+            'created_date',
+          ],
+          orderBy: {},
+          where: [['is_deleted', '=', false]],
+        },
       },
-    }],
+    ],
     match: ['name'],
   }) as Array<{ id: number }>;
 
   api4('SearchDisplay.save', {
-    records: [{
-      name: 'berlinstreams_contacts_table',
-      label: 'Berlin Streams Kontakte',
-      saved_search_id: search[0].id,
-      type: 'table',
-      settings: {
-        actions: true,
-        limit: 15,
-        classes: ['table', 'table-striped'],
-        pager: { show_count: true, expose_limit: true },
-        sort: [['sort_name', 'ASC']],
-        columns: [
-          { type: 'field', key: 'sort_name', label: 'Name', sortable: true, link: { entity: 'Contact', action: 'view', join: '', target: '' } },
-          { type: 'field', key: 'contact_type:label', label: 'Typ', sortable: true },
-          { type: 'field', key: 'email_primary.email', label: 'E-Mail', sortable: true },
-          { type: 'field', key: 'address_primary.city', label: 'Stadt', sortable: true },
-          { type: 'field', key: 'created_date', label: 'Erstellt', sortable: true },
-        ],
+    records: [
+      {
+        name: 'berlinstreams_contacts_table',
+        label: 'Berlin Streams Kontakte',
+        saved_search_id: search[0].id,
+        type: 'table',
+        settings: {
+          actions: true,
+          limit: 15,
+          classes: ['table', 'table-striped'],
+          pager: { show_count: true, expose_limit: true },
+          sort: [['sort_name', 'ASC']],
+          columns: [
+            {
+              type: 'field',
+              key: 'sort_name',
+              label: 'Name',
+              sortable: true,
+              link: { entity: 'Contact', action: 'view', join: '', target: '' },
+            },
+            { type: 'field', key: 'contact_type:label', label: 'Typ', sortable: true },
+            { type: 'field', key: 'email_primary.email', label: 'E-Mail', sortable: true },
+            { type: 'field', key: 'address_primary.city', label: 'Stadt', sortable: true },
+            { type: 'field', key: 'created_date', label: 'Erstellt', sortable: true },
+          ],
+        },
       },
-    }],
+    ],
     match: ['name'],
   });
 
   api4('Afform.save', {
-    records: [{
-      name: 'berlinstreamsSearchkit',
-      title: 'Berlin Streams SearchKit Demo',
-      description: 'Fixture: SearchKit table display for theme testing',
-      type: 'search',
-      server_route: 'civicrm/berlinstreams-searchkit',
-      permission: ['access CiviCRM'],
-      layout: `<div af-fieldset="">
+    records: [
+      {
+        name: 'berlinstreamsSearchkit',
+        title: 'Berlin Streams SearchKit Demo',
+        description: 'Fixture: SearchKit table display for theme testing',
+        type: 'search',
+        server_route: 'civicrm/berlinstreams-searchkit',
+        permission: ['access CiviCRM'],
+        layout: `<div af-fieldset="">
   <crm-search-display-table search-name="berlinstreams_contacts" display-name="berlinstreams_contacts_table"></crm-search-display-table>
 </div>`,
-    }],
+      },
+    ],
     layoutFormat: 'html',
   });
   console.log('✅ SearchKit fixture installed (/civicrm/berlinstreams-searchkit)');
@@ -371,7 +459,9 @@ function reportDressCode(): void {
     if (rows.length > 0 && rows[0].status === 'installed') {
       console.log('✅ DressCode extension installed (component gallery at /civicrm/dresscode)');
     } else {
-      console.warn('⚠️  DressCode not installed — component-gallery page will be skipped. Install: cv ext:download dresscode');
+      console.warn(
+        '⚠️  DressCode not installed — component-gallery page will be skipped. Install: cv ext:download dresscode',
+      );
     }
   } catch (e) {
     console.warn(`⚠️  DressCode check failed: ${(e as Error).message.split('\n')[0]}`);

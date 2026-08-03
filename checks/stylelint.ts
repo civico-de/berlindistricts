@@ -27,8 +27,8 @@ export async function run(): Promise<CheckResult> {
         finding(
           w.severity === 'error' ? 'error' : 'warn',
           file,
-          `L${w.line}:${w.column} ${w.text}`
-        )
+          `L${w.line}:${w.column} ${w.text}`,
+        ),
       );
     }
     for (const e of fileResult.invalidOptionWarnings) {

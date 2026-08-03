@@ -34,9 +34,13 @@ previewFrame.addEventListener('load', () => {
 
 // Load variable map
 fetch('../extracted/css/riverlea-variable-map.json')
-  .then(r => r.json())
-  .then(data => { variableMap = data; })
-  .catch(() => { console.warn('Variable map not found — run: node scripts/extract-css.js'); });
+  .then((r) => r.json())
+  .then((data) => {
+    variableMap = data;
+  })
+  .catch(() => {
+    console.warn('Variable map not found — run: node scripts/extract-css.js');
+  });
 
 // Event listeners
 pagePicker.addEventListener('change', () => loadPage(pagePicker.value));
@@ -107,7 +111,10 @@ function loadStream(streamName) {
     // Default Riverlea — no stream overlay
     if (streamLink) streamLink.href = '';
     if (fontsLink) fontsLink.href = '';
-    if (darkLink) { darkLink.href = ''; darkLink.disabled = true; }
+    if (darkLink) {
+      darkLink.href = '';
+      darkLink.disabled = true;
+    }
     setStatus('Stream: Riverlea Default');
   } else {
     const base = `../streams/${streamName}/`;

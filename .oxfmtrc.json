@@ -1,0 +1,5 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxfmt/main/npm/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "quoteProps": "consistent"
+}

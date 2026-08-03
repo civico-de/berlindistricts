@@ -36,7 +36,13 @@ export function run(opts: { update?: boolean } = {}): CheckResult {
   const riverlea = findRiverleaSource();
 
   if (!riverlea) {
-    findings.push(finding('warn', 'riverlea', 'Riverlea source checkout not found (set RIVERLEA_SRC); skipping drift check.'));
+    findings.push(
+      finding(
+        'warn',
+        'riverlea',
+        'Riverlea source checkout not found (set RIVERLEA_SRC); skipping drift check.',
+      ),
+    );
     return { name: 'drift', findings };
   }
 
@@ -51,17 +57,35 @@ export function run(opts: { update?: boolean } = {}): CheckResult {
     };
     mkdirSync(SNAPSHOTS_DIR, { recursive: true });
     writeFileSync(SNAPSHOT_FILE, JSON.stringify(snapshot, null, 2) + '\n');
-    findings.push(finding('info', 'snapshot', `Snapshot updated: ${current.light.length} light + ${current.dark.length} dark variables (CiviCRM ${version ?? '?'})`));
+    findings.push(
+      finding(
+        'info',
+        'snapshot',
+        `Snapshot updated: ${current.light.length} light + ${current.dark.length} dark variables (CiviCRM ${version ?? '?'})`,
+      ),
+    );
     return { name: 'drift', findings };
   }
 
   if (!existsSync(SNAPSHOT_FILE)) {
-    findings.push(finding('warn', 'snapshot', 'No snapshot yet — run "npm run check:drift:update" once and commit checks/snapshots/riverlea-vars.json'));
+    findings.push(
+      finding(
+        'warn',
+        'snapshot',
+        'No snapshot yet — run "npm run check:drift:update" once and commit checks/snapshots/riverlea-vars.json',
+      ),
+    );
     return { name: 'drift', findings };
   }
 
   const snapshot: Snapshot = JSON.parse(readFileSync(SNAPSHOT_FILE, 'utf8'));
-  findings.push(finding('info', 'snapshot', `Comparing CiviCRM ${version ?? '?'} against snapshot from CiviCRM ${snapshot.civicrmVersion ?? '?'} (${snapshot.capturedAt.slice(0, 10)})`));
+  findings.push(
+    finding(
+      'info',
+      'snapshot',
+      `Comparing CiviCRM ${version ?? '?'} against snapshot from CiviCRM ${snapshot.civicrmVersion ?? '?'} (${snapshot.capturedAt.slice(0, 10)})`,
+    ),
+  );
 
   // Which variables do our streams actually set (declarations) or
   // reference (var() usages)? Deliberately NOT a raw text match, so
@@ -94,14 +118,26 @@ export function run(opts: { update?: boolean } = {}): CheckResult {
 
     for (const v of curVars) {
       if (!snapSet.has(v)) {
-        findings.push(finding('info', mode, `New upstream variable: ${v} — consider covering it in the streams`));
+        findings.push(
+          finding(
+            'info',
+            mode,
+            `New upstream variable: ${v} — consider covering it in the streams`,
+          ),
+        );
       }
     }
     for (const v of snapVars) {
       if (!curSet.has(v)) {
         const users = usedByStream.get(v);
         if (users) {
-          findings.push(finding('error', mode, `Upstream removed ${v}, but it is still set/referenced by: ${users.join(', ')}`));
+          findings.push(
+            finding(
+              'error',
+              mode,
+              `Upstream removed ${v}, but it is still set/referenced by: ${users.join(', ')}`,
+            ),
+          );
         } else {
           findings.push(finding('warn', mode, `Upstream removed ${v} (not used by our streams)`));
         }

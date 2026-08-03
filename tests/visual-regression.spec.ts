@@ -1,7 +1,16 @@
 import { expect, test } from '@playwright/test';
 import { generateIndex } from '../scripts/generate-screenshot-index';
 import { DARK_MODES, PAGES, STREAMS } from '../scripts/lib/catalog';
-import { assertInstanceUp, CRM_CONTENT_SELECTOR, cv, flush, gotoAuthed, setDarkMode, setTheme, waitForCiviCRM } from '../scripts/lib/civi';
+import {
+  assertInstanceUp,
+  CRM_CONTENT_SELECTOR,
+  cv,
+  flush,
+  gotoAuthed,
+  setDarkMode,
+  setTheme,
+  waitForCiviCRM,
+} from '../scripts/lib/civi';
 
 /**
  * Visual Regression Tests for Berlin Streams
@@ -27,9 +36,15 @@ let demoCid: string | undefined;
 function demoContactId(): string {
   if (demoCid === undefined) {
     try {
-      const rows = JSON.parse(cv('api4 Contact.get --in=json', {
-        input: JSON.stringify({ select: ['id'], where: [['external_identifier', '=', 'berlinstreams-demo']], limit: 1 }),
-      })) as Array<{ id: number }>;
+      const rows = JSON.parse(
+        cv('api4 Contact.get --in=json', {
+          input: JSON.stringify({
+            select: ['id'],
+            where: [['external_identifier', '=', 'berlinstreams-demo']],
+            limit: 1,
+          }),
+        }),
+      ) as Array<{ id: number }>;
       demoCid = rows[0] ? String(rows[0].id) : '1';
     } catch {
       demoCid = '1';
@@ -68,7 +83,6 @@ test.beforeAll(async () => {
 for (const stream of STREAMS) {
   for (const darkMode of DARK_MODES) {
     test.describe(`${stream} — ${darkMode} mode`, () => {
-
       test.beforeAll(async () => {
         console.log(`\nSetting theme: ${stream}, dark mode: ${darkMode}`);
         try {
@@ -89,7 +103,10 @@ for (const stream of STREAMS) {
           const title = await page.title();
           const isErrorPage = /Error|Sorry|404/.test(title);
           if ((hasCrm === 0 || isErrorPage) && pageDef.optional) {
-            test.skip(true, `${pageDef.name}: route/fixture/component missing (run "npm run fixtures")`);
+            test.skip(
+              true,
+              `${pageDef.name}: route/fixture/component missing (run "npm run fixtures")`,
+            );
             return;
           }
 
@@ -109,5 +126,9 @@ for (const stream of STREAMS) {
 
 test('Generate screenshot index', async () => {
   const out = generateIndex();
-  console.log(out ? `Screenshot index generated: ${out}` : 'No screenshots directory found, skipping index generation');
+  console.log(
+    out
+      ? `Screenshot index generated: ${out}`
+      : 'No screenshots directory found, skipping index generation',
+  );
 });

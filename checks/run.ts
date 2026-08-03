@@ -21,13 +21,13 @@ import * as references from './references';
 import * as stylelintCheck from './stylelint';
 
 const CHECKS: Record<string, (opts: { update?: boolean }) => CheckResult | Promise<CheckResult>> = {
-  consistency: consistency.run,
-  coverage: coverage.run,
-  references: references.run,
-  contrast: contrast.run,
+  'consistency': consistency.run,
+  'coverage': coverage.run,
+  'references': references.run,
+  'contrast': contrast.run,
   'custom-css': customCss.run,
-  stylelint: stylelintCheck.run,
-  drift: (opts) => drift.run(opts),
+  'stylelint': stylelintCheck.run,
+  'drift': (opts) => drift.run(opts),
 };
 
 const args = process.argv.slice(2);

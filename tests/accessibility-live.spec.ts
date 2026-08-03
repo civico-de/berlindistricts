@@ -1,6 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { assertInstanceUp, CRM_CONTENT_SELECTOR, flush, gotoAuthed, setDarkMode, setTheme, waitForCiviCRM } from '../scripts/lib/civi';
+import {
+  assertInstanceUp,
+  CRM_CONTENT_SELECTOR,
+  flush,
+  gotoAuthed,
+  setDarkMode,
+  setTheme,
+  waitForCiviCRM,
+} from '../scripts/lib/civi';
 
 /**
  * Live accessibility tests: axe-core against the real CiviCRM instance,
@@ -15,9 +23,15 @@ import { assertInstanceUp, CRM_CONTENT_SELECTOR, flush, gotoAuthed, setDarkMode,
  */
 
 const STREAMS = [
-  'neukoelln', 'neukoelln-club', 'neukoelln-digital',
-  'prenzlauerberg', 'prenzlauerberg-atelier', 'prenzlauerberg-nordic',
-  'mitte', 'mitte-bauhaus', 'mitte-galerie',
+  'neukoelln',
+  'neukoelln-club',
+  'neukoelln-digital',
+  'prenzlauerberg',
+  'prenzlauerberg-atelier',
+  'prenzlauerberg-nordic',
+  'mitte',
+  'mitte-bauhaus',
+  'mitte-galerie',
 ];
 
 // Slim page set — representative surfaces, not the full screenshot matrix
@@ -25,7 +39,11 @@ const PAGES = [
   { name: 'dashboard', path: '/civicrm/dashboard?reset=1' },
   { name: 'new-contact', path: '/civicrm/contact/add?reset=1&ct=Individual' },
   { name: 'afform-demo', path: '/civicrm/berlinstreams-demo', optional: true },
-  { name: 'public-contribution', path: '/civicrm/contribute/transact?reset=1&id=1', optional: true },
+  {
+    name: 'public-contribution',
+    path: '/civicrm/contribute/transact?reset=1&id=1',
+    optional: true,
+  },
 ];
 
 const DARK_MODES = ['light', 'dark'] as const;
@@ -71,23 +89,35 @@ for (const stream of STREAMS) {
             'link-in-text-block-style',
           ]);
           const serious = results.violations.filter(
-            (v) => v.impact === 'serious' || v.impact === 'critical'
+            (v) => v.impact === 'serious' || v.impact === 'critical',
           );
           const blocking = serious.filter((v) => themeRules.has(v.id));
           const upstreamMarkup = serious.filter((v) => !themeRules.has(v.id));
           const minor = results.violations.filter((v) => !serious.includes(v));
 
           for (const v of upstreamMarkup) {
-            console.log(`  (upstream-markup) ${stream}/${darkMode}/${pageDef.name}: ${v.id} — ${v.nodes.length} nodes — ${v.help}`);
+            console.log(
+              `  (upstream-markup) ${stream}/${darkMode}/${pageDef.name}: ${v.id} — ${v.nodes.length} nodes — ${v.help}`,
+            );
           }
           for (const v of minor) {
-            console.log(`  (minor) ${stream}/${darkMode}/${pageDef.name}: ${v.id} — ${v.nodes.length} nodes`);
+            console.log(
+              `  (minor) ${stream}/${darkMode}/${pageDef.name}: ${v.id} — ${v.nodes.length} nodes`,
+            );
           }
           if (blocking.length > 0) {
-            console.log(JSON.stringify(
-              blocking.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length })),
-              null, 2
-            ));
+            console.log(
+              JSON.stringify(
+                blocking.map((v) => ({
+                  id: v.id,
+                  impact: v.impact,
+                  help: v.help,
+                  nodes: v.nodes.length,
+                })),
+                null,
+                2,
+              ),
+            );
           }
           expect(blocking, `serious/critical axe violations on ${pageDef.name}`).toEqual([]);
         });

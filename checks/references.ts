@@ -28,7 +28,13 @@ export function run(): CheckResult {
   const riverlea = findRiverleaSource();
 
   if (!riverlea) {
-    findings.push(finding('warn', 'riverlea', 'Riverlea source checkout not found (set RIVERLEA_SRC); skipping references check.'));
+    findings.push(
+      finding(
+        'warn',
+        'riverlea',
+        'Riverlea source checkout not found (set RIVERLEA_SRC); skipping references check.',
+      ),
+    );
     return { name: 'references', findings };
   }
 
@@ -39,12 +45,22 @@ export function run(): CheckResult {
 
   for (const id of listStreams()) {
     const stream = readStream(id);
-    for (const [file, css] of [['_main.css', stream.main], ['_dark.css', stream.dark], ['fonts.css', stream.fonts]] as const) {
+    for (const [file, css] of [
+      ['_main.css', stream.main],
+      ['_dark.css', stream.dark],
+      ['fonts.css', stream.fonts],
+    ] as const) {
       if (!css) continue;
       const defined = new Set(extractVars(css).keys());
       for (const [ref, uses] of collectReferences(css)) {
         if (!defined.has(ref) && !upstream.has(ref) && !KNOWN_EXTERNAL.has(ref)) {
-          findings.push(finding('error', id, `${file}: var(${ref}) referenced (${uses}×) but defined neither in the stream nor in Riverlea core`));
+          findings.push(
+            finding(
+              'error',
+              id,
+              `${file}: var(${ref}) referenced (${uses}×) but defined neither in the stream nor in Riverlea core`,
+            ),
+          );
         }
       }
     }

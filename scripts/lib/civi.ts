@@ -23,11 +23,13 @@ export function execDocker(cmd: string, opts: { timeout?: number; input?: string
   // NOT $ and backticks — the shell would expand those. Reject them early
   // instead of silently mangling the command.
   if (/[$`]/.test(cmd)) {
-    throw new Error(`execDocker: command must not contain $ or backticks (pass data via opts.input): ${cmd}`);
+    throw new Error(
+      `execDocker: command must not contain $ or backticks (pass data via opts.input): ${cmd}`,
+    );
   }
   return execSync(
     `docker compose -p ${COMPOSE_PROJECT} exec -T app bash -c ${JSON.stringify(cmd)}`,
-    { encoding: 'utf-8', timeout: opts.timeout ?? 60000, input: opts.input }
+    { encoding: 'utf-8', timeout: opts.timeout ?? 60000, input: opts.input },
   );
 }
 
@@ -41,18 +43,22 @@ export function assertInstanceUp(): void {
     execDocker('echo ok', { timeout: 5000 });
   } catch {
     throw new Error(
-      `CiviCRM Docker instance not running — start with: docker compose -p ${COMPOSE_PROJECT} up -d`
+      `CiviCRM Docker instance not running — start with: docker compose -p ${COMPOSE_PROJECT} up -d`,
     );
   }
 }
 
 export function setTheme(streamName: string): void {
-  cv(`ev 'Civi::settings()->set("theme_backend", "${streamName}"); Civi::settings()->set("theme_frontend", "${streamName}");'`);
+  cv(
+    `ev 'Civi::settings()->set("theme_backend", "${streamName}"); Civi::settings()->set("theme_frontend", "${streamName}");'`,
+  );
 }
 
 /** mode: 'light' | 'dark' | 'inherit' */
 export function setDarkMode(mode: string): void {
-  cv(`ev 'Civi::settings()->set("riverlea_dark_mode_backend", "${mode}"); Civi::settings()->set("riverlea_dark_mode_frontend", "${mode}");'`);
+  cv(
+    `ev 'Civi::settings()->set("riverlea_dark_mode_backend", "${mode}"); Civi::settings()->set("riverlea_dark_mode_frontend", "${mode}");'`,
+  );
 }
 
 export function flush(): void {
@@ -80,7 +86,10 @@ export const STORAGE_STATE = 'tests/.auth/admin.json';
 export async function gotoAuthed(page: Page, path: string): Promise<void> {
   await page.goto(`${BASE_URL}${path}`);
   await page.waitForLoadState('networkidle');
-  const onLoginForm = await page.locator('form input[type="password"]').isVisible().catch(() => false);
+  const onLoginForm = await page
+    .locator('form input[type="password"]')
+    .isVisible()
+    .catch(() => false);
   if (onLoginForm) {
     await login(page);
     await page.goto(`${BASE_URL}${path}`);
@@ -109,7 +118,9 @@ export async function waitForCiviCRM(page: Page): Promise<void> {
           const done = () => resolve();
           setTimeout(done, 5000); // safety cap: never hang on $interval pollers
           const w = window as unknown as {
-            angular?: { getTestability?: (el: Element) => { whenStable: (cb: () => void) => void } };
+            angular?: {
+              getTestability?: (el: Element) => { whenStable: (cb: () => void) => void };
+            };
           };
           const root = document.querySelector('.ng-scope') ?? document.body;
           try {
@@ -121,11 +132,15 @@ export async function waitForCiviCRM(page: Page): Promise<void> {
             // element not in an Angular app — nothing to wait for
           }
           done();
-        })
+        }),
     )
     .catch(() => {});
-  await page.evaluate(() => (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts?.ready).catch(() => {});
   await page
-    .evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))))
+    .evaluate(() => (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts?.ready)
+    .catch(() => {});
+  await page
+    .evaluate(
+      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))),
+    )
     .catch(() => {});
 }

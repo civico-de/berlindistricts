@@ -28,7 +28,10 @@ const STREAM_DIR = resolve(__dirname, `../streams/${streamName}`);
 const OUT_DIR = resolve(__dirname, `../design/${streamName}`);
 
 function main() {
-  if (!existsSync(HTML_DIR) || readdirSync(HTML_DIR).filter(f => f.endsWith('.html')).length === 0) {
+  if (
+    !existsSync(HTML_DIR) ||
+    readdirSync(HTML_DIR).filter((f) => f.endsWith('.html')).length === 0
+  ) {
     console.error('No extracted HTML found. Run: npm run extract');
     process.exit(1);
   }
@@ -48,7 +51,7 @@ function main() {
     ? readFileSync(resolve(STREAM_DIR, 'fonts.css'), 'utf-8')
     : '';
 
-  const htmlFiles = readdirSync(HTML_DIR).filter(f => f.endsWith('.html'));
+  const htmlFiles = readdirSync(HTML_DIR).filter((f) => f.endsWith('.html'));
   console.log(`Generating design pages for stream: ${streamName}`);
   console.log(`Found ${htmlFiles.length} extracted pages\n`);
 
@@ -96,10 +99,12 @@ ${darkCss}
     <span style="color:#ff8a65;font-weight:600;">${streamName}</span>
     <span class="label">Page:</span>
     <select onchange="location.href=this.value+'.html'">
-      ${htmlFiles.map(f => {
-        const n = basename(f, '.html');
-        return `<option value="${n}"${n === pageName ? ' selected' : ''}>${n}</option>`;
-      }).join('\n      ')}
+      ${htmlFiles
+        .map((f) => {
+          const n = basename(f, '.html');
+          return `<option value="${n}"${n === pageName ? ' selected' : ''}>${n}</option>`;
+        })
+        .join('\n      ')}
     </select>
     <div class="spacer"></div>
     <button id="darkToggle" onclick="toggleDark()">Dark Mode</button>
@@ -152,7 +157,7 @@ ${darkCss}
   <h1>${streamName}</h1>
   <p class="sub">${pageList.length} CiviCRM pages — requires Docker on localhost:8080 for CSS/fonts</p>
   <div class="grid">
-    ${pageList.map(p => `<a class="card" href="${p}.html">${p}</a>`).join('\n    ')}
+    ${pageList.map((p) => `<a class="card" href="${p}.html">${p}</a>`).join('\n    ')}
   </div>
   <div class="note">
     These pages load CSS from Docker (localhost:8080). Make sure the container is running.<br>

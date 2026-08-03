@@ -23,6 +23,8 @@ export default async function globalSetup(): Promise<void> {
     console.log('global-setup: authenticated session saved');
   } catch (e) {
     writeFileSync(STORAGE_STATE, JSON.stringify({ cookies: [], origins: [] }));
-    console.warn(`global-setup: no live instance (${(e as Error).message.split('\n')[0]}) — empty auth state written`);
+    console.warn(
+      `global-setup: no live instance (${(e as Error).message.split('\n')[0]}) — empty auth state written`,
+    );
   }
 }

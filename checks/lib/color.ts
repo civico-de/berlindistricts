@@ -39,7 +39,9 @@ export function parseColor(value: string): RGBA | null {
     return null;
   }
 
-  const rgb = v.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/);
+  const rgb = v.match(
+    /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/,
+  );
   if (rgb) {
     return {
       r: Number(rgb[1]),

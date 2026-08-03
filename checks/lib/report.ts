@@ -26,8 +26,5 @@ export function finding(severity: Severity, subject: string, message: string): F
 }
 
 export function count(results: CheckResult[], severity: Severity): number {
-  return results.reduce(
-    (n, r) => n + r.findings.filter((f) => f.severity === severity).length,
-    0
-  );
+  return results.reduce((n, r) => n + r.findings.filter((f) => f.severity === severity).length, 0);
 }

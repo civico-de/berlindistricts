@@ -9,14 +9,21 @@
 
 import { existsSync, readdirSync } from 'fs';
 import { join, resolve } from 'path';
-import { extractVarsFromFile, listStreams, readStream, extractVars, countFontFaces } from './lib/css-vars';
+import {
+  extractVarsFromFile,
+  listStreams,
+  readStream,
+  extractVars,
+  countFontFaces,
+} from './lib/css-vars';
 import { findRiverleaSource } from './lib/paths';
 import { finding, type CheckResult, type Finding } from './lib/report';
 
 const REQUIRED_CATEGORIES: Record<string, (v: string) => boolean> = {
   'Color names': (v) => v.startsWith('--crm-c-'),
   'Text/link colors': (v) => /--crm-(text|link|focus)-/.test(v),
-  'Background colors': (v) => /--crm-(page|container|layer|paper)-?.*bg/.test(v) || v === '--crm-paper',
+  'Background colors': (v) =>
+    /--crm-(page|container|layer|paper)-?.*bg/.test(v) || v === '--crm-paper',
   'Primary/secondary': (v) => /--crm-(primary|secondary)-/.test(v),
   'Status colors': (v) => /--crm-(success|warning|danger|info)-/.test(v),
   'Shadows': (v) => /--crm-shadow-/.test(v),
@@ -39,26 +46,48 @@ const REQUIRED_CATEGORIES: Record<string, (v: string) => boolean> = {
 };
 
 const CRITICAL_VARS = [
-  '--crm-font', '--crm-l-radius', '--crm-border', '--crm-border-color',
-  '--crm-primary-color', '--crm-primary-text-color',
-  '--crm-page-bg-color', '--crm-container-bg-color',
-  '--crm-text-color', '--crm-link-color',
-  '--crm-shadow-block', '--crm-shadow-popup',
-  '--crm-btn-radius', '--crm-btn-border',
-  '--crm-contact-image-radius', '--crm-contact-radius',
-  '--crm-dialog-radius', '--crm-tab-radius',
-  '--crm-accordion-radius', '--crm-notify-radius',
+  '--crm-font',
+  '--crm-l-radius',
+  '--crm-border',
+  '--crm-border-color',
+  '--crm-primary-color',
+  '--crm-primary-text-color',
+  '--crm-page-bg-color',
+  '--crm-container-bg-color',
+  '--crm-text-color',
+  '--crm-link-color',
+  '--crm-shadow-block',
+  '--crm-shadow-popup',
+  '--crm-btn-radius',
+  '--crm-btn-border',
+  '--crm-contact-image-radius',
+  '--crm-contact-radius',
+  '--crm-dialog-radius',
+  '--crm-tab-radius',
+  '--crm-accordion-radius',
+  '--crm-notify-radius',
 ];
 
 const DARK_CRITICAL = [
-  '--crm-text-color', '--crm-page-bg-color', '--crm-container-bg-color',
-  '--crm-paper', '--crm-link-color', '--crm-border-color',
-  '--crm-primary-color', '--crm-success-color', '--crm-warning-color',
-  '--crm-danger-color', '--crm-info-color',
-  '--crm-heading-bg-color', '--crm-form-block-bg-color',
-  '--crm-input-border-color', '--crm-table-row-hover-color',
-  '--crm-accordion-header-bg-color', '--crm-dialog-body-bg-color',
-  '--crm-dropdown-bg-color', '--crm-notify-bg-color',
+  '--crm-text-color',
+  '--crm-page-bg-color',
+  '--crm-container-bg-color',
+  '--crm-paper',
+  '--crm-link-color',
+  '--crm-border-color',
+  '--crm-primary-color',
+  '--crm-success-color',
+  '--crm-warning-color',
+  '--crm-danger-color',
+  '--crm-info-color',
+  '--crm-heading-bg-color',
+  '--crm-form-block-bg-color',
+  '--crm-input-border-color',
+  '--crm-table-row-hover-color',
+  '--crm-accordion-header-bg-color',
+  '--crm-dialog-body-bg-color',
+  '--crm-dropdown-bg-color',
+  '--crm-notify-bg-color',
 ];
 
 export function run(): CheckResult {
@@ -66,7 +95,13 @@ export function run(): CheckResult {
   const riverlea = findRiverleaSource();
 
   if (!riverlea) {
-    findings.push(finding('warn', 'riverlea', 'Riverlea source checkout not found (set RIVERLEA_SRC); skipping coverage check.'));
+    findings.push(
+      finding(
+        'warn',
+        'riverlea',
+        'Riverlea source checkout not found (set RIVERLEA_SRC); skipping coverage check.',
+      ),
+    );
     return { name: 'coverage', findings };
   }
 
@@ -95,23 +130,47 @@ export function run(): CheckResult {
       const streamCount = [...mainVars.keys()].filter(matcher).length;
 
       if (streamCount === 0 && walbrookCount > 0) {
-        findings.push(finding('error', id, `${category}: 0/${coreCount} variables overridden (Walbrook overrides ${walbrookCount})`));
+        findings.push(
+          finding(
+            'error',
+            id,
+            `${category}: 0/${coreCount} variables overridden (Walbrook overrides ${walbrookCount})`,
+          ),
+        );
       } else if (streamCount < walbrookCount * 0.5) {
-        findings.push(finding('warn', id, `${category}: ${streamCount}/${coreCount} variables overridden (Walbrook overrides ${walbrookCount})`));
+        findings.push(
+          finding(
+            'warn',
+            id,
+            `${category}: ${streamCount}/${coreCount} variables overridden (Walbrook overrides ${walbrookCount})`,
+          ),
+        );
       }
     }
 
     // 2. Critical variables must be set
     for (const v of CRITICAL_VARS) {
       if (!mainVars.has(v)) {
-        findings.push(finding('error', id, `Critical variable missing: ${v} (core default: ${coreVars.get(v) ?? '?'})`));
+        findings.push(
+          finding(
+            'error',
+            id,
+            `Critical variable missing: ${v} (core default: ${coreVars.get(v) ?? '?'})`,
+          ),
+        );
       }
     }
 
     // 3. Dark mode coverage
     const darkMissing = DARK_CRITICAL.filter((v) => !darkVars.has(v));
     if (darkMissing.length > 0) {
-      findings.push(finding('warn', id, `Dark mode: ${darkMissing.length}/${DARK_CRITICAL.length} critical variables not overridden: ${darkMissing.join(', ')}`));
+      findings.push(
+        finding(
+          'warn',
+          id,
+          `Dark mode: ${darkMissing.length}/${DARK_CRITICAL.length} critical variables not overridden: ${darkMissing.join(', ')}`,
+        ),
+      );
     }
 
     // 4. Fonts: every @font-face src must have a matching file on disk
@@ -123,15 +182,25 @@ export function run(): CheckResult {
       let m: RegExpExecArray | null;
       while ((m = srcRegex.exec(stream.fonts)) !== null) {
         if (!fontFiles.includes(m[1])) {
-          findings.push(finding('error', id, `Font file referenced in fonts.css but missing: fonts/${m[1]}`));
+          findings.push(
+            finding('error', id, `Font file referenced in fonts.css but missing: fonts/${m[1]}`),
+          );
         }
       }
       if (countFontFaces(stream.fonts) === 0) {
-        findings.push(finding('warn', id, 'fonts.css exists but contains no @font-face declarations'));
+        findings.push(
+          finding('warn', id, 'fonts.css exists but contains no @font-face declarations'),
+        );
       }
     }
 
-    findings.push(finding('info', id, `${mainVars.size} light vars, ${darkVars.size} dark vars (core: ${coreVars.size}, Walbrook: ${walbrookMain.size})`));
+    findings.push(
+      finding(
+        'info',
+        id,
+        `${mainVars.size} light vars, ${darkVars.size} dark vars (core: ${coreVars.size}, Walbrook: ${walbrookMain.size})`,
+      ),
+    );
   }
 
   return { name: 'coverage', findings };

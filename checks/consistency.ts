@@ -40,12 +40,24 @@ export function run(): CheckResult {
   // Definitions ↔ stream directories
   for (const id of variantIds) {
     if (!streamDirs.has(id)) {
-      findings.push(finding('error', id, 'Variant defined in stream-definitions.ts but streams/ directory missing — run npm run generate'));
+      findings.push(
+        finding(
+          'error',
+          id,
+          'Variant defined in stream-definitions.ts but streams/ directory missing — run npm run generate',
+        ),
+      );
     }
   }
   for (const id of streamDirs) {
     if (!variantIds.has(id)) {
-      findings.push(finding('warn', id, 'streams/ directory exists but variant is not in stream-definitions.ts (orphan — generator and checks will not maintain it)'));
+      findings.push(
+        finding(
+          'warn',
+          id,
+          'streams/ directory exists but variant is not in stream-definitions.ts (orphan — generator and checks will not maintain it)',
+        ),
+      );
     }
   }
 
@@ -57,7 +69,9 @@ export function run(): CheckResult {
     } else {
       const mgd = readFileSync(mgdFile, 'utf8');
       if (!mgd.includes(`'name' => '${id}'`)) {
-        findings.push(finding('error', id, 'Managed record does not register the expected stream name'));
+        findings.push(
+          finding('error', id, 'Managed record does not register the expected stream name'),
+        );
       }
     }
 
@@ -70,10 +84,22 @@ export function run(): CheckResult {
     if (base.fontFaces.length > 0) {
       const stream = readStream(id);
       if (!stream.fonts && !existsSync(join(stream.dir, '..', variant.base, 'fonts.css'))) {
-        findings.push(finding('error', id, 'Base declares fontFaces but neither the stream nor its base stream has a fonts.css'));
+        findings.push(
+          finding(
+            'error',
+            id,
+            'Base declares fontFaces but neither the stream nor its base stream has a fonts.css',
+          ),
+        );
       }
       if (!fontMap.has(id)) {
-        findings.push(finding('error', id, 'Stream uses custom fonts but has no entry in streams/fontmap.php — rebuild (npm run build), fonts will not load'));
+        findings.push(
+          finding(
+            'error',
+            id,
+            'Stream uses custom fonts but has no entry in streams/fontmap.php — rebuild (npm run build), fonts will not load',
+          ),
+        );
       }
     }
   }
@@ -81,7 +107,13 @@ export function run(): CheckResult {
   // Font-map entries must point at existing files and known streams
   for (const [id, path] of fontMap) {
     if (!variantIds.has(id)) {
-      findings.push(finding('warn', id, `streams/fontmap.php contains unknown stream "${id}" — rebuild (npm run build)`));
+      findings.push(
+        finding(
+          'warn',
+          id,
+          `streams/fontmap.php contains unknown stream "${id}" — rebuild (npm run build)`,
+        ),
+      );
     }
     if (!existsSync(resolve(REPO_ROOT, path))) {
       findings.push(finding('error', id, `streams/fontmap.php points at missing file: ${path}`));

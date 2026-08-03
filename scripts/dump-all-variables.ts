@@ -33,13 +33,19 @@ function parseVariables(css: string) {
 
   for (const line of lines) {
     // Track section comments
-    const commentMatch = line.match(/^\/\*\s*(.+?)\s*\*\//) || line.match(/^\s*\/\*+\s*$/) || line.match(/^\s+(.+?)\s*$/);
+    const commentMatch =
+      line.match(/^\/\*\s*(.+?)\s*\*\//) ||
+      line.match(/^\s*\/\*+\s*$/) ||
+      line.match(/^\s+(.+?)\s*$/);
     if (line.trim().startsWith('/*')) {
       currentComment = line.replace(/\/\*+|\*+\//g, '').trim();
       continue;
     }
     if (line.trim().startsWith('*')) {
-      currentComment = line.replace(/^\s*\*+\s*/, '').replace(/\*+\/\s*$/, '').trim();
+      currentComment = line
+        .replace(/^\s*\*+\s*/, '')
+        .replace(/\*+\/\s*$/, '')
+        .trim();
       continue;
     }
 
@@ -124,7 +130,7 @@ function main() {
   console.log(`\n--- Summary ---`);
   console.log(`Defined: ${defined}/${coreVars.size}`);
   console.log(`Missing: ${missing}/${coreVars.size}`);
-  console.log(`Coverage: ${(defined / coreVars.size * 100).toFixed(1)}%`);
+  console.log(`Coverage: ${((defined / coreVars.size) * 100).toFixed(1)}%`);
   console.log(`\nTemplate written to: ${outPath}`);
 }
 

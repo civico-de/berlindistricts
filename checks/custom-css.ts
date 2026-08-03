@@ -10,24 +10,66 @@ import { finding, type CheckResult, type Finding } from './lib/report';
 
 /** CSS properties that map to known Riverlea variables. */
 const PROPERTY_TO_VARIABLE: Record<string, string[]> = {
-  'background-color': ['--crm-page-bg-color', '--crm-container-bg-color', '--crm-primary-color', '--crm-secondary-color', '--crm-dashlet-header-bg-color', '--crm-accordion-header-bg-color', '--crm-contact-header-bg-color', '--crm-dialog-header-bg-color', '--crm-input-bg-color', '--crm-table-row-bg-color', '--crm-tab-bg-active'],
+  'background-color': [
+    '--crm-page-bg-color',
+    '--crm-container-bg-color',
+    '--crm-primary-color',
+    '--crm-secondary-color',
+    '--crm-dashlet-header-bg-color',
+    '--crm-accordion-header-bg-color',
+    '--crm-contact-header-bg-color',
+    '--crm-dialog-header-bg-color',
+    '--crm-input-bg-color',
+    '--crm-table-row-bg-color',
+    '--crm-tab-bg-active',
+  ],
   'background': ['--crm-page-bg-color', '--crm-container-bg-color', '--crm-primary-color'],
-  'color': ['--crm-text-color', '--crm-link-color', '--crm-heading-color', '--crm-primary-text-color'],
-  'border-radius': ['--crm-l-radius', '--crm-btn-radius', '--crm-accordion-radius', '--crm-tab-radius', '--crm-contact-radius', '--crm-dialog-radius', '--crm-notify-radius', '--crm-input-border-radius', '--crm-contact-image-radius'],
-  'border': ['--crm-border', '--crm-btn-border', '--crm-accordion-border', '--crm-tabs-border', '--crm-table-outside-border'],
+  'color': [
+    '--crm-text-color',
+    '--crm-link-color',
+    '--crm-heading-color',
+    '--crm-primary-text-color',
+  ],
+  'border-radius': [
+    '--crm-l-radius',
+    '--crm-btn-radius',
+    '--crm-accordion-radius',
+    '--crm-tab-radius',
+    '--crm-contact-radius',
+    '--crm-dialog-radius',
+    '--crm-notify-radius',
+    '--crm-input-border-radius',
+    '--crm-contact-image-radius',
+  ],
+  'border': [
+    '--crm-border',
+    '--crm-btn-border',
+    '--crm-accordion-border',
+    '--crm-tabs-border',
+    '--crm-table-outside-border',
+  ],
   'border-color': ['--crm-border-color', '--crm-input-border-color'],
   'font-family': ['--crm-font'],
   'font-weight': ['--crm-btn-weight', '--crm-tab-weight', '--crm-input-label-weight'],
   'text-transform': ['--crm-btn-txt-transform'],
   'box-shadow': ['--crm-shadow-block', '--crm-shadow-popup', '--crm-btn-box-shadow'],
-  'padding': ['--crm-btn-padding-block', '--crm-btn-padding-inline', '--crm-accordion-header-padding', '--crm-tab-padding'],
+  'padding': [
+    '--crm-btn-padding-block',
+    '--crm-btn-padding-inline',
+    '--crm-accordion-header-padding',
+    '--crm-tab-padding',
+  ],
   'outline': ['--crm-focus-color'],
 };
 
 /** Properties with no Riverlea variable — legitimate custom CSS. */
 const STRUCTURAL_PROPERTIES = new Set([
-  'font-variant-numeric', 'backdrop-filter', '-webkit-backdrop-filter',
-  'accent-color', 'scrollbar-width', 'scrollbar-color',
+  'font-variant-numeric',
+  'backdrop-filter',
+  '-webkit-backdrop-filter',
+  'accent-color',
+  'scrollbar-width',
+  'scrollbar-color',
 ]);
 
 /** Find the line index where the :root variable block ends. */
@@ -73,22 +115,43 @@ export function run(): CheckResult {
       const isImportant = !!impMatch;
       const match = (impMatch || propMatch) as RegExpMatchArray;
       const property = match[1];
-      const value = match[2].trim().replace(/!important\s*;?\s*$/, '').trim();
+      const value = match[2]
+        .trim()
+        .replace(/!important\s*;?\s*$/, '')
+        .trim();
       if (isImportant) totalImportant++;
 
       const mappedVars = PROPERTY_TO_VARIABLE[property];
       if (mappedVars && mappedVars.length > 0) {
         redundant++;
-        findings.push(finding('warn', id, `_main.css L${i + 1}: "${property}: ${value}${isImportant ? ' !important' : ''}" may be replaceable by a variable (${mappedVars.slice(0, 3).join(', ')})`));
+        findings.push(
+          finding(
+            'warn',
+            id,
+            `_main.css L${i + 1}: "${property}: ${value}${isImportant ? ' !important' : ''}" may be replaceable by a variable (${mappedVars.slice(0, 3).join(', ')})`,
+          ),
+        );
       } else if (STRUCTURAL_PROPERTIES.has(property)) {
         structural++;
       } else if (isImportant) {
-        findings.push(finding('warn', id, `_main.css L${i + 1}: "${property}: ${value} !important" — no variable mapping known, review manually`));
+        findings.push(
+          finding(
+            'warn',
+            id,
+            `_main.css L${i + 1}: "${property}: ${value} !important" — no variable mapping known, review manually`,
+          ),
+        );
       }
     }
 
     if (customStart < lines.length) {
-      findings.push(finding('info', id, `Custom CSS after :root: ${lines.length - customStart} lines, ${totalImportant}× !important, ${redundant} possibly redundant, ${structural} structural (no variable exists)`));
+      findings.push(
+        finding(
+          'info',
+          id,
+          `Custom CSS after :root: ${lines.length - customStart} lines, ${totalImportant}× !important, ${redundant} possibly redundant, ${structural} structural (no variable exists)`,
+        ),
+      );
     }
   }
 

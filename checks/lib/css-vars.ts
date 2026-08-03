@@ -23,9 +23,7 @@ export function countFontFaces(css: string): number {
 
 /** List all stream directories (= stream ids) in streams/. */
 export function listStreams(): string[] {
-  return readdirSync(STREAMS_DIR).filter((d) =>
-    statSync(join(STREAMS_DIR, d)).isDirectory()
-  );
+  return readdirSync(STREAMS_DIR).filter((d) => statSync(join(STREAMS_DIR, d)).isDirectory());
 }
 
 export interface StreamFiles {

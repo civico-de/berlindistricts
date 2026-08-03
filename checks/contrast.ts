@@ -10,13 +10,7 @@
  */
 
 import { resolve } from 'path';
-import {
-  compositeOver,
-  contrastRatio,
-  formatRgba,
-  parseColor,
-  type RGBA,
-} from './lib/color';
+import { compositeOver, contrastRatio, formatRgba, parseColor, type RGBA } from './lib/color';
 import { extractVars, extractVarsFromFile, listStreams, readStream } from './lib/css-vars';
 import { findRiverleaSource } from './lib/paths';
 import { finding, type CheckResult, type Finding } from './lib/report';
@@ -31,19 +25,64 @@ interface Pair {
 
 const PAIRS: Pair[] = [
   { fg: '--crm-text-color', bg: '--crm-page-bg-color', min: 4.5, what: 'body text on page' },
-  { fg: '--crm-text-color', bg: '--crm-container-bg-color', min: 4.5, what: 'body text on container' },
+  {
+    fg: '--crm-text-color',
+    bg: '--crm-container-bg-color',
+    min: 4.5,
+    what: 'body text on container',
+  },
   { fg: '--crm-link-color', bg: '--crm-container-bg-color', min: 4.5, what: 'links' },
   { fg: '--crm-primary-text-color', bg: '--crm-primary-color', min: 4.5, what: 'primary button' },
-  { fg: '--crm-secondary-text-color', bg: '--crm-secondary-color', min: 4.5, what: 'secondary button' },
-  { fg: '--crm-success-text-color', bg: '--crm-success-color', min: 4.5, what: 'success button/badge' },
-  { fg: '--crm-warning-text-color', bg: '--crm-warning-color', min: 4.5, what: 'warning button/badge' },
-  { fg: '--crm-danger-text-color', bg: '--crm-danger-color', min: 4.5, what: 'danger button/badge' },
+  {
+    fg: '--crm-secondary-text-color',
+    bg: '--crm-secondary-color',
+    min: 4.5,
+    what: 'secondary button',
+  },
+  {
+    fg: '--crm-success-text-color',
+    bg: '--crm-success-color',
+    min: 4.5,
+    what: 'success button/badge',
+  },
+  {
+    fg: '--crm-warning-text-color',
+    bg: '--crm-warning-color',
+    min: 4.5,
+    what: 'warning button/badge',
+  },
+  {
+    fg: '--crm-danger-text-color',
+    bg: '--crm-danger-color',
+    min: 4.5,
+    what: 'danger button/badge',
+  },
   { fg: '--crm-info-text-color', bg: '--crm-info-color', min: 4.5, what: 'info button/badge' },
   { fg: '--crm-focus-color', bg: '--crm-container-bg-color', min: 3.0, what: 'focus indicator' },
-  { fg: '--crm-alert-success-text-color', bg: '--crm-alert-success-bg-color', min: 4.5, what: 'success alert/help box' },
-  { fg: '--crm-alert-warning-text-color', bg: '--crm-alert-warning-bg-color', min: 4.5, what: 'warning alert' },
-  { fg: '--crm-alert-danger-text-color', bg: '--crm-alert-danger-bg-color', min: 4.5, what: 'danger alert' },
-  { fg: '--crm-alert-info-text-color', bg: '--crm-alert-info-bg-color', min: 4.5, what: 'info alert' },
+  {
+    fg: '--crm-alert-success-text-color',
+    bg: '--crm-alert-success-bg-color',
+    min: 4.5,
+    what: 'success alert/help box',
+  },
+  {
+    fg: '--crm-alert-warning-text-color',
+    bg: '--crm-alert-warning-bg-color',
+    min: 4.5,
+    what: 'warning alert',
+  },
+  {
+    fg: '--crm-alert-danger-text-color',
+    bg: '--crm-alert-danger-bg-color',
+    min: 4.5,
+    what: 'danger alert',
+  },
+  {
+    fg: '--crm-alert-info-text-color',
+    bg: '--crm-alert-info-bg-color',
+    min: 4.5,
+    what: 'info alert',
+  },
 ];
 
 type VarMap = Map<string, string>;
@@ -95,7 +134,13 @@ export function run(): CheckResult {
   const riverlea = findRiverleaSource();
 
   if (!riverlea) {
-    findings.push(finding('warn', 'riverlea', 'Riverlea source checkout not found (set RIVERLEA_SRC); skipping contrast check.'));
+    findings.push(
+      finding(
+        'warn',
+        'riverlea',
+        'Riverlea source checkout not found (set RIVERLEA_SRC); skipping contrast check.',
+      ),
+    );
     return { name: 'contrast', findings };
   }
 
@@ -125,8 +170,11 @@ export function run(): CheckResult {
         if (ratio < pair.min) {
           const severity = ratio < 3.0 ? 'error' : 'warn';
           findings.push(
-            finding(severity, `${id} (${mode})`,
-              `${pair.what}: ${formatRgba(fg)} on ${formatRgba(bg)} = ${ratio.toFixed(2)}:1 (needs ${pair.min}:1) [${pair.fg} / ${pair.bg}]`)
+            finding(
+              severity,
+              `${id} (${mode})`,
+              `${pair.what}: ${formatRgba(fg)} on ${formatRgba(bg)} = ${ratio.toFixed(2)}:1 (needs ${pair.min}:1) [${pair.fg} / ${pair.bg}]`,
+            ),
           );
         }
       }

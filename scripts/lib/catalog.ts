@@ -30,12 +30,12 @@ export const STREAM_META: StreamMeta[] = STREAMS.map((id) => ({
   accent: VARIANTS[id].light.accent,
 }));
 
-export const FAMILIES: Array<{ label: string; streams: StreamMeta[] }> = Object.keys(THEME_BASES).map(
-  (base) => ({
-    label: FAMILY_LABELS[base] ?? base,
-    streams: STREAM_META.filter((s) => VARIANTS[s.id].base === base),
-  })
-);
+export const FAMILIES: Array<{ label: string; streams: StreamMeta[] }> = Object.keys(
+  THEME_BASES,
+).map((base) => ({
+  label: FAMILY_LABELS[base] ?? base,
+  streams: STREAM_META.filter((s) => VARIANTS[s.id].base === base),
+}));
 
 export interface PageDef {
   name: string;
@@ -50,24 +50,91 @@ export interface PageDef {
 // (external_identifier "berlinstreams-demo", see scripts/setup-fixtures.ts).
 export const PAGES: PageDef[] = [
   { name: 'dashboard', path: '/civicrm/dashboard?reset=1', desc: 'Dashboard with dashlets' },
-  { name: 'contact', path: '/civicrm/contact/view?reset=1&cid={demoContact}', desc: 'Contact summary (seeded demo contact with activities/contributions)' },
-  { name: 'search', path: '/civicrm/contact/search?reset=1&force=1', desc: 'Contact search with result table' },
-  { name: 'contributions', path: '/civicrm/contribute/search?reset=1&force=1', desc: 'Contribution search with result table' },
-  { name: 'memberships', path: '/civicrm/member/search?reset=1&force=1', desc: 'Membership search with result table (verein profile)', optional: true },
+  {
+    name: 'contact',
+    path: '/civicrm/contact/view?reset=1&cid={demoContact}',
+    desc: 'Contact summary (seeded demo contact with activities/contributions)',
+  },
+  {
+    name: 'search',
+    path: '/civicrm/contact/search?reset=1&force=1',
+    desc: 'Contact search with result table',
+  },
+  {
+    name: 'contributions',
+    path: '/civicrm/contribute/search?reset=1&force=1',
+    desc: 'Contribution search with result table',
+  },
+  {
+    name: 'memberships',
+    path: '/civicrm/member/search?reset=1&force=1',
+    desc: 'Membership search with result table (verein profile)',
+    optional: true,
+  },
   { name: 'admin', path: '/civicrm/admin?reset=1', desc: 'Admin panel with accordions' },
-  { name: 'settings', path: '/civicrm/admin/setting/preferences/display?reset=1', desc: 'Display settings (theme selector)' },
-  { name: 'new-contact', path: '/civicrm/contact/add?reset=1&ct=Individual', desc: 'New contact form' },
-  { name: 'event-manage', path: '/civicrm/event/manage?reset=1', desc: 'Event listing with action menus' },
+  {
+    name: 'settings',
+    path: '/civicrm/admin/setting/preferences/display?reset=1',
+    desc: 'Display settings (theme selector)',
+  },
+  {
+    name: 'new-contact',
+    path: '/civicrm/contact/add?reset=1&ct=Individual',
+    desc: 'New contact form',
+  },
+  {
+    name: 'event-manage',
+    path: '/civicrm/event/manage?reset=1',
+    desc: 'Event listing with action menus',
+  },
   // SearchKit / FormBuilder / Afform
-  { name: 'searchkit-table', path: '/civicrm/berlinstreams-searchkit', desc: 'SearchKit table display with data (fixture)', optional: true },
-  { name: 'searchkit-admin', path: '/civicrm/admin/search', desc: 'SearchKit admin listing (Angular)' },
-  { name: 'searchkit-create', path: '/civicrm/admin/search#/create/Contact', desc: 'SearchKit builder (Angular)' },
+  {
+    name: 'searchkit-table',
+    path: '/civicrm/berlinstreams-searchkit',
+    desc: 'SearchKit table display with data (fixture)',
+    optional: true,
+  },
+  {
+    name: 'searchkit-admin',
+    path: '/civicrm/admin/search',
+    desc: 'SearchKit admin listing (Angular)',
+  },
+  {
+    name: 'searchkit-create',
+    path: '/civicrm/admin/search#/create/Contact',
+    desc: 'SearchKit builder (Angular)',
+  },
   { name: 'formbuilder', path: '/civicrm/admin/afform', desc: 'FormBuilder listing (Angular)' },
-  { name: 'afform-demo', path: '/civicrm/berlinstreams-demo', desc: 'Afform fixture with common field types', optional: true },
+  {
+    name: 'afform-demo',
+    path: '/civicrm/berlinstreams-demo',
+    desc: 'Afform fixture with common field types',
+    optional: true,
+  },
   // Component gallery
-  { name: 'dresscode', path: '/civicrm/dresscode', desc: 'DressCode component gallery', optional: true },
+  {
+    name: 'dresscode',
+    path: '/civicrm/dresscode',
+    desc: 'DressCode component gallery',
+    optional: true,
+  },
   // Public-facing pages (theme_frontend applies)
-  { name: 'public-contribution', path: '/civicrm/contribute/transact?reset=1&id=1', desc: 'Public contribution page', optional: true },
-  { name: 'public-event-info', path: '/civicrm/event/info?reset=1&id=1', desc: 'Public event info', optional: true },
-  { name: 'public-event-register', path: '/civicrm/event/register?reset=1&id=1', desc: 'Public event registration', optional: true },
+  {
+    name: 'public-contribution',
+    path: '/civicrm/contribute/transact?reset=1&id=1',
+    desc: 'Public contribution page',
+    optional: true,
+  },
+  {
+    name: 'public-event-info',
+    path: '/civicrm/event/info?reset=1&id=1',
+    desc: 'Public event info',
+    optional: true,
+  },
+  {
+    name: 'public-event-register',
+    path: '/civicrm/event/register?reset=1&id=1',
+    desc: 'Public event registration',
+    optional: true,
+  },
 ];

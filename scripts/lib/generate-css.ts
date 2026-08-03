@@ -390,7 +390,9 @@ function extraVarLines(base: ThemeBase, variant: StreamVariant): string {
   if (entries.length === 0) {
     return '';
   }
-  return '\n/* FAMILY DESIGN (extraVars) */\n' + entries.map(([k, v]) => `  ${k}: ${v};\n`).join('');
+  return (
+    '\n/* FAMILY DESIGN (extraVars) */\n' + entries.map(([k, v]) => `  ${k}: ${v};\n`).join('')
+  );
 }
 
 /**
@@ -537,4 +539,3 @@ return [
 ];
 `;
 }
-
