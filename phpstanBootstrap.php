@@ -7,8 +7,6 @@ declare(strict_types = 1);
  * (Civi, CRM_*, Civi\Api4\*) resolve. Runs inside the dev container
  * (civikitchen standalone layout); override CIVICRM_CORE_DIR if needed.
  */
-// @mago-expect lint:no-shorthand-ternary
-// `?:` is intended: an unset *and* an empty env var both take the default.
 $coreDir = getenv('CIVICRM_CORE_DIR') ?: '/var/www/html/core';
 
 require_once $coreDir . '/vendor/autoload.php';
