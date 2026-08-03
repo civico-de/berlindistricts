@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Demo/fixture seed for hosted CiviCRM demos.
  *
@@ -29,20 +30,20 @@
  */
 
 const SEED_AFFORM_LAYOUT = <<<'HTML'
-<af-form ctrl="afform">
-  <af-entity data="{contact_type: 'Individual', source: 'berlinstreams-demo'}" type="Contact" name="Individual1" label="Individual 1" actions="{create: true, update: false}" security="RBAC" />
-  <fieldset af-fieldset="Individual1" class="af-container" af-title="Berlin Streams Demo Form">
-    <af-field name="first_name" />
-    <af-field name="last_name" />
-    <af-field name="email_primary.email" defn="{required: true}" />
-    <af-field name="gender_id" />
-    <af-field name="birth_date" />
-    <af-field name="do_not_email" />
-    <af-field name="preferred_communication_method" />
-  </fieldset>
-  <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()">Submit</button>
-</af-form>
-HTML;
+  <af-form ctrl="afform">
+    <af-entity data="{contact_type: 'Individual', source: 'berlinstreams-demo'}" type="Contact" name="Individual1" label="Individual 1" actions="{create: true, update: false}" security="RBAC" />
+    <fieldset af-fieldset="Individual1" class="af-container" af-title="Berlin Streams Demo Form">
+      <af-field name="first_name" />
+      <af-field name="last_name" />
+      <af-field name="email_primary.email" defn="{required: true}" />
+      <af-field name="gender_id" />
+      <af-field name="birth_date" />
+      <af-field name="do_not_email" />
+      <af-field name="preferred_communication_method" />
+    </fieldset>
+    <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()">Submit</button>
+  </af-form>
+  HTML;
 
 const SEED_SAMPLE_SOURCE = 'berlinstreams-sample';
 
@@ -161,7 +162,7 @@ function seed_ensureContributionPage(): void {
     'values' => [
       'name' => 'berlinstreams_demo_amounts',
       'title' => 'Berlin Streams Demo Amounts',
-  // CiviContribute
+      // CiviContribute
       'extends' => [2],
       'financial_type_id' => 1,
       'is_active' => TRUE,
@@ -237,7 +238,7 @@ function seed_ensureProfilePage(): void {
   if (count($roles) > 0) {
     $rolePermissions = seed_permissions($roles[0]);
     $needed = ['profile create', 'profile listings and forms'];
-    $missing = array_values(array_filter($needed, fn($p) => !in_array($p, $rolePermissions, TRUE)));
+    $missing = array_values(array_filter($needed, fn ($p) => !in_array($p, $rolePermissions, TRUE)));
     if (count($missing) > 0) {
       civicrm_api4('Role', 'update', [
         'checkPermissions' => FALSE,
@@ -319,25 +320,42 @@ function seed_ensureSampleData(): void {
   }
 
   $individuals = [
-    ['Bertha', 'Beispiel', 'Berlin'], ['Ayşe', 'Demir', 'Berlin'],
-    ['Jonas', 'Krüger', 'Berlin'], ['Fatima', 'Haddad', 'Berlin'],
-    ['Ole', 'Petersen', 'Hamburg'], ['Marta', 'Kowalska', 'Berlin'],
-    ['Deniz', 'Yılmaz', 'Berlin'], ['Clara', 'Schmidt', 'Potsdam'],
-    ['Viktor', 'Iwanow', 'Leipzig'], ['Nguyen', 'Thi Lan', 'Berlin'],
-    ['Karim', 'El-Sayed', 'Berlin'], ['Ida', 'Lindgren', 'Berlin'],
-    ['Pavel', 'Novák', 'Dresden'], ['Sofia', 'Rossi', 'Berlin'],
-    ['Tarek', 'Aziz', 'Berlin'], ['Helga', 'Brandt', 'Cottbus'],
-    ['Milan', 'Petrović', 'Berlin'], ['Yuki', 'Tanaka', 'Berlin'],
-    ['Amara', 'Okafor', 'Berlin'], ['Sven', 'Johansson', 'Rostock'],
+    ['Bertha', 'Beispiel', 'Berlin'],
+    ['Ayşe', 'Demir', 'Berlin'],
+    ['Jonas', 'Krüger', 'Berlin'],
+    ['Fatima', 'Haddad', 'Berlin'],
+    ['Ole', 'Petersen', 'Hamburg'],
+    ['Marta', 'Kowalska', 'Berlin'],
+    ['Deniz', 'Yılmaz', 'Berlin'],
+    ['Clara', 'Schmidt', 'Potsdam'],
+    ['Viktor', 'Iwanow', 'Leipzig'],
+    ['Nguyen', 'Thi Lan', 'Berlin'],
+    ['Karim', 'El-Sayed', 'Berlin'],
+    ['Ida', 'Lindgren', 'Berlin'],
+    ['Pavel', 'Novák', 'Dresden'],
+    ['Sofia', 'Rossi', 'Berlin'],
+    ['Tarek', 'Aziz', 'Berlin'],
+    ['Helga', 'Brandt', 'Cottbus'],
+    ['Milan', 'Petrović', 'Berlin'],
+    ['Yuki', 'Tanaka', 'Berlin'],
+    ['Amara', 'Okafor', 'Berlin'],
+    ['Sven', 'Johansson', 'Rostock'],
   ];
   $orgs = [
-    ['Kiezbüro Neukölln e.V.', 'Berlin'], ['Kulturhaus Mitte gGmbH', 'Berlin'],
-    ['Nachbarschaftsgarten Pankow', 'Berlin'], ['Stadtteilinitiative Wedding', 'Berlin'],
+    ['Kiezbüro Neukölln e.V.', 'Berlin'],
+    ['Kulturhaus Mitte gGmbH', 'Berlin'],
+    ['Nachbarschaftsgarten Pankow', 'Berlin'],
+    ['Stadtteilinitiative Wedding', 'Berlin'],
   ];
 
   $records = [];
   foreach ($individuals as [$first, $last, $city]) {
-    $records[] = ['contact_type' => 'Individual', 'first_name' => $first, 'last_name' => $last, 'source' => SEED_SAMPLE_SOURCE];
+    $records[] = [
+      'contact_type' => 'Individual',
+      'first_name' => $first,
+      'last_name' => $last,
+      'source' => SEED_SAMPLE_SOURCE,
+    ];
   }
   foreach ($orgs as [$name, $city]) {
     $records[] = ['contact_type' => 'Organization', 'organization_name' => $name, 'source' => SEED_SAMPLE_SOURCE];
@@ -349,15 +367,16 @@ function seed_ensureSampleData(): void {
     'records' => $records,
   ])->getArrayCopy());
   $cities = array_merge(
-    array_map(fn($i) => $i[2], $individuals),
-    array_map(fn($o) => $o[1], $orgs)
+    array_map(fn ($i) => $i[2], $individuals),
+    array_map(fn ($o) => $o[1], $orgs),
   );
 
   $individualsCount = count($individuals);
   $emailRecords = [];
   foreach ($contacts as $i => $c) {
     if ($i < $individualsCount) {
-      $email = seed_slug($individuals[$i][0]) . '.' . str_replace(' ', '-', seed_slug($individuals[$i][1])) . '@example.org';
+      $email =
+        seed_slug($individuals[$i][0]) . '.' . str_replace(' ', '-', seed_slug($individuals[$i][1])) . '@example.org';
     }
     else {
       $orgName = $orgs[$i - $individualsCount][0];
@@ -369,7 +388,12 @@ function seed_ensureSampleData(): void {
 
   $addressRecords = [];
   foreach ($contacts as $i => $c) {
-    $addressRecords[] = ['contact_id' => $c['id'], 'city' => $cities[$i], 'location_type_id' => 1, 'is_primary' => TRUE];
+    $addressRecords[] = [
+      'contact_id' => $c['id'],
+      'city' => $cities[$i],
+      'location_type_id' => 1,
+      'is_primary' => TRUE,
+    ];
   }
   civicrm_api4('Address', 'save', ['checkPermissions' => FALSE, 'records' => $addressRecords]);
 
@@ -382,14 +406,14 @@ function seed_ensureSampleData(): void {
     $n = ($i % 3) + 1;
     for ($k = 0; $k < $n; $k++) {
       $d = new DateTime('now');
-      $d->modify('-' . ($i * 17 + $k * 45) . ' days');
+      $d->modify('-' . (($i * 17) + ($k * 45)) . ' days');
       $contributions[] = [
         'contact_id' => $c['id'],
         'financial_type_id' => 1,
         'total_amount' => $amounts[($i + $k) % count($amounts)],
         'receive_date' => $d->format('Y-m-d'),
-      // mostly Completed, some Pending
-        'contribution_status_id' => (($i + $k) % 6 === 5) ? 2 : 1,
+        // mostly Completed, some Pending
+        'contribution_status_id' => (($i + $k) % 6) === 5 ? 2 : 1,
         'source' => SEED_SAMPLE_SOURCE,
       ];
     }
@@ -402,21 +426,55 @@ function seed_ensureSampleData(): void {
   civicrm_api4('Contact', 'update', [
     'checkPermissions' => FALSE,
     'where' => [['id', '=', $demoId]],
-    'values' => ['external_identifier' => 'berlinstreams-demo', 'job_title' => 'Quartiersmanagerin', 'birth_date' => '1987-06-15'],
+    'values' => [
+      'external_identifier' => 'berlinstreams-demo',
+      'job_title' => 'Quartiersmanagerin',
+      'birth_date' => '1987-06-15',
+    ],
   ]);
   civicrm_api4('Phone', 'save', [
     'checkPermissions' => FALSE,
-    'records' => [['contact_id' => $demoId, 'phone' => '030 12345678', 'location_type_id' => 1, 'phone_type_id' => 1, 'is_primary' => TRUE]],
+    'records' => [[
+      'contact_id' => $demoId,
+      'phone' => '030 12345678',
+      'location_type_id' => 1,
+      'phone_type_id' => 1,
+      'is_primary' => TRUE,
+    ]],
   ]);
   civicrm_api4('Activity', 'save', [
     'checkPermissions' => FALSE,
     'records' => [
-      ['activity_type_id' => 1, 'subject' => 'Kennenlernen im Kiezbüro', 'status_id' => 2, 'source_contact_id' => $demoId, 'target_contact_id' => [$demoId]],
-      ['activity_type_id' => 2, 'subject' => 'Rückruf wegen Spendenquittung', 'status_id' => 1, 'source_contact_id' => $demoId, 'target_contact_id' => [$demoId]],
-      ['activity_type_id' => 3, 'subject' => 'Einladung Sommerfest verschickt', 'status_id' => 2, 'source_contact_id' => $demoId, 'target_contact_id' => [$demoId]],
+      [
+        'activity_type_id' => 1,
+        'subject' => 'Kennenlernen im Kiezbüro',
+        'status_id' => 2,
+        'source_contact_id' => $demoId,
+        'target_contact_id' => [$demoId],
+      ],
+      [
+        'activity_type_id' => 2,
+        'subject' => 'Rückruf wegen Spendenquittung',
+        'status_id' => 1,
+        'source_contact_id' => $demoId,
+        'target_contact_id' => [$demoId],
+      ],
+      [
+        'activity_type_id' => 3,
+        'subject' => 'Einladung Sommerfest verschickt',
+        'status_id' => 2,
+        'source_contact_id' => $demoId,
+        'target_contact_id' => [$demoId],
+      ],
     ],
   ]);
-  echo 'Seeded ' . count($contacts) . ' sample contacts, ' . count($contributions) . " contributions, demo contact id {$demoId}\n";
+  echo
+    'Seeded '
+      . count($contacts)
+      . ' sample contacts, '
+      . count($contributions)
+      . " contributions, demo contact id {$demoId}\n"
+  ;
 }
 
 /**
@@ -433,12 +491,18 @@ function seed_ensureSearchkitDemo(): void {
       'api_entity' => 'Contact',
       'api_params' => [
         'version' => 4,
-        'select' => ['id', 'sort_name', 'contact_type:label', 'email_primary.email', 'address_primary.city', 'created_date'],
+        'select' => [
+          'id',
+          'sort_name',
+          'contact_type:label',
+          'email_primary.email',
+          'address_primary.city',
+          'created_date',
+        ],
         'orderBy' => new stdClass(),
         'where' => [['is_deleted', '=', FALSE]],
       ],
-    ],
-    ],
+    ]],
     'match' => ['name'],
   ]);
 
@@ -456,15 +520,20 @@ function seed_ensureSearchkitDemo(): void {
         'pager' => ['show_count' => TRUE, 'expose_limit' => TRUE],
         'sort' => [['sort_name', 'ASC']],
         'columns' => [
-          ['type' => 'field', 'key' => 'sort_name', 'label' => 'Name', 'sortable' => TRUE, 'link' => ['entity' => 'Contact', 'action' => 'view', 'join' => '', 'target' => '']],
+          [
+            'type' => 'field',
+            'key' => 'sort_name',
+            'label' => 'Name',
+            'sortable' => TRUE,
+            'link' => ['entity' => 'Contact', 'action' => 'view', 'join' => '', 'target' => ''],
+          ],
           ['type' => 'field', 'key' => 'contact_type:label', 'label' => 'Typ', 'sortable' => TRUE],
           ['type' => 'field', 'key' => 'email_primary.email', 'label' => 'E-Mail', 'sortable' => TRUE],
           ['type' => 'field', 'key' => 'address_primary.city', 'label' => 'Stadt', 'sortable' => TRUE],
           ['type' => 'field', 'key' => 'created_date', 'label' => 'Erstellt', 'sortable' => TRUE],
         ],
       ],
-    ],
-    ],
+    ]],
     'match' => ['name'],
   ]);
 
@@ -478,12 +547,11 @@ function seed_ensureSearchkitDemo(): void {
       'server_route' => 'civicrm/berlinstreams-searchkit',
       'permission' => ['access CiviCRM'],
       'layout' => <<<'HTML'
-<div af-fieldset="">
-  <crm-search-display-table search-name="berlinstreams_contacts" display-name="berlinstreams_contacts_table"></crm-search-display-table>
-</div>
-HTML,
-    ],
-    ],
+        <div af-fieldset="">
+          <crm-search-display-table search-name="berlinstreams_contacts" display-name="berlinstreams_contacts_table"></crm-search-display-table>
+        </div>
+        HTML,
+    ]],
     'layoutFormat' => 'html',
   ]);
   echo "SearchKit fixture installed (/civicrm/berlinstreams-searchkit)\n";

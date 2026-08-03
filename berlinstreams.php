@@ -26,7 +26,7 @@ function berlinstreams_civicrm_coreResourceList(array &$list, string $region): v
 
   $fontMapFile = E::path('streams/fontmap.php');
   /** @var array<string, string> $fontMap */
-  $fontMap = is_string($fontMapFile) && file_exists($fontMapFile) ? include $fontMapFile : [];
+  $fontMap = is_string($fontMapFile) && file_exists($fontMapFile) ? (include $fontMapFile) : [];
 
   if (is_string($themeKey) && isset($fontMap[$themeKey])) {
     $url = E::url($fontMap[$themeKey]);
