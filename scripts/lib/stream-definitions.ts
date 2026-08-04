@@ -567,7 +567,7 @@ html.berlinnav-vertical #berlinnav-toggle {
       '--crm-f-form-error-border-color': 'var(--crm-danger-color)',
       '--crm-f-form-error-border-width': '0 0 0 3px',
     }),
-    customCSS: (c) => `
+    customCSS: () => `
 /* Glassmorphism: backdrop blur on key surfaces */
 .crm-container .panel,
 .crm-container .crm-form-block,

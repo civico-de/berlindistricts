@@ -67,7 +67,9 @@ async function loadPage(pageName) {
     const body = doc.body;
     const inject = frameDoc.getElementById('content-inject');
     if (inject && body) {
-      inject.innerHTML = body.innerHTML;
+      inject.replaceChildren(
+        ...[...body.childNodes].map((node) => frameDoc.importNode(node, true)),
+      );
     }
 
     // Copy body classes
@@ -87,14 +89,30 @@ async function loadPage(pageName) {
     setStatus(`Error: ${e.message}`);
     const inject = frameDoc.getElementById('content-inject');
     if (inject) {
-      inject.innerHTML = `
-        <div style="padding:40px; font-family:system-ui;">
-          <h2 style="color:#c00;">HTML not found</h2>
-          <p style="color:#666;">Could not load <code>extracted/html/${pageName}.html</code></p>
-          <p style="color:#888; margin-top:12px;">Run the extraction script first:</p>
-          <pre style="background:#f0f0f0; padding:12px; border-radius:4px; margin-top:8px;">npm run extract</pre>
-        </div>
-      `;
+      const box = frameDoc.createElement('div');
+      box.style.cssText = 'padding:40px; font-family:system-ui;';
+
+      const heading = frameDoc.createElement('h2');
+      heading.style.color = '#c00';
+      heading.textContent = 'HTML not found';
+
+      const missing = frameDoc.createElement('p');
+      missing.style.color = '#666';
+      missing.append('Could not load ');
+      const code = frameDoc.createElement('code');
+      code.textContent = `extracted/html/${pageName}.html`;
+      missing.append(code);
+
+      const hint = frameDoc.createElement('p');
+      hint.style.cssText = 'color:#888; margin-top:12px;';
+      hint.textContent = 'Run the extraction script first:';
+
+      const cmd = frameDoc.createElement('pre');
+      cmd.style.cssText = 'background:#f0f0f0; padding:12px; border-radius:4px; margin-top:8px;';
+      cmd.textContent = 'npm run extract';
+
+      box.append(heading, missing, hint, cmd);
+      inject.replaceChildren(box);
     }
   }
 }
@@ -157,7 +175,9 @@ function toggleVars() {
 
 function updateVarInspector() {
   if (!variableMap) {
-    varList.innerHTML = '<p>Variable map not loaded.</p>';
+    const note = document.createElement('p');
+    note.textContent = 'Variable map not loaded.';
+    varList.replaceChildren(note);
     return;
   }
 
@@ -174,26 +194,40 @@ function updateVarInspector() {
     categories[cat].push({ name: v.name, value: val, defaultValue: v.defaultValue });
   }
 
-  let html = '';
+  const rows = [];
   for (const [cat, vars] of Object.entries(categories)) {
-    html += `<h2>${cat} (${vars.length})</h2>`;
+    const heading = document.createElement('h2');
+    heading.textContent = `${cat} (${vars.length})`;
+    rows.push(heading);
+
     for (const v of vars) {
-      const isColor = /^#|^rgb|^hsl|^var\(--crm-c-/.test(v.value);
-      const swatch = isColor
-        ? `<span class="var-swatch" style="background:${v.value}"></span>`
-        : '';
-      const changed = v.value !== v.defaultValue;
-      const nameStyle = changed ? 'color:#e0c060' : '';
-      html += `
-        <div class="var-row">
-          ${swatch}
-          <span class="var-name" style="${nameStyle}" title="${v.name}">${v.name.replace('--crm-', '')}</span>
-          <span class="var-value" title="${v.value}">${v.value}</span>
-        </div>`;
+      const row = document.createElement('div');
+      row.className = 'var-row';
+
+      if (/^#|^rgb|^hsl|^var\(--crm-c-/.test(v.value)) {
+        const swatch = document.createElement('span');
+        swatch.className = 'var-swatch';
+        swatch.style.background = v.value;
+        row.append(swatch);
+      }
+
+      const name = document.createElement('span');
+      name.className = 'var-name';
+      if (v.value !== v.defaultValue) name.style.color = '#e0c060';
+      name.title = v.name;
+      name.textContent = v.name.replace('--crm-', '');
+
+      const value = document.createElement('span');
+      value.className = 'var-value';
+      value.title = v.value;
+      value.textContent = v.value;
+
+      row.append(name, value);
+      rows.push(row);
     }
   }
 
-  varList.innerHTML = html;
+  varList.replaceChildren(...rows);
 }
 
 function setStatus(msg) {

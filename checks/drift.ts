@@ -78,7 +78,7 @@ export function run(opts: { update?: boolean } = {}): CheckResult {
     return { name: 'drift', findings };
   }
 
-  const snapshot: Snapshot = JSON.parse(readFileSync(SNAPSHOT_FILE, 'utf8'));
+  const snapshot = JSON.parse(readFileSync(SNAPSHOT_FILE, 'utf8')) as Snapshot;
   findings.push(
     finding(
       'info',

@@ -48,14 +48,14 @@ const PAGES = [
 
 const DARK_MODES = ['light', 'dark'] as const;
 
-test.beforeAll(async () => {
+test.beforeAll(() => {
   assertInstanceUp();
 });
 
 for (const stream of STREAMS) {
   for (const darkMode of DARK_MODES) {
     test.describe(`${stream} — ${darkMode}`, () => {
-      test.beforeAll(async () => {
+      test.beforeAll(() => {
         setTheme(stream);
         setDarkMode(darkMode);
         flush();

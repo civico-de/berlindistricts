@@ -55,7 +55,7 @@ function demoContactId(): string {
 
 // ===== SETUP =====
 
-test.beforeAll(async () => {
+test.beforeAll(() => {
   console.log('Setting up Berlin Streams visual regression tests...');
 
   assertInstanceUp();
@@ -83,7 +83,7 @@ test.beforeAll(async () => {
 for (const stream of STREAMS) {
   for (const darkMode of DARK_MODES) {
     test.describe(`${stream} — ${darkMode} mode`, () => {
-      test.beforeAll(async () => {
+      test.beforeAll(() => {
         console.log(`\nSetting theme: ${stream}, dark mode: ${darkMode}`);
         try {
           setTheme(stream);
@@ -124,7 +124,7 @@ for (const stream of STREAMS) {
 
 // ===== INDEX PAGE GENERATOR =====
 
-test('Generate screenshot index', async () => {
+test('Generate screenshot index', () => {
   const out = generateIndex();
   console.log(
     out

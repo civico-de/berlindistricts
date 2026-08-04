@@ -87,9 +87,11 @@ const VARIANT_NAMES = {
 
 // Helper: toggle dark mode via the page's toggleDark() function
 async function setDarkMode(page, enabled) {
-  const isDark = await page.evaluate(() => isDark);
+  // Read/flip through window: the page owns both, and a bare identifier here
+  // would resolve to this function's own `isDark` const instead.
+  const isDark = await page.evaluate(() => window.isDark);
   if (isDark !== enabled) {
-    await page.evaluate(() => toggleDark());
+    await page.evaluate(() => window.toggleDark());
     // Wait for transitions to complete
     await page.waitForTimeout(500);
   }

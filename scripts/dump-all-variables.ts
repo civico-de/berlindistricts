@@ -26,17 +26,21 @@ const variablesPath = resolve(riverlea, 'core/css/_variables.css');
 const streamPath = resolve(__dirname, `../streams/${streamName}/_main.css`);
 const outPath = resolve(__dirname, '../extracted/variable-template.css');
 
-function parseVariables(css: string) {
-  const vars = new Map();
+interface CoreVar {
+  name: string;
+  default: string;
+  section: string;
+}
+
+type TemplateVar = CoreVar & { streamValue: string | undefined };
+
+function parseVariables(css: string): Map<string, CoreVar> {
+  const vars = new Map<string, CoreVar>();
   const lines = css.split('\n');
   let currentComment = '';
 
   for (const line of lines) {
     // Track section comments
-    const commentMatch =
-      line.match(/^\/\*\s*(.+?)\s*\*\//) ||
-      line.match(/^\s*\/\*+\s*$/) ||
-      line.match(/^\s+(.+?)\s*$/);
     if (line.trim().startsWith('/*')) {
       currentComment = line.replace(/\/\*+|\*+\//g, '').trim();
       continue;
@@ -61,8 +65,8 @@ function parseVariables(css: string) {
   return vars;
 }
 
-function parseStreamVars(css: string) {
-  const vars = new Map();
+function parseStreamVars(css: string): Map<string, string> {
+  const vars = new Map<string, string>();
   const lines = css.split('\n');
   for (const line of lines) {
     const match = line.match(/^\s+(--crm[a-zA-Z0-9_-]+)\s*:\s*([^;]+);/);
@@ -82,17 +86,18 @@ function main() {
   const coreCSS = readFileSync(variablesPath, 'utf-8');
   const coreVars = parseVariables(coreCSS);
 
-  let streamVars = new Map();
+  let streamVars = new Map<string, string>();
   if (existsSync(streamPath)) {
     streamVars = parseStreamVars(readFileSync(streamPath, 'utf-8'));
   }
 
   // Group by section (preserving order from file)
-  const sections = new Map();
+  const sections = new Map<string, TemplateVar[]>();
   for (const [name, info] of coreVars) {
     const sec = info.section || 'other';
-    if (!sections.has(sec)) sections.set(sec, []);
-    sections.get(sec).push({ ...info, streamValue: streamVars.get(name) });
+    const bucket = sections.get(sec) ?? [];
+    bucket.push({ ...info, streamValue: streamVars.get(name) });
+    sections.set(sec, bucket);
   }
 
   // Console output
