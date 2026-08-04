@@ -67,8 +67,8 @@ export function writeStreams(): void {
     writeFileSync(join(MANAGED_DIR, `RiverleaStream_${managedClassName(variantId)}.mgd.php`), mgd);
 
     generated++;
-    const mainVarCount = (mainCSS.match(/--crm-/g) || []).length;
-    const darkVarCount = (darkCSS.match(/--crm-/g) || []).length;
+    const mainVarCount = (mainCSS.match(/--crm-/g) ?? []).length;
+    const darkVarCount = (darkCSS.match(/--crm-/g) ?? []).length;
     console.log(`✅ ${variantId}: ${mainVarCount} light vars, ${darkVarCount} dark vars`);
   }
 

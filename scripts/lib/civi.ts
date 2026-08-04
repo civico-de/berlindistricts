@@ -9,10 +9,18 @@
 import { execSync } from 'child_process';
 import type { Page } from 'playwright-core';
 
-export const BASE_URL = process.env.BASE_URL || 'http://localhost:8080';
-export const COMPOSE_PROJECT = process.env.CK_COMPOSE_PROJECT || 'berlinstreams';
-export const ADMIN_USER = process.env.CIVI_ADMIN_USER || 'admin';
-export const ADMIN_PASS = process.env.CIVI_ADMIN_PASS || 'admin';
+declare global {
+  interface Window {
+    angular?: {
+      getTestability?: (el: Element) => { whenStable: (cb: () => void) => void };
+    };
+  }
+}
+
+export const BASE_URL = process.env.BASE_URL ?? 'http://localhost:8080';
+export const COMPOSE_PROJECT = process.env.CK_COMPOSE_PROJECT ?? 'berlinstreams';
+export const ADMIN_USER = process.env.CIVI_ADMIN_USER ?? 'admin';
+export const ADMIN_PASS = process.env.CIVI_ADMIN_PASS ?? 'admin';
 
 /** Selector matching "some CiviCRM content rendered" across page types. */
 export const CRM_CONTENT_SELECTOR =
@@ -115,17 +123,14 @@ export async function waitForCiviCRM(page: Page): Promise<void> {
     .evaluate(
       () =>
         new Promise<void>((resolve) => {
-          const done = () => resolve();
-          setTimeout(done, 5000); // safety cap: never hang on $interval pollers
-          const w = window as unknown as {
-            angular?: {
-              getTestability?: (el: Element) => { whenStable: (cb: () => void) => void };
-            };
+          const done = () => {
+            resolve();
           };
+          setTimeout(done, 5000); // safety cap: never hang on $interval pollers
           const root = document.querySelector('.ng-scope') ?? document.body;
           try {
-            if (w.angular?.getTestability) {
-              w.angular.getTestability(root).whenStable(done);
+            if (window.angular?.getTestability) {
+              window.angular.getTestability(root).whenStable(done);
               return;
             }
           } catch {
@@ -140,7 +145,14 @@ export async function waitForCiviCRM(page: Page): Promise<void> {
     .catch(() => {});
   await page
     .evaluate(
-      () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r(null)))),
+      () =>
+        new Promise<void>((resolve) => {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              resolve();
+            });
+          });
+        }),
     )
     .catch(() => {});
 }

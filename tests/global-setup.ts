@@ -11,6 +11,7 @@ import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'fs';
 import { dirname } from 'path';
 import { login, STORAGE_STATE } from '../scripts/lib/civi';
+import { errorSummary } from '../scripts/lib/errors';
 
 export default async function globalSetup(): Promise<void> {
   mkdirSync(dirname(STORAGE_STATE), { recursive: true });
@@ -23,8 +24,6 @@ export default async function globalSetup(): Promise<void> {
     console.log('global-setup: authenticated session saved');
   } catch (e) {
     writeFileSync(STORAGE_STATE, JSON.stringify({ cookies: [], origins: [] }));
-    console.warn(
-      `global-setup: no live instance (${(e as Error).message.split('\n')[0]}) — empty auth state written`,
-    );
+    console.warn(`global-setup: no live instance (${errorSummary(e)}) — empty auth state written`);
   }
 }

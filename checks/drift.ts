@@ -24,6 +24,34 @@ interface Snapshot {
   dark: string[];
 }
 
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((entry) => typeof entry === 'string');
+}
+
+/** The snapshot is a committed file, but a hand-edited one — validate, do not assert. */
+function parseSnapshot(json: string): Snapshot {
+  const data: unknown = JSON.parse(json);
+  if (
+    typeof data !== 'object' ||
+    data === null ||
+    !('capturedAt' in data) ||
+    typeof data.capturedAt !== 'string' ||
+    !('light' in data) ||
+    !isStringArray(data.light) ||
+    !('dark' in data) ||
+    !isStringArray(data.dark)
+  ) {
+    throw new Error(`${SNAPSHOT_FILE} is not a valid drift snapshot — regenerate it.`);
+  }
+  const version = 'civicrmVersion' in data ? data.civicrmVersion : null;
+  return {
+    civicrmVersion: typeof version === 'string' ? version : null,
+    capturedAt: data.capturedAt,
+    light: data.light,
+    dark: data.dark,
+  };
+}
+
 function currentInventory(riverlea: string): { light: string[]; dark: string[] } {
   return {
     light: [...extractVarsFromFile(resolve(riverlea, 'core/css/_variables.css')).keys()].sort(),
@@ -78,7 +106,7 @@ export function run(opts: { update?: boolean } = {}): CheckResult {
     return { name: 'drift', findings };
   }
 
-  const snapshot = JSON.parse(readFileSync(SNAPSHOT_FILE, 'utf8')) as Snapshot;
+  const snapshot = parseSnapshot(readFileSync(SNAPSHOT_FILE, 'utf8'));
   findings.push(
     finding(
       'info',

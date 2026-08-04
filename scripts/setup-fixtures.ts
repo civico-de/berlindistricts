@@ -18,6 +18,7 @@
  */
 
 import { assertInstanceUp, cv } from './lib/civi';
+import { errorSummary } from './lib/errors';
 
 const AFFORM_LAYOUT = `<af-form ctrl="afform">
   <af-entity data="{contact_type: 'Individual', source: 'berlinstreams-demo'}" type="Contact" name="Individual1" label="Individual 1" actions="{create: true, update: false}" security="RBAC" />
@@ -33,9 +34,28 @@ const AFFORM_LAYOUT = `<af-form ctrl="afform">
   <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()">Submit</button>
 </af-form>`;
 
-function api4(entityAction: string, params: object): unknown {
+type Row = Record<string, unknown>;
+
+function isRow(value: unknown): value is Row {
+  return typeof value === 'object' && value !== null;
+}
+
+/** APIv4 through cv. The result is checked, not asserted: cv can also print an error. */
+function api4(entityAction: string, params: object): Row[] {
   const out = cv(`api4 ${entityAction} --in=json`, { input: JSON.stringify(params) });
-  return JSON.parse(out);
+  const parsed: unknown = JSON.parse(out);
+  if (!Array.isArray(parsed)) {
+    throw new Error(`api4 ${entityAction}: expected an array of rows, got: ${out.slice(0, 200)}`);
+  }
+  return parsed.filter(isRow);
+}
+
+function rowId(row: Row | undefined, entityAction: string): number {
+  const id = row?.id;
+  if (typeof id !== 'number') {
+    throw new Error(`api4 ${entityAction}: result row has no numeric id`);
+  }
+  return id;
 }
 
 function installAfform(): void {
@@ -58,11 +78,9 @@ function installAfform(): void {
 
 function ensureContributionPage(): void {
   let pageId: number;
-  const rows = api4('ContributionPage.get', { select: ['id', 'title'], limit: 1 }) as Array<{
-    id: number;
-  }>;
+  const rows = api4('ContributionPage.get', { select: ['id', 'title'], limit: 1 });
   if (rows.length > 0) {
-    pageId = rows[0].id;
+    pageId = rowId(rows[0], 'ContributionPage.get');
     console.log(`✅ Contribution page exists: ${JSON.stringify(rows[0])}`);
   } else {
     const created = api4('ContributionPage.create', {
@@ -77,8 +95,8 @@ function ensureContributionPage(): void {
         is_email_receipt: false,
         intro_text: '<p>Fixture page for theme testing — public contribution form.</p>',
       },
-    }) as Array<{ id: number }>;
-    pageId = created[0].id;
+    });
+    pageId = rowId(created[0], 'ContributionPage.create');
     console.log(`✅ Contribution page created: id ${pageId} (page lists assume id 1)`);
   }
 
@@ -89,7 +107,7 @@ function ensureContributionPage(): void {
       ['entity_id', '=', pageId],
     ],
     limit: 1,
-  }) as unknown[];
+  });
   if (linked.length > 0) {
     console.log('✅ Price set already attached to the contribution page');
     return;
@@ -103,17 +121,17 @@ function ensureContributionPage(): void {
       is_active: true,
       is_quick_config: true,
     },
-  }) as Array<{ id: number }>;
+  });
   const priceField = api4('PriceField.create', {
     values: {
-      price_set_id: priceSet[0].id,
+      price_set_id: rowId(priceSet[0], 'PriceSet.create'),
       name: 'contribution_amount',
       label: 'Spendenbetrag',
       html_type: 'Radio',
       is_active: true,
       is_required: true,
     },
-  }) as Array<{ id: number }>;
+  });
   for (const [amount, label, isDefault] of [
     [10, '10 €', false],
     [25, '25 €', true],
@@ -121,7 +139,7 @@ function ensureContributionPage(): void {
   ] as const) {
     api4('PriceFieldValue.create', {
       values: {
-        price_field_id: priceField[0].id,
+        price_field_id: rowId(priceField[0], 'PriceField.create'),
         name: `amount_${amount}`,
         label,
         amount,
@@ -135,7 +153,7 @@ function ensureContributionPage(): void {
     values: {
       entity_table: 'civicrm_contribution_page',
       entity_id: pageId,
-      price_set_id: priceSet[0].id,
+      price_set_id: rowId(priceSet[0], 'PriceSet.create'),
     },
   });
   console.log(`✅ Price set attached to contribution page ${pageId} (10/25/50 €)`);
@@ -150,7 +168,7 @@ function ensureProfilePage(): void {
       ['uf_group_id', '=', 1],
     ],
     limit: 1,
-  }) as unknown[];
+  });
   if (joins.length === 0) {
     api4('UFJoin.create', {
       values: { module: 'Profile', uf_group_id: 1, is_active: true, weight: 1 },
@@ -164,14 +182,16 @@ function ensureProfilePage(): void {
   const roles = api4('Role.get', {
     select: ['id', 'permissions'],
     where: [['name', '=', 'everyone']],
-  }) as Array<{ id: number; permissions: string[] }>;
+  });
   if (roles.length > 0) {
+    const granted = roles[0].permissions;
+    const permissions = Array.isArray(granted) ? granted.filter((p) => typeof p === 'string') : [];
     const needed = ['profile create', 'profile listings and forms'];
-    const missing = needed.filter((p) => !roles[0].permissions.includes(p));
+    const missing = needed.filter((p) => !permissions.includes(p));
     if (missing.length > 0) {
       api4('Role.update', {
-        where: [['id', '=', roles[0].id]],
-        values: { permissions: [...roles[0].permissions, ...missing] },
+        where: [['id', '=', rowId(roles[0], 'Role.get')]],
+        values: { permissions: [...permissions, ...missing] },
       });
       console.log(`✅ Granted to everyone role: ${missing.join(', ')}`);
     } else {
@@ -181,7 +201,7 @@ function ensureProfilePage(): void {
 }
 
 function ensureEvent(): void {
-  const rows = api4('Event.get', { select: ['id', 'title'], limit: 1 }) as unknown[];
+  const rows = api4('Event.get', { select: ['id', 'title'], limit: 1 });
   if (rows.length > 0) {
     console.log(`✅ Event exists: ${JSON.stringify(rows[0])}`);
     return;
@@ -199,8 +219,8 @@ function ensureEvent(): void {
       is_monetary: false,
       summary: 'Fixture event for theme testing — public info + registration pages.',
     },
-  }) as Array<{ id: number }>;
-  console.log(`✅ Event created: id ${created[0]?.id} (page lists assume id 1)`);
+  });
+  console.log(`✅ Event created: id ${rowId(created[0], 'Event.create')} (page lists assume id 1)`);
 }
 
 /** ASCII slug for fixture e-mail addresses (Ayşe → ayse). */
@@ -226,7 +246,7 @@ function ensureSampleData(): void {
     select: ['id'],
     where: [['source', '=', SAMPLE_SOURCE]],
     limit: 1,
-  }) as unknown[];
+  });
   if (existing.length > 0) {
     console.log('✅ Sample contacts already seeded');
     return;
@@ -275,7 +295,7 @@ function ensureSampleData(): void {
         source: SAMPLE_SOURCE,
       })),
     ],
-  }) as Array<{ id: number }>;
+  });
   const cities = [...INDIVIDUALS.map((i) => i[2]), ...ORGS.map((o) => o[1])];
 
   api4('Email.save', {
@@ -319,9 +339,9 @@ function ensureSampleData(): void {
   api4('Contribution.save', { records: contributions });
 
   // Enrich the demo contact for a populated contact summary.
-  const demo = contacts[0];
+  const demoId = rowId(contacts[0], 'Contact.save');
   api4('Contact.update', {
-    where: [['id', '=', demo.id]],
+    where: [['id', '=', demoId]],
     values: {
       external_identifier: 'berlinstreams-demo',
       job_title: 'Quartiersmanagerin',
@@ -331,7 +351,7 @@ function ensureSampleData(): void {
   api4('Phone.save', {
     records: [
       {
-        contact_id: demo.id,
+        contact_id: demoId,
         phone: '030 12345678',
         location_type_id: 1,
         phone_type_id: 1,
@@ -345,27 +365,27 @@ function ensureSampleData(): void {
         activity_type_id: 1,
         subject: 'Kennenlernen im Kiezbüro',
         status_id: 2,
-        source_contact_id: demo.id,
-        target_contact_id: [demo.id],
+        source_contact_id: demoId,
+        target_contact_id: [demoId],
       },
       {
         activity_type_id: 2,
         subject: 'Rückruf wegen Spendenquittung',
         status_id: 1,
-        source_contact_id: demo.id,
-        target_contact_id: [demo.id],
+        source_contact_id: demoId,
+        target_contact_id: [demoId],
       },
       {
         activity_type_id: 3,
         subject: 'Einladung Sommerfest verschickt',
         status_id: 2,
-        source_contact_id: demo.id,
-        target_contact_id: [demo.id],
+        source_contact_id: demoId,
+        target_contact_id: [demoId],
       },
     ],
   });
   console.log(
-    `✅ Seeded ${contacts.length} sample contacts, ${contributions.length} contributions, demo contact id ${demo.id}`,
+    `✅ Seeded ${contacts.length} sample contacts, ${contributions.length} contributions, demo contact id ${demoId}`,
   );
 }
 
@@ -397,14 +417,14 @@ function ensureSearchkitDemo(): void {
       },
     ],
     match: ['name'],
-  }) as Array<{ id: number }>;
+  });
 
   api4('SearchDisplay.save', {
     records: [
       {
         name: 'berlinstreams_contacts_table',
         label: 'Berlin Streams Kontakte',
-        saved_search_id: search[0].id,
+        saved_search_id: rowId(search[0], 'SavedSearch.save'),
         type: 'table',
         settings: {
           actions: true,
@@ -455,7 +475,7 @@ function reportDressCode(): void {
     const rows = api4('Extension.get', {
       select: ['key', 'status'],
       where: [['key', '=', 'dresscode']],
-    }) as Array<{ status: string }>;
+    });
     if (rows.length > 0 && rows[0].status === 'installed') {
       console.log('✅ DressCode extension installed (component gallery at /civicrm/dresscode)');
     } else {
@@ -464,7 +484,7 @@ function reportDressCode(): void {
       );
     }
   } catch (e) {
-    console.warn(`⚠️  DressCode check failed: ${(e as Error).message.split('\n')[0]}`);
+    console.warn(`⚠️  DressCode check failed: ${errorSummary(e)}`);
   }
 }
 

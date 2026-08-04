@@ -18,7 +18,7 @@ export function extractVarsFromFile(path: string): Map<string, string> {
 }
 
 export function countFontFaces(css: string): number {
-  return (css.match(/@font-face\s*\{[^}]+\}/g) || []).length;
+  return (css.match(/@font-face\s*\{[^}]+\}/g) ?? []).length;
 }
 
 /** List all stream directories (= stream ids) in streams/. */

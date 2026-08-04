@@ -24,6 +24,7 @@ import { mkdirSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { chromium, type Page } from 'playwright';
+import { errorMessage } from './lib/errors';
 import {
   assertInstanceUp,
   BASE_URL,
@@ -116,20 +117,29 @@ async function extractPage(page: Page, p: PageDef): Promise<boolean> {
 
   // Extract full page HTML, rewriting URLs to be absolute
   const html = await page.evaluate((baseUrl: string) => {
-    const clone = document.documentElement.cloneNode(true) as HTMLElement;
+    const clone = document.documentElement.cloneNode(true);
+    if (!(clone instanceof HTMLElement)) {
+      throw new Error('extract-html: cloned document element is not an HTMLElement');
+    }
 
     // Remove scripts (not needed for design)
-    clone.querySelectorAll('script').forEach((s) => s.remove());
+    clone.querySelectorAll('script').forEach((s) => {
+      s.remove();
+    });
 
     // Remove Drupal toolbar (admin UI noise)
     clone
       .querySelectorAll('#toolbar-administration, [data-drupal-selector="toolbar-administration"]')
-      .forEach((el) => el.remove());
+      .forEach((el) => {
+        el.remove();
+      });
 
     // Remove CSRF tokens
     clone
       .querySelectorAll('input[name*="token"], input[name*="qf"], input[name="crm_csrf_token"]')
-      .forEach((el) => el.setAttribute('value', 'REDACTED'));
+      .forEach((el) => {
+        el.setAttribute('value', 'REDACTED');
+      });
 
     // Rewrite all relative URLs to absolute (so CSS/fonts/images load)
     clone.querySelectorAll('link[href]').forEach((el) => {
@@ -175,7 +185,7 @@ async function main(): Promise<void> {
     setTheme('default');
     flush();
   } catch (e) {
-    console.warn('Could not reset theme:', (e as Error).message);
+    console.warn('Could not reset theme:', errorMessage(e));
   }
 
   mkdirSync(OUT_DIR, { recursive: true });
@@ -203,7 +213,7 @@ async function main(): Promise<void> {
   console.log(`\nDone. ${extracted}/${PAGES.length} pages extracted to ${OUT_DIR}`);
 }
 
-main().catch((e) => {
+main().catch((e: unknown) => {
   console.error('Fatal error:', e);
   process.exit(1);
 });

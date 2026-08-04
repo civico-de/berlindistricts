@@ -13,6 +13,7 @@ import { join } from 'path';
 import { browserslistToTargets, transform } from 'lightningcss';
 import { STREAMS_DIR } from '../checks/lib/paths';
 import { writeStreams } from './lib/build-streams';
+import { errorMessage } from './lib/errors';
 
 writeStreams();
 
@@ -43,7 +44,7 @@ for (const dir of readdirSync(STREAMS_DIR)) {
       }
     } catch (e) {
       errors++;
-      console.error(`  ✖ ${dir}/${file}: ${(e as Error).message}`);
+      console.error(`  ✖ ${dir}/${file}: ${errorMessage(e)}`);
     }
   }
 }

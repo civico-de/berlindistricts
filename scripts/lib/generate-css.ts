@@ -447,7 +447,7 @@ ${opt(d.secondary, '--crm-secondary-color')}${opt(d.secondaryText, '--crm-second
   --crm-menubar-dropdown-bg: ${d.gray800};
 
 /* SHADOWS */
-  --crm-shadow-popup: ${d.shadowPopup || base.shadowPopup};
+  --crm-shadow-popup: ${d.shadowPopup ?? base.shadowPopup};
 
 /* BACKGROUNDS */
   --crm-heading-bg-color: var(--crm-c-gray-800);

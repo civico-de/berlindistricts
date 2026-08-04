@@ -11,6 +11,7 @@ import {
   setTheme,
   waitForCiviCRM,
 } from '../scripts/lib/civi';
+import { errorMessage } from '../scripts/lib/errors';
 
 /**
  * Visual Regression Tests for Berlin Streams
@@ -36,7 +37,7 @@ let demoCid: string | undefined;
 function demoContactId(): string {
   if (demoCid === undefined) {
     try {
-      const rows = JSON.parse(
+      const rows: unknown = JSON.parse(
         cv('api4 Contact.get --in=json', {
           input: JSON.stringify({
             select: ['id'],
@@ -44,8 +45,11 @@ function demoContactId(): string {
             limit: 1,
           }),
         }),
-      ) as Array<{ id: number }>;
-      demoCid = rows[0] ? String(rows[0].id) : '1';
+      );
+      const first: unknown = Array.isArray(rows) ? rows[0] : undefined;
+      const id =
+        typeof first === 'object' && first !== null && 'id' in first ? first.id : undefined;
+      demoCid = typeof id === 'number' ? String(id) : '1';
     } catch {
       demoCid = '1';
     }
@@ -67,14 +71,14 @@ test.beforeAll(() => {
       cv('ext:enable berlinstreams');
     }
   } catch (e) {
-    console.log('Warning: Could not check extension status:', (e as Error).message);
+    console.log('Warning: Could not check extension status:', errorMessage(e));
   }
 
   try {
     const streams = cv('api4 RiverleaStream.get +s name 2>&1');
     console.log('Available streams:', streams.trim());
   } catch (e) {
-    console.log('Warning: Could not list streams:', (e as Error).message);
+    console.log('Warning: Could not list streams:', errorMessage(e));
   }
 });
 
@@ -90,12 +94,12 @@ for (const stream of STREAMS) {
           setDarkMode(darkMode);
           flush();
         } catch (e) {
-          console.log(`Warning: Could not set theme/mode: ${(e as Error).message}`);
+          console.log(`Warning: Could not set theme/mode: ${errorMessage(e)}`);
         }
       });
 
       for (const pageDef of PAGES) {
-        test(`${pageDef.name}`, async ({ page }) => {
+        test(pageDef.name, async ({ page }) => {
           await gotoAuthed(page, pageDef.path.replace('{demoContact}', demoContactId()));
           await waitForCiviCRM(page);
 

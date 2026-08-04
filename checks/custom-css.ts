@@ -79,8 +79,8 @@ function findCustomStart(lines: string[]): number {
   for (let i = 0; i < lines.length; i++) {
     if (lines[i].includes(':root')) inRoot = true;
     if (inRoot) {
-      braceDepth += (lines[i].match(/{/g) || []).length;
-      braceDepth -= (lines[i].match(/}/g) || []).length;
+      braceDepth += (lines[i].match(/{/g) ?? []).length;
+      braceDepth -= (lines[i].match(/}/g) ?? []).length;
       if (braceDepth === 0 && i > 0) {
         return i + 1;
       }
@@ -110,10 +110,10 @@ export function run(): CheckResult {
       const line = lines[i];
       const impMatch = line.match(importantRegex);
       const propMatch = line.match(propertyRegex);
-      if (!impMatch && !propMatch) continue;
+      const match = impMatch ?? propMatch;
+      if (!match) continue;
 
-      const isImportant = !!impMatch;
-      const match = (impMatch || propMatch) as RegExpMatchArray;
+      const isImportant = impMatch !== null;
       const property = match[1];
       const value = match[2]
         .trim()

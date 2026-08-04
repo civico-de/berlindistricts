@@ -187,22 +187,22 @@ function categorize(name: string): string {
   if (/color|bg|ink|paper/.test(name)) return 'colors';
   if (/font|heading|text/.test(name)) return 'typography';
   if (/radius|padding|margin|width|height|gap|size/.test(name)) return 'layout';
-  if (/shadow/.test(name)) return 'shadows';
-  if (/border/.test(name)) return 'borders';
-  if (/btn/.test(name)) return 'buttons';
-  if (/tab/.test(name)) return 'tabs';
-  if (/accordion/.test(name)) return 'accordions';
-  if (/table/.test(name)) return 'tables';
+  if (name.includes('shadow')) return 'shadows';
+  if (name.includes('border')) return 'borders';
+  if (name.includes('btn')) return 'buttons';
+  if (name.includes('tab')) return 'tabs';
+  if (name.includes('accordion')) return 'accordions';
+  if (name.includes('table')) return 'tables';
   if (/form|input|label/.test(name)) return 'forms';
-  if (/dialog/.test(name)) return 'dialogs';
-  if (/dashlet/.test(name)) return 'dashlets';
-  if (/contact/.test(name)) return 'contact';
+  if (name.includes('dialog')) return 'dialogs';
+  if (name.includes('dashlet')) return 'dashlets';
+  if (name.includes('contact')) return 'contact';
   if (/notify|alert/.test(name)) return 'notifications';
-  if (/wizard/.test(name)) return 'wizard';
+  if (name.includes('wizard')) return 'wizard';
   if (/nav|menu|dropdown/.test(name)) return 'navigation';
-  if (/panel/.test(name)) return 'panels';
+  if (name.includes('panel')) return 'panels';
   if (/link|hover|decoration/.test(name)) return 'links';
-  if (/focus/.test(name)) return 'focus';
+  if (name.includes('focus')) return 'focus';
   return 'other';
 }
 
