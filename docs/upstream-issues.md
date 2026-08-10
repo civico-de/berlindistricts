@@ -18,6 +18,7 @@ Gefunden auf: CiviCRM 6.16.0 / Riverlea 6.16.0 (civikitchen-standalone).
 | 7 | offen | Core Kontaktformular | 2 Icon-Links ohne zugänglichen Namen (axe link-name) |
 | 8 | offen | standaloneusers `standalone.css` | Breadcrumb-Separator klebt am Folge-Crumb |
 | 9 | offen | Riverlea `StyleLoader` | Asset-Cache-Buster ignoriert Datei-mtimes |
+| 10 | offen | Riverlea `GetWithFileContent` | `where`-Klausel wird still ignoriert |
 
 ## 1. Riverlea: keine Variablen für Button-Schatten/-Gewicht/-Font
 
@@ -119,3 +120,22 @@ Asset-Params einbeziehen (wie AssetBuilder-üblich).
 **Workaround:** `npm run flush` (scripts/flush.ts) bumpt zusätzlich die
 `modified_date` aller Streams; berlinnav bustet sein Dark-Asset selbst
 per filemtime.
+
+## 10. Riverlea `GetWithFileContent`: `where`-Klausel wird still ignoriert
+
+`Civi\Api4\Action\RiverleaStream\GetWithFileContent::_run()` baut die innere
+Abfrage neu auf und reicht nur `select` und `limit` weiter — `where`,
+`orderBy`, `offset`, `having` und `groupBy` fallen unter den Tisch. Die Action
+erbt von `DAOGetAction`, nimmt die Parameter also entgegen, ohne dass sie
+wirken: ein Filter auf `name` liefert kommentarlos alle Streams.
+
+Gefunden auf Riverlea 6.17.2. Praktische Folge: berlinnav lieferte über
+`->first()` jedem Stream das Dark-CSS von hackneybrook aus.
+
+**Vorschlag upstream:** geerbte Parameter durchreichen (oder
+`DAOGetAction::_run()` aufrufen und die Datei-Felder danach anreichern);
+alternativ nicht unterstützte Parameter ablehnen statt ignorieren.
+**Workaround:** berlinnav liest den Stream über `RiverleaStream::get` und
+holt den Dateiinhalt über den öffentlichen Helper
+`GetWithFileContent::getFileContent()`.
+Tracking: civico-de/berlinnav#2
