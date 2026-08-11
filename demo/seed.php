@@ -235,7 +235,9 @@ function seed_ensureProfilePage(): void {
     echo "Profile 1 already exposed as standalone form\n";
   }
 
-  // … and anonymous visitors need the profile permissions.
+  // … and anonymous visitors need the permission for that ONE route.
+  // "profile create" already satisfies CRM_Core_Permission::ufGroup(CREATE);
+  // "profile listings and forms" would open every profile with listings.
   $roles = civicrm_api4('Role', 'get', [
     'checkPermissions' => FALSE,
     'select' => ['id', 'permissions'],
@@ -243,7 +245,7 @@ function seed_ensureProfilePage(): void {
   ]);
   if (count($roles) > 0) {
     $rolePermissions = seed_permissions($roles[0]);
-    $needed = ['profile create', 'profile listings and forms'];
+    $needed = ['profile create'];
     $missing = array_values(array_filter($needed, fn ($p) => !in_array($p, $rolePermissions, TRUE)));
     // @mago-expect lint:no-else-clause
     // Symmetric status echo, nested in an if — nothing to return early from.
@@ -572,7 +574,32 @@ function seed_ensureSearchkitDemo(): void {
   echo "SearchKit fixture installed (/civicrm/berlinstreams-searchkit)\n";
 }
 
+/**
+ * Refuse to run outside a demo/dev install.
+ *
+ * The seed publishes fixtures on public routes and grants the anonymous role
+ * a profile permission; on a real instance that is a data leak, not a fixture.
+ * A missing environment marker counts as production — the caller has to say
+ * so, and BERLINSTREAMS_DEMO=1 is the deliberate override for demo installs
+ * that are (wrongly, but commonly) left on the "Production" default.
+ */
+function seed_assertDemoEnvironment(): void {
+  if (getenv('BERLINSTREAMS_DEMO') === '1') {
+    return;
+  }
+  $environment = Civi::settings()->get('environment');
+  if (is_string($environment) && in_array($environment, ['Development', 'Staging'], TRUE)) {
+    return;
+  }
+  throw new RuntimeException(
+    'Refusing to seed: this install is not marked as a demo (CiviCRM environment "'
+    . (is_string($environment) ? $environment : 'Production')
+    . '"). Set the environment to Development/Staging, or run with BERLINSTREAMS_DEMO=1.',
+  );
+}
+
 function seed_main(): void {
+  seed_assertDemoEnvironment();
   seed_installAfform();
   seed_ensureContributionPage();
   seed_ensureEvent();
