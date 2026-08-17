@@ -184,7 +184,8 @@ Drift workflow after a CiviCRM upgrade: run `npm run check:drift`, review
 findings, then `npm run check:drift:update` and commit the snapshot.
 
 The checks locate the Riverlea source via `RIVERLEA_SRC` env var, falling
-back to `../civicrm-core/ext/riverlea` and `~/code/civi/civicrm-core/ext/riverlea`.
+back to `../civicrm-core/ext/riverlea` and
+`~/code/civico/third-party/civicrm-core/ext/riverlea`.
 
 ## npm Scripts Reference
 
