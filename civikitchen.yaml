@@ -23,4 +23,5 @@ policy:
       - .github/workflows/ci.yml
       - phpunit.xml.dist
       - tests/phpunit/bootstrap.php
-    reason: 'generator-driven theme repo: no PHPUnit suite, so no phpunit config/bootstrap to carry; ci.yml is a caller with frontend inputs (js_tests, bun)'
+      - tests/phpunit/ckHeadless.php
+    reason: 'generator-driven theme repo: no PHPUnit suite, so no phpunit config, bootstrap or headless base class to carry; ci.yml is a caller with frontend inputs (js_tests, bun)'
