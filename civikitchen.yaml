@@ -1,0 +1,26 @@
+$schema: https://raw.githubusercontent.com/jfilter/civikitchen/main/packages/civikitchen-scenario-schema/scenario.schema.json
+version: 1
+policy:
+  # Expected values for ckconform (the checker lives in the public civikitchen
+  # image; these values are ours and stay in this private repo).
+  license: Proprietary
+  npm_license: UNLICENSED
+  copyright: 'civico GmbH'
+  # One 17-line coreResourceList hook; behaviour is covered by the TypeScript
+  # harness in checks/ (incl. its own coverage check), not by PHPUnit.
+  tests:
+    mode: optional
+    reason: 'config/mgd-only extension, verified by the checks/ harness'
+
+  # One template-managed file this repo cannot take as-is, plus two it
+  # deliberately does not have at all.
+  #
+  # ci.yml is a thin caller like everyone else's; it only differs from the
+  # template's by the two frontend inputs it passes (js_tests, bun — see the
+  # header there).
+  template_custom:
+    paths:
+      - .github/workflows/ci.yml
+      - phpunit.xml.dist
+      - tests/phpunit/bootstrap.php
+    reason: 'generator-driven theme repo: no PHPUnit suite, so no phpunit config/bootstrap to carry; ci.yml is a caller with frontend inputs (js_tests, bun)'
