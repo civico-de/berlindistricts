@@ -5,7 +5,7 @@
 # cross-repo token needed.
 #
 # Two inputs beyond the template's caller, which is why this file is declared
-# template_custom in .ckconform:
+# policy.template_custom in civikitchen.yaml:
 #
 #   * js_tests — the checks/ harness (consistency, coverage, references,
 #     contrast, custom-css, stylelint, drift) plus tsc hide behind the `test`
@@ -14,7 +14,7 @@
 #   * bun — this repo is Bun-only (bun.lock, no package-lock.json), so the
 #     frontend steps have to run with Bun instead of npm.
 #
-# There is no PHPUnit suite here (tests=optional in .ckconform), and since
+# There is no PHPUnit suite here (policy.tests.mode: optional in civikitchen.yaml), and since
 # v1.2.0 ckcoverage honours that: no phpunit config, no coverage step.
 #
 # The @v1 pin is the versioned contract: workflow, template, ck* tools and
