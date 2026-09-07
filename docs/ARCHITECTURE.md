@@ -36,17 +36,17 @@ Tooling is TypeScript, executed directly with Bun (`bun <script>.ts`); Playwrigh
 
 ### Riverlea Theming System
 
-CiviCRM uses the **Riverlea** theme framework. Each "stream" is a CSS file that overrides **438 CSS custom properties** (variables). No custom CSS needed — variables control everything.
+CiviCRM uses the **Riverlea** theme framework. Each "stream" is a CSS file that overrides Riverlea's CSS custom properties (variables; the current inventory is the committed snapshot `checks/snapshots/riverlea-vars.json`). No custom CSS needed — variables control everything.
 
 ```
-Riverlea Core (_variables.css)     → 438 default variable values
+Riverlea Core (_variables.css)     → default variable values
   ↓ overridden by
-Stream CSS (_main.css)             → 438 stream-specific values
+Stream CSS (_main.css)             → stream-specific values
   ↓ overridden by
-Stream Dark Mode (_dark.css)       → ~20 color overrides for dark mode
+Stream Dark Mode (_dark.css)       → color overrides for dark mode
 ```
 
-**Key insight:** Define ALL 438 variables. Do NOT write custom CSS with `!important`. The Prenzlauer Berg stream proves this works — 271 lines, 0 `!important`, completely different visual design.
+**Key insight:** Define ALL variables. Do NOT write custom CSS with `!important` — the exceptions are the documented upstream workarounds (see `docs/upstream-issues.md`).
 
 ### File Structure
 
@@ -68,7 +68,7 @@ berlinstreams/
 │   ├── build.ts                   # writes streams/ + managed/ + fontmap, validates CSS
 │   ├── setup-fixtures.ts          # installs demo Afform etc. in Docker
 │   ├── extract-html.ts            # extracts ~25 CiviCRM pages (incl. public, anonymous)
-│   └── *.js                       # older ESM tools (extract-css, design pages, …)
+│   └── generate-design-pages.js   # design pages (older ESM tool)
 ├── checks/                     # Static checks (npm run check), see "Checks" below
 │   ├── run.ts                  #   runner (--only <name>, --json, exit 1 on errors)
 │   ├── consistency.ts / coverage.ts / references.ts
@@ -184,8 +184,7 @@ Drift workflow after a CiviCRM upgrade: run `npm run check:drift`, review
 findings, then `npm run check:drift:update` and commit the snapshot.
 
 The checks locate the Riverlea source via `RIVERLEA_SRC` env var, falling
-back to `../civicrm-core/ext/riverlea` and
-`~/code/civico/third-party/civicrm-core/ext/riverlea`.
+back to the checkouts listed in `checks/lib/paths.ts`.
 
 ## npm Scripts Reference
 
@@ -235,7 +234,7 @@ saved search + table display + Afform route at
 `cv` inside the container runs as www-data automatically. All scripts and
 specs talk to the instance via `scripts/lib/civi.ts` — overridable with
 `BASE_URL`, `CK_COMPOSE_PROJECT`, `CIVI_ADMIN_USER`/`CIVI_ADMIN_PASS`.
-Sibling experiment: `../berlinnav` (vertical sidebar navigation extension)
+Sibling experiment: `../nav` (berlinnav, vertical sidebar navigation extension)
 syncs into this instance via its `scripts/dev-sync.sh` (no bind mount —
 recreating the app container would re-run provisioning).
 DressCode (component gallery, optional) is not in the standard extension
@@ -251,21 +250,21 @@ zurückbauen und den Eintrag als erledigt markieren.
 
 ## Stream CSS Variables
 
-Each stream defines all 438 Riverlea CSS variables. Key categories:
+Each stream defines all Riverlea CSS variables. Key categories:
 
-| Category | Count | Examples |
-|----------|:-----:|---------|
-| Colors | 166 | `--crm-primary-color`, `--crm-text-color`, `--crm-c-gray-*` |
-| Layout | 113 | `--crm-l-radius`, `--crm-padding-*`, `--crm-btn-height` |
-| Borders | 34 | `--crm-border`, `--crm-table-*-border` |
-| Typography | 16 | `--crm-font`, `--crm-heading-*` |
-| Shadows | 15 | `--crm-shadow-block`, `--crm-shadow-popup` |
-| Buttons | 4+20 | `--crm-btn-*` (weight, radius, transform, etc.) |
-| Tabs | 8+16 | `--crm-tab-*`, `--crm-contact-tab-*` |
-| Tables | 20 | `--crm-table-header-*`, `--crm-table-row-*` |
-| Forms | 30+ | `--crm-input-*`, `--crm-form-*` |
+| Category | Examples |
+|----------|---------|
+| Colors | `--crm-primary-color`, `--crm-text-color`, `--crm-c-gray-*` |
+| Layout | `--crm-l-radius`, `--crm-padding-*`, `--crm-btn-height` |
+| Borders | `--crm-border`, `--crm-table-*-border` |
+| Typography | `--crm-font`, `--crm-heading-*` |
+| Shadows | `--crm-shadow-block`, `--crm-shadow-popup` |
+| Buttons | `--crm-btn-*` (radius, transform, etc.) |
+| Tabs | `--crm-tab-*`, `--crm-contact-tab-*` |
+| Tables | `--crm-table-header-*`, `--crm-table-row-*` |
+| Forms | `--crm-input-*`, `--crm-form-*` |
 
-Full variable reference: `extracted/css/riverlea-variable-map.json`
+Full variable reference: `checks/snapshots/riverlea-vars.json` (committed) or `extracted/css/riverlea-variable-map.json` (after `npm run extract:css`)
 
 ## Fonts
 
@@ -287,8 +286,7 @@ Fonts are loaded via the `hook_civicrm_coreResourceList` hook in `berlinstreams.
 
 | What | Why | Workaround |
 |------|-----|------------|
-| Button box-shadow | `--crm-btn-box-shadow` defined but never used in `_buttons.css` | Override with `!important` on matching selectors |
-| Button font-weight/font | `--crm-btn-weight`/`--crm-btn-font` defined but never used | Same selector override |
+| Button box-shadow / font-weight / font | No consumed Riverlea variables (docs/upstream-issues.md #1) | Override with `!important` on matching selectors |
 | Label text-transform | No variable exists | Custom CSS on `.crm-container label` |
 | Active tab bg color | `--crm-tab-bg-active` also applies to tab PANEL content | Custom CSS on `.ui-tabs-nav li.ui-tabs-active` |
 | Tab/link focus ring | Drupal Claro uses green `--color-focus` via `box-shadow` | Override `.page-wrapper .crm-container *:focus { box-shadow: none }` |
@@ -305,11 +303,7 @@ Fonts are loaded via the `hook_civicrm_coreResourceList` hook in `berlinstreams.
 
 ### CiviCRM Version Differences
 
-| Version | Riverlea Variables | Notes |
-|---------|-------------------|-------|
-| 6.7.1 | 427 | Old Docker |
-| 6.12.1 | 437 | Current Docker |
-| 6.14-alpha | 438 | Local dev branch |
-| GitLab master | 421 | Official repo |
-
-All versions have the same button variable bug (defined but unused).
+The Riverlea variable set changes between CiviCRM versions. The committed
+snapshot `checks/snapshots/riverlea-vars.json` records the version it was
+captured from; `npm run check:drift` reports the difference to the local
+Riverlea source.
