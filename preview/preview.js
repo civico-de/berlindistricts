@@ -1,8 +1,6 @@
 /**
- * Berlin Streams Preview Controller
- *
- * Manages the iframe preview: loads extracted CiviCRM HTML,
- * swaps stream CSS, toggles dark mode, and inspects CSS variables.
+ * Iframe preview: loads extracted CiviCRM HTML, swaps stream CSS, toggles
+ * dark mode, inspects CSS variables.
  */
 
 const pagePicker = document.getElementById('pagePicker');
@@ -18,7 +16,6 @@ let isDark = false;
 let showVars = false;
 let variableMap = null;
 
-// Page-specific CSS mapping
 const PAGE_CSS = {
   dashboard: '../extracted/css/dashboard.css',
   contact: '../extracted/css/contactSummary.css',
@@ -26,13 +23,11 @@ const PAGE_CSS = {
   search: '../extracted/css/searchForm.css',
 };
 
-// Initialize
 previewFrame.src = 'frame.html';
 previewFrame.addEventListener('load', () => {
   loadPage(pagePicker.value);
 });
 
-// Load variable map
 fetch('../extracted/css/riverlea-variable-map.json')
   .then((r) => r.json())
   .then((data) => {
@@ -42,7 +37,6 @@ fetch('../extracted/css/riverlea-variable-map.json')
     console.warn('Variable map not found — run: node scripts/extract-css.js');
   });
 
-// Event listeners
 pagePicker.addEventListener('change', () => loadPage(pagePicker.value));
 streamPicker.addEventListener('change', () => loadStream(streamPicker.value));
 darkToggle.addEventListener('click', toggleDark);
@@ -59,11 +53,9 @@ async function loadPage(pageName) {
     if (!resp.ok) throw new Error(`${resp.status} — run: npm run extract`);
     const html = await resp.text();
 
-    // Parse the extracted HTML and inject the body content
     const parser = new DOMParser();
     const doc = parser.parseFromString(html, 'text/html');
 
-    // Get the CiviCRM content area
     const body = doc.body;
     const inject = frameDoc.getElementById('content-inject');
     if (inject && body) {
@@ -72,12 +64,10 @@ async function loadPage(pageName) {
       );
     }
 
-    // Copy body classes
     if (body) {
       frameDoc.body.className = body.className || 'path-civicrm';
     }
 
-    // Set page-specific CSS
     const pageCssLink = frameDoc.getElementById('css-page');
     if (pageCssLink) {
       pageCssLink.href = PAGE_CSS[pageName] || '';

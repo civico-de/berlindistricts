@@ -41,7 +41,6 @@ export function writeStreams(): void {
 
     mkdirSync(streamDir, { recursive: true });
 
-    // If variant uses fonts, create fonts dir and copy from base stream
     const base = THEME_BASES[variant.base];
     if (base.fontFaces.length > 0) {
       mkdirSync(fontsDir, { recursive: true });

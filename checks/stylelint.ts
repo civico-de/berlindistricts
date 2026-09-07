@@ -1,11 +1,6 @@
 /**
- * Stylelint check: standard CSS validation (syntax errors, invalid
- * values, duplicate properties/selectors, shorthand issues, …) over the
- * stream CSS files, via stylelint's Node API. Rules live in
- * .stylelintrc.json (stylelint-config-standard, tuned for this repo).
- *
- * Complements the domain-specific checks — stylelint knows CSS,
- * the other checks know Riverlea.
+ * Standard CSS validation of the stream files via stylelint's Node API;
+ * rules live in .stylelintrc.json.
  */
 
 import stylelint from 'stylelint';

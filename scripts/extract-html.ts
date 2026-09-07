@@ -1,20 +1,10 @@
 #!/usr/bin/env bun
 /**
- * Extract HTML from key CiviCRM pages for local preview.
+ * Capture sanitized HTML snapshots of key CiviCRM pages from the running
+ * Docker instance for offline CSS work. Public pages (frontend: true) are
+ * captured in an anonymous browser context so the markup matches visitors' view.
  *
- * Uses Playwright to navigate to a live CiviCRM instance (Docker),
- * captures the full page HTML, sanitizes dynamic content, and saves
- * structural snapshots that can be used for offline CSS development.
- *
- * Backend pages are captured logged in as admin; public pages
- * (frontend: true) are captured in a second, anonymous browser context
- * so the markup matches what visitors actually see.
- *
- * Prerequisites:
- *   - civikitchen Docker running (docker compose up -d)
- *   - berlinstreams extension installed
- *   - Riverlea extension enabled
- *   - optional fixtures installed: npm run fixtures
+ * Prerequisites: dev stack up, Riverlea + berlinstreams enabled, optionally npm run fixtures.
  *
  * Usage: npm run extract
  * Output: extracted/html/
@@ -115,7 +105,6 @@ async function extractPage(page: Page, p: PageDef): Promise<boolean> {
     return false;
   }
 
-  // Extract full page HTML, rewriting URLs to be absolute
   const html = await page.evaluate((baseUrl: string) => {
     const clone = document.documentElement.cloneNode(true);
     if (!(clone instanceof HTMLElement)) {
@@ -134,7 +123,6 @@ async function extractPage(page: Page, p: PageDef): Promise<boolean> {
         el.remove();
       });
 
-    // Remove CSRF tokens
     clone
       .querySelectorAll('input[name*="token"], input[name*="qf"], input[name="crm_csrf_token"]')
       .forEach((el) => {

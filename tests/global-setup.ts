@@ -1,10 +1,6 @@
 /**
- * Playwright global setup: log in once and persist the session as
- * storageState, so every test context starts authenticated instead of
- * paying an extra login-check navigation per test.
- *
- * Tolerates a missing Docker instance (mockup-only runs): writes an
- * empty state so the config's storageState reference stays valid.
+ * Log in once and persist the session as storageState. Without a Docker
+ * instance (mockup-only runs) an empty state keeps the config's reference valid.
  */
 
 import { chromium } from 'playwright';

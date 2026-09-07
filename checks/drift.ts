@@ -1,10 +1,6 @@
 /**
- * Drift check: diffs the Riverlea core variable inventory against a
- * committed snapshot (checks/snapshots/riverlea-vars.json).
- *
- * After a CiviCRM upgrade this reports which variables upstream added
- * or removed — and errors if a removed variable is still set or
- * referenced by one of our streams (dead override).
+ * Diffs the Riverlea variable inventory against checks/snapshots/riverlea-vars.json;
+ * errors if a removed variable is still set or referenced by a stream.
  *
  * Update the snapshot after reviewing: npm run check:drift:update
  */

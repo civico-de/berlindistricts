@@ -1,16 +1,6 @@
-# The slow half of the pipeline, on a schedule instead of on every push — the
-# shape docs/extension-standards.md ("Compatibility: test the range you claim")
-# prescribes. Browsers, a JS tree and a suite that drives a page are the most
-# expensive thing here, and a PR should not wait on them.
-#
-# Only the mockup spec runs here, and it needs no CiviCRM: playwright.config.js
-# serves mockups/ over python3's http.server, and tests/global-setup.ts writes
-# an empty session when it finds no instance. The shared job boots a stack
-# anyway, which changes nothing for this spec either way. visual-regression and
-# accessibility-live do need a live stack and stay a local task.
-#
-# check_template is off because ci.yml already runs the drift gate on every
-# push; a second copy on a weekly schedule reports the same thing later.
+# Weekly browser run, kept out of ci.yml so pushes stay fast. Only the mockup
+# spec runs here (needs no CiviCRM); visual-regression and accessibility-live
+# need a live stack and stay a local task.
 name: Compatibility
 
 on:

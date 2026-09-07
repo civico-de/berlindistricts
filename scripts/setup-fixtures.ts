@@ -1,18 +1,8 @@
 #!/usr/bin/env bun
 /**
- * Install test fixtures in the Docker CiviCRM instance so that the
- * extraction and screenshot suites can cover Afform and public pages.
- *
- * Note: demo/seed.php is a PHP port of these fixtures, runnable via
- * `cv scr demo/seed.php` inside a bootstrapped CiviCRM (no Docker/cv
- * shelling) — it is the CANONICAL version for hosted demo installs.
- * Keep both in sync when changing fixture logic.
- *
- * Installs (idempotent):
- *   - a demo Afform ("berlinstreams-demo") with common field types,
- *     reachable at /civicrm/berlinstreams-demo (also anonymously)
- *   - a contribution page and a public event with online registration,
- *     if the instance has none (fresh standalone installs are empty)
+ * Install idempotent test fixtures (demo Afform, contribution page, public
+ * event) in the Docker instance for the extraction and screenshot suites.
+ * demo/seed.php is the PHP twin for hosted demos; keep both in sync.
  *
  * Usage: npm run fixtures
  */
@@ -235,11 +225,8 @@ function slug(s: string): string {
 const SAMPLE_SOURCE = 'berlinstreams-sample';
 
 /**
- * Seed ~24 sample contacts (with e-mail, city, contributions) so result
- * tables — SearchKit, contact/contribution search — show real rows
- * instead of empty states. One contact ("Bertha Beispiel") is enriched
- * with phone, activities and contributions for a populated contact summary
- * (external_identifier "berlinstreams-demo", resolved by the visual spec).
+ * Seed ~24 sample contacts so result tables show real rows; "Bertha Beispiel"
+ * (external_identifier "berlinstreams-demo") is enriched for the contact summary.
  */
 function ensureSampleData(): void {
   const existing = api4('Contact.get', {
@@ -338,7 +325,6 @@ function ensureSampleData(): void {
   });
   api4('Contribution.save', { records: contributions });
 
-  // Enrich the demo contact for a populated contact summary.
   const demoId = rowId(contacts[0], 'Contact.save');
   api4('Contact.update', {
     where: [['id', '=', demoId]],
@@ -390,9 +376,7 @@ function ensureSampleData(): void {
 }
 
 /**
- * SearchKit fixture: saved search + table display + Afform route, so the
- * catalog shows an actual SearchKit result table (sortable headers, row
- * actions, pager) at /civicrm/berlinstreams-searchkit.
+ * Saved search + table display + Afform route at /civicrm/berlinstreams-searchkit.
  */
 function ensureSearchkitDemo(): void {
   const search = api4('SavedSearch.save', {

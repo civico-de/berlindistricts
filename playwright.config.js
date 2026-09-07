@@ -11,10 +11,8 @@ export default defineConfig({
   reporter: process.env.CI ? 'html' : 'list',
   use: {
     baseURL: 'http://localhost:8787',
-    // retain-on-failure, not on-first-retry: the latter records nothing for the
-    // FIRST failure, so a run without retries produces no trace at all — and a
-    // flaky test that passes on retry leaves a trace nobody reads. What is
-    // wanted is a trace for every attempt that actually failed.
+    // Not on-first-retry: that records nothing for the first failure, so a run
+    // without retries would produce no trace at all.
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
     video: 'retain-on-failure',

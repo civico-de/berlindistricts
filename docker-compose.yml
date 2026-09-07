@@ -3,12 +3,9 @@
 # Usage: docker compose -p berlinstreams up -d
 # Then:  http://localhost:8080/civicrm/login (admin/admin)
 #
-# The repo is mounted as the extension, so CSS changes are live after
-# `cv flush`. First boot auto-installs CiviCRM, enables riverlea +
-# berlinstreams and applies the civikitchen "verein,mailing" profiles
-# (Musterverein with members, memberships, contributions, SEPA, plus
-# CiviMail/Mosaico with newsletter demo data — realistic data for
-# screenshots). Provisioning runs once; changed envs need `down -v`.
+# The repo is mounted as the extension; CSS changes are live after `cv flush`.
+# First boot provisions the "verein,mailing" profiles (realistic screenshot
+# data). Provisioning runs once; changed envs need `down -v`.
 
 services:
   app:

@@ -1,11 +1,7 @@
 #!/usr/bin/env node
 /**
- * Generate standalone design pages from extracted CiviCRM HTML.
- *
- * Takes the extracted HTML (which has absolute URLs to Docker CSS)
- * and injects the stream CSS as an override. The pages load their
- * base styling from the running Docker instance and apply the stream
- * on top.
+ * Generate standalone design pages: extracted CiviCRM HTML (absolute URLs to
+ * the Docker instance's CSS) with the stream CSS injected on top.
  *
  * Prerequisites: Docker running on localhost:8080
  *
@@ -43,7 +39,6 @@ function main() {
 
   mkdirSync(OUT_DIR, { recursive: true });
 
-  // Load stream CSS
   const streamCss = readFileSync(resolve(STREAM_DIR, '_main.css'), 'utf-8');
   const darkCss = existsSync(resolve(STREAM_DIR, '_dark.css'))
     ? readFileSync(resolve(STREAM_DIR, '_dark.css'), 'utf-8')
@@ -62,7 +57,6 @@ function main() {
     const pageName = basename(file, '.html');
     let rawHtml = readFileSync(resolve(HTML_DIR, file), 'utf-8');
 
-    // Inject stream CSS + toolbar right before </head>
     const injection = `
   <!-- Berlin Streams: ${streamName} -->
   <style id="stream-fonts">
@@ -124,10 +118,8 @@ ${darkCss}
   </script>
 `;
 
-    // Inject CSS before </head>
     rawHtml = rawHtml.replace('</head>', injection + '</head>');
 
-    // Inject toolbar right after <body...>
     rawHtml = rawHtml.replace(/(<body[^>]*>)/i, '$1\n' + toolbarHtml);
 
     writeFileSync(resolve(OUT_DIR, `${pageName}.html`), rawHtml);
@@ -136,7 +128,6 @@ ${darkCss}
     pageList.push(pageName);
   }
 
-  // Generate index
   const indexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>

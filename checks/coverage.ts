@@ -123,7 +123,7 @@ export function run(): CheckResult {
     const mainVars = extractVars(stream.main);
     const darkVars = extractVars(stream.dark);
 
-    // 1. Coverage per category, benchmarked against Walbrook
+    // Coverage per category, benchmarked against Walbrook
     for (const [category, matcher] of Object.entries(REQUIRED_CATEGORIES)) {
       const coreCount = [...coreVars.keys()].filter(matcher).length;
       const walbrookCount = [...walbrookMain.keys()].filter(matcher).length;
@@ -148,7 +148,6 @@ export function run(): CheckResult {
       }
     }
 
-    // 2. Critical variables must be set
     for (const v of CRITICAL_VARS) {
       if (!mainVars.has(v)) {
         findings.push(
@@ -161,7 +160,6 @@ export function run(): CheckResult {
       }
     }
 
-    // 3. Dark mode coverage
     const darkMissing = DARK_CRITICAL.filter((v) => !darkVars.has(v));
     if (darkMissing.length > 0) {
       findings.push(
@@ -173,7 +171,7 @@ export function run(): CheckResult {
       );
     }
 
-    // 4. Fonts: every @font-face src must have a matching file on disk
+    // Every @font-face src must have a matching file on disk
     if (stream.fonts) {
       const fontFiles = existsSync(join(stream.dir, 'fonts'))
         ? readdirSync(join(stream.dir, 'fonts')).filter((f) => f.endsWith('.woff2'))

@@ -3,12 +3,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 /**
- * Accessibility tests for Berlin Streams theme variants.
- *
- * Tests both light and dark mode for WCAG AA contrast compliance.
- * Uses axe-core which checks:
- *   - color-contrast: text vs background meets 4.5:1 (normal) / 3:1 (large)
- *   - link-color: links distinguishable from surrounding text
+ * axe-core WCAG AA contrast checks over the static mockups, light and dark.
  */
 
 const VARIANTS_PAGE = '/variants.html';
@@ -85,19 +80,16 @@ const VARIANT_NAMES = {
   tr3: 'Treptow Blush',
 };
 
-// Helper: toggle dark mode via the page's toggleDark() function
 async function setDarkMode(page, enabled) {
   // Read/flip through window: the page owns both, and a bare identifier here
   // would resolve to this function's own `isDark` const instead.
   const isDark = await page.evaluate(() => window.isDark);
   if (isDark !== enabled) {
     await page.evaluate(() => window.toggleDark());
-    // Wait for transitions to complete
     await page.waitForTimeout(500);
   }
 }
 
-// Helper: run axe-core on a specific variant card
 async function checkCardContrast(page, cardId) {
   const results = await new AxeBuilder({ page })
     .include(`#${cardId}`)
@@ -107,7 +99,6 @@ async function checkCardContrast(page, cardId) {
   return results.violations;
 }
 
-// Helper: extract human-readable violation details
 function formatViolations(violations) {
   if (violations.length === 0) return [];
 

@@ -1,9 +1,7 @@
 #!/usr/bin/env bun
 /**
- * Sync the running container's Riverlea source into extracted/riverlea-src
- * so the checks (coverage/references/contrast/drift) compare against the
- * CiviCRM version that is actually deployed — the local civicrm-core
- * checkout may be older or parked on a work branch.
+ * Sync the running container's Riverlea source into extracted/riverlea-src so
+ * the checks compare against the deployed version, not a stale local checkout.
  *
  * Usage: npm run sync:riverlea   (instance must be running)
  * The checks' source locator prefers this cache over local checkouts.
@@ -26,9 +24,8 @@ execSync(`docker compose -p ${COMPOSE_PROJECT} cp app:/var/www/html/core/ext/riv
   timeout: 60000,
 });
 
-// The repo is mounted as an extension — prune everything CiviCRM's
-// extension scanner or PHP loader could pick up (info.xml, *.php), so
-// the cache can never shadow the real Riverlea (fatal: redeclare).
+// The repo is mounted as an extension: prune info.xml and *.php so the cache
+// can never shadow the real Riverlea (fatal: redeclare).
 execSync(`find ${DEST} -name '*.php' -delete -o -name '*.xml' -delete -o -name '*.js' -delete`, {
   encoding: 'utf-8',
 });

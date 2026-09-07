@@ -1,12 +1,7 @@
 /**
- * Contrast check: WCAG 2.1 contrast for declared token pairs, computed
- * from the effective CSS variable values (Riverlea core defaults
- * overlaid with the stream's overrides) — per stream, light AND dark.
- *
- * This runs at check time, before any browser test, and catches
- * palette-level failures axe-core only finds if the right screen
- * happens to be rendered. Pattern borrowed from GitHub Primer's
- * validate:contrast CI job and USWDS' token-pair contrast rules.
+ * WCAG 2.1 contrast for declared token pairs, from the effective variable
+ * values (Riverlea defaults + stream overrides), light and dark. Catches
+ * palette failures axe-core only sees when the right screen is rendered.
  */
 
 import { resolve } from 'path';

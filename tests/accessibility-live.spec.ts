@@ -11,15 +11,10 @@ import {
 } from '../scripts/lib/civi';
 
 /**
- * Live accessibility tests: axe-core against the real CiviCRM instance,
- * per stream × light/dark. Complements tests/accessibility.spec.js
- * (which scans the static mockups) and the build-time contrast check
- * (checks/contrast.ts, which covers token pairs without a browser).
+ * axe-core against the live instance, per stream × light/dark. Fails on
+ * serious/critical violations; lesser impacts are logged.
  *
- * Fails on serious/critical violations; lesser impacts are logged.
- *
- * Prerequisites: civikitchen Docker running, berlinstreams installed.
- * Run: playwright test tests/accessibility-live.spec.ts
+ * Run: playwright test tests/accessibility-live.spec.ts (dev stack must be up)
  */
 
 const STREAMS = [
@@ -78,10 +73,8 @@ for (const stream of STREAMS) {
             .include('.crm-container')
             .analyze();
 
-          // A theme controls presentation, not markup semantics. Only
-          // CSS-influenced rules block; everything else (missing link
-          // names, nested interactives, aria) is upstream markup — logged
-          // here and tracked in docs/upstream-issues.md.
+          // Only CSS-influenced rules block; markup semantics are upstream's
+          // (logged here, tracked in docs/upstream-issues.md).
           const themeRules = new Set([
             'color-contrast',
             'color-contrast-enhanced',

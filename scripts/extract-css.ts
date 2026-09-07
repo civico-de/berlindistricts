@@ -1,12 +1,7 @@
 #!/usr/bin/env bun
 /**
- * Extract Riverlea core CSS and build a variable map.
- *
- * Reads the Riverlea extension's core CSS files in the exact load order
- * defined by StyleLoader::CORE_FILES, concatenates them into a single
- * riverlea-core.css, copies page-specific CSS, and generates a JSON
- * variable map that tells you what each --crm-* variable does and
- * which component files reference it.
+ * Concatenate Riverlea's core CSS in StyleLoader::CORE_FILES order into
+ * riverlea-core.css and build a JSON map of which files reference each --crm-* variable.
  *
  * Usage: npm run extract:css
  * Output: extracted/css/
@@ -66,7 +61,6 @@ function main() {
 
   mkdirSync(OUT_DIR, { recursive: true });
 
-  // 1. Concatenate core CSS in load order
   console.log('Concatenating Riverlea core CSS...');
   let coreCss = '';
   for (const file of CORE_FILES) {
@@ -82,7 +76,6 @@ function main() {
   writeFileSync(resolve(OUT_DIR, 'riverlea-core.css'), coreCss);
   console.log(`\nWrote riverlea-core.css (${coreCss.length} bytes)`);
 
-  // 2. Copy page-specific CSS
   console.log('\nCopying page-specific CSS...');
   for (const file of PAGE_CSS) {
     const src = resolve(RIVERLEA_CSS, file);
@@ -94,14 +87,12 @@ function main() {
     console.log(`  + ${file}`);
   }
 
-  // 3. Copy dark mode CSS
   const darkSrc = resolve(RIVERLEA_CSS, '_dark.css');
   if (existsSync(darkSrc)) {
     copyFileSync(darkSrc, resolve(OUT_DIR, '_dark.css'));
     console.log('  + _dark.css');
   }
 
-  // 4. Build variable map
   console.log('\nBuilding variable map...');
   const variablesCSS = readFileSync(resolve(RIVERLEA_CSS, '_variables.css'), 'utf-8');
   const variableMap = buildVariableMap(variablesCSS);
@@ -111,7 +102,6 @@ function main() {
   );
   console.log(`Wrote riverlea-variable-map.json (${variableMap.variables.length} variables)`);
 
-  // 5. Summary
   console.log('\n--- Summary ---');
   console.log(`Variables found: ${variableMap.variables.length}`);
   const cats: Record<string, number> = {};
@@ -132,10 +122,8 @@ function buildVariableMap(variablesCSS: string) {
     category?: string;
   }> = [];
 
-  // Parse variable declarations from _variables.css
   const declRegex = /(--crm[a-zA-Z0-9_-]+)\s*:\s*([^;]+);/g;
 
-  // Extract all declarations
   let match;
   while ((match = declRegex.exec(variablesCSS)) !== null) {
     const name = match[1];
@@ -143,7 +131,6 @@ function buildVariableMap(variablesCSS: string) {
     variables.push({ name, defaultValue });
   }
 
-  // For each variable, find which component files reference it
   for (const v of variables) {
     v.usedIn = [];
     const escaped = v.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -160,7 +147,6 @@ function buildVariableMap(variablesCSS: string) {
       useRegex.lastIndex = 0;
     }
 
-    // Also check page-specific CSS
     for (const file of PAGE_CSS) {
       const filePath = resolve(RIVERLEA_CSS, file);
       if (!existsSync(filePath)) continue;
@@ -171,7 +157,6 @@ function buildVariableMap(variablesCSS: string) {
       useRegex.lastIndex = 0;
     }
 
-    // Categorize
     v.category = categorize(v.name);
   }
 

@@ -1,11 +1,8 @@
 #!/usr/bin/env bun
 /**
- * Flush the dev instance AND bust browser caches for stream CSS.
- *
- * `cv flush` alone rebuilds the server-side assets, but Riverlea's asset
- * URLs are keyed on the streams' modified_date — file edits don't move it,
- * so browsers keep serving the old river.css from HTTP cache. Bumping the
- * timestamps changes the URLs (see docs/upstream-issues.md #9).
+ * cv flush plus a bump of the streams' modified_date: Riverlea keys its asset
+ * URLs on it, so file edits alone leave browsers on the cached river.css
+ * (docs/upstream-issues.md #9).
  *
  * Usage: npm run flush   (other instance: CK_COMPOSE_PROJECT=berlinnav npm run flush)
  */

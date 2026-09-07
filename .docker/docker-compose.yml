@@ -36,19 +36,14 @@ services:
       # Outbound mail lands in maildev.
       CIVIKITCHEN_SMTP_HOST: maildev
       CIVIKITCHEN_SMTP_PORT: "1025"
-      # Enable the mounted extension reproducibly on first boot. Add sibling
-      # extensions here (comma-separated) instead of coupling them in info.xml
-      # when the integration is optional by design.
-      # riverlea is a hard requirement (info.xml <requires>) — without it
-      # `ext:enable berlinstreams` fails and the first boot aborts. The stack
-      # CI and the local themes workflow use is ../docker-compose.yml.
+      # riverlea first: without it `ext:enable berlinstreams` fails and the first
+      # boot aborts. CI and the local themes workflow use ../docker-compose.yml.
       CIVIKITCHEN_ENABLE_EXTENSIONS: "riverlea,berlinstreams"
     volumes:
       - ..:/var/www/html/ext/berlinstreams
       # Sibling extension example (mount + add to CIVIKITCHEN_ENABLE_EXTENSIONS):
       # - ../../othersibling:/var/www/html/ext/othersibling
-      # First-boot provisioning hooks (seed data, API users, settings) — run
-      # after install + ext:enable, in lexical order. See init.d/README.md.
+      # First-boot provisioning hooks, run after install + ext:enable in lexical order.
       - ./init.d:/civikitchen-init.d:ro
 
   db:

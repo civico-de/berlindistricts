@@ -40,7 +40,6 @@ function parseVariables(css: string): Map<string, CoreVar> {
   let currentComment = '';
 
   for (const line of lines) {
-    // Track section comments
     if (line.trim().startsWith('/*')) {
       currentComment = line.replace(/\/\*+|\*+\//g, '').trim();
       continue;
@@ -91,7 +90,6 @@ function main() {
     streamVars = parseStreamVars(readFileSync(streamPath, 'utf-8'));
   }
 
-  // Group by section (preserving order from file)
   const sections = new Map<string, TemplateVar[]>();
   for (const [name, info] of coreVars) {
     const sec = info.section || 'other';
@@ -100,7 +98,6 @@ function main() {
     sections.set(sec, bucket);
   }
 
-  // Console output
   let defined = 0;
   let missing = 0;
 
@@ -108,7 +105,6 @@ function main() {
   console.log(`${streamName} defines: ${streamVars.size}`);
   console.log(`Missing: ${coreVars.size - streamVars.size}\n`);
 
-  // Build template CSS
   let template = `/*\n * Complete Riverlea variable template for: ${streamName}\n * Generated: ${new Date().toISOString()}\n *\n * Variables marked [MISSING] need values for full theme coverage.\n * Variables marked [SET] already have stream-specific values.\n */\n\n:root {\n`;
 
   for (const [section, vars] of sections) {

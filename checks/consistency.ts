@@ -37,7 +37,6 @@ export function run(): CheckResult {
   const variantIds = new Set(Object.keys(VARIANTS));
   const fontMap = parseFontMap();
 
-  // Definitions ↔ stream directories
   for (const id of variantIds) {
     if (!streamDirs.has(id)) {
       findings.push(
@@ -62,7 +61,6 @@ export function run(): CheckResult {
   }
 
   for (const [id, variant] of Object.entries(VARIANTS)) {
-    // Managed record exists and registers the right stream name
     const mgdFile = join(MANAGED_DIR, `RiverleaStream_${managedClassName(id)}.mgd.php`);
     if (!existsSync(mgdFile)) {
       findings.push(finding('error', id, `Managed record missing: ${mgdFile}`));

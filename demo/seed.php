@@ -3,32 +3,9 @@
 declare(strict_types = 1);
 
 /**
- * Demo/fixture seed for hosted CiviCRM demos.
- *
- * PHP port of scripts/setup-fixtures.ts (helpers in scripts/lib/civi.ts),
- * which remains the version used by the local Docker dev workflow
- * (`npm run fixtures`). This file is CANONICAL for hosted demo installs —
- * run it directly inside a bootstrapped CiviCRM (no docker/cv shelling
- * involved):
- *
- *   cv scr demo/seed.php
- *
- * Installs (idempotent — safe to re-run):
- *   - a demo Afform ("berlinstreamsDemo") with common field types,
- *     reachable at /civicrm/berlinstreams-demo (also anonymously)
- *   - a contribution page + price set (10/25/50 €) and a public event
- *     with online registration
- *   - profile 1 exposed as a standalone form + anonymous permissions
- *   - ~24 sample contacts with emails/addresses/contributions/phones/
- *     activities (source "berlinstreams-sample"), incl. one enriched
- *     demo contact (external_identifier "berlinstreams-demo")
- *   - a SearchKit saved search + table display + Afform route at
- *     /civicrm/berlinstreams-searchkit
- *
- * Does NOT set the active theme (handled elsewhere) and does not check
- * for the optional DressCode extension (read-only info, not a fixture).
- *
- * Errors are not caught here — a failing seed should fail loudly.
+ * Demo fixture seed for hosted demos: `cv scr demo/seed.php` (idempotent).
+ * Canonical twin of scripts/setup-fixtures.ts, which the local Docker workflow
+ * uses; keep both in sync. Errors are not caught — a failing seed fails loudly.
  */
 
 const SEED_AFFORM_LAYOUT = <<<'HTML'
@@ -311,11 +288,8 @@ function seed_slug(string $s): string {
 }
 
 /**
- * Seed ~24 sample contacts (with e-mail, city, contributions) so result
- * tables — SearchKit, contact/contribution search — show real rows
- * instead of empty states. One contact ("Bertha Beispiel") is enriched
- * with phone, activities and contributions for a populated contact summary
- * (external_identifier "berlinstreams-demo", resolved by the visual spec).
+ * Seed ~24 sample contacts so result tables show real rows; "Bertha Beispiel"
+ * (external_identifier "berlinstreams-demo") is enriched for the contact summary.
  */
 // @mago-expect lint:halstead
 // Straight-line fixture data; splitting it is a refactor without test cover.
@@ -434,7 +408,6 @@ function seed_ensureSampleData(): void {
   }
   civicrm_api4('Contribution', 'save', ['checkPermissions' => FALSE, 'records' => $contributions]);
 
-  // Enrich the demo contact for a populated contact summary.
   $demo = $contacts[0];
   $demoId = seed_id($demo);
   civicrm_api4('Contact', 'update', [
@@ -492,9 +465,7 @@ function seed_ensureSampleData(): void {
 }
 
 /**
- * SearchKit fixture: saved search + table display + Afform route, so the
- * catalog shows an actual SearchKit result table (sortable headers, row
- * actions, pager) at /civicrm/berlinstreams-searchkit.
+ * Saved search + table display + Afform route at /civicrm/berlinstreams-searchkit.
  */
 function seed_ensureSearchkitDemo(): void {
   $savedSearch = [
@@ -575,13 +546,9 @@ function seed_ensureSearchkitDemo(): void {
 }
 
 /**
- * Refuse to run outside a demo/dev install.
- *
- * The seed publishes fixtures on public routes and grants the anonymous role
- * a profile permission; on a real instance that is a data leak, not a fixture.
- * A missing environment marker counts as production — the caller has to say
- * so, and BERLINSTREAMS_DEMO=1 is the deliberate override for demo installs
- * that are (wrongly, but commonly) left on the "Production" default.
+ * Refuse to run outside a demo/dev install: the seed opens public routes and
+ * grants anonymous a profile permission. No environment marker counts as
+ * production; BERLINSTREAMS_DEMO=1 overrides for demos left on "Production".
  */
 function seed_assertDemoEnvironment(): void {
   if (getenv('BERLINSTREAMS_DEMO') === '1') {

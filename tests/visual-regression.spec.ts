@@ -14,18 +14,10 @@ import {
 import { errorMessage } from '../scripts/lib/errors';
 
 /**
- * Visual Regression Tests for Berlin Streams
+ * Screenshots every stream variant across CiviCRM page types, light and dark,
+ * into a browsable catalog.
  *
- * Screenshots every stream variant across multiple CiviCRM page types
- * in both light and dark mode. Produces a visual catalog for review.
- *
- * Prerequisites:
- *   - civikitchen Docker running (docker compose up -d)
- *   - berlinstreams extension symlinked into the container
- *   - Riverlea extension enabled
- *   - optional: npm run fixtures (Afform demo), DressCode extension
- *
- * Run: npm run test:visual
+ * Run: npm run test:visual (dev stack up; optionally npm run fixtures)
  */
 
 /**
@@ -117,7 +109,6 @@ for (const stream of STREAMS) {
           const filename = `screenshots/${stream}/${darkMode}/${pageDef.name}.png`;
           await page.screenshot({ path: filename, fullPage: true, type: 'png' });
 
-          // Basic checks
           expect(isErrorPage, `error page title: ${title}`).toBe(false);
           expect(hasCrm).toBeGreaterThan(0);
         });
