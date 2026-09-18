@@ -19,7 +19,7 @@
     "check:drift:update": "bun checks/run.ts --only drift --update",
     "typecheck": "tsc --noEmit",
     "test": "bun checks/run.ts && bun tsc --noEmit",
-    "test:e2e": "bun playwright test tests/accessibility.spec.js",
+    "test:e2e": "bun playwright test tests/accessibility.spec.js tests/mockup-fonts.spec.js",
     "test:a11y": "bun run test:e2e",
     "test:visual": "playwright test tests/visual-regression.spec.ts",
     "screenshots": "playwright test tests/visual-regression.spec.ts && open screenshots/index.html",
