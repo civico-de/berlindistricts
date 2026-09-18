@@ -12,7 +12,7 @@ import {
   readFileSync,
   readdirSync,
 } from 'node:fs';
-import { tmpdir, homedir } from 'node:os';
+import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -76,6 +76,16 @@ function faceFor(css: string, fileBase: string) {
   throw new Error(`no @font-face for ${fileBase}`);
 }
 
+/** Reads the one field this script needs from a package.json; a missing version is an error. */
+function packageVersion(file: string): string {
+  const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'));
+  if (typeof parsed === 'object' && parsed !== null && 'version' in parsed) {
+    const { version } = parsed;
+    if (typeof version === 'string') return version;
+  }
+  throw new Error(`no version in ${file}`);
+}
+
 const work = mkdtempSync(join(homedir(), '.vendor-mockup-fonts-'));
 try {
   writeFileSync(join(work, 'package.json'), '{"name":"fontgrab","private":true}\n');
@@ -92,7 +102,7 @@ try {
   for (const [slug, f] of Object.entries(FAMILIES)) {
     const pkg = pkgName(slug, f.variable);
     const dir = join(work, 'node_modules', ...pkg.split('/'));
-    const meta = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+    const version = packageVersion(join(dir, 'package.json'));
     const wanted: Array<{ css: string; base: string }> = [];
 
     if (f.variable) {
@@ -110,7 +120,7 @@ try {
       const face = faceFor(sheet, base);
       copyFileSync(join(dir, 'files', `${base}.woff2`), join(OUT, `${base}.woff2`));
       faces.push(
-        `/* ${face.family}${face.style === 'italic' ? ' italic' : ''} — ${pkg}@${meta.version} */\n` +
+        `/* ${face.family}${face.style === 'italic' ? ' italic' : ''} — ${pkg}@${version} */\n` +
           `@font-face {\n` +
           `  font-family: '${face.family}';\n` +
           `  font-style: ${face.style};\n` +
@@ -127,8 +137,9 @@ try {
           ? 'OFL-1.1'
           : /Apache License/i.test(licenseText)
             ? 'Apache-2.0'
-            : (meta.license ?? 'unknown');
-        provenance.push(`| ${face.family} | \`${pkg}\` | ${meta.version} | ${kind} |`);
+            : null;
+        if (!kind) throw new Error(`unrecognised licence text in ${pkg}`);
+        provenance.push(`| ${face.family} | \`${pkg}\` | ${version} | ${kind} |`);
       }
     }
   }
