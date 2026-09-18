@@ -81,9 +81,11 @@ const VARIANT_NAMES = {
 };
 
 async function setDarkMode(page, enabled) {
-  // Read/flip through window: the page owns both, and a bare identifier here
-  // would resolve to this function's own `isDark` const instead.
-  const isDark = await page.evaluate(() => window.isDark);
+  // The page keeps its `isDark` in script scope, so the state is read off the
+  // toggle it drives; `window.isDark` is undefined and would flip every call.
+  const isDark = await page.evaluate(() =>
+    document.getElementById('darkToggle').classList.contains('active'),
+  );
   if (isDark !== enabled) {
     await page.evaluate(() => window.toggleDark());
     await page.waitForTimeout(500);
