@@ -4,6 +4,7 @@ export default defineConfig({
   testDir: './tests',
   timeout: 30000,
   // Live specs mutate global instance state (theme/dark mode) — never parallelize.
+  // Not describe.configure({ mode: 'serial' }): it skips every later test after one failure.
   workers: 1,
   globalSetup: './tests/global-setup.ts',
   // Without the html reporter there is no playwright-report/ at all, so an

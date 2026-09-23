@@ -27,6 +27,9 @@ accessibility/visual tests. Use `npm run flush`, not plain `cv flush`, because
 the script also changes stream modification dates and invalidates browser asset
 URLs.
 
+Playwright `--grep` matches project, file, `describe` and test title joined with
+spaces; the `›` separator from the reporter never appears in that string.
+
 Read `docs/ARCHITECTURE.md` for the full generation model, Docker workflow,
 checks, known Riverlea limitations, and design procedure. Track upstream
 workarounds in `docs/upstream-issues.md`.

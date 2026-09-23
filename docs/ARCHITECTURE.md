@@ -289,6 +289,9 @@ Fonts are loaded via the `hook_civicrm_coreResourceList` hook in `berlinstreams.
 | Button box-shadow / font-weight / font | No consumed Riverlea variables (docs/upstream-issues.md #1) | Override with `!important` on matching selectors |
 | Label text-transform | No variable exists | Custom CSS on `.crm-container label` |
 | Active tab bg color | `--crm-tab-bg-active` also applies to tab PANEL content | Custom CSS on `.ui-tabs-nav li.ui-tabs-active` |
+| Active tab text color | No variable exists | Custom CSS on `.ui-tabs-active a` |
+| Button hover effect (transform/shift) | No hover variable exists | Custom CSS on the `:hover` button selectors |
+| Tabular numerals | No `font-variant-numeric` variable | Custom CSS |
 | Tab/link focus ring | Drupal Claro uses green `--color-focus` via `box-shadow` | Override `.page-wrapper .crm-container *:focus { box-shadow: none }` |
 | Link focus outline | Riverlea uses `-webkit-focus-ring-color` (blue) | Override `.crm-container a:focus { outline: none }` |
 | CiviCRM menubar | No Riverlea variables for menubar | Style `#civicrm-menu-nav` directly |
