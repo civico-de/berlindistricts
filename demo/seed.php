@@ -347,11 +347,11 @@ function seed_ensureSampleData(): void {
     $records[] = ['contact_type' => 'Organization', 'organization_name' => $name, 'source' => SEED_SAMPLE_SOURCE];
   }
   // array_map('seed_row', ...) narrows the Result rows from mixed to
-  // array<string, mixed> at this phpstan boundary (see seed_row()).
-  $contacts = array_map('seed_row', civicrm_api4('Contact', 'save', [
+  // array<string, mixed>; array_values() makes the row keys list indexes.
+  $contacts = array_values(array_map('seed_row', civicrm_api4('Contact', 'save', [
     'checkPermissions' => FALSE,
     'records' => $records,
-  ])->getArrayCopy());
+  ])->getArrayCopy()));
   $cities = array_merge(
     array_map(fn ($i) => $i[2], $individuals),
     array_map(fn ($o) => $o[1], $orgs),
@@ -367,8 +367,11 @@ function seed_ensureSampleData(): void {
         seed_slug($individuals[$i][0]) . '.' . str_replace(' ', '-', seed_slug($individuals[$i][1])) . '@example.org';
     }
     else {
-      $orgName = $orgs[$i - $individualsCount][0];
-      $email = 'info@' . preg_replace('/[^a-z0-9]+/', '-', seed_slug($orgName)) . '.example.org';
+      $domain = preg_replace('/[^a-z0-9]+/', '-', seed_slug($orgs[$i - $individualsCount][0]));
+      if ($domain === NULL) {
+        throw new \RuntimeException('Could not slug an organization name.');
+      }
+      $email = 'info@' . $domain . '.example.org';
     }
     $emailRecords[] = ['contact_id' => $c['id'], 'email' => $email, 'is_primary' => TRUE];
   }
