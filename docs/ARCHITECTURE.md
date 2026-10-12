@@ -234,7 +234,7 @@ saved search + table display + Afform route at
 `cv` inside the container runs as www-data automatically. All scripts and
 specs talk to the instance via `scripts/lib/civi.ts` — overridable with
 `BASE_URL`, `CK_COMPOSE_PROJECT`, `CIVI_ADMIN_USER`/`CIVI_ADMIN_PASS`.
-Sibling experiment: `../nav` (berlinnav, vertical sidebar navigation extension)
+Sibling experiment: `../berlinnav` (berlinnav, vertical sidebar navigation extension)
 syncs into this instance via its `scripts/dev-sync.sh` (no bind mount —
 recreating the app container would re-run provisioning).
 DressCode (component gallery, optional) is not in the standard extension
