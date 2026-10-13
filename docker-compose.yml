@@ -9,7 +9,7 @@
 
 services:
   app:
-    image: ghcr.io/jfilter/civikitchen:standalone
+    image: ghcr.io/civico-de/civikitchen:standalone
     depends_on:
       db:
         condition: service_healthy

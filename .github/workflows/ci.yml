@@ -35,7 +35,7 @@ permissions:
 
 jobs:
   ci:
-    uses: jfilter/civikitchen/.github/workflows/extension-ci.yml@v1
+    uses: civico-de/civikitchen/.github/workflows/extension-ci.yml@v1
     with:
       key: berlinstreams
       js_tests: true      # runs `bun run test` — see package.json

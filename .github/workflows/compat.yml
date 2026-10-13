@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   compat:
-    uses: jfilter/civikitchen/.github/workflows/extension-ci.yml@v1
+    uses: civico-de/civikitchen/.github/workflows/extension-ci.yml@v1
     with:
       key: berlinstreams
       playwright: true       # runs `bun run test:e2e`
