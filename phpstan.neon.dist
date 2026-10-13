@@ -1,5 +1,6 @@
 parameters:
 	level: 10
+	phpVersion: 80200
 	# Runtime checks on decoded JSON / APIv4 rows must not be reported as
 	# redundant; PEAR-era PHPDocs lie (a documented "array" can be a PEAR_Error).
 	treatPhpDocTypesAsCertain: false

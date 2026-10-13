@@ -18,6 +18,11 @@
   <compatibility>
     <ver>6.10</ver>
   </compatibility>
+  <php_compatibility mode="list">
+    <ver>8.2</ver>
+    <ver>8.3</ver>
+    <ver>8.4</ver>
+  </php_compatibility>
   <requires>
     <ext>riverlea</ext>
   </requires>
