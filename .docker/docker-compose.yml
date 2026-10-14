@@ -52,7 +52,7 @@ services:
       - ./init.d:/civikitchen-init.d:ro
 
   db:
-    image: mariadb:10.11
+    image: mariadb:13.0
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: civicrm
