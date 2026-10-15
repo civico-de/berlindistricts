@@ -6,6 +6,7 @@ policy:
   license: Proprietary
   npm_license: UNLICENSED
   copyright: 'civico GmbH'
+  renovate_preset: github>civico-de/renovate
   # One 17-line coreResourceList hook; behaviour is covered by the TypeScript
   # harness in checks/ (incl. its own coverage check), not by PHPUnit.
   tests:
