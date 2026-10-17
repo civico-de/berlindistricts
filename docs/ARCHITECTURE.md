@@ -210,7 +210,7 @@ back to the checkouts listed in `checks/lib/paths.ts`.
 ## Docker Setup
 
 `docker-compose.yml` runs a **civikitchen standalone** instance
-(`ghcr.io/jfilter/civikitchen:standalone`) on port 8080 with the repo
+(`ghcr.io/civico-de/civikitchen:standalone`) on port 8080 with the repo
 bind-mounted as extension, riverlea + berlinstreams enabled and the
 civikitchen **`verein,mailing` profiles** applied in order on first boot
 (Musterverein e.V. with members, memberships, contributions, SEPA, plus
