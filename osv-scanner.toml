@@ -1,4 +1,0 @@
-[[IgnoredVulns]]
-id = "GHSA-vfj7-8cjw-p6xm"
-ignoreUntil = 2027-01-15T00:00:00Z
-reason = "braces 3.0.3 is the newest release and the advisory names no fixed version. It reaches bun.lock only through stylelint (micromatch, fast-glob), a devDependency that lints the stream CSS in development and CI; the shipped extension contains no JavaScript dependency, and the glob patterns braces expands come from this repo's own config. Renew or drop once a fixed braces release exists."
