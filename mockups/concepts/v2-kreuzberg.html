@@ -128,11 +128,11 @@
     <div class="max-w-2xl mx-auto">
 
     <div class="variant-card kg rounded-xl" id="kg2026"
-         style="--accent: #FF6B2C; --accent-2: #FFD166; --accent-light: #FFF0E6;
+         style="--accent: #C53B00; --accent-2: #FFD166; --accent-text: #C53B00; --inverse: #17130F; --accent-light: #FFF0E6;
                 --bg: #F4EEE5; --surface: #FFFFFF; --surface-2: #FFF7EF; --text: #17130F; --text-muted: #6F6358;
                 --border: #17130F; --shadow: 5px 5px 0 #17130F;
                 --success: #2D7A54; --success-light: #E8F6EE;
-                --warning: #B76A10; --warning-light: #FFF4E5;
+                --warning: #A25E0E; --warning-light: #FFF4E5;
                 --danger: #BF2D1F; --danger-light: #FDECEA;
                 background-color: var(--bg); color: var(--text);">
       <div class="p-1.5">
@@ -141,11 +141,11 @@
           <span class="kg-mono text-xs ml-2">Signal Grid / 2026</span>
         </div>
 
-        <div class="flex items-center justify-between px-3 py-2 mb-3" style="background: var(--text); border: 2px solid var(--border); box-shadow: var(--shadow);">
+        <div class="flex items-center justify-between px-3 py-2 mb-3" style="background: var(--inverse); border: 2px solid var(--border); box-shadow: var(--shadow);">
           <span class="text-white font-bold text-sm tracking-wider">CIVICRM</span>
           <div class="flex gap-2">
             <span class="kg-mono text-xs px-2 py-1" style="color: var(--accent-2);">Search</span>
-            <span class="kg-mono text-xs px-2 py-1" style="color: var(--accent);">Contacts</span>
+            <span class="kg-mono text-xs px-2 py-1" style="color: #FF6B2C;">Contacts</span>
             <span class="kg-mono text-xs px-2 py-1 text-gray-400">Contributions</span>
             <span class="kg-mono text-xs px-2 py-1 text-gray-400">Events</span>
           </div>
@@ -176,7 +176,7 @@
 
         <div class="flex flex-wrap gap-2 px-3 mb-3">
           <button class="kg-btn" style="background: var(--accent); color: white; border-color: var(--border); box-shadow: var(--shadow);">Save Contact</button>
-          <button class="kg-btn" style="background: var(--text); color: white; border-color: var(--border); box-shadow: var(--shadow);">Log Activity</button>
+          <button class="kg-btn" style="background: var(--inverse); color: white; border-color: var(--border); box-shadow: var(--shadow);">Log Activity</button>
           <button class="kg-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Add Contribution</button>
           <button class="kg-btn" style="background: var(--surface-2); color: var(--text); border-color: var(--border);">More Actions</button>
         </div>
@@ -184,7 +184,7 @@
         <div class="px-3 mb-3">
           <table class="w-full">
             <thead>
-              <tr style="background: var(--text); color: white;">
+              <tr style="background: var(--inverse); color: white;">
                 <th style="border-color: var(--border);">Recent Contribution</th>
                 <th style="border-color: var(--border);">Amount</th>
                 <th style="border-color: var(--border);">Date</th>
@@ -193,12 +193,12 @@
             <tbody>
               <tr style="background: var(--surface);">
                 <td style="border-color: var(--border);">Spring campaign</td>
-                <td style="border-color: var(--border); color: var(--accent); font-weight: 700;">EUR 120.00</td>
+                <td style="border-color: var(--border); color: var(--accent-text); font-weight: 700;">EUR 120.00</td>
                 <td style="border-color: var(--border);">2026-03-01</td>
               </tr>
               <tr style="background: var(--surface-2);">
                 <td style="border-color: var(--border);">Membership renewal</td>
-                <td style="border-color: var(--border); color: var(--accent); font-weight: 700;">EUR 50.00</td>
+                <td style="border-color: var(--border); color: var(--accent-text); font-weight: 700;">EUR 50.00</td>
                 <td style="border-color: var(--border);">2026-02-15</td>
               </tr>
             </tbody>
@@ -208,12 +208,12 @@
         <div class="px-3 mb-3">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
             <div>
-              <label class="kg-mono block text-xs mb-1" style="color: var(--text);">Email Address</label>
-              <input class="kg-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de">
+              <label for="v2-kreuzberg-f1" class="kg-mono block text-xs mb-1" style="color: var(--text);">Email Address</label>
+              <input id="v2-kreuzberg-f1" class="kg-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de">
             </div>
             <div>
-              <label class="kg-mono block text-xs mb-1" style="color: var(--text);">Membership Type</label>
-              <select class="kg-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+              <label for="v2-kreuzberg-f2" class="kg-mono block text-xs mb-1" style="color: var(--text);">Membership Type</label>
+              <select id="v2-kreuzberg-f2" class="kg-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
                 <option>Standard Member</option>
               </select>
             </div>
@@ -226,7 +226,7 @@
         </div>
 
         <div class="px-3 mb-3">
-          <div class="kg-accordion-header" style="background: var(--text); color: white; border-color: var(--border);">▾ Address + Custom Fields</div>
+          <div class="kg-accordion-header" style="background: var(--inverse); color: white; border-color: var(--border);">▾ Address + Custom Fields</div>
           <div class="p-3 text-xs" style="background: var(--surface); border: 2px solid var(--border); border-top: 0;">
             Sonnenallee 42, 12045 Berlin<br>
             Source: Street fundraiser / Preference: SMS + Email
@@ -240,7 +240,7 @@
         </div>
 
         <div class="px-3 pb-3">
-          <div class="p-2 text-xs font-bold uppercase tracking-wider" style="background: var(--text); color: white; border-left: 4px solid var(--accent); box-shadow: var(--shadow);">
+          <div class="p-2 text-xs font-bold uppercase tracking-wider" style="background: var(--inverse); color: white; border-left: 4px solid var(--accent); box-shadow: var(--shadow);">
             Saved to CiviCRM / campaign queue synced
           </div>
         </div>
@@ -255,6 +255,10 @@
 
     const darkColors = {
       kg2026: {
+        '--accent-text': '#FF6B2C',
+        '--success': '#389869',
+        '--warning': '#C37111',
+        '--inverse': '#2B2420',
         '--bg': '#0F0D0C',
         '--surface': '#191513',
         '--surface-2': '#241C18',

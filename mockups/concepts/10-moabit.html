@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Berlin Streams – Tempelhof / Runway Retrofuture</title>
+  <title>Berlin Streams – Moabit / Civic Blueprint</title>
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <style>
     /* === Page shell styles === */
@@ -945,46 +945,52 @@
       background: rgba(255, 255, 255, 0.02);
     }
 
-    /* === Tempelhof theme variables === */
-    .theme-tempelhof {
+    /* === Moabit theme variables === */
+    .theme-moabit {
       --index: 0;
-      --text: #f3f6ff;
-      --muted: #a6b0c9;
-      --display-font: "Orbitron", sans-serif;
-      --body-font: "Exo 2", sans-serif;
+      --text: #182947;
+      --muted: #5b6a84;
+      --display-font: "Red Hat Display", sans-serif;
+      --body-font: "Public Sans", sans-serif;
       --mono-font: "IBM Plex Mono", monospace;
-      --surface: rgba(23, 29, 45, 0.92);
-      --surface-strong: rgba(28, 35, 56, 0.95);
-      --outer-line: rgba(255, 255, 255, 0.1);
-      --line: rgba(255, 255, 255, 0.12);
-      --input-bg: rgba(15, 20, 33, 0.88);
-      --accent-gradient: linear-gradient(135deg, #78f1ff 0%, #ff9d5f 100%);
-      --accent-strong: #95f4ff;
-      --accent-wash: rgba(120, 241, 255, 0.1);
-      --accent-line: rgba(120, 241, 255, 0.22);
-      --radius-m: 28px;
-      --radius-s: 20px;
-      --preview-radius: 30px;
-      --preview-bg: linear-gradient(180deg, rgba(18, 24, 38, 0.98), rgba(8, 12, 22, 0.96));
-      --preview-shadow: 0 26px 70px rgba(0, 0, 0, 0.44);
+      --surface: rgba(247, 250, 255, 0.96);
+      --surface-strong: rgba(239, 245, 255, 0.96);
+      --outer-line: rgba(24, 41, 71, 0.1);
+      --line: rgba(52, 94, 234, 0.18);
+      --input-bg: rgba(255, 255, 255, 0.96);
+      --accent-gradient: linear-gradient(135deg, #4d73f8 0%, #53c7d8 100%);
+      --accent-strong: #3658d3;
+      --accent-wash: rgba(77, 115, 248, 0.12);
+      --accent-line: rgba(77, 115, 248, 0.24);
+      --radius-m: 18px;
+      --radius-s: 14px;
+      --preview-radius: 20px;
+      --preview-bg: rgba(244, 248, 255, 0.92);
+      --preview-shadow: 0 20px 50px rgba(88, 110, 168, 0.14);
       --outer-glow:
-        radial-gradient(circle at 12% 10%, rgba(255, 157, 95, 0.24), transparent 18%),
-        radial-gradient(circle at 90% 12%, rgba(120, 241, 255, 0.2), transparent 22%),
-        linear-gradient(180deg, #11182a 0%, #0a101d 52%, #0b1020 100%);
+        radial-gradient(circle at 14% 0%, rgba(77, 115, 248, 0.2), transparent 16%),
+        linear-gradient(180deg, #eef3ff 0%, #dde8ff 52%, #f3f6fe 100%);
       --preview-pattern:
-        repeating-linear-gradient(135deg, rgba(255, 157, 95, 0.08) 0 16px, transparent 16px 32px),
-        linear-gradient(180deg, rgba(120, 241, 255, 0.1), transparent 24%);
+        linear-gradient(rgba(77, 115, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(83, 199, 216, 0.08) 1px, transparent 1px);
       --preview-pattern-opacity: 0.9;
-      --accent-shadow: 0 18px 34px rgba(120, 241, 255, 0.14);
-      --brand-ink: #0b1d21;
+      --accent-shadow: 0 18px 34px rgba(77, 115, 248, 0.14);
+      --brand-ink: #f7fbff;
     }
 
-    .theme-tempelhof .theme-title h3,
-    .theme-tempelhof .kpi-note,
-    .theme-tempelhof th,
-    .theme-tempelhof .field label {
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .theme-moabit .district-chip,
+    .theme-moabit .font-chip,
+    .theme-moabit .utility-pill,
+    .theme-moabit .field label,
+    .theme-moabit th,
+    .theme-moabit .kpi-note {
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    .theme-moabit .panel,
+    .theme-moabit .kpi,
+    .theme-moabit .theme-footer {
+      border-style: dashed;
     }
 
     /* === Body font override === */
@@ -1016,6 +1022,13 @@
       --brand-ink: var(--dark-brand-ink, #061118);
     }
 
+
+    body[data-ui-mode="dark"] .theme-moabit {
+      --dark-outer-glow:
+        radial-gradient(circle at top left, rgba(122, 210, 255, 0.16), transparent 22%),
+        radial-gradient(circle at 90% 10%, rgba(255, 184, 98, 0.12), transparent 18%),
+        linear-gradient(180deg, #111827 0%, #0b121d 56%, #0a0f18 100%);
+    }
 
     /* === Animations + responsive === */
     @keyframes card-rise {
@@ -1110,7 +1123,7 @@
     <header style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
       <div>
         <h1 style="margin:0; font-family: var(--mono); font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:var(--page-muted);">Berlin Streams</h1>
-        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Tempelhof <span style="color:var(--page-muted); font-weight:400;">/ Runway Retrofuture</span></h2>
+        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Moabit <span style="color:var(--page-muted); font-weight:400;">/ Civic Blueprint</span></h2>
       </div>
       <div class="mode-switch" role="group" aria-label="Preview mode">
         <button class="mode-btn active" type="button" data-mode-button="light">Light</button>
@@ -1119,130 +1132,130 @@
     </header>
 
     <section class="theme-grid" style="grid-template-columns:1fr;">
-      <article class="theme-card theme-tempelhof">
+      <article class="theme-card theme-moabit">
         <header class="theme-head">
           <div class="district-row">
-            <span class="district-chip">Tempelhof / Runway Retrofuture</span>
-            <span class="font-chip">Orbitron + Exo 2</span>
+            <span class="district-chip">Moabit / Civic Blueprint</span>
+            <span class="font-chip">Red Hat Display + Public Sans</span>
           </div>
           <div class="theme-title">
-            <h3>Tempelhof</h3>
-            <p>Retrofuture done with restraint. Chrome-adjacent gradients, runway stripes, and a controlled sci-fi edge for innovation programs and civic labs.</p>
+            <h3>Moabit</h3>
+            <p>Municipal modernism with blueprint lines and precise labels. This is the most public-service-coded variation: trustworthy, operational, and not boring.</p>
           </div>
           <div class="tag-row">
-            <span class="tag">retrofuture</span>
-            <span class="tag">motion-ready</span>
-            <span class="tag">lab platform</span>
+            <span class="tag">public infrastructure</span>
+            <span class="tag">utility modernism</span>
+            <span class="tag">civic clarity</span>
           </div>
         </header>
         <div class="preview">
           <div class="app-topbar">
             <div class="brand">
-              <div class="brand-mark">TF</div>
+              <div class="brand-mark">MB</div>
               <div class="brand-copy">
-                <strong>CiviCRM / innovation runway</strong>
-                <span>labs, prototypes, accelerator cohorts</span>
+                <strong>CiviCRM / civic blueprint</strong>
+                <span>service planning, grants, compliance</span>
               </div>
             </div>
             <div class="utility-row">
-              <span class="utility-pill">cohort 07</span>
-              <span class="utility-pill">demo in 9d</span>
+              <span class="utility-pill">sla 97%</span>
+              <span class="utility-pill">audit clean</span>
             </div>
           </div>
           <div class="kpi-row">
             <div class="kpi">
-              <span class="kpi-label">Pilot teams</span>
-              <div class="kpi-value">24</div>
-              <div class="kpi-note">active</div>
+              <span class="kpi-label">Cases reviewed</span>
+              <div class="kpi-value">1,904</div>
+              <div class="kpi-note">month to date</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Funding matched</span>
-              <div class="kpi-value">EUR 920k</div>
-              <div class="kpi-note">secured</div>
+              <span class="kpi-label">Compliance pass</span>
+              <div class="kpi-value">99.1%</div>
+              <div class="kpi-note">last audit</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Mentor sessions</span>
-              <div class="kpi-value">148</div>
-              <div class="kpi-note">booked</div>
+              <span class="kpi-label">Grant stages</span>
+              <div class="kpi-value">42</div>
+              <div class="kpi-note">open</div>
             </div>
           </div>
           <div class="content-grid">
             <section class="panel">
               <div class="profile-top">
-                <div class="avatar">LP</div>
+                <div class="avatar">HK</div>
                 <div>
-                  <h4 class="profile-name">Lena Pahl</h4>
-                  <div class="profile-role">Program architect / civic lab / Tempelhofer Feld</div>
+                  <h4 class="profile-name">Hanna Krause</h4>
+                  <div class="profile-role">Program controller / district services / Westhafen</div>
                 </div>
               </div>
               <div class="meter-grid">
                 <div class="meter">
-                  <div class="meter-head"><span>Cohort momentum</span><span>86%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:86%"></span></div>
+                  <div class="meter-head"><span>Documentation depth</span><span>95%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:95%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Demo readiness</span><span>72%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:72%"></span></div>
+                  <div class="meter-head"><span>Cross-team visibility</span><span>83%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:83%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Mentor match quality</span><span>91%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:91%"></span></div>
+                  <div class="meter-head"><span>Escalation frequency</span><span>12%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:12%"></span></div>
                 </div>
               </div>
             </section>
             <section class="panel">
               <div class="panel-title">
-                <strong>Runway board</strong>
-                <span>milestones</span>
+                <strong>Review board</strong>
+                <span>quarter controls</span>
               </div>
               <table>
                 <thead>
-                  <tr><th>Track</th><th>Stage</th></tr>
+                  <tr><th>Module</th><th>State</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Mobility equity</td><td class="table-amount">pilot</td></tr>
-                  <tr><td>Food circularity</td><td class="table-amount">review</td></tr>
-                  <tr><td>Public data commons</td><td class="table-amount">launch</td></tr>
+                  <tr><td>Grant disbursement</td><td class="table-amount">verified</td></tr>
+                  <tr><td>Household cases</td><td class="table-amount">review</td></tr>
+                  <tr><td>Volunteer insurance</td><td class="table-amount">renew</td></tr>
                 </tbody>
               </table>
-              <div class="alert">The key is not to overdo the sci-fi. Use it where the program genuinely needs a forward-looking public-tech identity.</div>
+              <div class="alert">This is the most transferable option if you want a long-term default theme for civic software and not just a campaign look.</div>
             </section>
           </div>
           <section class="panel">
             <div class="panel-title">
-              <strong>Milestone control</strong>
-              <span>cohort ops</span>
+              <strong>Compliance action</strong>
+              <span>structured workflow</span>
             </div>
             <div class="form-grid">
               <div class="field">
-                <label>Lead mentor</label>
-                <input class="input" value="Lena Pahl">
+                <label for="10-moabit-f1">Reviewer</label>
+                <input id="10-moabit-f1" class="input" value="Hanna Krause">
               </div>
               <div class="field">
-                <label>Next gate</label>
-                <input class="input" value="public demo / 29 Mar">
+                <label for="10-moabit-f2">Control note</label>
+                <input id="10-moabit-f2" class="input" value="sample set locked / annex pending">
               </div>
             </div>
             <div class="toolbar">
-              <span class="btn primary">Advance stage</span>
-              <span class="btn secondary">Open brief</span>
-              <span class="btn ghost">Hold cohort</span>
+              <span class="btn primary">Approve batch</span>
+              <span class="btn secondary">Open checklist</span>
+              <span class="btn ghost">Return for edits</span>
             </div>
           </section>
           <div class="bottom-row">
             <div class="tab-row">
-              <span class="tab active">pipeline</span>
-              <span class="tab">mentors</span>
-              <span class="tab">funding</span>
+              <span class="tab active">review</span>
+              <span class="tab">grants</span>
+              <span class="tab">audit</span>
             </div>
           </div>
         </div>
         <footer class="theme-footer">
           <div>
             <strong>Why roll this out</strong>
-            Strong for innovation hubs, labs, and programs that need to signal future-facing civic technology without falling into cheesy futurism.
+            Probably the best default candidate if you want a new baseline CiviCRM theme with longevity, civic trust, and operational discipline.
           </div>
-          <div class="score">fit 8.2/10</div>
+          <div class="score">fit 9.4/10</div>
         </footer>
       </article>
     </section>

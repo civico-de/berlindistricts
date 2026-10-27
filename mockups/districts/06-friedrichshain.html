@@ -27,7 +27,7 @@
   <div class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm" id="topbar">
     <div>
       <h1 class="text-xl font-bold text-gray-900">Berlin Streams – Friedrichshain</h1>
-      <p class="text-sm text-gray-500 section-desc mt-0.5">Font: Space Grotesk + IBM Plex Mono. Muted accents, monospace data labels.</p>
+      <p class="text-sm text-gray-600 section-desc mt-0.5">Font: Space Grotesk + IBM Plex Mono. Muted accents, monospace data labels.</p>
     </div>
     <div class="flex items-center gap-3">
       <span class="text-sm font-medium text-gray-600" id="modeLabel">Light Mode</span>
@@ -79,7 +79,7 @@
             <tbody><tr style="border-bottom: 1px solid var(--border);"><td style="padding:8px 12px; font-size:13px;">Donation</td><td style="padding:8px 12px; font-size:13px; color: var(--accent-fg, var(--accent)); font-weight:600; font-variant-numeric:tabular-nums;">€120</td><td style="padding:8px 12px; font-size:13px; color: var(--text-muted);">2026-03</td></tr>
             <tr><td style="padding:8px 12px; font-size:13px;">Member</td><td style="padding:8px 12px; font-size:13px; color: var(--accent-fg, var(--accent)); font-weight:600; font-variant-numeric:tabular-nums;">€50</td><td style="padding:8px 12px; font-size:13px; color: var(--text-muted);">2026-02</td></tr></tbody></table>
           </div>
-          <div class="px-1 mb-2"><label class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Email</label><input class="input w-full" style="background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: ${t.radius};" value="max@example.de" /></div>
+          <div class="px-1 mb-2"><label for="06-friedrichshain-f1" class="block text-xs font-medium mb-1" style="color: var(--text-muted);">Email</label><input id="06-friedrichshain-f1" class="input w-full" style="background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: ${t.radius};" value="max@example.de" /></div>
           <div class="px-1 mb-2 space-y-1.5">
             <div class="alert" style="background: var(--success-light); border-left: 3px solid var(--success); color: var(--success); border-radius: ${t.radius};">Saved.</div>
             <div class="alert" style="background: var(--danger-light); border-left: 3px solid var(--danger); color: var(--danger); border-radius: ${t.radius};">Error.</div>
@@ -90,7 +90,7 @@
     }
 
     const sec = { title: 'Friedrichshain \u2014 \u201CLinear Dark\u201D / Developer Tool', desc: 'Font: Space Grotesk + IBM Plex Mono. Muted accents, monospace data labels.', ids: ['fh1','fh2','fh3'] };
-    let html = `<div class="px-6 pt-4 pb-2"><h2 class="text-lg font-bold text-gray-800">${sec.title}</h2><p class="text-sm text-gray-500 section-desc">${sec.desc}</p></div>`;
+    let html = `<div class="px-6 pt-4 pb-2"><h2 class="text-lg font-bold text-gray-800">${sec.title}</h2><p class="text-sm text-gray-600 section-desc">${sec.desc}</p></div>`;
     html += `<div class="grid grid-cols-3 gap-4 px-6 pb-4">`;
     for (const id of sec.ids) { html += renderCard(id, themes[id]); }
     html += `</div>`;
@@ -115,7 +115,7 @@
       topBar.querySelector('h1').style.color = isDark ? '#f0f0f0' : '';
       label.style.color = isDark ? '#bbb' : '';
       document.querySelectorAll('h2').forEach(h => h.style.color = isDark ? '#f0f0f0' : '');
-      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#888' : '');
+      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#a3a3a3' : '');
 
       for (const [id, t] of Object.entries(themes)) {
         const el = document.getElementById(id);

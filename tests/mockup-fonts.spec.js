@@ -12,7 +12,7 @@ const PAGES = [
     families: ['Inter', 'IBM Plex Sans', 'IBM Plex Mono', 'Geist', 'Playfair Display'],
   },
   {
-    path: '/codex/03-neukoelln.html',
+    path: '/concepts/03-neukoelln.html',
     families: ['Manrope', 'IBM Plex Mono', 'Bricolage Grotesque', 'DM Sans'],
   },
   { path: '/districts/10-treptow.html', families: ['Source Serif 4', 'Source Sans 3'] },

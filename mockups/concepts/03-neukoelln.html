@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Berlin Streams – Treptow / Forest Signal</title>
+  <title>Berlin Streams – Neukölln / Night Editorial</title>
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <style>
     /* === Page shell styles === */
@@ -945,45 +945,50 @@
       background: rgba(255, 255, 255, 0.02);
     }
 
-    /* === Treptow theme variables === */
-    .theme-treptow {
+    /* === Neukölln theme variables === */
+    .theme-neukoelln {
       --index: 0;
-      --text: #173022;
-      --muted: #5c7365;
-      --display-font: "Red Hat Display", sans-serif;
-      --body-font: "Public Sans", sans-serif;
+      --text: #fff0e8;
+      --muted: #ceb3bf;
+      --display-font: "Bricolage Grotesque", sans-serif;
+      --body-font: "DM Sans", sans-serif;
       --mono-font: "IBM Plex Mono", monospace;
-      --surface: rgba(251, 255, 249, 0.92);
-      --surface-strong: rgba(244, 252, 240, 0.96);
-      --outer-line: rgba(23, 48, 34, 0.1);
-      --line: rgba(23, 48, 34, 0.12);
-      --input-bg: rgba(255, 255, 255, 0.92);
-      --accent-gradient: linear-gradient(135deg, #2d965f 0%, #93d267 100%);
-      --accent-strong: #2d7d53;
-      --accent-wash: rgba(45, 150, 95, 0.14);
-      --accent-line: rgba(45, 150, 95, 0.26);
-      --radius-m: 20px;
-      --radius-s: 16px;
-      --preview-radius: 24px;
-      --preview-bg: rgba(248, 255, 246, 0.9);
-      --preview-shadow: 0 22px 60px rgba(82, 119, 85, 0.14);
+      --surface: rgba(31, 18, 30, 0.78);
+      --surface-strong: rgba(40, 23, 38, 0.86);
+      --outer-line: rgba(255, 255, 255, 0.09);
+      --line: rgba(255, 255, 255, 0.11);
+      --input-bg: rgba(21, 12, 21, 0.84);
+      --accent-gradient: linear-gradient(135deg, #ff8956 0%, #ffcf74 100%);
+      --accent-strong: #ffbe7f;
+      --accent-wash: rgba(255, 137, 86, 0.16);
+      --accent-line: rgba(255, 137, 86, 0.3);
+      --radius-m: 24px;
+      --radius-s: 18px;
+      --preview-radius: 30px;
+      --preview-bg: rgba(17, 10, 18, 0.78);
+      --preview-blur: 8px;
+      --preview-shadow: 0 28px 72px rgba(6, 2, 8, 0.44);
       --outer-glow:
-        radial-gradient(circle at top left, rgba(45, 150, 95, 0.26), transparent 22%),
-        linear-gradient(180deg, #eff9ed 0%, #dfeeda 52%, #f4fbf2 100%);
+        radial-gradient(circle at 14% 8%, rgba(255, 137, 86, 0.28), transparent 18%),
+        radial-gradient(circle at 90% 12%, rgba(255, 207, 116, 0.2), transparent 22%),
+        linear-gradient(180deg, #1c121d 0%, #130d16 48%, #120a12 100%);
       --preview-pattern:
-        radial-gradient(circle at 10% 16%, rgba(45, 150, 95, 0.12), transparent 18%),
-        repeating-linear-gradient(120deg, rgba(45, 150, 95, 0.07) 0 2px, transparent 2px 16px),
-        repeating-linear-gradient(-30deg, rgba(147, 210, 103, 0.06) 0 2px, transparent 2px 18px);
-      --preview-pattern-opacity: 0.95;
-      --accent-shadow: 0 18px 34px rgba(45, 150, 95, 0.14);
-      --brand-ink: #0f2216;
+        radial-gradient(circle at 12% 0%, rgba(255, 137, 86, 0.2), transparent 16%),
+        radial-gradient(circle at 95% 10%, rgba(255, 207, 116, 0.12), transparent 18%),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 14px, transparent 14px 28px);
+      --preview-pattern-opacity: 1;
+      --accent-shadow: 0 16px 32px rgba(255, 137, 86, 0.24);
+      --brand-ink: #2d1105;
     }
 
-    .theme-treptow .preview,
-    .theme-treptow .panel,
-    .theme-treptow .kpi {
-      border-style: solid;
+    .theme-neukoelln .theme-title h3 {
+      font-size: clamp(2.15rem, 3vw, 3rem);
     }
+
+    .theme-neukoelln .tag {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
 
     /* === Body font override === */
     .theme-card,
@@ -1014,13 +1019,6 @@
       --brand-ink: var(--dark-brand-ink, #061118);
     }
 
-
-    body[data-ui-mode="dark"] .theme-treptow {
-      --dark-outer-glow:
-        radial-gradient(circle at top left, rgba(122, 210, 255, 0.16), transparent 22%),
-        radial-gradient(circle at 90% 10%, rgba(255, 184, 98, 0.12), transparent 18%),
-        linear-gradient(180deg, #111827 0%, #0b121d 56%, #0a0f18 100%);
-    }
 
     /* === Animations + responsive === */
     @keyframes card-rise {
@@ -1115,7 +1113,7 @@
     <header style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
       <div>
         <h1 style="margin:0; font-family: var(--mono); font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:var(--page-muted);">Berlin Streams</h1>
-        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Treptow <span style="color:var(--page-muted); font-weight:400;">/ Forest Signal</span></h2>
+        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Neukölln <span style="color:var(--page-muted); font-weight:400;">/ Night Editorial</span></h2>
       </div>
       <div class="mode-switch" role="group" aria-label="Preview mode">
         <button class="mode-btn active" type="button" data-mode-button="light">Light</button>
@@ -1124,130 +1122,130 @@
     </header>
 
     <section class="theme-grid" style="grid-template-columns:1fr;">
-      <article class="theme-card theme-treptow">
+      <article class="theme-card theme-neukoelln">
         <header class="theme-head">
           <div class="district-row">
-            <span class="district-chip">Treptow / Forest Signal</span>
-            <span class="font-chip">Red Hat Display + Public Sans</span>
+            <span class="district-chip">Neukölln / Night Editorial</span>
+            <span class="font-chip">Bricolage Grotesque + DM Sans</span>
           </div>
           <div class="theme-title">
-            <h3>Treptow</h3>
-            <p>Environmental civic design with map-like patterning and clear signal colors. Strong when sustainability, parks, or neighborhood stewardship are core to the brand.</p>
+            <h3>Neukölln</h3>
+            <p>Dark, warm, and deliberately expressive. This is what happens when community-program software stops pretending it should look cold and corporate.</p>
           </div>
           <div class="tag-row">
-            <span class="tag">eco systems</span>
-            <span class="tag">map texture</span>
-            <span class="tag">field programs</span>
+            <span class="tag">editorial darkness</span>
+            <span class="tag">warm gradients</span>
+            <span class="tag">human not sterile</span>
           </div>
         </header>
         <div class="preview">
           <div class="app-topbar">
             <div class="brand">
-              <div class="brand-mark">TR</div>
+              <div class="brand-mark">NK</div>
               <div class="brand-copy">
-                <strong>CiviCRM / stewardship map</strong>
-                <span>green projects, volunteers, neighborhood crews</span>
+                <strong>CiviCRM / community studio</strong>
+                <span>youth hubs, memberships, workshops</span>
               </div>
             </div>
             <div class="utility-row">
-              <span class="utility-pill">zones 14</span>
-              <span class="utility-pill">weather clear</span>
+              <span class="utility-pill">rooms 4/5</span>
+              <span class="utility-pill">attendance up</span>
             </div>
           </div>
           <div class="kpi-row">
             <div class="kpi">
-              <span class="kpi-label">Field volunteers</span>
-              <div class="kpi-value">612</div>
-              <div class="kpi-note">active</div>
+              <span class="kpi-label">Workshop fill</span>
+              <div class="kpi-value">94%</div>
+              <div class="kpi-note">friday program</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Plots maintained</span>
-              <div class="kpi-value">148</div>
-              <div class="kpi-note">city map</div>
+              <span class="kpi-label">Family renewals</span>
+              <div class="kpi-value">68%</div>
+              <div class="kpi-note">next cycle</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Waste diverted</span>
-              <div class="kpi-value">18t</div>
-              <div class="kpi-note">quarter total</div>
+              <span class="kpi-label">Unread notes</span>
+              <div class="kpi-value">36</div>
+              <div class="kpi-note">needs triage</div>
             </div>
           </div>
           <div class="content-grid">
             <section class="panel">
               <div class="profile-top">
-                <div class="avatar">MG</div>
+                <div class="avatar">TZ</div>
                 <div>
-                  <h4 class="profile-name">Mila Gencer</h4>
-                  <div class="profile-role">Field coordinator / riverside program / Plänterwald</div>
+                  <h4 class="profile-name">Tariq Zengin</h4>
+                  <div class="profile-role">Program lead / education network / Reuterkiez</div>
                 </div>
               </div>
               <div class="meter-grid">
                 <div class="meter">
-                  <div class="meter-head"><span>Crew reliability</span><span>90%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:90%"></span></div>
+                  <div class="meter-head"><span>Family trust</span><span>89%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:89%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Habitat restoration</span><span>67%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:67%"></span></div>
+                  <div class="meter-head"><span>Session retention</span><span>81%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:81%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Neighborhood reach</span><span>82%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:82%"></span></div>
+                  <div class="meter-head"><span>Volunteer pairing</span><span>74%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:74%"></span></div>
                 </div>
               </div>
             </section>
             <section class="panel">
               <div class="panel-title">
-                <strong>Site board</strong>
-                <span>today</span>
+                <strong>Upcoming sessions</strong>
+                <span>next 14 days</span>
               </div>
               <table>
                 <thead>
-                  <tr><th>Area</th><th>Status</th></tr>
+                  <tr><th>Program</th><th>Seats left</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Riverside cleanup</td><td class="table-amount">ready</td></tr>
-                  <tr><td>Tree inventory</td><td class="table-amount">live</td></tr>
-                  <tr><td>Community beds</td><td class="table-amount">low stock</td></tr>
+                  <tr><td>Girls coding night</td><td class="table-amount">04</td></tr>
+                  <tr><td>Parent support circle</td><td class="table-amount">12</td></tr>
+                  <tr><td>Rooftop music lab</td><td class="table-amount">02</td></tr>
                 </tbody>
               </table>
-              <div class="alert">This direction is practical but still atmospheric. It feels rooted in place, not in generic product-land.</div>
+              <div class="alert">The warmth matters. It creates emotional distance from the flat AI-product aesthetic dominating admin tools.</div>
             </section>
           </div>
           <section class="panel">
             <div class="panel-title">
-              <strong>Field plan</strong>
-              <span>crew setup</span>
+              <strong>Program workflow</strong>
+              <span>community ops</span>
             </div>
             <div class="form-grid">
               <div class="field">
-                <label>Zone lead</label>
-                <input class="input" value="Mila Gencer">
+                <label for="03-neukoelln-f1">Facilitator</label>
+                <input id="03-neukoelln-f1" class="input" value="Tariq Zengin">
               </div>
               <div class="field">
-                <label>Supply note</label>
-                <input class="input" value="gloves restocked / signs packed">
+                <label for="03-neukoelln-f2">Venue note</label>
+                <input id="03-neukoelln-f2" class="input" value="Kitchen open / translation on-site">
               </div>
             </div>
             <div class="toolbar">
-              <span class="btn primary">Dispatch crews</span>
-              <span class="btn secondary">Open map</span>
-              <span class="btn ghost">Delay route</span>
+              <span class="btn primary">Publish session</span>
+              <span class="btn secondary">Invite waitlist</span>
+              <span class="btn ghost">Close registrations</span>
             </div>
           </section>
           <div class="bottom-row">
             <div class="tab-row">
-              <span class="tab active">field</span>
-              <span class="tab">volunteers</span>
-              <span class="tab">supplies</span>
+              <span class="tab active">overview</span>
+              <span class="tab">activities</span>
+              <span class="tab">notes</span>
             </div>
           </div>
         </div>
         <footer class="theme-footer">
           <div>
             <strong>Why roll this out</strong>
-            Very strong for environmental, parks, or stewardship organizations that want geographic identity and operational clarity.
+            Best when the product should feel like a living civic brand, not a neutral database. Strong for youth, culture, and community programs.
           </div>
-          <div class="score">fit 8.6/10</div>
+          <div class="score">fit 8.8/10</div>
         </footer>
       </article>
     </section>

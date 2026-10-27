@@ -87,7 +87,7 @@
   <div class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm" id="topBar">
     <div>
       <h1 class="text-xl font-bold text-gray-900">Berlin Streams – Charlottenburg — Salon / Classic Premium</h1>
-      <p class="text-sm text-gray-400 mt-0.5 section-desc">Warm tones, serif headings, fine borders, understated luxury. Opera house meets private banking.</p>
+      <p class="text-sm text-gray-600 mt-0.5 section-desc">Warm tones, serif headings, fine borders, understated luxury. Opera house meets private banking.</p>
     </div>
     <div class="flex items-center gap-3">
       <span class="text-sm font-medium text-gray-600" id="modeLabel">Light Mode</span>
@@ -100,7 +100,7 @@
   <!-- ===== SECTION HEADER: CHARLOTTENBURG ===== -->
   <div class="px-6 pt-6 pb-2">
     <h2 class="text-lg font-bold text-gray-800 tracking-tight">Charlottenburg — Salon / Classic Premium</h2>
-    <p class="text-sm text-gray-400 section-desc">Warm tones, serif headings, fine borders, understated luxury. Opera house meets private banking.</p>
+    <p class="text-sm text-gray-600 section-desc">Warm tones, serif headings, fine borders, understated luxury. Opera house meets private banking.</p>
   </div>
 
   <!-- ===== CHARLOTTENBURG ROW ===== -->
@@ -165,8 +165,8 @@
         </div>
         <!-- Form -->
         <div class="px-3 mb-3">
-          <label class="block text-xs font-medium mb-1" style="color: var(--text);">Email Address</label>
-          <input class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
+          <label for="05-charlottenburg-f1" class="block text-xs font-medium mb-1" style="color: var(--text);">Email Address</label>
+          <input id="05-charlottenburg-f1" class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
         </div>
         <!-- Alerts -->
         <div class="px-3 mb-3 space-y-2">
@@ -245,8 +245,8 @@
           </table>
         </div>
         <div class="px-3 mb-3">
-          <label class="block text-xs font-medium mb-1" style="color: var(--text);">Email Address</label>
-          <input class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
+          <label for="05-charlottenburg-f2" class="block text-xs font-medium mb-1" style="color: var(--text);">Email Address</label>
+          <input id="05-charlottenburg-f2" class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
         </div>
         <div class="px-3 mb-3 space-y-2">
           <div class="ch-alert" style="background: var(--success-light); color: var(--success); border-radius: var(--radius); border-left: 3px solid var(--success);">Saved.</div>
@@ -322,8 +322,8 @@
           </table>
         </div>
         <div class="px-3 mb-3">
-          <label class="block text-xs font-medium mb-1" style="color: var(--text);">Email Address</label>
-          <input class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
+          <label for="05-charlottenburg-f3" class="block text-xs font-medium mb-1" style="color: var(--text);">Email Address</label>
+          <input id="05-charlottenburg-f3" class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); border-radius: var(--radius);" value="max@example.de" />
         </div>
         <div class="px-3 mb-3 space-y-2">
           <div class="ch-alert" style="background: var(--success-light); color: var(--success); border-radius: var(--radius); border-left: 3px solid var(--success);">Saved.</div>
@@ -407,11 +407,11 @@
       topBar.style.backgroundColor = isDark ? '#141414' : '';
       topBar.style.borderColor = isDark ? '#2a2a2a' : '';
       topBar.querySelector('h1').style.color = isDark ? '#f0f0f0' : '';
-      topBar.querySelector('p').style.color = isDark ? '#777' : '';
+      topBar.querySelector('p').style.color = isDark ? '#a3a3a3' : '';
       label.style.color = isDark ? '#bbb' : '';
 
       document.querySelectorAll('h2').forEach(h => h.style.color = isDark ? '#f0f0f0' : '');
-      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#888' : '');
+      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#a3a3a3' : '');
 
       const colors = isDark ? darkColors : lightColors;
       for (const [id, props] of Object.entries(colors)) {

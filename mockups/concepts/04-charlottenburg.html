@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Berlin Streams – Kreuzberg / Soft Brutalism</title>
+  <title>Berlin Streams – Charlottenburg / Gallery Ledger</title>
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <style>
     /* === Page shell styles === */
@@ -945,54 +945,50 @@
       background: rgba(255, 255, 255, 0.02);
     }
 
-    /* === Kreuzberg theme variables === */
-    .theme-kreuzberg {
+    /* === Charlottenburg theme variables === */
+    .theme-charlottenburg {
       --index: 0;
-      --text: #1f1710;
-      --muted: #6f5945;
-      --display-font: "Archivo", sans-serif;
-      --body-font: "Archivo", sans-serif;
+      --text: #35261d;
+      --muted: #7d6a5f;
+      --display-font: "Cormorant Garamond", serif;
+      --body-font: "Public Sans", sans-serif;
       --mono-font: "IBM Plex Mono", monospace;
-      --surface: rgba(255, 247, 232, 0.94);
-      --surface-strong: rgba(255, 241, 215, 0.96);
-      --outer-line: rgba(31, 23, 16, 0.12);
-      --line: rgba(31, 23, 16, 0.14);
-      --input-bg: #fff8ef;
-      --accent-gradient: linear-gradient(135deg, #ff9150 0%, #ffd76b 100%);
-      --accent-strong: #a75216;
-      --accent-wash: rgba(255, 145, 80, 0.14);
-      --accent-line: rgba(255, 145, 80, 0.32);
-      --radius-m: 12px;
-      --radius-s: 10px;
-      --preview-radius: 18px;
-      --preview-bg: rgba(255, 250, 239, 0.95);
-      --panel-shadow: 6px 6px 0 rgba(255, 145, 80, 0.55);
+      --surface: rgba(255, 250, 242, 0.95);
+      --surface-strong: rgba(249, 243, 233, 0.96);
+      --outer-line: rgba(53, 38, 29, 0.1);
+      --line: rgba(53, 38, 29, 0.13);
+      --input-bg: rgba(255, 253, 249, 0.96);
+      --accent-gradient: linear-gradient(135deg, #d8b388 0%, #8f6052 100%);
+      --accent-strong: #8a5d4d;
+      --accent-wash: rgba(216, 179, 136, 0.16);
+      --accent-line: rgba(143, 96, 82, 0.26);
+      --radius-m: 22px;
+      --radius-s: 999px;
+      --preview-radius: 30px;
+      --preview-bg: rgba(255, 252, 247, 0.9);
+      --preview-shadow: 0 22px 60px rgba(93, 67, 47, 0.12);
+      --panel-shadow: 0 14px 30px rgba(93, 67, 47, 0.08);
       --outer-glow:
-        radial-gradient(circle at top left, rgba(255, 145, 80, 0.34), transparent 20%),
-        linear-gradient(180deg, #fff3d8 0%, #ffe6c3 54%, #ffe9d3 100%);
+        radial-gradient(circle at top left, rgba(216, 179, 136, 0.3), transparent 22%),
+        linear-gradient(180deg, #f9efe3 0%, #efe0d1 52%, #faf3eb 100%);
       --preview-pattern:
-        linear-gradient(rgba(31, 23, 16, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(31, 23, 16, 0.045) 1px, transparent 1px);
+        radial-gradient(circle at top right, rgba(216, 179, 136, 0.14), transparent 20%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.26), transparent 30%);
       --preview-pattern-opacity: 1;
-      --accent-shadow: 6px 6px 0 rgba(255, 145, 80, 0.38);
-      --brand-ink: #2f1b08;
-      font-family: "Archivo", sans-serif;
+      --accent-shadow: 0 16px 30px rgba(143, 96, 82, 0.18);
+      --brand-ink: #26160f;
     }
 
-    .theme-kreuzberg .tag,
-    .theme-kreuzberg .field label,
-    .theme-kreuzberg .tab,
-    .theme-kreuzberg .btn {
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 11px;
+    .theme-charlottenburg .theme-title h3,
+    .theme-charlottenburg .profile-name,
+    .theme-charlottenburg .kpi-value {
+      letter-spacing: -0.05em;
     }
 
-    .theme-kreuzberg .panel,
-    .theme-kreuzberg .kpi,
-    .theme-kreuzberg .preview,
-    .theme-kreuzberg .theme-footer {
-      border-width: 2px;
+    .theme-charlottenburg .btn,
+    .theme-charlottenburg .tab,
+    .theme-charlottenburg .input {
+      border-radius: 999px;
     }
 
     /* === Body font override === */
@@ -1024,6 +1020,13 @@
       --brand-ink: var(--dark-brand-ink, #061118);
     }
 
+
+    body[data-ui-mode="dark"] .theme-charlottenburg {
+      --dark-outer-glow:
+        radial-gradient(circle at top left, rgba(122, 210, 255, 0.16), transparent 22%),
+        radial-gradient(circle at 90% 10%, rgba(255, 184, 98, 0.12), transparent 18%),
+        linear-gradient(180deg, #111827 0%, #0b121d 56%, #0a0f18 100%);
+    }
 
     /* === Animations + responsive === */
     @keyframes card-rise {
@@ -1118,7 +1121,7 @@
     <header style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
       <div>
         <h1 style="margin:0; font-family: var(--mono); font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:var(--page-muted);">Berlin Streams</h1>
-        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Kreuzberg <span style="color:var(--page-muted); font-weight:400;">/ Soft Brutalism</span></h2>
+        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Charlottenburg <span style="color:var(--page-muted); font-weight:400;">/ Gallery Ledger</span></h2>
       </div>
       <div class="mode-switch" role="group" aria-label="Preview mode">
         <button class="mode-btn active" type="button" data-mode-button="light">Light</button>
@@ -1127,130 +1130,130 @@
     </header>
 
     <section class="theme-grid" style="grid-template-columns:1fr;">
-      <article class="theme-card theme-kreuzberg">
+      <article class="theme-card theme-charlottenburg">
         <header class="theme-head">
           <div class="district-row">
-            <span class="district-chip">Kreuzberg / Soft Brutalism</span>
-            <span class="font-chip">Archivo + IBM Plex Mono</span>
+            <span class="district-chip">Charlottenburg / Gallery Ledger</span>
+            <span class="font-chip">Cormorant Garamond + Public Sans</span>
           </div>
           <div class="theme-title">
-            <h3>Kreuzberg</h3>
-            <p>Visible grid, activist energy, and sharp utility. More campaign machine than polite office software. Best for advocacy, volunteer coordination, and rapid-action CRM work.</p>
+            <h3>Charlottenburg</h3>
+            <p>Refined civic luxury. More cultural institution, boardroom, and foundation than startup dashboard. Quietly formal but still modern enough for 2026.</p>
           </div>
           <div class="tag-row">
-            <span class="tag">soft brutalism</span>
-            <span class="tag">campaign energy</span>
-            <span class="tag">high-contrast hierarchy</span>
+            <span class="tag">editorial serif</span>
+            <span class="tag">foundation-ready</span>
+            <span class="tag">warm prestige</span>
           </div>
         </header>
         <div class="preview">
           <div class="app-topbar">
             <div class="brand">
-              <div class="brand-mark">KG</div>
+              <div class="brand-mark">CH</div>
               <div class="brand-copy">
-                <strong>CiviCRM / action desk</strong>
-                <span>canvassing, petitions, events</span>
+                <strong>CiviCRM / donor salon</strong>
+                <span>endowments, major gifts, stewardship</span>
               </div>
             </div>
             <div class="utility-row">
-              <span class="utility-pill">pending 12</span>
-              <span class="utility-pill">heat high</span>
+              <span class="utility-pill">pledges 12m</span>
+              <span class="utility-pill">vip 183</span>
             </div>
           </div>
           <div class="kpi-row">
             <div class="kpi">
-              <span class="kpi-label">Street teams</span>
-              <div class="kpi-value">48</div>
-              <div class="kpi-note">deployed</div>
+              <span class="kpi-label">Annual giving</span>
+              <div class="kpi-value">EUR 3.2m</div>
+              <div class="kpi-note">ahead of plan</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Pledge rate</span>
-              <div class="kpi-value">63%</div>
-              <div class="kpi-note">this week</div>
+              <span class="kpi-label">Major donor cadence</span>
+              <div class="kpi-value">19d</div>
+              <div class="kpi-note">between touches</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Volunteer rebook</span>
-              <div class="kpi-value">71%</div>
-              <div class="kpi-note">strong repeat</div>
+              <span class="kpi-label">Board attendance</span>
+              <div class="kpi-value">96%</div>
+              <div class="kpi-note">last four meetings</div>
             </div>
           </div>
           <div class="content-grid">
             <section class="panel">
               <div class="profile-top">
-                <div class="avatar">AM</div>
+                <div class="avatar">EV</div>
                 <div>
-                  <h4 class="profile-name">Aylin Meyer</h4>
-                  <div class="profile-role">Organizer / campaign captain / SO36</div>
+                  <h4 class="profile-name">Eva Vollmer</h4>
+                  <div class="profile-role">Patron / arts council / Lietzensee</div>
                 </div>
               </div>
               <div class="meter-grid">
                 <div class="meter">
-                  <div class="meter-head"><span>Volunteer stamina</span><span>88%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:88%"></span></div>
-                </div>
-                <div class="meter">
-                  <div class="meter-head"><span>Rapid response</span><span>93%</span></div>
+                  <div class="meter-head"><span>Stewardship health</span><span>93%</span></div>
                   <div class="meter-bar"><span class="meter-fill" style="width:93%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Follow-up discipline</span><span>69%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:69%"></span></div>
+                  <div class="meter-head"><span>Upgrade potential</span><span>78%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:78%"></span></div>
+                </div>
+                <div class="meter">
+                  <div class="meter-head"><span>Event affinity</span><span>86%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:86%"></span></div>
                 </div>
               </div>
             </section>
             <section class="panel">
               <div class="panel-title">
-                <strong>Active queues</strong>
-                <span>48h</span>
+                <strong>Recent stewardship</strong>
+                <span>curated timeline</span>
               </div>
               <table>
                 <thead>
-                  <tr><th>Queue</th><th>Open</th></tr>
+                  <tr><th>Moment</th><th>Value</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Event approvals</td><td class="table-amount">18</td></tr>
-                  <tr><td>Neighborhood calls</td><td class="table-amount">42</td></tr>
-                  <tr><td>Petition exports</td><td class="table-amount">07</td></tr>
+                  <tr><td>Opera gala table</td><td class="table-amount">EUR 12,000</td></tr>
+                  <tr><td>Archive restoration grant</td><td class="table-amount">EUR 40,000</td></tr>
+                  <tr><td>Director breakfast</td><td class="table-amount">hosted</td></tr>
                 </tbody>
               </table>
-              <div class="alert">This is the most overtly anti-template option. It feels alive, confrontational, and useful.</div>
+              <div class="alert">This is the most institutionally elegant option. It brings back serif authority without feeling retrograde.</div>
             </section>
           </div>
           <section class="panel">
             <div class="panel-title">
-              <strong>Field controls</strong>
-              <span>shift setup</span>
+              <strong>Relationship draft</strong>
+              <span>next step</span>
             </div>
             <div class="form-grid">
               <div class="field">
-                <label>Zone</label>
-                <input class="input" value="Kotti / Canal edge">
+                <label for="04-charlottenburg-f1">Proposal theme</label>
+                <input id="04-charlottenburg-f1" class="input" value="Education archive endowment">
               </div>
               <div class="field">
-                <label>Lead</label>
-                <input class="input" value="Aylin Meyer">
+                <label for="04-charlottenburg-f2">Host</label>
+                <input id="04-charlottenburg-f2" class="input" value="Executive director">
               </div>
             </div>
             <div class="toolbar">
-              <span class="btn primary">Lock route</span>
-              <span class="btn secondary">Print sheets</span>
-              <span class="btn ghost">Pause</span>
+              <span class="btn primary">Prepare deck</span>
+              <span class="btn secondary">Send follow-up</span>
+              <span class="btn ghost">Hold</span>
             </div>
           </section>
           <div class="bottom-row">
             <div class="tab-row">
-              <span class="tab active">contact</span>
-              <span class="tab">campaign</span>
-              <span class="tab">activity</span>
+              <span class="tab active">profile</span>
+              <span class="tab">contributions</span>
+              <span class="tab">events</span>
             </div>
           </div>
         </div>
         <footer class="theme-footer">
           <div>
             <strong>Why roll this out</strong>
-            If you want CiviCRM to feel like an organizing tool instead of back-office software, this is the strongest direction.
+            Best fit for associations, museums, and foundations that need CiviCRM to read as serious, cultivated, and donor-ready.
           </div>
-          <div class="score">fit 8.7/10</div>
+          <div class="score">fit 8.9/10</div>
         </footer>
       </article>
     </section>

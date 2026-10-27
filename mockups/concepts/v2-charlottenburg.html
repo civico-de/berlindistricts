@@ -123,11 +123,11 @@
     <div class="max-w-2xl mx-auto">
 
     <div class="variant-card ch rounded-xl" id="ch2026"
-         style="--accent: #8F5D46; --accent-2: #D7BB9B; --accent-light: #F6ECE5;
-                --bg: #FBF5F0; --surface: #FFFFFF; --surface-2: #F7EFE8; --text: #2C221C; --text-muted: #7D6C61;
+         style="--accent: #8F5D46; --accent-2: #D7BB9B; --accent-text: #8F5D46; --accent-light: #F6ECE5;
+                --bg: #FBF5F0; --surface: #FFFFFF; --surface-2: #F7EFE8; --text: #2C221C; --text-muted: #79685E;
                 --border: #D8CABE; --shadow: 0 18px 32px rgba(99, 74, 57, 0.12);
                 --success: #376C52; --success-light: #EBF4EE;
-                --warning: #A86A2F; --warning-light: #FBF1E5;
+                --warning: #98602B; --warning-light: #FBF1E5;
                 --danger: #A7473D; --danger-light: #F9EAE8;
                 background-color: var(--bg); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);">
       <div class="p-1.5">
@@ -142,7 +142,7 @@
             <div class="ch-serif text-xl leading-none mt-1">Donor Profile</div>
           </div>
           <div class="flex gap-2 text-xs">
-            <span class="px-3 py-1 rounded-full" style="background: var(--surface-2); color: var(--accent);">Contacts</span>
+            <span class="px-3 py-1 rounded-full" style="background: var(--surface-2); color: var(--accent-text);">Contacts</span>
             <span class="px-3 py-1 rounded-full" style="background: var(--surface-2); color: var(--text-muted);">Contributions</span>
             <span class="px-3 py-1 rounded-full" style="background: var(--surface-2); color: var(--text-muted);">Memberships</span>
           </div>
@@ -154,7 +154,7 @@
             <div class="ch-serif text-2xl leading-none">Eva Vollmer</div>
             <div class="text-xs mt-1" style="color: var(--text-muted);">Organization Contact · patron + board invitee · Berlin, DE</div>
             <div class="flex flex-wrap gap-2 mt-2">
-              <span class="ch-badge" style="background: var(--accent-light); color: var(--accent);">Major Donor</span>
+              <span class="ch-badge" style="background: var(--accent-light); color: var(--accent-text);">Major Donor</span>
               <span class="ch-badge" style="background: var(--surface-2); color: var(--text-muted);">Stewardship Active</span>
             </div>
           </div>
@@ -172,7 +172,7 @@
         </div>
 
         <div class="flex flex-wrap gap-2 px-4 mb-3">
-          <button class="ch-btn" style="background: var(--accent); color: white; border-color: var(--accent); box-shadow: var(--shadow);">Save Profile</button>
+          <button class="ch-btn" style="background: var(--accent); color: white; border-color: var(--accent-text); box-shadow: var(--shadow);">Save Profile</button>
           <button class="ch-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Add Activity</button>
           <button class="ch-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Schedule Meeting</button>
           <button class="ch-btn" style="background: var(--surface-2); color: var(--text-muted); border-color: var(--border);">Actions</button>
@@ -190,12 +190,12 @@
             <tbody>
               <tr>
                 <td style="border-color: var(--border);">Archive fund pledge</td>
-                <td style="border-color: var(--border); color: var(--accent); font-weight: 600;">EUR 12,000</td>
+                <td style="border-color: var(--border); color: var(--accent-text); font-weight: 600;">EUR 12,000</td>
                 <td style="border-color: var(--border);">2026-03-08</td>
               </tr>
               <tr>
                 <td style="border-color: var(--border);">Curator dinner</td>
-                <td style="border-color: var(--border); color: var(--accent); font-weight: 600;">Hosted</td>
+                <td style="border-color: var(--border); color: var(--accent-text); font-weight: 600;">Hosted</td>
                 <td style="border-color: var(--border);">2026-02-26</td>
               </tr>
             </tbody>
@@ -205,12 +205,12 @@
         <div class="px-4 mb-3">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
             <div>
-              <label class="block text-xs uppercase tracking-[0.18em] mb-1" style="color: var(--text-muted);">Email Address</label>
-              <input class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="eva.vollmer@example.de">
+              <label for="v2-charlottenburg-f1" class="block text-xs uppercase tracking-[0.18em] mb-1" style="color: var(--text-muted);">Email Address</label>
+              <input id="v2-charlottenburg-f1" class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="eva.vollmer@example.de">
             </div>
             <div>
-              <label class="block text-xs uppercase tracking-[0.18em] mb-1" style="color: var(--text-muted);">Relationship Manager</label>
-              <select class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+              <label for="v2-charlottenburg-f2" class="block text-xs uppercase tracking-[0.18em] mb-1" style="color: var(--text-muted);">Relationship Manager</label>
+              <select id="v2-charlottenburg-f2" class="ch-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
                 <option>Sarah Klein</option>
               </select>
             </div>
@@ -252,6 +252,9 @@
 
     const darkColors = {
       ch2026: {
+        '--accent-text': '#B47E66',
+        '--success': '#4C9571',
+        '--warning': '#BA7534',
         '--bg': '#141110',
         '--surface': '#1E1917',
         '--surface-2': '#27211E',

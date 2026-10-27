@@ -133,11 +133,11 @@
     <div class="max-w-2xl mx-auto">
 
     <div class="variant-card li rounded-xl" id="li2026"
-         style="--accent: #B12A2A; --accent-2: #D4B56C; --accent-light: #F6E8E1;
-                --bg: #EFE5D8; --surface: #FBF7F0; --surface-2: #E6DBCD; --text: #2B1F19; --text-muted: #77665A;
+         style="--accent: #B12A2A; --accent-2: #D4B56C; --accent-text: #B12A2A; --accent-light: #F6E8E1;
+                --bg: #EFE5D8; --surface: #FBF7F0; --surface-2: #E6DBCD; --text: #2B1F19; --text-muted: #6D5D52;
                 --border: #3A2B24; --shadow: 0 12px 24px rgba(58, 43, 36, 0.10);
                 --success: #43664F; --success-light: #EBF2EC;
-                --warning: #8F6A1B; --warning-light: #F8F0DF;
+                --warning: #89651A; --warning-light: #F8F0DF;
                 --danger: #983731; --danger-light: #F6E7E5;
                 background-color: var(--bg); background-image: linear-gradient(rgba(58,43,36,0.03) 1px, transparent 1px); background-size: 100% 24px; color: var(--text);">
       <div class="p-1.5">
@@ -152,7 +152,7 @@
             <div class="li-display text-xl leading-none mt-1">Member Archive</div>
           </div>
           <div class="flex gap-2 text-xs">
-            <span class="px-3 py-1" style="background: var(--surface-2); color: var(--accent); border: 1px solid var(--border);">Contacts</span>
+            <span class="px-3 py-1" style="background: var(--surface-2); color: var(--accent-text); border: 1px solid var(--border);">Contacts</span>
             <span class="px-3 py-1" style="background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border);">Memberships</span>
             <span class="px-3 py-1" style="background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border);">Reports</span>
           </div>
@@ -200,12 +200,12 @@
             <tbody>
               <tr>
                 <td style="border-color: var(--border);">Collective dues</td>
-                <td style="border-color: var(--border); color: var(--accent); font-weight: 600;">EUR 35.00</td>
+                <td style="border-color: var(--border); color: var(--accent-text); font-weight: 600;">EUR 35.00</td>
                 <td style="border-color: var(--border);">2026-03-10</td>
               </tr>
               <tr>
                 <td style="border-color: var(--border);">Archive review note</td>
-                <td style="border-color: var(--border); color: var(--accent); font-weight: 600;">Filed</td>
+                <td style="border-color: var(--border); color: var(--accent-text); font-weight: 600;">Filed</td>
                 <td style="border-color: var(--border);">2026-02-28</td>
               </tr>
             </tbody>
@@ -215,12 +215,12 @@
         <div class="px-4 mb-3">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
             <div>
-              <label class="li-mono block text-xs mb-1" style="color: var(--text-muted);">Email Address</label>
-              <input class="li-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="ines.berger@example.de">
+              <label for="v2-lichtenberg-f1" class="li-mono block text-xs mb-1" style="color: var(--text-muted);">Email Address</label>
+              <input id="v2-lichtenberg-f1" class="li-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="ines.berger@example.de">
             </div>
             <div>
-              <label class="li-mono block text-xs mb-1" style="color: var(--text-muted);">Membership Type</label>
-              <select class="li-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+              <label for="v2-lichtenberg-f2" class="li-mono block text-xs mb-1" style="color: var(--text-muted);">Membership Type</label>
+              <select id="v2-lichtenberg-f2" class="li-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
                 <option>Cooperative Standard</option>
               </select>
             </div>
@@ -262,6 +262,9 @@
 
     const darkColors = {
       li2026: {
+        '--accent-text': '#DC6A6A',
+        '--success': '#5F9170',
+        '--warning': '#AB7F20',
         '--bg': '#161311',
         '--surface': '#221C18',
         '--surface-2': '#2A231F',

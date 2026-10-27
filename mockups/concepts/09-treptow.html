@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Berlin Streams – Wedding / Soft UI 2.0</title>
+  <title>Berlin Streams – Treptow / Forest Signal</title>
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <style>
     /* === Page shell styles === */
@@ -945,59 +945,44 @@
       background: rgba(255, 255, 255, 0.02);
     }
 
-    /* === Wedding theme variables === */
-    .theme-wedding {
+    /* === Treptow theme variables === */
+    .theme-treptow {
       --index: 0;
-      --text: #223142;
-      --muted: #617181;
-      --display-font: "Outfit", sans-serif;
-      --body-font: "Work Sans", sans-serif;
+      --text: #173022;
+      --muted: #5c7365;
+      --display-font: "Red Hat Display", sans-serif;
+      --body-font: "Public Sans", sans-serif;
       --mono-font: "IBM Plex Mono", monospace;
-      --surface: #edf2f9;
-      --surface-strong: #f0f4fa;
-      --outer-line: rgba(34, 49, 66, 0.08);
-      --line: rgba(255, 255, 255, 0.9);
-      --input-bg: #eef2f8;
-      --accent-gradient: linear-gradient(135deg, #7c9dff 0%, #8ed8ff 100%);
-      --accent-strong: #4f74d8;
-      --accent-wash: rgba(124, 157, 255, 0.12);
-      --accent-line: rgba(124, 157, 255, 0.22);
-      --radius-m: 26px;
-      --radius-s: 18px;
-      --preview-radius: 32px;
-      --preview-bg: linear-gradient(180deg, #e7eef7 0%, #dfe7f1 100%);
+      --surface: rgba(251, 255, 249, 0.92);
+      --surface-strong: rgba(244, 252, 240, 0.96);
+      --outer-line: rgba(23, 48, 34, 0.1);
+      --line: rgba(23, 48, 34, 0.12);
+      --input-bg: rgba(255, 255, 255, 0.92);
+      --accent-gradient: linear-gradient(135deg, #2d965f 0%, #93d267 100%);
+      --accent-strong: #2d7d53;
+      --accent-wash: rgba(45, 150, 95, 0.14);
+      --accent-line: rgba(45, 150, 95, 0.26);
+      --radius-m: 20px;
+      --radius-s: 16px;
+      --preview-radius: 24px;
+      --preview-bg: rgba(248, 255, 246, 0.9);
+      --preview-shadow: 0 22px 60px rgba(82, 119, 85, 0.14);
       --outer-glow:
-        radial-gradient(circle at top left, rgba(124, 157, 255, 0.22), transparent 22%),
-        linear-gradient(180deg, #eef2f8 0%, #dfe7f2 56%, #edf3f9 100%);
+        radial-gradient(circle at top left, rgba(45, 150, 95, 0.26), transparent 22%),
+        linear-gradient(180deg, #eff9ed 0%, #dfeeda 52%, #f4fbf2 100%);
       --preview-pattern:
-        radial-gradient(circle at top left, rgba(255, 255, 255, 0.78), transparent 26%);
-      --preview-pattern-opacity: 1;
-      --accent-shadow: 10px 10px 24px rgba(132, 148, 182, 0.28);
-      --brand-ink: #10203d;
+        radial-gradient(circle at 10% 16%, rgba(45, 150, 95, 0.12), transparent 18%),
+        repeating-linear-gradient(120deg, rgba(45, 150, 95, 0.07) 0 2px, transparent 2px 16px),
+        repeating-linear-gradient(-30deg, rgba(147, 210, 103, 0.06) 0 2px, transparent 2px 18px);
+      --preview-pattern-opacity: 0.95;
+      --accent-shadow: 0 18px 34px rgba(45, 150, 95, 0.14);
+      --brand-ink: #0f2216;
     }
 
-    .theme-wedding .preview,
-    .theme-wedding .panel,
-    .theme-wedding .kpi,
-    .theme-wedding .theme-footer {
-      border: none;
-      box-shadow:
-        14px 14px 28px rgba(170, 181, 202, 0.38),
-        -12px -12px 24px rgba(255, 255, 255, 0.88);
-    }
-
-    .theme-wedding .input,
-    .theme-wedding .select,
-    .theme-wedding .btn,
-    .theme-wedding .tab,
-    .theme-wedding .utility-pill,
-    .theme-wedding .district-chip,
-    .theme-wedding .font-chip {
-      border: none;
-      background: #edf2f9;
-      box-shadow:
-        inset 5px 5px 10px rgba(173, 183, 203, 0.38),
-        inset -5px -5px 10px rgba(255, 255, 255, 0.9);
+    .theme-treptow .preview,
+    .theme-treptow .panel,
+    .theme-treptow .kpi {
+      border-style: solid;
     }
 
     /* === Body font override === */
@@ -1030,42 +1015,11 @@
     }
 
 
-    body[data-ui-mode="dark"] .theme-wedding {
+    body[data-ui-mode="dark"] .theme-treptow {
       --dark-outer-glow:
         radial-gradient(circle at top left, rgba(122, 210, 255, 0.16), transparent 22%),
         radial-gradient(circle at 90% 10%, rgba(255, 184, 98, 0.12), transparent 18%),
         linear-gradient(180deg, #111827 0%, #0b121d 56%, #0a0f18 100%);
-    }
-
-    body[data-ui-mode="dark"] .theme-wedding .preview,
-    body[data-ui-mode="dark"] .theme-wedding .panel,
-    body[data-ui-mode="dark"] .theme-wedding .kpi,
-    body[data-ui-mode="dark"] .theme-wedding .theme-footer,
-    body[data-ui-mode="dark"] .theme-wedding .crm-toolbar,
-    body[data-ui-mode="dark"] .theme-wedding .crm-sidebar,
-    body[data-ui-mode="dark"] .theme-wedding .crm-adminbar,
-    body[data-ui-mode="dark"] .theme-wedding .app-topbar,
-    body[data-ui-mode="dark"] .theme-wedding .tab-row {
-      box-shadow:
-        14px 14px 28px rgba(1, 7, 15, 0.42),
-        -10px -10px 20px rgba(42, 57, 78, 0.22);
-    }
-
-    body[data-ui-mode="dark"] .theme-wedding .input,
-    body[data-ui-mode="dark"] .theme-wedding .select,
-    body[data-ui-mode="dark"] .theme-wedding .btn,
-    body[data-ui-mode="dark"] .theme-wedding .tab,
-    body[data-ui-mode="dark"] .theme-wedding .utility-pill,
-    body[data-ui-mode="dark"] .theme-wedding .district-chip,
-    body[data-ui-mode="dark"] .theme-wedding .font-chip,
-    body[data-ui-mode="dark"] .theme-wedding .crm-adminpill,
-    body[data-ui-mode="dark"] .theme-wedding .crm-action,
-    body[data-ui-mode="dark"] .theme-wedding .crm-nav {
-      background: #162132;
-      box-shadow:
-        inset 5px 5px 10px rgba(5, 10, 20, 0.45),
-        inset -4px -4px 10px rgba(50, 67, 90, 0.16);
-      color: var(--text);
     }
 
     /* === Animations + responsive === */
@@ -1161,7 +1115,7 @@
     <header style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
       <div>
         <h1 style="margin:0; font-family: var(--mono); font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:var(--page-muted);">Berlin Streams</h1>
-        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Wedding <span style="color:var(--page-muted); font-weight:400;">/ Soft UI 2.0</span></h2>
+        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Treptow <span style="color:var(--page-muted); font-weight:400;">/ Forest Signal</span></h2>
       </div>
       <div class="mode-switch" role="group" aria-label="Preview mode">
         <button class="mode-btn active" type="button" data-mode-button="light">Light</button>
@@ -1170,130 +1124,130 @@
     </header>
 
     <section class="theme-grid" style="grid-template-columns:1fr;">
-      <article class="theme-card theme-wedding">
+      <article class="theme-card theme-treptow">
         <header class="theme-head">
           <div class="district-row">
-            <span class="district-chip">Wedding / Soft UI 2.0</span>
-            <span class="font-chip">Outfit + Work Sans</span>
+            <span class="district-chip">Treptow / Forest Signal</span>
+            <span class="font-chip">Red Hat Display + Public Sans</span>
           </div>
           <div class="theme-title">
-            <h3>Wedding</h3>
-            <p>Tactile, soft, and accessible. This is neumorphism corrected for 2026, with stronger contrast and clearer structure than the old soft-UI wave.</p>
+            <h3>Treptow</h3>
+            <p>Environmental civic design with map-like patterning and clear signal colors. Strong when sustainability, parks, or neighborhood stewardship are core to the brand.</p>
           </div>
           <div class="tag-row">
-            <span class="tag">tactile surfaces</span>
-            <span class="tag">soft depth</span>
-            <span class="tag">friendly admin</span>
+            <span class="tag">eco systems</span>
+            <span class="tag">map texture</span>
+            <span class="tag">field programs</span>
           </div>
         </header>
         <div class="preview">
           <div class="app-topbar">
             <div class="brand">
-              <div class="brand-mark">WD</div>
+              <div class="brand-mark">TR</div>
               <div class="brand-copy">
-                <strong>CiviCRM / service desk</strong>
-                <span>appointments, intake, member support</span>
+                <strong>CiviCRM / stewardship map</strong>
+                <span>green projects, volunteers, neighborhood crews</span>
               </div>
             </div>
             <div class="utility-row">
-              <span class="utility-pill">today 54</span>
-              <span class="utility-pill">queue calm</span>
+              <span class="utility-pill">zones 14</span>
+              <span class="utility-pill">weather clear</span>
             </div>
           </div>
           <div class="kpi-row">
             <div class="kpi">
-              <span class="kpi-label">Appointments</span>
-              <div class="kpi-value">54</div>
-              <div class="kpi-note">scheduled</div>
+              <span class="kpi-label">Field volunteers</span>
+              <div class="kpi-value">612</div>
+              <div class="kpi-note">active</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">First-response</span>
-              <div class="kpi-value">11m</div>
-              <div class="kpi-note">average</div>
+              <span class="kpi-label">Plots maintained</span>
+              <div class="kpi-value">148</div>
+              <div class="kpi-note">city map</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Resolution</span>
-              <div class="kpi-value">87%</div>
-              <div class="kpi-note">same day</div>
+              <span class="kpi-label">Waste diverted</span>
+              <div class="kpi-value">18t</div>
+              <div class="kpi-note">quarter total</div>
             </div>
           </div>
           <div class="content-grid">
             <section class="panel">
               <div class="profile-top">
-                <div class="avatar">NH</div>
+                <div class="avatar">MG</div>
                 <div>
-                  <h4 class="profile-name">Nina Hartwig</h4>
-                  <div class="profile-role">Front desk coordinator / support center / Leopoldplatz</div>
+                  <h4 class="profile-name">Mila Gencer</h4>
+                  <div class="profile-role">Field coordinator / riverside program / Plänterwald</div>
                 </div>
               </div>
               <div class="meter-grid">
                 <div class="meter">
-                  <div class="meter-head"><span>Case clarity</span><span>84%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:84%"></span></div>
+                  <div class="meter-head"><span>Crew reliability</span><span>90%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:90%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Client comfort</span><span>92%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:92%"></span></div>
+                  <div class="meter-head"><span>Habitat restoration</span><span>67%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:67%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Escalation risk</span><span>17%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:17%"></span></div>
+                  <div class="meter-head"><span>Neighborhood reach</span><span>82%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:82%"></span></div>
                 </div>
               </div>
             </section>
             <section class="panel">
               <div class="panel-title">
-                <strong>Open support lanes</strong>
-                <span>next 4h</span>
+                <strong>Site board</strong>
+                <span>today</span>
               </div>
               <table>
                 <thead>
-                  <tr><th>Lane</th><th>Load</th></tr>
+                  <tr><th>Area</th><th>Status</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Housing advice</td><td class="table-amount">12</td></tr>
-                  <tr><td>Benefits support</td><td class="table-amount">08</td></tr>
-                  <tr><td>New memberships</td><td class="table-amount">19</td></tr>
+                  <tr><td>Riverside cleanup</td><td class="table-amount">ready</td></tr>
+                  <tr><td>Tree inventory</td><td class="table-amount">live</td></tr>
+                  <tr><td>Community beds</td><td class="table-amount">low stock</td></tr>
                 </tbody>
               </table>
-              <div class="alert">This is friendly without becoming childish. It makes service workflows feel less stressful.</div>
+              <div class="alert">This direction is practical but still atmospheric. It feels rooted in place, not in generic product-land.</div>
             </section>
           </div>
           <section class="panel">
             <div class="panel-title">
-              <strong>Intake controls</strong>
-              <span>service setup</span>
+              <strong>Field plan</strong>
+              <span>crew setup</span>
             </div>
             <div class="form-grid">
               <div class="field">
-                <label>Advisor</label>
-                <input class="input" value="Nina Hartwig">
+                <label for="09-treptow-f1">Zone lead</label>
+                <input id="09-treptow-f1" class="input" value="Mila Gencer">
               </div>
               <div class="field">
-                <label>Next slot</label>
-                <input class="input" value="10:40 / room 3">
+                <label for="09-treptow-f2">Supply note</label>
+                <input id="09-treptow-f2" class="input" value="gloves restocked / signs packed">
               </div>
             </div>
             <div class="toolbar">
-              <span class="btn primary">Confirm intake</span>
-              <span class="btn secondary">Assign case</span>
-              <span class="btn ghost">Move to waitlist</span>
+              <span class="btn primary">Dispatch crews</span>
+              <span class="btn secondary">Open map</span>
+              <span class="btn ghost">Delay route</span>
             </div>
           </section>
           <div class="bottom-row">
             <div class="tab-row">
-              <span class="tab active">intake</span>
-              <span class="tab">cases</span>
-              <span class="tab">support notes</span>
+              <span class="tab active">field</span>
+              <span class="tab">volunteers</span>
+              <span class="tab">supplies</span>
             </div>
           </div>
         </div>
         <footer class="theme-footer">
           <div>
             <strong>Why roll this out</strong>
-            Strong choice for support, intake, and member-service teams who need the CRM to feel warm and usable for long sessions.
+            Very strong for environmental, parks, or stewardship organizations that want geographic identity and operational clarity.
           </div>
-          <div class="score">fit 8.5/10</div>
+          <div class="score">fit 8.6/10</div>
         </footer>
       </article>
     </section>

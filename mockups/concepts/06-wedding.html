@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Berlin Streams – Neukölln / Night Editorial</title>
+  <title>Berlin Streams – Wedding / Soft UI 2.0</title>
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <style>
     /* === Page shell styles === */
@@ -945,50 +945,60 @@
       background: rgba(255, 255, 255, 0.02);
     }
 
-    /* === Neukölln theme variables === */
-    .theme-neukoelln {
+    /* === Wedding theme variables === */
+    .theme-wedding {
       --index: 0;
-      --text: #fff0e8;
-      --muted: #ceb3bf;
-      --display-font: "Bricolage Grotesque", sans-serif;
-      --body-font: "DM Sans", sans-serif;
+      --text: #223142;
+      --muted: #617181;
+      --display-font: "Outfit", sans-serif;
+      --body-font: "Work Sans", sans-serif;
       --mono-font: "IBM Plex Mono", monospace;
-      --surface: rgba(31, 18, 30, 0.78);
-      --surface-strong: rgba(40, 23, 38, 0.86);
-      --outer-line: rgba(255, 255, 255, 0.09);
-      --line: rgba(255, 255, 255, 0.11);
-      --input-bg: rgba(21, 12, 21, 0.84);
-      --accent-gradient: linear-gradient(135deg, #ff8956 0%, #ffcf74 100%);
-      --accent-strong: #ffbe7f;
-      --accent-wash: rgba(255, 137, 86, 0.16);
-      --accent-line: rgba(255, 137, 86, 0.3);
-      --radius-m: 24px;
+      --surface: #edf2f9;
+      --surface-strong: #f0f4fa;
+      --outer-line: rgba(34, 49, 66, 0.08);
+      --line: rgba(255, 255, 255, 0.9);
+      --input-bg: #eef2f8;
+      --accent-gradient: linear-gradient(135deg, #7c9dff 0%, #8ed8ff 100%);
+      --accent-strong: #4f74d8;
+      --accent-wash: rgba(124, 157, 255, 0.12);
+      --accent-line: rgba(124, 157, 255, 0.22);
+      --radius-m: 26px;
       --radius-s: 18px;
-      --preview-radius: 30px;
-      --preview-bg: rgba(17, 10, 18, 0.78);
-      --preview-blur: 8px;
-      --preview-shadow: 0 28px 72px rgba(6, 2, 8, 0.44);
+      --preview-radius: 32px;
+      --preview-bg: linear-gradient(180deg, #e7eef7 0%, #dfe7f1 100%);
       --outer-glow:
-        radial-gradient(circle at 14% 8%, rgba(255, 137, 86, 0.28), transparent 18%),
-        radial-gradient(circle at 90% 12%, rgba(255, 207, 116, 0.2), transparent 22%),
-        linear-gradient(180deg, #1c121d 0%, #130d16 48%, #120a12 100%);
+        radial-gradient(circle at top left, rgba(124, 157, 255, 0.22), transparent 22%),
+        linear-gradient(180deg, #eef2f8 0%, #dfe7f2 56%, #edf3f9 100%);
       --preview-pattern:
-        radial-gradient(circle at 12% 0%, rgba(255, 137, 86, 0.2), transparent 16%),
-        radial-gradient(circle at 95% 10%, rgba(255, 207, 116, 0.12), transparent 18%),
-        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 14px, transparent 14px 28px);
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.78), transparent 26%);
       --preview-pattern-opacity: 1;
-      --accent-shadow: 0 16px 32px rgba(255, 137, 86, 0.24);
-      --brand-ink: #2d1105;
+      --accent-shadow: 10px 10px 24px rgba(132, 148, 182, 0.28);
+      --brand-ink: #10203d;
     }
 
-    .theme-neukoelln .theme-title h3 {
-      font-size: clamp(2.15rem, 3vw, 3rem);
+    .theme-wedding .preview,
+    .theme-wedding .panel,
+    .theme-wedding .kpi,
+    .theme-wedding .theme-footer {
+      border: none;
+      box-shadow:
+        14px 14px 28px rgba(170, 181, 202, 0.38),
+        -12px -12px 24px rgba(255, 255, 255, 0.88);
     }
 
-    .theme-neukoelln .tag {
-      background: rgba(255, 255, 255, 0.06);
+    .theme-wedding .input,
+    .theme-wedding .select,
+    .theme-wedding .btn,
+    .theme-wedding .tab,
+    .theme-wedding .utility-pill,
+    .theme-wedding .district-chip,
+    .theme-wedding .font-chip {
+      border: none;
+      background: #edf2f9;
+      box-shadow:
+        inset 5px 5px 10px rgba(173, 183, 203, 0.38),
+        inset -5px -5px 10px rgba(255, 255, 255, 0.9);
     }
-
 
     /* === Body font override === */
     .theme-card,
@@ -1019,6 +1029,44 @@
       --brand-ink: var(--dark-brand-ink, #061118);
     }
 
+
+    body[data-ui-mode="dark"] .theme-wedding {
+      --dark-outer-glow:
+        radial-gradient(circle at top left, rgba(122, 210, 255, 0.16), transparent 22%),
+        radial-gradient(circle at 90% 10%, rgba(255, 184, 98, 0.12), transparent 18%),
+        linear-gradient(180deg, #111827 0%, #0b121d 56%, #0a0f18 100%);
+    }
+
+    body[data-ui-mode="dark"] .theme-wedding .preview,
+    body[data-ui-mode="dark"] .theme-wedding .panel,
+    body[data-ui-mode="dark"] .theme-wedding .kpi,
+    body[data-ui-mode="dark"] .theme-wedding .theme-footer,
+    body[data-ui-mode="dark"] .theme-wedding .crm-toolbar,
+    body[data-ui-mode="dark"] .theme-wedding .crm-sidebar,
+    body[data-ui-mode="dark"] .theme-wedding .crm-adminbar,
+    body[data-ui-mode="dark"] .theme-wedding .app-topbar,
+    body[data-ui-mode="dark"] .theme-wedding .tab-row {
+      box-shadow:
+        14px 14px 28px rgba(1, 7, 15, 0.42),
+        -10px -10px 20px rgba(42, 57, 78, 0.22);
+    }
+
+    body[data-ui-mode="dark"] .theme-wedding .input,
+    body[data-ui-mode="dark"] .theme-wedding .select,
+    body[data-ui-mode="dark"] .theme-wedding .btn,
+    body[data-ui-mode="dark"] .theme-wedding .tab,
+    body[data-ui-mode="dark"] .theme-wedding .utility-pill,
+    body[data-ui-mode="dark"] .theme-wedding .district-chip,
+    body[data-ui-mode="dark"] .theme-wedding .font-chip,
+    body[data-ui-mode="dark"] .theme-wedding .crm-adminpill,
+    body[data-ui-mode="dark"] .theme-wedding .crm-action,
+    body[data-ui-mode="dark"] .theme-wedding .crm-nav {
+      background: #162132;
+      box-shadow:
+        inset 5px 5px 10px rgba(5, 10, 20, 0.45),
+        inset -4px -4px 10px rgba(50, 67, 90, 0.16);
+      color: var(--text);
+    }
 
     /* === Animations + responsive === */
     @keyframes card-rise {
@@ -1113,7 +1161,7 @@
     <header style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
       <div>
         <h1 style="margin:0; font-family: var(--mono); font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:var(--page-muted);">Berlin Streams</h1>
-        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Neukölln <span style="color:var(--page-muted); font-weight:400;">/ Night Editorial</span></h2>
+        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Wedding <span style="color:var(--page-muted); font-weight:400;">/ Soft UI 2.0</span></h2>
       </div>
       <div class="mode-switch" role="group" aria-label="Preview mode">
         <button class="mode-btn active" type="button" data-mode-button="light">Light</button>
@@ -1122,130 +1170,130 @@
     </header>
 
     <section class="theme-grid" style="grid-template-columns:1fr;">
-      <article class="theme-card theme-neukoelln">
+      <article class="theme-card theme-wedding">
         <header class="theme-head">
           <div class="district-row">
-            <span class="district-chip">Neukölln / Night Editorial</span>
-            <span class="font-chip">Bricolage Grotesque + DM Sans</span>
+            <span class="district-chip">Wedding / Soft UI 2.0</span>
+            <span class="font-chip">Outfit + Work Sans</span>
           </div>
           <div class="theme-title">
-            <h3>Neukölln</h3>
-            <p>Dark, warm, and deliberately expressive. This is what happens when community-program software stops pretending it should look cold and corporate.</p>
+            <h3>Wedding</h3>
+            <p>Tactile, soft, and accessible. This is neumorphism corrected for 2026, with stronger contrast and clearer structure than the old soft-UI wave.</p>
           </div>
           <div class="tag-row">
-            <span class="tag">editorial darkness</span>
-            <span class="tag">warm gradients</span>
-            <span class="tag">human not sterile</span>
+            <span class="tag">tactile surfaces</span>
+            <span class="tag">soft depth</span>
+            <span class="tag">friendly admin</span>
           </div>
         </header>
         <div class="preview">
           <div class="app-topbar">
             <div class="brand">
-              <div class="brand-mark">NK</div>
+              <div class="brand-mark">WD</div>
               <div class="brand-copy">
-                <strong>CiviCRM / community studio</strong>
-                <span>youth hubs, memberships, workshops</span>
+                <strong>CiviCRM / service desk</strong>
+                <span>appointments, intake, member support</span>
               </div>
             </div>
             <div class="utility-row">
-              <span class="utility-pill">rooms 4/5</span>
-              <span class="utility-pill">attendance up</span>
+              <span class="utility-pill">today 54</span>
+              <span class="utility-pill">queue calm</span>
             </div>
           </div>
           <div class="kpi-row">
             <div class="kpi">
-              <span class="kpi-label">Workshop fill</span>
-              <div class="kpi-value">94%</div>
-              <div class="kpi-note">friday program</div>
+              <span class="kpi-label">Appointments</span>
+              <div class="kpi-value">54</div>
+              <div class="kpi-note">scheduled</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Family renewals</span>
-              <div class="kpi-value">68%</div>
-              <div class="kpi-note">next cycle</div>
+              <span class="kpi-label">First-response</span>
+              <div class="kpi-value">11m</div>
+              <div class="kpi-note">average</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Unread notes</span>
-              <div class="kpi-value">36</div>
-              <div class="kpi-note">needs triage</div>
+              <span class="kpi-label">Resolution</span>
+              <div class="kpi-value">87%</div>
+              <div class="kpi-note">same day</div>
             </div>
           </div>
           <div class="content-grid">
             <section class="panel">
               <div class="profile-top">
-                <div class="avatar">TZ</div>
+                <div class="avatar">NH</div>
                 <div>
-                  <h4 class="profile-name">Tariq Zengin</h4>
-                  <div class="profile-role">Program lead / education network / Reuterkiez</div>
+                  <h4 class="profile-name">Nina Hartwig</h4>
+                  <div class="profile-role">Front desk coordinator / support center / Leopoldplatz</div>
                 </div>
               </div>
               <div class="meter-grid">
                 <div class="meter">
-                  <div class="meter-head"><span>Family trust</span><span>89%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:89%"></span></div>
+                  <div class="meter-head"><span>Case clarity</span><span>84%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:84%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Session retention</span><span>81%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:81%"></span></div>
+                  <div class="meter-head"><span>Client comfort</span><span>92%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:92%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Volunteer pairing</span><span>74%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:74%"></span></div>
+                  <div class="meter-head"><span>Escalation risk</span><span>17%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:17%"></span></div>
                 </div>
               </div>
             </section>
             <section class="panel">
               <div class="panel-title">
-                <strong>Upcoming sessions</strong>
-                <span>next 14 days</span>
+                <strong>Open support lanes</strong>
+                <span>next 4h</span>
               </div>
               <table>
                 <thead>
-                  <tr><th>Program</th><th>Seats left</th></tr>
+                  <tr><th>Lane</th><th>Load</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Girls coding night</td><td class="table-amount">04</td></tr>
-                  <tr><td>Parent support circle</td><td class="table-amount">12</td></tr>
-                  <tr><td>Rooftop music lab</td><td class="table-amount">02</td></tr>
+                  <tr><td>Housing advice</td><td class="table-amount">12</td></tr>
+                  <tr><td>Benefits support</td><td class="table-amount">08</td></tr>
+                  <tr><td>New memberships</td><td class="table-amount">19</td></tr>
                 </tbody>
               </table>
-              <div class="alert">The warmth matters. It creates emotional distance from the flat AI-product aesthetic dominating admin tools.</div>
+              <div class="alert">This is friendly without becoming childish. It makes service workflows feel less stressful.</div>
             </section>
           </div>
           <section class="panel">
             <div class="panel-title">
-              <strong>Program workflow</strong>
-              <span>community ops</span>
+              <strong>Intake controls</strong>
+              <span>service setup</span>
             </div>
             <div class="form-grid">
               <div class="field">
-                <label>Facilitator</label>
-                <input class="input" value="Tariq Zengin">
+                <label for="06-wedding-f1">Advisor</label>
+                <input id="06-wedding-f1" class="input" value="Nina Hartwig">
               </div>
               <div class="field">
-                <label>Venue note</label>
-                <input class="input" value="Kitchen open / translation on-site">
+                <label for="06-wedding-f2">Next slot</label>
+                <input id="06-wedding-f2" class="input" value="10:40 / room 3">
               </div>
             </div>
             <div class="toolbar">
-              <span class="btn primary">Publish session</span>
-              <span class="btn secondary">Invite waitlist</span>
-              <span class="btn ghost">Close registrations</span>
+              <span class="btn primary">Confirm intake</span>
+              <span class="btn secondary">Assign case</span>
+              <span class="btn ghost">Move to waitlist</span>
             </div>
           </section>
           <div class="bottom-row">
             <div class="tab-row">
-              <span class="tab active">overview</span>
-              <span class="tab">activities</span>
-              <span class="tab">notes</span>
+              <span class="tab active">intake</span>
+              <span class="tab">cases</span>
+              <span class="tab">support notes</span>
             </div>
           </div>
         </div>
         <footer class="theme-footer">
           <div>
             <strong>Why roll this out</strong>
-            Best when the product should feel like a living civic brand, not a neutral database. Strong for youth, culture, and community programs.
+            Strong choice for support, intake, and member-service teams who need the CRM to feel warm and usable for long sessions.
           </div>
-          <div class="score">fit 8.8/10</div>
+          <div class="score">fit 8.5/10</div>
         </footer>
       </article>
     </section>

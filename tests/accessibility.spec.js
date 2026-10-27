@@ -1,6 +1,7 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readdirSync } from 'node:fs';
 
 /**
  * axe-core WCAG AA contrast checks over the static mockups, light and dark.
@@ -260,4 +261,61 @@ test.describe('Full accessibility audit', () => {
 
     expect(otherIssues).toHaveLength(0);
   });
+});
+
+// =====================================================
+// Gallery chrome: everything outside the variant cards
+// =====================================================
+
+test.describe('Gallery chrome contrast', () => {
+  for (const path of [VARIANTS_PAGE, VARIANTS_2_PAGE]) {
+    for (const dark of [false, true]) {
+      test(`${path} — ${dark ? 'dark' : 'light'} chrome has sufficient contrast`, async ({
+        page,
+      }) => {
+        await page.goto(path);
+        await setDarkMode(page, dark);
+        // Variant cards carry two-letter-plus-digit ids and are checked per card above.
+        const cardIds = await page.evaluate(() =>
+          [...document.querySelectorAll('[id]')]
+            .map((el) => el.id)
+            .filter((id) => /^[a-z]{2}\d$/.test(id)),
+        );
+        let axe = new AxeBuilder({ page }).withRules(['color-contrast']);
+        for (const id of cardIds) axe = axe.exclude(`#${id}`);
+        const { violations } = await axe.analyze();
+        const details = formatViolations(violations);
+        details.forEach((d) => console.log(`   ${d.message}\n   HTML: ${d.html}`));
+        expect(details, `${path} gallery chrome contrast`).toHaveLength(0);
+      });
+    }
+  }
+});
+
+// =====================================================
+// District and concept pages: full WCAG A/AA audit
+// =====================================================
+
+const mockupPages = (dir) =>
+  readdirSync(new URL(`../mockups/${dir}`, import.meta.url))
+    .filter((f) => f.endsWith('.html'))
+    .map((f) => `/${dir}/${f}`);
+
+test.describe('District and concept pages', () => {
+  for (const path of [...mockupPages('districts'), ...mockupPages('concepts')]) {
+    test(`${path} passes axe in every mode it offers`, async ({ page }) => {
+      await page.goto(path);
+      // Pages without a dark toggle only have a light mode.
+      const modes = (await page.locator('#darkToggle').count()) > 0 ? [false, true] : [false];
+      for (const dark of modes) {
+        if (dark) await setDarkMode(page, true);
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa'])
+          .analyze();
+        const details = formatViolations(violations);
+        details.forEach((d) => console.log(`   ${d.rule}: ${d.message}\n   HTML: ${d.html}`));
+        expect(details, `${path} ${dark ? 'dark' : 'light'}`).toHaveLength(0);
+      }
+    });
+  }
 });

@@ -135,8 +135,8 @@
     <div class="max-w-2xl mx-auto">
 
     <div class="variant-card mb rounded-xl" id="mb2026"
-         style="--accent: #4D73F8; --accent-2: #5CCFE6; --accent-light: #E9EEFF;
-                --bg: #F1F6FF; --surface: #FFFFFF; --surface-2: #F6F9FF; --text: #162541; --text-muted: #6C7A94;
+         style="--accent: #2D5AF7; --accent-2: #5CCFE6; --accent-text: #2D5AF7; --accent-light: #E9EEFF;
+                --bg: #F1F6FF; --surface: #FFFFFF; --surface-2: #F6F9FF; --text: #162541; --text-muted: #637088;
                 --border: #CDD8EC; --shadow: 0 18px 34px rgba(77, 115, 248, 0.10);
                 --success: #2F7B60; --success-light: #EAF6F1;
                 --warning: #8A6115; --warning-light: #FBF4E5;
@@ -154,7 +154,7 @@
             <div class="mb-display text-lg font-semibold leading-none mt-1">Case + Service View</div>
           </div>
           <div class="flex gap-2 text-xs">
-            <span class="px-3 py-1 rounded-lg" style="background: var(--accent-light); color: var(--accent);">Dashboard</span>
+            <span class="px-3 py-1 rounded-lg" style="background: var(--accent-light); color: var(--accent-text);">Dashboard</span>
             <span class="px-3 py-1 rounded-lg" style="background: var(--surface-2); color: var(--text-muted);">Contacts</span>
             <span class="px-3 py-1 rounded-lg" style="background: var(--surface-2); color: var(--text-muted);">Cases</span>
           </div>
@@ -166,7 +166,7 @@
             <div class="mb-display text-xl font-semibold leading-none">Hanna Krause</div>
             <div class="text-xs mt-1" style="color: var(--text-muted);">Case manager · housing support · Berlin, DE</div>
             <div class="flex flex-wrap gap-2 mt-2">
-              <span class="mb-badge" style="background: var(--accent-light); color: var(--accent); border-color: rgba(77,115,248,0.18);">Open Case</span>
+              <span class="mb-badge" style="background: var(--accent-light); color: var(--accent-text); border-color: rgba(77,115,248,0.18);">Open Case</span>
               <span class="mb-badge" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Priority Medium</span>
             </div>
           </div>
@@ -177,14 +177,14 @@
         </div>
 
         <div class="flex flex-wrap gap-2 px-4 mb-3">
-          <span class="mb-tab" style="background: var(--accent); color: white; border-color: var(--accent);">Summary</span>
+          <span class="mb-tab" style="background: var(--accent); color: white; border-color: var(--accent-text);">Summary</span>
           <span class="mb-tab" style="background: var(--surface); color: var(--text); border-color: var(--border);">Activities</span>
           <span class="mb-tab" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Cases</span>
           <span class="mb-tab" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Documents</span>
         </div>
 
         <div class="flex flex-wrap gap-2 px-4 mb-3">
-          <button class="mb-btn" style="background: var(--accent); color: white; border-color: var(--accent); box-shadow: var(--shadow);">Save Record</button>
+          <button class="mb-btn" style="background: var(--accent); color: white; border-color: var(--accent-text); box-shadow: var(--shadow);">Save Record</button>
           <button class="mb-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Open Case</button>
           <button class="mb-btn" style="background: var(--surface); color: var(--text); border-color: var(--border);">Assign Worker</button>
           <button class="mb-btn" style="background: var(--surface-2); color: var(--text-muted); border-color: var(--border);">More</button>
@@ -202,12 +202,12 @@
             <tbody>
               <tr>
                 <td style="border-color: var(--border);">Housing consultation logged</td>
-                <td style="border-color: var(--border); color: var(--accent); font-weight: 600;">HK</td>
+                <td style="border-color: var(--border); color: var(--accent-text); font-weight: 600;">HK</td>
                 <td style="border-color: var(--border);">2026-03-19</td>
               </tr>
               <tr>
                 <td style="border-color: var(--border);">Document request sent</td>
-                <td style="border-color: var(--border); color: var(--accent); font-weight: 600;">SK</td>
+                <td style="border-color: var(--border); color: var(--accent-text); font-weight: 600;">SK</td>
                 <td style="border-color: var(--border);">2026-03-17</td>
               </tr>
             </tbody>
@@ -217,12 +217,12 @@
         <div class="px-4 mb-3">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
             <div>
-              <label class="mb-mono block text-xs mb-1" style="color: var(--text-muted);">Email Address</label>
-              <input class="mb-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="hanna.krause@example.de">
+              <label for="v2-moabit-f1" class="mb-mono block text-xs mb-1" style="color: var(--text-muted);">Email Address</label>
+              <input id="v2-moabit-f1" class="mb-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="hanna.krause@example.de">
             </div>
             <div>
-              <label class="mb-mono block text-xs mb-1" style="color: var(--text-muted);">Assigned Team</label>
-              <select class="mb-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+              <label for="v2-moabit-f2" class="mb-mono block text-xs mb-1" style="color: var(--text-muted);">Assigned Team</label>
+              <select id="v2-moabit-f2" class="mb-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
                 <option>Housing Support North</option>
               </select>
             </div>
@@ -243,8 +243,8 @@
         </div>
 
         <div class="px-4 mb-3 flex flex-wrap gap-2">
-          <span class="mb-badge" style="background: var(--accent); color: white; border-color: var(--accent); padding: 7px 12px;">1. Intake</span>
-          <span class="mb-badge" style="background: var(--accent-light); color: var(--accent); border-color: rgba(77,115,248,0.18); padding: 7px 12px;">2. Review</span>
+          <span class="mb-badge" style="background: var(--accent); color: white; border-color: var(--accent-text); padding: 7px 12px;">1. Intake</span>
+          <span class="mb-badge" style="background: var(--accent-light); color: var(--accent-text); border-color: rgba(77,115,248,0.18); padding: 7px 12px;">2. Review</span>
           <span class="mb-badge" style="background: var(--surface); color: var(--text-muted); border-color: var(--border); padding: 7px 12px;">3. Resolve</span>
         </div>
 
@@ -264,6 +264,9 @@
 
     const darkColors = {
       mb2026: {
+        '--accent-text': '#6686F9',
+        '--success': '#399574',
+        '--warning': '#B27D1B',
         '--bg': '#0F141C',
         '--surface': '#161D28',
         '--surface-2': '#1D2531',

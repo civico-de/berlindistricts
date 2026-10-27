@@ -136,7 +136,7 @@
     <div class="max-w-2xl mx-auto">
 
     <div class="variant-card mz rounded-xl" id="mz2026"
-         style="--accent: #C62828; --accent-2: #D7A83E; --accent-light: #F4E2D7;
+         style="--accent: #C62828; --accent-2: #D7A83E; --accent-text: #A22121; --inverse: #241915; --accent-light: #F4E2D7;
                 --bg: #E4D8C9; --surface: #F6EFE5; --surface-2: #D7C9B8; --text: #241915; --text-muted: #6C5C50;
                 --border: #241915; --shadow: 6px 6px 0 rgba(36,25,21,0.9);
                 --success: #49614E; --success-light: #E8EEE9;
@@ -152,7 +152,7 @@
           <span class="mz-mono text-xs ml-2">Plattenbau Signal / 2026</span>
         </div>
 
-        <div class="flex items-center justify-between px-4 py-3 mb-3" style="background: var(--text); border: 2px solid var(--border); box-shadow: var(--shadow);">
+        <div class="flex items-center justify-between px-4 py-3 mb-3" style="background: var(--inverse); border: 2px solid var(--border); box-shadow: var(--shadow);">
           <div>
             <div class="mz-mono text-[10px] uppercase tracking-[0.18em] text-stone-300">CiviCRM</div>
             <div class="mz-display text-2xl leading-none mt-1 text-white">Collective Registry</div>
@@ -189,7 +189,7 @@
 
         <div class="flex flex-wrap gap-2 px-4 mb-3">
           <button class="mz-btn" style="background: var(--accent); color: white; border-color: var(--border); box-shadow: var(--shadow);">Save</button>
-          <button class="mz-btn" style="background: var(--text); color: white; border-color: var(--border); box-shadow: var(--shadow);">Log Note</button>
+          <button class="mz-btn" style="background: var(--inverse); color: white; border-color: var(--border); box-shadow: var(--shadow);">Log Note</button>
           <button class="mz-btn" style="background: var(--surface-2); color: var(--text); border-color: var(--border);">Add Dues</button>
           <button class="mz-btn" style="background: var(--surface); color: var(--text-muted); border-color: var(--border);">Actions</button>
         </div>
@@ -197,7 +197,7 @@
         <div class="px-4 mb-3">
           <table class="w-full">
             <thead>
-              <tr style="background: var(--text); color: white;">
+              <tr style="background: var(--inverse); color: white;">
                 <th style="border-color: var(--border);">Recent Entry</th>
                 <th style="border-color: var(--border);">Value</th>
                 <th style="border-color: var(--border);">Date</th>
@@ -206,12 +206,12 @@
             <tbody>
               <tr style="background: var(--surface);">
                 <td style="border-color: var(--border);">Block committee dues</td>
-                <td style="border-color: var(--border); color: var(--accent); font-weight: 700;">EUR 22.00</td>
+                <td style="border-color: var(--border); color: var(--accent-text); font-weight: 700;">EUR 22.00</td>
                 <td style="border-color: var(--border);">2026-03-11</td>
               </tr>
               <tr style="background: var(--surface-2);">
                 <td style="border-color: var(--border);">Registry update filed</td>
-                <td style="border-color: var(--border); color: var(--accent); font-weight: 700;">Filed</td>
+                <td style="border-color: var(--border); color: var(--accent-text); font-weight: 700;">Filed</td>
                 <td style="border-color: var(--border);">2026-02-21</td>
               </tr>
             </tbody>
@@ -221,12 +221,12 @@
         <div class="px-4 mb-3">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
             <div>
-              <label class="mz-mono block text-xs mb-1" style="color: var(--text-muted);">Email Address</label>
-              <input class="mz-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="sven.richter@example.de">
+              <label for="v2-marzahn-f1" class="mz-mono block text-xs mb-1" style="color: var(--text-muted);">Email Address</label>
+              <input id="v2-marzahn-f1" class="mz-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="sven.richter@example.de">
             </div>
             <div>
-              <label class="mz-mono block text-xs mb-1" style="color: var(--text-muted);">Membership Type</label>
-              <select class="mz-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+              <label for="v2-marzahn-f2" class="mz-mono block text-xs mb-1" style="color: var(--text-muted);">Membership Type</label>
+              <select id="v2-marzahn-f2" class="mz-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
                 <option>Resident Collective</option>
               </select>
             </div>
@@ -268,6 +268,10 @@
 
     const darkColors = {
       mz2026: {
+        '--accent-text': '#E06565',
+        '--success': '#6C9073',
+        '--warning': '#AD7E20',
+        '--inverse': '#2A211D',
         '--bg': '#130F0D',
         '--surface': '#1D1714',
         '--surface-2': '#2A211D',

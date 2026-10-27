@@ -126,7 +126,7 @@
   <div class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm" id="topBar">
     <div>
       <h1 class="text-xl font-bold text-gray-900">Berlin Streams – Neukölln — Neo-Brutalist</h1>
-      <p class="text-sm text-gray-400 mt-0.5 section-desc">Sharp corners, thick borders, hard shadows, uppercase buttons. Raw and bold.</p>
+      <p class="text-sm text-gray-600 mt-0.5 section-desc">Sharp corners, thick borders, hard shadows, uppercase buttons. Raw and bold.</p>
     </div>
     <div class="flex items-center gap-3">
       <span class="text-sm font-medium text-gray-600" id="modeLabel">Light Mode</span>
@@ -139,7 +139,7 @@
   <!-- ===== SECTION HEADER: NEUKOLLN ===== -->
   <div class="px-6 pt-6 pb-2">
     <h2 class="text-lg font-bold text-gray-800 tracking-tight">Neukölln — Neo-Brutalist</h2>
-    <p class="text-sm text-gray-400 section-desc">Sharp corners, thick borders, hard shadows, uppercase buttons. Raw and bold.</p>
+    <p class="text-sm text-gray-600 section-desc">Sharp corners, thick borders, hard shadows, uppercase buttons. Raw and bold.</p>
   </div>
 
   <!-- ===== NEUKOLLN ROW ===== -->
@@ -224,10 +224,10 @@
 
         <!-- Form -->
         <div class="px-3 mb-3">
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text);">Email Address</label>
-          <input class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de" />
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1 mt-2" style="color: var(--text);">Membership Type</label>
-          <select class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+          <label for="01-neukoelln-f1" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text);">Email Address</label>
+          <input id="01-neukoelln-f1" class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de" />
+          <label for="01-neukoelln-f2" class="block text-xs font-bold uppercase tracking-wider mb-1 mt-2" style="color: var(--text);">Membership Type</label>
+          <select id="01-neukoelln-f2" class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
             <option>Standard Member</option>
           </select>
         </div>
@@ -342,10 +342,10 @@
 
         <!-- Form -->
         <div class="px-3 mb-3">
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text);">Email Address</label>
-          <input class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de" />
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1 mt-2" style="color: var(--text);">Membership Type</label>
-          <select class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+          <label for="01-neukoelln-f3" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text);">Email Address</label>
+          <input id="01-neukoelln-f3" class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);" value="max@example.de" />
+          <label for="01-neukoelln-f4" class="block text-xs font-bold uppercase tracking-wider mb-1 mt-2" style="color: var(--text);">Membership Type</label>
+          <select id="01-neukoelln-f4" class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
             <option>Standard Member</option>
           </select>
         </div>
@@ -460,10 +460,10 @@
 
         <!-- Form -->
         <div class="px-3 mb-3">
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text); font-family: 'IBM Plex Mono', monospace;">Email Address</label>
-          <input class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); font-family: 'IBM Plex Mono', monospace;" value="max@example.de" />
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1 mt-2" style="color: var(--text); font-family: 'IBM Plex Mono', monospace;">Membership Type</label>
-          <select class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
+          <label for="01-neukoelln-f5" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text); font-family: 'IBM Plex Mono', monospace;">Email Address</label>
+          <input id="01-neukoelln-f5" class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border); font-family: 'IBM Plex Mono', monospace;" value="max@example.de" />
+          <label for="01-neukoelln-f6" class="block text-xs font-bold uppercase tracking-wider mb-1 mt-2" style="color: var(--text); font-family: 'IBM Plex Mono', monospace;">Membership Type</label>
+          <select id="01-neukoelln-f6" class="nk-input w-full" style="background: var(--surface); color: var(--text); border-color: var(--border);">
             <option>Standard Member</option>
           </select>
         </div>
@@ -562,11 +562,11 @@
       topBar.style.backgroundColor = isDark ? '#141414' : '';
       topBar.style.borderColor = isDark ? '#2a2a2a' : '';
       topBar.querySelector('h1').style.color = isDark ? '#f0f0f0' : '';
-      topBar.querySelector('p').style.color = isDark ? '#777' : '';
+      topBar.querySelector('p').style.color = isDark ? '#a3a3a3' : '';
       label.style.color = isDark ? '#bbb' : '';
 
       document.querySelectorAll('h2').forEach(h => h.style.color = isDark ? '#f0f0f0' : '');
-      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#888' : '');
+      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#a3a3a3' : '');
 
       const colors = isDark ? darkColors : lightColors;
       for (const [id, props] of Object.entries(colors)) {

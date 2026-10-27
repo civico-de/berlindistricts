@@ -11,7 +11,6 @@
 | IBM Plex Mono | `@fontsource/ibm-plex-mono` | 5.3.0 | OFL-1.1 |
 | IBM Plex Sans | `@fontsource-variable/ibm-plex-sans` | 5.3.0 | OFL-1.1 |
 | Inter | `@fontsource-variable/inter` | 5.3.0 | OFL-1.1 |
-| JetBrains Mono | `@fontsource-variable/jetbrains-mono` | 5.3.0 | OFL-1.1 |
 | Manrope | `@fontsource-variable/manrope` | 5.3.0 | OFL-1.1 |
 | Mulish | `@fontsource-variable/mulish` | 5.3.0 | OFL-1.1 |
 | Nunito | `@fontsource-variable/nunito` | 5.3.0 | OFL-1.1 |

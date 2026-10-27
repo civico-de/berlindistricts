@@ -39,7 +39,7 @@
   <div class="sticky top-0 z-50 bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between shadow-sm" id="topbar">
     <div>
       <h1 class="text-xl font-bold text-gray-900">Berlin Streams — New Themes (Part 2)</h1>
-      <p class="text-sm text-gray-500 section-desc mt-0.5">5 new design systems with unique fonts.</p>
+      <p class="text-sm text-gray-600 section-desc mt-0.5">5 new design systems with unique fonts.</p>
     </div>
     <div class="flex items-center gap-3">
       <span class="text-sm font-medium text-gray-600" id="modeLabel">Light Mode</span>
@@ -151,7 +151,7 @@
 
     let html = '';
     for (const sec of sections) {
-      html += `<div class="px-6 pt-4 pb-2"><h2 class="text-lg font-bold text-gray-800">${sec.title}</h2><p class="text-sm text-gray-500 section-desc">${sec.desc}</p></div>`;
+      html += `<div class="px-6 pt-4 pb-2"><h2 class="text-lg font-bold text-gray-800">${sec.title}</h2><p class="text-sm text-gray-600 section-desc">${sec.desc}</p></div>`;
       html += `<div class="grid grid-cols-3 gap-4 px-6 pb-4">`;
       for (const id of sec.ids) {
         html += renderCard(id, themes[id]);
@@ -184,7 +184,7 @@
       topBar.querySelector('h1').style.color = isDark ? '#f0f0f0' : '';
       label.style.color = isDark ? '#bbb' : '';
       document.querySelectorAll('h2').forEach(h => h.style.color = isDark ? '#f0f0f0' : '');
-      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#888' : '');
+      document.querySelectorAll('.section-desc').forEach(p => p.style.color = isDark ? '#a3a3a3' : '');
 
       for (const [id, t] of Object.entries(themes)) {
         const el = document.getElementById(id);

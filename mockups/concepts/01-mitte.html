@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Berlin Streams – Charlottenburg / Gallery Ledger</title>
+  <title>Berlin Streams – Mitte / Aurora Ledger</title>
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <style>
     /* === Page shell styles === */
@@ -945,50 +945,46 @@
       background: rgba(255, 255, 255, 0.02);
     }
 
-    /* === Charlottenburg theme variables === */
-    .theme-charlottenburg {
+    /* === Mitte theme variables === */
+    .theme-mitte {
       --index: 0;
-      --text: #35261d;
-      --muted: #7d6a5f;
-      --display-font: "Cormorant Garamond", serif;
-      --body-font: "Public Sans", sans-serif;
+      --text: #11232d;
+      --muted: #5f7383;
+      --display-font: "Source Serif 4", serif;
+      --body-font: "Manrope", sans-serif;
       --mono-font: "IBM Plex Mono", monospace;
-      --surface: rgba(255, 250, 242, 0.95);
-      --surface-strong: rgba(249, 243, 233, 0.96);
-      --outer-line: rgba(53, 38, 29, 0.1);
-      --line: rgba(53, 38, 29, 0.13);
-      --input-bg: rgba(255, 253, 249, 0.96);
-      --accent-gradient: linear-gradient(135deg, #d8b388 0%, #8f6052 100%);
-      --accent-strong: #8a5d4d;
-      --accent-wash: rgba(216, 179, 136, 0.16);
-      --accent-line: rgba(143, 96, 82, 0.26);
-      --radius-m: 22px;
-      --radius-s: 999px;
-      --preview-radius: 30px;
-      --preview-bg: rgba(255, 252, 247, 0.9);
-      --preview-shadow: 0 22px 60px rgba(93, 67, 47, 0.12);
-      --panel-shadow: 0 14px 30px rgba(93, 67, 47, 0.08);
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-strong: rgba(255, 255, 255, 0.84);
+      --outer-line: rgba(17, 35, 45, 0.12);
+      --line: rgba(17, 35, 45, 0.12);
+      --input-bg: rgba(255, 255, 255, 0.78);
+      --accent-gradient: linear-gradient(135deg, #60e8d6 0%, #9e83ff 100%);
+      --accent-strong: #3a7d78;
+      --accent-wash: rgba(96, 232, 214, 0.15);
+      --accent-line: rgba(96, 232, 214, 0.28);
+      --radius-m: 24px;
+      --radius-s: 16px;
+      --preview-radius: 28px;
+      --preview-bg: rgba(244, 251, 255, 0.64);
+      --preview-blur: 18px;
+      --preview-shadow: 0 24px 70px rgba(101, 115, 145, 0.18);
+      --panel-shadow: 0 10px 28px rgba(127, 145, 171, 0.12);
       --outer-glow:
-        radial-gradient(circle at top left, rgba(216, 179, 136, 0.3), transparent 22%),
-        linear-gradient(180deg, #f9efe3 0%, #efe0d1 52%, #faf3eb 100%);
+        radial-gradient(circle at top left, rgba(96, 232, 214, 0.32), transparent 32%),
+        radial-gradient(circle at 90% 14%, rgba(158, 131, 255, 0.28), transparent 26%),
+        linear-gradient(180deg, #eafcff 0%, #dde9ff 50%, #f3f8ff 100%);
       --preview-pattern:
-        radial-gradient(circle at top right, rgba(216, 179, 136, 0.14), transparent 20%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.26), transparent 30%);
+        radial-gradient(circle at 15% 10%, rgba(96, 232, 214, 0.18), transparent 20%),
+        radial-gradient(circle at 92% 0%, rgba(158, 131, 255, 0.2), transparent 22%);
       --preview-pattern-opacity: 1;
-      --accent-shadow: 0 16px 30px rgba(143, 96, 82, 0.18);
-      --brand-ink: #26160f;
+      --accent-shadow: 0 18px 32px rgba(110, 145, 255, 0.22);
+      --brand-ink: #082325;
     }
 
-    .theme-charlottenburg .theme-title h3,
-    .theme-charlottenburg .profile-name,
-    .theme-charlottenburg .kpi-value {
-      letter-spacing: -0.05em;
-    }
-
-    .theme-charlottenburg .btn,
-    .theme-charlottenburg .tab,
-    .theme-charlottenburg .input {
-      border-radius: 999px;
+    .theme-mitte .panel,
+    .theme-mitte .kpi {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     /* === Body font override === */
@@ -1021,7 +1017,7 @@
     }
 
 
-    body[data-ui-mode="dark"] .theme-charlottenburg {
+    body[data-ui-mode="dark"] .theme-mitte {
       --dark-outer-glow:
         radial-gradient(circle at top left, rgba(122, 210, 255, 0.16), transparent 22%),
         radial-gradient(circle at 90% 10%, rgba(255, 184, 98, 0.12), transparent 18%),
@@ -1121,7 +1117,7 @@
     <header style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
       <div>
         <h1 style="margin:0; font-family: var(--mono); font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:var(--page-muted);">Berlin Streams</h1>
-        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Charlottenburg <span style="color:var(--page-muted); font-weight:400;">/ Gallery Ledger</span></h2>
+        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Mitte <span style="color:var(--page-muted); font-weight:400;">/ Aurora Ledger</span></h2>
       </div>
       <div class="mode-switch" role="group" aria-label="Preview mode">
         <button class="mode-btn active" type="button" data-mode-button="light">Light</button>
@@ -1130,130 +1126,130 @@
     </header>
 
     <section class="theme-grid" style="grid-template-columns:1fr;">
-      <article class="theme-card theme-charlottenburg">
+      <article class="theme-card theme-mitte">
         <header class="theme-head">
           <div class="district-row">
-            <span class="district-chip">Charlottenburg / Gallery Ledger</span>
-            <span class="font-chip">Cormorant Garamond + Public Sans</span>
+            <span class="district-chip">Mitte / Aurora Ledger</span>
+            <span class="font-chip">Manrope + Source Serif 4</span>
           </div>
           <div class="theme-title">
-            <h3>Charlottenburg</h3>
-            <p>Refined civic luxury. More cultural institution, boardroom, and foundation than startup dashboard. Quietly formal but still modern enough for 2026.</p>
+            <h3>Mitte</h3>
+            <p>Glass civic intelligence. Premium without going into startup-bro fantasy. Best when leadership dashboards and fundraising views need calm authority.</p>
           </div>
           <div class="tag-row">
-            <span class="tag">editorial serif</span>
-            <span class="tag">foundation-ready</span>
-            <span class="tag">warm prestige</span>
+            <span class="tag">aurora UI</span>
+            <span class="tag">quiet luxury</span>
+            <span class="tag">trust-first CRM</span>
           </div>
         </header>
         <div class="preview">
           <div class="app-topbar">
             <div class="brand">
-              <div class="brand-mark">CH</div>
+              <div class="brand-mark">BS</div>
               <div class="brand-copy">
-                <strong>CiviCRM / donor salon</strong>
-                <span>endowments, major gifts, stewardship</span>
+                <strong>CiviCRM / strategic view</strong>
+                <span>contacts, grants, memberships</span>
               </div>
             </div>
             <div class="utility-row">
-              <span class="utility-pill">pledges 12m</span>
-              <span class="utility-pill">vip 183</span>
+              <span class="utility-pill">renewals 82%</span>
+              <span class="utility-pill">sync live</span>
             </div>
           </div>
           <div class="kpi-row">
             <div class="kpi">
-              <span class="kpi-label">Annual giving</span>
-              <div class="kpi-value">EUR 3.2m</div>
-              <div class="kpi-note">ahead of plan</div>
+              <span class="kpi-label">Retention</span>
+              <div class="kpi-value">82%</div>
+              <div class="kpi-note">+6.2 this quarter</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Major donor cadence</span>
-              <div class="kpi-value">19d</div>
-              <div class="kpi-note">between touches</div>
+              <span class="kpi-label">Active donors</span>
+              <div class="kpi-value">14.8k</div>
+              <div class="kpi-note">city-wide</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Board attendance</span>
-              <div class="kpi-value">96%</div>
-              <div class="kpi-note">last four meetings</div>
+              <span class="kpi-label">Case closure</span>
+              <div class="kpi-value">4.2d</div>
+              <div class="kpi-note">median pace</div>
             </div>
           </div>
           <div class="content-grid">
             <section class="panel">
               <div class="profile-top">
-                <div class="avatar">EV</div>
+                <div class="avatar">LH</div>
                 <div>
-                  <h4 class="profile-name">Eva Vollmer</h4>
-                  <div class="profile-role">Patron / arts council / Lietzensee</div>
+                  <h4 class="profile-name">Lea Hoffmann</h4>
+                  <div class="profile-role">Major donor / district partner / Mitte</div>
                 </div>
               </div>
               <div class="meter-grid">
                 <div class="meter">
-                  <div class="meter-head"><span>Stewardship health</span><span>93%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:93%"></span></div>
+                  <div class="meter-head"><span>Engagement</span><span>91%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:91%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Upgrade potential</span><span>78%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:78%"></span></div>
+                  <div class="meter-head"><span>Membership likelihood</span><span>76%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:76%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Event affinity</span><span>86%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:86%"></span></div>
+                  <div class="meter-head"><span>Event follow-through</span><span>84%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:84%"></span></div>
                 </div>
               </div>
             </section>
             <section class="panel">
               <div class="panel-title">
-                <strong>Recent stewardship</strong>
-                <span>curated timeline</span>
+                <strong>Contribution stream</strong>
+                <span>last 90 days</span>
               </div>
               <table>
                 <thead>
-                  <tr><th>Moment</th><th>Value</th></tr>
+                  <tr><th>Type</th><th>Amount</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Opera gala table</td><td class="table-amount">EUR 12,000</td></tr>
-                  <tr><td>Archive restoration grant</td><td class="table-amount">EUR 40,000</td></tr>
-                  <tr><td>Director breakfast</td><td class="table-amount">hosted</td></tr>
+                  <tr><td>Campaign pledge</td><td class="table-amount">EUR 6,400</td></tr>
+                  <tr><td>Membership uplift</td><td class="table-amount">EUR 480</td></tr>
+                  <tr><td>Volunteer dinner</td><td class="table-amount">EUR 1,120</td></tr>
                 </tbody>
               </table>
-              <div class="alert">This is the most institutionally elegant option. It brings back serif authority without feeling retrograde.</div>
+              <div class="alert">Soft glass works here because the information density stays structured. This feels premium, not decorative.</div>
             </section>
           </div>
           <section class="panel">
             <div class="panel-title">
-              <strong>Relationship draft</strong>
-              <span>next step</span>
+              <strong>Action panel</strong>
+              <span>workflow</span>
             </div>
             <div class="form-grid">
               <div class="field">
-                <label>Proposal theme</label>
-                <input class="input" value="Education archive endowment">
+                <label for="01-mitte-f1">Relationship manager</label>
+                <input id="01-mitte-f1" class="input" value="Sarah Klein">
               </div>
               <div class="field">
-                <label>Host</label>
-                <input class="input" value="Executive director">
+                <label for="01-mitte-f2">Next touchpoint</label>
+                <input id="01-mitte-f2" class="input" value="Leadership breakfast / 27 Mar">
               </div>
             </div>
             <div class="toolbar">
-              <span class="btn primary">Prepare deck</span>
-              <span class="btn secondary">Send follow-up</span>
-              <span class="btn ghost">Hold</span>
+              <span class="btn primary">Approve brief</span>
+              <span class="btn secondary">Open timeline</span>
+              <span class="btn ghost">Archive draft</span>
             </div>
           </section>
           <div class="bottom-row">
             <div class="tab-row">
-              <span class="tab active">profile</span>
-              <span class="tab">contributions</span>
-              <span class="tab">events</span>
+              <span class="tab active">summary</span>
+              <span class="tab">memberships</span>
+              <span class="tab">cases</span>
             </div>
           </div>
         </div>
         <footer class="theme-footer">
           <div>
             <strong>Why roll this out</strong>
-            Best fit for associations, museums, and foundations that need CiviCRM to read as serious, cultivated, and donor-ready.
+            Strong option for executive-facing dashboards, larger NGOs, and donation-heavy views where trust and polish matter.
           </div>
-          <div class="score">fit 8.9/10</div>
+          <div class="score">fit 9.1/10</div>
         </footer>
       </article>
     </section>

@@ -35,7 +35,6 @@ const FAMILIES: Record<
   'ibm-plex-mono': { variable: false, weights: [400, 500, 600] },
   'ibm-plex-sans': { variable: true },
   'inter': { variable: true },
-  'jetbrains-mono': { variable: true },
   'manrope': { variable: true },
   'mulish': { variable: true },
   'nunito': { variable: true },

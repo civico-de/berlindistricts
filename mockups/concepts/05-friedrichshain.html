@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Berlin Streams – Prenzlauer Berg / Air & Care</title>
+  <title>Berlin Streams – Friedrichshain / Infra Terminal</title>
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <style>
     /* === Page shell styles === */
@@ -945,47 +945,47 @@
       background: rgba(255, 255, 255, 0.02);
     }
 
-    /* === Prenzlauer Berg theme variables === */
-    .theme-prenzlauer {
+    /* === Friedrichshain theme variables === */
+    .theme-friedrichshain {
       --index: 0;
-      --text: #183128;
-      --muted: #5d7368;
-      --display-font: "Sora", sans-serif;
-      --body-font: "Public Sans", sans-serif;
+      --text: #e7eef8;
+      --muted: #8fa4bb;
+      --display-font: "Space Grotesk", sans-serif;
+      --body-font: "Space Grotesk", sans-serif;
       --mono-font: "IBM Plex Mono", monospace;
-      --surface: rgba(255, 255, 255, 0.8);
-      --surface-strong: rgba(255, 255, 255, 0.9);
-      --outer-line: rgba(24, 49, 40, 0.08);
-      --line: rgba(24, 49, 40, 0.11);
-      --input-bg: rgba(255, 255, 255, 0.86);
-      --accent-gradient: linear-gradient(135deg, #5bc58d 0%, #c5b5ff 100%);
-      --accent-strong: #2f8a65;
-      --accent-wash: rgba(91, 197, 141, 0.14);
-      --accent-line: rgba(91, 197, 141, 0.24);
-      --radius-m: 24px;
-      --radius-s: 999px;
-      --preview-radius: 30px;
-      --preview-bg: rgba(248, 255, 250, 0.74);
-      --preview-blur: 20px;
-      --preview-shadow: 0 22px 60px rgba(113, 140, 126, 0.14);
+      --surface: rgba(15, 24, 38, 0.94);
+      --surface-strong: rgba(17, 28, 45, 0.96);
+      --outer-line: rgba(116, 200, 255, 0.14);
+      --line: rgba(86, 125, 162, 0.34);
+      --input-bg: rgba(9, 16, 26, 0.82);
+      --accent-gradient: linear-gradient(135deg, #7ad2ff 0%, #7bf3c2 100%);
+      --accent-strong: #89dbff;
+      --accent-wash: rgba(122, 210, 255, 0.14);
+      --accent-line: rgba(122, 210, 255, 0.24);
+      --radius-m: 18px;
+      --radius-s: 12px;
+      --preview-radius: 24px;
+      --preview-bg: rgba(8, 14, 24, 0.94);
+      --preview-shadow: 0 24px 58px rgba(0, 0, 0, 0.38);
       --outer-glow:
-        radial-gradient(circle at top left, rgba(91, 197, 141, 0.26), transparent 24%),
-        radial-gradient(circle at 88% 12%, rgba(197, 181, 255, 0.22), transparent 22%),
-        linear-gradient(180deg, #f3fff6 0%, #e7f5ea 48%, #f6fbf5 100%);
+        radial-gradient(circle at top left, rgba(122, 210, 255, 0.18), transparent 20%),
+        radial-gradient(circle at 90% 8%, rgba(123, 243, 194, 0.14), transparent 22%),
+        linear-gradient(180deg, #0d1521 0%, #09111a 52%, #081018 100%);
       --preview-pattern:
-        radial-gradient(circle at 18% 0%, rgba(91, 197, 141, 0.18), transparent 16%),
-        radial-gradient(circle at 86% 4%, rgba(197, 181, 255, 0.18), transparent 20%);
-      --preview-pattern-opacity: 1;
-      --accent-shadow: 0 18px 34px rgba(91, 197, 141, 0.18);
-      --brand-ink: #0d2017;
+        linear-gradient(rgba(122, 210, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(122, 210, 255, 0.055) 1px, transparent 1px);
+      --preview-pattern-opacity: 0.8;
+      --accent-shadow: 0 0 28px rgba(122, 210, 255, 0.18);
+      --brand-ink: #061014;
     }
 
-    .theme-prenzlauer .tag,
-    .theme-prenzlauer .btn,
-    .theme-prenzlauer .tab,
-    .theme-prenzlauer .input,
-    .theme-prenzlauer .select {
-      border-radius: 999px;
+    .theme-friedrichshain .district-chip,
+    .theme-friedrichshain .font-chip,
+    .theme-friedrichshain .utility-pill,
+    .theme-friedrichshain .field label,
+    .theme-friedrichshain th,
+    .theme-friedrichshain .kpi-note {
+      font-family: "IBM Plex Mono", monospace;
     }
 
     /* === Body font override === */
@@ -1017,13 +1017,6 @@
       --brand-ink: var(--dark-brand-ink, #061118);
     }
 
-
-    body[data-ui-mode="dark"] .theme-prenzlauer {
-      --dark-outer-glow:
-        radial-gradient(circle at top left, rgba(122, 210, 255, 0.16), transparent 22%),
-        radial-gradient(circle at 90% 10%, rgba(255, 184, 98, 0.12), transparent 18%),
-        linear-gradient(180deg, #111827 0%, #0b121d 56%, #0a0f18 100%);
-    }
 
     /* === Animations + responsive === */
     @keyframes card-rise {
@@ -1118,7 +1111,7 @@
     <header style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
       <div>
         <h1 style="margin:0; font-family: var(--mono); font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:var(--page-muted);">Berlin Streams</h1>
-        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Prenzlauer Berg <span style="color:var(--page-muted); font-weight:400;">/ Air &amp; Care</span></h2>
+        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Friedrichshain <span style="color:var(--page-muted); font-weight:400;">/ Infra Terminal</span></h2>
       </div>
       <div class="mode-switch" role="group" aria-label="Preview mode">
         <button class="mode-btn active" type="button" data-mode-button="light">Light</button>
@@ -1127,130 +1120,130 @@
     </header>
 
     <section class="theme-grid" style="grid-template-columns:1fr;">
-      <article class="theme-card theme-prenzlauer">
+      <article class="theme-card theme-friedrichshain">
         <header class="theme-head">
           <div class="district-row">
-            <span class="district-chip">Prenzlauer Berg / Air &amp; Care</span>
-            <span class="font-chip">Sora + Public Sans</span>
+            <span class="district-chip">Friedrichshain / Infra Terminal</span>
+            <span class="font-chip">Space Grotesk + IBM Plex Mono</span>
           </div>
           <div class="theme-title">
-            <h3>Prenzlauer Berg</h3>
-            <p>Wellness-coded, light, and highly breathable. Ideal if you want civic software to feel optimistic and humane instead of bureaucratic.</p>
+            <h3>Friedrichshain</h3>
+            <p>Dense, dark, and precision-first. This feels like modern infrastructure software, which is excellent when CiviCRM is driving complex operations behind the scenes.</p>
           </div>
           <div class="tag-row">
-            <span class="tag">calm future</span>
-            <span class="tag">wellness civic</span>
-            <span class="tag">soft gradients</span>
+            <span class="tag">infra UI</span>
+            <span class="tag">data dense</span>
+            <span class="tag">terminal calm</span>
           </div>
         </header>
         <div class="preview">
           <div class="app-topbar">
             <div class="brand">
-              <div class="brand-mark">PB</div>
+              <div class="brand-mark">FH</div>
               <div class="brand-copy">
-                <strong>CiviCRM / member wellbeing</strong>
-                <span>families, health circles, local events</span>
+                <strong>CiviCRM / systems view</strong>
+                <span>queues, sync jobs, contact ops</span>
               </div>
             </div>
             <div class="utility-row">
-              <span class="utility-pill">satisfaction 4.8</span>
-              <span class="utility-pill">waitlist low</span>
+              <span class="utility-pill">api green</span>
+              <span class="utility-pill">jobs 128</span>
             </div>
           </div>
           <div class="kpi-row">
             <div class="kpi">
-              <span class="kpi-label">Parent signups</span>
-              <div class="kpi-value">1,480</div>
-              <div class="kpi-note">active families</div>
+              <span class="kpi-label">Records synced</span>
+              <div class="kpi-value">184k</div>
+              <div class="kpi-note">24h window</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Circle attendance</span>
-              <div class="kpi-value">88%</div>
-              <div class="kpi-note">steady</div>
+              <span class="kpi-label">Queue latency</span>
+              <div class="kpi-value">2.1m</div>
+              <div class="kpi-note">median</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Return visits</span>
-              <div class="kpi-value">73%</div>
-              <div class="kpi-note">month over month</div>
+              <span class="kpi-label">Failed imports</span>
+              <div class="kpi-value">0.4%</div>
+              <div class="kpi-note">under target</div>
             </div>
           </div>
           <div class="content-grid">
             <section class="panel">
               <div class="profile-top">
-                <div class="avatar">SR</div>
+                <div class="avatar">JD</div>
                 <div>
-                  <h4 class="profile-name">Sofia Rapp</h4>
-                  <div class="profile-role">Community health host / family network / Kollwitzplatz</div>
+                  <h4 class="profile-name">Jonas Dierks</h4>
+                  <div class="profile-role">Ops lead / integration steward / Ostkreuz</div>
                 </div>
               </div>
               <div class="meter-grid">
                 <div class="meter">
-                  <div class="meter-head"><span>Circle continuity</span><span>87%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:87%"></span></div>
+                  <div class="meter-head"><span>Pipeline trust</span><span>97%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:97%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Newcomer conversion</span><span>65%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:65%"></span></div>
+                  <div class="meter-head"><span>Deduplication</span><span>92%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:92%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Care referral success</span><span>79%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:79%"></span></div>
+                  <div class="meter-head"><span>Operator load</span><span>58%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:58%"></span></div>
                 </div>
               </div>
             </section>
             <section class="panel">
               <div class="panel-title">
-                <strong>Upcoming moments</strong>
-                <span>this week</span>
+                <strong>Queue groups</strong>
+                <span>today</span>
               </div>
               <table>
                 <thead>
-                  <tr><th>Event</th><th>Seats</th></tr>
+                  <tr><th>Job</th><th>State</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Morning parent cafe</td><td class="table-amount">08</td></tr>
-                  <tr><td>Infant support group</td><td class="table-amount">03</td></tr>
-                  <tr><td>Community yoga</td><td class="table-amount">14</td></tr>
+                  <tr><td>Membership renewals</td><td class="table-amount">healthy</td></tr>
+                  <tr><td>Event confirmations</td><td class="table-amount">running</td></tr>
+                  <tr><td>Household merge scan</td><td class="table-amount">2 alerts</td></tr>
                 </tbody>
               </table>
-              <div class="alert">This direction works when the product should feel restorative and inclusive, especially for family or wellbeing programs.</div>
+              <div class="alert">This is the least decorative and probably the strongest if heavy admin work is the main use case.</div>
             </section>
           </div>
           <section class="panel">
             <div class="panel-title">
-              <strong>Session setup</strong>
-              <span>light admin</span>
+              <strong>Execution window</strong>
+              <span>operator controls</span>
             </div>
             <div class="form-grid">
               <div class="field">
-                <label>Facilitator</label>
-                <input class="input" value="Sofia Rapp">
+                <label for="05-friedrichshain-f1">Queue owner</label>
+                <input id="05-friedrichshain-f1" class="input" value="Jonas Dierks">
               </div>
               <div class="field">
-                <label>Support note</label>
-                <input class="input" value="stroller parking / bilingual handout">
+                <label for="05-friedrichshain-f2">Run policy</label>
+                <input id="05-friedrichshain-f2" class="input" value="retry x2 / alert on fail">
               </div>
             </div>
             <div class="toolbar">
-              <span class="btn primary">Confirm group</span>
-              <span class="btn secondary">Notify members</span>
-              <span class="btn ghost">Close room</span>
+              <span class="btn primary">Run repair</span>
+              <span class="btn secondary">Inspect logs</span>
+              <span class="btn ghost">Silence</span>
             </div>
           </section>
           <div class="bottom-row">
             <div class="tab-row">
-              <span class="tab active">members</span>
-              <span class="tab">events</span>
-              <span class="tab">follow-up</span>
+              <span class="tab active">jobs</span>
+              <span class="tab">contacts</span>
+              <span class="tab">health</span>
             </div>
           </div>
         </div>
         <footer class="theme-footer">
           <div>
             <strong>Why roll this out</strong>
-            Best for community centers, health-oriented programs, and member experiences where calmness is part of the brand.
+            Top choice for admin-heavy teams, data stewards, and installations with lots of import, sync, and operational maintenance.
           </div>
-          <div class="score">fit 8.4/10</div>
+          <div class="score">fit 9.3/10</div>
         </footer>
       </article>
     </section>

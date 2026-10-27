@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Berlin Streams – Mitte / Aurora Ledger</title>
+  <title>Berlin Streams – Prenzlauer Berg / Air & Care</title>
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <style>
     /* === Page shell styles === */
@@ -945,46 +945,47 @@
       background: rgba(255, 255, 255, 0.02);
     }
 
-    /* === Mitte theme variables === */
-    .theme-mitte {
+    /* === Prenzlauer Berg theme variables === */
+    .theme-prenzlauer {
       --index: 0;
-      --text: #11232d;
-      --muted: #5f7383;
-      --display-font: "Source Serif 4", serif;
-      --body-font: "Manrope", sans-serif;
+      --text: #183128;
+      --muted: #5d7368;
+      --display-font: "Sora", sans-serif;
+      --body-font: "Public Sans", sans-serif;
       --mono-font: "IBM Plex Mono", monospace;
-      --surface: rgba(255, 255, 255, 0.72);
-      --surface-strong: rgba(255, 255, 255, 0.84);
-      --outer-line: rgba(17, 35, 45, 0.12);
-      --line: rgba(17, 35, 45, 0.12);
-      --input-bg: rgba(255, 255, 255, 0.78);
-      --accent-gradient: linear-gradient(135deg, #60e8d6 0%, #9e83ff 100%);
-      --accent-strong: #3a7d78;
-      --accent-wash: rgba(96, 232, 214, 0.15);
-      --accent-line: rgba(96, 232, 214, 0.28);
+      --surface: rgba(255, 255, 255, 0.8);
+      --surface-strong: rgba(255, 255, 255, 0.9);
+      --outer-line: rgba(24, 49, 40, 0.08);
+      --line: rgba(24, 49, 40, 0.11);
+      --input-bg: rgba(255, 255, 255, 0.86);
+      --accent-gradient: linear-gradient(135deg, #5bc58d 0%, #c5b5ff 100%);
+      --accent-strong: #2f8a65;
+      --accent-wash: rgba(91, 197, 141, 0.14);
+      --accent-line: rgba(91, 197, 141, 0.24);
       --radius-m: 24px;
-      --radius-s: 16px;
-      --preview-radius: 28px;
-      --preview-bg: rgba(244, 251, 255, 0.64);
-      --preview-blur: 18px;
-      --preview-shadow: 0 24px 70px rgba(101, 115, 145, 0.18);
-      --panel-shadow: 0 10px 28px rgba(127, 145, 171, 0.12);
+      --radius-s: 999px;
+      --preview-radius: 30px;
+      --preview-bg: rgba(248, 255, 250, 0.74);
+      --preview-blur: 20px;
+      --preview-shadow: 0 22px 60px rgba(113, 140, 126, 0.14);
       --outer-glow:
-        radial-gradient(circle at top left, rgba(96, 232, 214, 0.32), transparent 32%),
-        radial-gradient(circle at 90% 14%, rgba(158, 131, 255, 0.28), transparent 26%),
-        linear-gradient(180deg, #eafcff 0%, #dde9ff 50%, #f3f8ff 100%);
+        radial-gradient(circle at top left, rgba(91, 197, 141, 0.26), transparent 24%),
+        radial-gradient(circle at 88% 12%, rgba(197, 181, 255, 0.22), transparent 22%),
+        linear-gradient(180deg, #f3fff6 0%, #e7f5ea 48%, #f6fbf5 100%);
       --preview-pattern:
-        radial-gradient(circle at 15% 10%, rgba(96, 232, 214, 0.18), transparent 20%),
-        radial-gradient(circle at 92% 0%, rgba(158, 131, 255, 0.2), transparent 22%);
+        radial-gradient(circle at 18% 0%, rgba(91, 197, 141, 0.18), transparent 16%),
+        radial-gradient(circle at 86% 4%, rgba(197, 181, 255, 0.18), transparent 20%);
       --preview-pattern-opacity: 1;
-      --accent-shadow: 0 18px 32px rgba(110, 145, 255, 0.22);
-      --brand-ink: #082325;
+      --accent-shadow: 0 18px 34px rgba(91, 197, 141, 0.18);
+      --brand-ink: #0d2017;
     }
 
-    .theme-mitte .panel,
-    .theme-mitte .kpi {
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+    .theme-prenzlauer .tag,
+    .theme-prenzlauer .btn,
+    .theme-prenzlauer .tab,
+    .theme-prenzlauer .input,
+    .theme-prenzlauer .select {
+      border-radius: 999px;
     }
 
     /* === Body font override === */
@@ -1017,7 +1018,7 @@
     }
 
 
-    body[data-ui-mode="dark"] .theme-mitte {
+    body[data-ui-mode="dark"] .theme-prenzlauer {
       --dark-outer-glow:
         radial-gradient(circle at top left, rgba(122, 210, 255, 0.16), transparent 22%),
         radial-gradient(circle at 90% 10%, rgba(255, 184, 98, 0.12), transparent 18%),
@@ -1117,7 +1118,7 @@
     <header style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
       <div>
         <h1 style="margin:0; font-family: var(--mono); font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:var(--page-muted);">Berlin Streams</h1>
-        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Mitte <span style="color:var(--page-muted); font-weight:400;">/ Aurora Ledger</span></h2>
+        <h2 style="margin:4px 0 0; font-size:1.6rem; letter-spacing:-0.03em;">Prenzlauer Berg <span style="color:var(--page-muted); font-weight:400;">/ Air &amp; Care</span></h2>
       </div>
       <div class="mode-switch" role="group" aria-label="Preview mode">
         <button class="mode-btn active" type="button" data-mode-button="light">Light</button>
@@ -1126,130 +1127,130 @@
     </header>
 
     <section class="theme-grid" style="grid-template-columns:1fr;">
-      <article class="theme-card theme-mitte">
+      <article class="theme-card theme-prenzlauer">
         <header class="theme-head">
           <div class="district-row">
-            <span class="district-chip">Mitte / Aurora Ledger</span>
-            <span class="font-chip">Manrope + Source Serif 4</span>
+            <span class="district-chip">Prenzlauer Berg / Air &amp; Care</span>
+            <span class="font-chip">Sora + Public Sans</span>
           </div>
           <div class="theme-title">
-            <h3>Mitte</h3>
-            <p>Glass civic intelligence. Premium without going into startup-bro fantasy. Best when leadership dashboards and fundraising views need calm authority.</p>
+            <h3>Prenzlauer Berg</h3>
+            <p>Wellness-coded, light, and highly breathable. Ideal if you want civic software to feel optimistic and humane instead of bureaucratic.</p>
           </div>
           <div class="tag-row">
-            <span class="tag">aurora UI</span>
-            <span class="tag">quiet luxury</span>
-            <span class="tag">trust-first CRM</span>
+            <span class="tag">calm future</span>
+            <span class="tag">wellness civic</span>
+            <span class="tag">soft gradients</span>
           </div>
         </header>
         <div class="preview">
           <div class="app-topbar">
             <div class="brand">
-              <div class="brand-mark">BS</div>
+              <div class="brand-mark">PB</div>
               <div class="brand-copy">
-                <strong>CiviCRM / strategic view</strong>
-                <span>contacts, grants, memberships</span>
+                <strong>CiviCRM / member wellbeing</strong>
+                <span>families, health circles, local events</span>
               </div>
             </div>
             <div class="utility-row">
-              <span class="utility-pill">renewals 82%</span>
-              <span class="utility-pill">sync live</span>
+              <span class="utility-pill">satisfaction 4.8</span>
+              <span class="utility-pill">waitlist low</span>
             </div>
           </div>
           <div class="kpi-row">
             <div class="kpi">
-              <span class="kpi-label">Retention</span>
-              <div class="kpi-value">82%</div>
-              <div class="kpi-note">+6.2 this quarter</div>
+              <span class="kpi-label">Parent signups</span>
+              <div class="kpi-value">1,480</div>
+              <div class="kpi-note">active families</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Active donors</span>
-              <div class="kpi-value">14.8k</div>
-              <div class="kpi-note">city-wide</div>
+              <span class="kpi-label">Circle attendance</span>
+              <div class="kpi-value">88%</div>
+              <div class="kpi-note">steady</div>
             </div>
             <div class="kpi">
-              <span class="kpi-label">Case closure</span>
-              <div class="kpi-value">4.2d</div>
-              <div class="kpi-note">median pace</div>
+              <span class="kpi-label">Return visits</span>
+              <div class="kpi-value">73%</div>
+              <div class="kpi-note">month over month</div>
             </div>
           </div>
           <div class="content-grid">
             <section class="panel">
               <div class="profile-top">
-                <div class="avatar">LH</div>
+                <div class="avatar">SR</div>
                 <div>
-                  <h4 class="profile-name">Lea Hoffmann</h4>
-                  <div class="profile-role">Major donor / district partner / Mitte</div>
+                  <h4 class="profile-name">Sofia Rapp</h4>
+                  <div class="profile-role">Community health host / family network / Kollwitzplatz</div>
                 </div>
               </div>
               <div class="meter-grid">
                 <div class="meter">
-                  <div class="meter-head"><span>Engagement</span><span>91%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:91%"></span></div>
+                  <div class="meter-head"><span>Circle continuity</span><span>87%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:87%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Membership likelihood</span><span>76%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:76%"></span></div>
+                  <div class="meter-head"><span>Newcomer conversion</span><span>65%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:65%"></span></div>
                 </div>
                 <div class="meter">
-                  <div class="meter-head"><span>Event follow-through</span><span>84%</span></div>
-                  <div class="meter-bar"><span class="meter-fill" style="width:84%"></span></div>
+                  <div class="meter-head"><span>Care referral success</span><span>79%</span></div>
+                  <div class="meter-bar"><span class="meter-fill" style="width:79%"></span></div>
                 </div>
               </div>
             </section>
             <section class="panel">
               <div class="panel-title">
-                <strong>Contribution stream</strong>
-                <span>last 90 days</span>
+                <strong>Upcoming moments</strong>
+                <span>this week</span>
               </div>
               <table>
                 <thead>
-                  <tr><th>Type</th><th>Amount</th></tr>
+                  <tr><th>Event</th><th>Seats</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Campaign pledge</td><td class="table-amount">EUR 6,400</td></tr>
-                  <tr><td>Membership uplift</td><td class="table-amount">EUR 480</td></tr>
-                  <tr><td>Volunteer dinner</td><td class="table-amount">EUR 1,120</td></tr>
+                  <tr><td>Morning parent cafe</td><td class="table-amount">08</td></tr>
+                  <tr><td>Infant support group</td><td class="table-amount">03</td></tr>
+                  <tr><td>Community yoga</td><td class="table-amount">14</td></tr>
                 </tbody>
               </table>
-              <div class="alert">Soft glass works here because the information density stays structured. This feels premium, not decorative.</div>
+              <div class="alert">This direction works when the product should feel restorative and inclusive, especially for family or wellbeing programs.</div>
             </section>
           </div>
           <section class="panel">
             <div class="panel-title">
-              <strong>Action panel</strong>
-              <span>workflow</span>
+              <strong>Session setup</strong>
+              <span>light admin</span>
             </div>
             <div class="form-grid">
               <div class="field">
-                <label>Relationship manager</label>
-                <input class="input" value="Sarah Klein">
+                <label for="07-prenzlauer-berg-f1">Facilitator</label>
+                <input id="07-prenzlauer-berg-f1" class="input" value="Sofia Rapp">
               </div>
               <div class="field">
-                <label>Next touchpoint</label>
-                <input class="input" value="Leadership breakfast / 27 Mar">
+                <label for="07-prenzlauer-berg-f2">Support note</label>
+                <input id="07-prenzlauer-berg-f2" class="input" value="stroller parking / bilingual handout">
               </div>
             </div>
             <div class="toolbar">
-              <span class="btn primary">Approve brief</span>
-              <span class="btn secondary">Open timeline</span>
-              <span class="btn ghost">Archive draft</span>
+              <span class="btn primary">Confirm group</span>
+              <span class="btn secondary">Notify members</span>
+              <span class="btn ghost">Close room</span>
             </div>
           </section>
           <div class="bottom-row">
             <div class="tab-row">
-              <span class="tab active">summary</span>
-              <span class="tab">memberships</span>
-              <span class="tab">cases</span>
+              <span class="tab active">members</span>
+              <span class="tab">events</span>
+              <span class="tab">follow-up</span>
             </div>
           </div>
         </div>
         <footer class="theme-footer">
           <div>
             <strong>Why roll this out</strong>
-            Strong option for executive-facing dashboards, larger NGOs, and donation-heavy views where trust and polish matter.
+            Best for community centers, health-oriented programs, and member experiences where calmness is part of the brand.
           </div>
-          <div class="score">fit 9.1/10</div>
+          <div class="score">fit 8.4/10</div>
         </footer>
       </article>
     </section>
