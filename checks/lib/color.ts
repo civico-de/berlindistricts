@@ -1,6 +1,6 @@
 /**
  * Minimal color math for WCAG 2.1 contrast checking.
- * Supports hex (#rgb, #rgba, #rrggbb, #rrggbbaa), rgb()/rgba() and a few keywords.
+ * Supports hex (#rgb, #rgba, #rrggbb, #rrggbbaa), rgb()/rgba(), color(srgb …) and a few keywords.
  */
 
 export interface RGBA {
@@ -51,6 +51,17 @@ export function parseColor(value: string): RGBA | null {
     };
   }
 
+  // Computed styles report color-mix() results in this form.
+  const srgb = v.match(/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*(?:\/\s*([\d.]+)\s*)?\)$/);
+  if (srgb) {
+    return {
+      r: Number(srgb[1]) * 255,
+      g: Number(srgb[2]) * 255,
+      b: Number(srgb[3]) * 255,
+      a: srgb[4] === undefined ? 1 : Number(srgb[4]),
+    };
+  }
+
   return null;
 }
 
@@ -65,6 +76,28 @@ export function compositeOver(fg: RGBA, bg: RGBA): RGBA {
     g: fg.g * a + bg.g * (1 - a),
     b: fg.b * a + bg.b * (1 - a),
     a: 1,
+  };
+}
+
+/**
+ * `color-mix(in srgb, a pa%, b pb%)` per CSS Color 5: premultiplied alpha, a
+ * percentage sum below 100 scales the alpha, 0% + 0% is transparent.
+ */
+export function mixSrgb(a: RGBA, pa: number | null, b: RGBA, pb: number | null): RGBA | null {
+  const p1 = pa ?? (pb === null ? 50 : 100 - pb);
+  const p2 = pb ?? 100 - p1;
+  const sum = p1 + p2;
+  if (![p1, p2].every((p) => Number.isFinite(p) && p >= 0 && p <= 100)) return null;
+  if (sum === 0) return { r: 0, g: 0, b: 0, a: 0 };
+  const w = p1 / sum;
+  const alpha = a.a * w + b.a * (1 - w);
+  const channelMix = (x: number, y: number) =>
+    alpha === 0 ? 0 : (x * a.a * w + y * b.a * (1 - w)) / alpha;
+  return {
+    r: channelMix(a.r, b.r),
+    g: channelMix(a.g, b.g),
+    b: channelMix(a.b, b.b),
+    a: alpha * Math.min(sum / 100, 1),
   };
 }
 

@@ -1,6 +1,6 @@
 {
-  "civicrmVersion": "6.16.0",
-  "capturedAt": "2026-07-17T17:02:16.733Z",
+  "civicrmVersion": "6.19.2",
+  "capturedAt": "2026-10-27T01:57:14.504Z",
   "light": [
     "--crm-accordion-body-bg-color",
     "--crm-accordion-body-box-shadow",
@@ -160,6 +160,7 @@
     "--crm-dashlet-columns",
     "--crm-dashlet-content-padding",
     "--crm-dashlet-dashlets-bg-color",
+    "--crm-dashlet-dashlets-color",
     "--crm-dashlet-header-bg-color",
     "--crm-dashlet-header-border",
     "--crm-dashlet-header-border-width",
