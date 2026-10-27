@@ -17,7 +17,8 @@ declare global {
   }
 }
 
-export const BASE_URL = process.env.BASE_URL ?? 'http://localhost:8080';
+export const BASE_URL =
+  process.env.BASE_URL ?? `http://localhost:${process.env.BERLINSTREAMS_PORT ?? '8080'}`;
 export const COMPOSE_PROJECT = process.env.CK_COMPOSE_PROJECT ?? 'berlinstreams';
 export const ADMIN_USER = process.env.CIVI_ADMIN_USER ?? 'admin';
 export const ADMIN_PASS = process.env.CIVI_ADMIN_PASS ?? 'admin';

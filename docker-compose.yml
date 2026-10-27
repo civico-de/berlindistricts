@@ -2,6 +2,7 @@
 #
 # Usage: docker compose -p berlinstreams up -d
 # Then:  http://localhost:8080/civicrm/login (admin/admin)
+# Port:  BERLINSTREAMS_PORT=8097 docker compose ... (scripts and specs follow it)
 #
 # The repo is mounted as the extension; CSS changes are live after `cv flush`.
 # First boot provisions the "verein,mailing" profiles (realistic screenshot
@@ -14,14 +15,14 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8080:80"
+      - "${BERLINSTREAMS_PORT:-8080}:80"
     environment:
       CIVICRM_AUTO_INSTALL: "1"
       CIVICRM_DB_HOST: db
       CIVICRM_DB_NAME: civicrm
       CIVICRM_DB_USER: civicrm
       CIVICRM_DB_PASSWORD: civicrm
-      CIVIKITCHEN_SITE_URL: "http://localhost:8080"
+      CIVIKITCHEN_SITE_URL: "http://localhost:${BERLINSTREAMS_PORT:-8080}"
       CIVIKITCHEN_DEMO_USER: admin
       CIVIKITCHEN_ENABLE_EXTENSIONS: "riverlea,berlinstreams"
       CIVIKITCHEN_PROFILE: "verein,mailing"
