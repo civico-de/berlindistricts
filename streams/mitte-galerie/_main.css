@@ -140,6 +140,11 @@
   --crm-alert-success-text-color: var(--crm-success-ink-color);
   --crm-alert-danger-text-color: var(--crm-danger-ink-color);
   --crm-alert-info-text-color: var(--crm-info-ink-color);
+  /* own vars: hover tint for status table rows (docs/upstream-issues.md #17) */
+  --crm-alert-success-row-hover-color: color-mix(in srgb, var(--crm-alert-success-bg-color) 60%, var(--crm-paper));
+  --crm-alert-warning-row-hover-color: color-mix(in srgb, var(--crm-alert-warning-bg-color) 60%, var(--crm-paper));
+  --crm-alert-danger-row-hover-color: color-mix(in srgb, var(--crm-alert-danger-bg-color) 60%, var(--crm-paper));
+  --crm-alert-info-row-hover-color: color-mix(in srgb, var(--crm-alert-info-bg-color) 60%, var(--crm-paper));
 
 /* FORM */
   --crm-form-block-padding: var(--crm-l-reg);
@@ -151,6 +156,7 @@
   --crm-input-padding: var(--crm-l-xsmall-1) var(--crm-l-medium-1);
   --crm-input-label-weight: bold;
   --crm-input-radio-color: var(--crm-primary-color);
+  --crm-input-placeholder-color: color-mix(in srgb, var(--crm-text-color) 75%, var(--crm-input-bg-color));
   --crm-form-fieldset-border-color: unset;
   --crm-form-fieldset-border-width: 0;
   --crm-form-fieldset-padding: 0;
@@ -270,6 +276,7 @@ td,
 .crm-container .crm-status a,
 .crm-container .status a,
 #civicrm-footer a,
+.crm-container .crm-footer a,
 #bootstrap-theme .help a,
 .crm-container table.form-layout a,
 .crm-container table.form-layout-compressed a,
@@ -277,15 +284,16 @@ td,
   text-decoration: underline;
 }
 
-/* Icon-only controls caught by the underline rules above (help "?" icons,
-   hover buttons like clear-attachment): an underline beneath a bare icon
-   is visual noise — their accessible name comes from aria-label/title,
-   which the live axe suite checks (link-name). The [class] bump lifts
+/* Controls caught by the underline rules above: icon-only links (help "?"
+   icons, hover buttons like clear-attachment), whose accessible name comes
+   from aria-label/title (live axe suite: link-name), and select2 dropdowns,
+   which are form controls rendered as <a>. The [class] bump lifts
    these exemptions (0,3,1) above every underline context, including
    table.form-layout a (0,2,2) and #help a (via the id-prefixed line). */
 .crm-container a.helpicon[class],
 #help a.helpicon[class],
-.crm-container a.crm-hover-button[class] {
+.crm-container a.crm-hover-button[class],
+.crm-container a.select2-choice[class] {
   text-decoration: none;
 }
 
@@ -322,13 +330,80 @@ td,
   margin: 0.5rem 0;
 }
 
-/* Links inside tinted boxes (help/alerts/messages) inherit the box's
-   ink color — the global link color is not contrast-managed against
-   alert backgrounds (dark mode: 1.02:1). Underline above marks them. */
+/* Links and <summary> inside tinted boxes (help/alerts/messages) inherit
+   the box's ink — the global link and summary colors are not contrast-managed
+   against alert backgrounds (dark mode: 1.02:1). Underline above marks links.
+   List items too: Riverlea inks them --crm-alert-success-text-color even in error boxes. */
+.crm-container .help li,
+.crm-container .status li,
+.crm-container .messages li,
 .crm-container .help a,
 #help a,
 .crm-container .messages a,
 .crm-container .alert a,
-#bootstrap-theme .help a {
+#bootstrap-theme .help a,
+.crm-container .help summary,
+.crm-container .messages summary,
+.crm-container .alert summary {
+  color: inherit;
+}
+
+/* Hovered status rows get a readable tint: --crm-alert-success-border-color, --crm-alert-warning-border-color,
+   --crm-alert-danger-border-color and --crm-alert-info-border-color also draw alert borders, so they stay. */
+.crm-container .table-hover > tbody > tr > td.success:hover,
+.crm-container .table-hover > tbody > tr > th.success:hover,
+.crm-container .table-hover > tbody > tr.success:hover > td,
+.crm-container .table-hover > tbody > tr:hover > .success,
+.crm-container .table-hover > tbody > tr.success:hover > th,
+.crm-container table tr.crm-row-ok:hover > td,
+.crm-container table tr.crm-row-ok > td:hover {
+  background-color: var(--crm-alert-success-row-hover-color);
+}
+.crm-container .table-hover > tbody > tr > td.warning:hover,
+.crm-container .table-hover > tbody > tr > th.warning:hover,
+.crm-container .table-hover > tbody > tr.warning:hover > td,
+.crm-container .table-hover > tbody > tr:hover > .warning,
+.crm-container .table-hover > tbody > tr.warning:hover > th {
+  background-color: var(--crm-alert-warning-row-hover-color);
+}
+.crm-container .table-hover > tbody > tr > td.danger:hover,
+.crm-container .table-hover > tbody > tr > th.danger:hover,
+.crm-container .table-hover > tbody > tr.danger:hover > td,
+.crm-container .table-hover > tbody > tr:hover > .danger,
+.crm-container .table-hover > tbody > tr.danger:hover > th,
+.crm-container table tr.crm-row-error:hover > td,
+.crm-container table tr.crm-row-error > td:hover {
+  background-color: var(--crm-alert-danger-row-hover-color);
+}
+.crm-container .table-hover > tbody > tr > td.info:hover,
+.crm-container .table-hover > tbody > tr > th.info:hover,
+.crm-container .table-hover > tbody > tr.info:hover > td,
+.crm-container .table-hover > tbody > tr:hover > .info,
+.crm-container .table-hover > tbody > tr.info:hover > th {
+  background-color: var(--crm-alert-info-row-hover-color);
+}
+
+/* SearchKit's select-all button inks itself with --crm-text-color, which
+   vanishes on dark table headers; follow the header ink. */
+#bootstrap-theme .crm-search-display th.crm-search-result-select button.btn {
+  background: color-mix(in srgb, var(--crm-table-header-color) 15%, transparent);
+  color: var(--crm-table-header-color);
+}
+#bootstrap-theme .crm-search-display th.crm-search-result-select button.btn i.crm-i {
+  color: inherit;
+}
+/* Riverlea leaves placeholders at the browser grey, which stays dark in dark mode. */
+.crm-container ::placeholder {
+  color: var(--crm-input-placeholder-color);
+  opacity: 1;
+}
+/* Select-all checkboxes in painted table headers: fill with the header ink, which
+   contrasts with the header ground; compressed form tables have no header ground. */
+.crm-container table:not(.form-layout-compressed) th input[type="checkbox"] {
+  accent-color: var(--crm-table-header-color);
+}
+/* Compressed form tables drop the header background but keep --crm-table-header-color;
+   their headers sit on the table ground, so they take the body ink. */
+.crm-container table.form-layout-compressed th {
   color: inherit;
 }

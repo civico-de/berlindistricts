@@ -82,7 +82,7 @@
 
 /* BUTTONS */
   --crm-btn-txt-transform: inherit;
-  --crm-btn-border: 0 solid transparent;
+  --crm-btn-border: 1px solid transparent;
   --crm-btn-padding-block: var(--crm-l-medium);
   --crm-btn-padding-inline: var(--crm-l-reg-2);
   --crm-btn-small-padding: var(--crm-l-small-1) var(--crm-l-medium-1);
@@ -107,6 +107,11 @@
   --crm-alert-success-text-color: var(--crm-success-ink-color);
   --crm-alert-danger-text-color: var(--crm-danger-ink-color);
   --crm-alert-info-text-color: var(--crm-info-ink-color);
+  /* own vars: hover tint for status table rows (docs/upstream-issues.md #17) */
+  --crm-alert-success-row-hover-color: color-mix(in srgb, var(--crm-alert-success-bg-color) 60%, var(--crm-paper));
+  --crm-alert-warning-row-hover-color: color-mix(in srgb, var(--crm-alert-warning-bg-color) 60%, var(--crm-paper));
+  --crm-alert-danger-row-hover-color: color-mix(in srgb, var(--crm-alert-danger-bg-color) 60%, var(--crm-paper));
+  --crm-alert-info-row-hover-color: color-mix(in srgb, var(--crm-alert-info-bg-color) 60%, var(--crm-paper));
 
 /* FORM */
   --crm-form-block-border-radius: 12px;
@@ -114,6 +119,7 @@
   --crm-input-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   --crm-input-padding: var(--crm-l-xsmall-1) var(--crm-l-medium-1);
   --crm-input-radio-color: var(--crm-primary-color);
+  --crm-input-placeholder-color: color-mix(in srgb, var(--crm-text-color) 75%, var(--crm-input-bg-color));
 
 /* TABS */
   --crm-tabs-border: var(--crm-border);
@@ -180,7 +186,7 @@
   --crm-secondary-ink-color: #374151;
   --crm-info-light-color: var(--crm-c-gray-100);
   --crm-shadow-bottom: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --crm-heading-bg-color: var(--crm-c-green-light);
+  --crm-heading-bg-color: var(--crm-c-blue-light);
   --crm-heading-color: var(--crm-primary-ink-color);
   --crm-heading-padding: var(--crm-l-small-1) var(--crm-l-medium-1);
   --crm-heading-margin: var(--crm-l-medium) 0;
@@ -191,7 +197,7 @@
   --crm-table-header-bg-color: var(--crm-c-gray-050);
   --crm-table-row-bg-color: var(--crm-paper);
   --crm-table-row-alternate-mix: 3%;
-  --crm-table-row-hover-color: var(--crm-c-green-light);
+  --crm-table-row-hover-color: var(--crm-c-blue-light);
   --crm-table-sort-active-color: var(--crm-primary-color);
   --crm-table-nested-padding: var(--crm-l-reg) var(--crm-l-medium);
   --crm-table-nested-border: var(--crm-border);
@@ -225,7 +231,7 @@
   --crm-form-fieldset-border-color: var(--crm-c-gray-300);
   --crm-form-fieldset-border-width: 1px 0 0 0;
   --crm-form-fieldset-padding: var(--crm-padding-reg) var(--crm-padding-small);
-  --crm-form-checkbox-list-bg-color: var(--crm-c-green-light);
+  --crm-form-checkbox-list-bg-color: var(--crm-c-blue-light);
   --crm-input-bg-color: var(--crm-paper);
   --crm-input-border-radius: 8px;
   --crm-input-label-weight: 500;
@@ -284,7 +290,7 @@
   --crm-wizard-active-bg-color: var(--crm-primary-color);
   --crm-wizard-border: var(--crm-border);
   --crm-wizard-box-shadow: var(--crm-shadow-block);
-  --crm-filter-bg-color: var(--crm-c-green-light);
+  --crm-filter-bg-color: var(--crm-c-blue-light);
   --crm-filter-item-bg-color: var(--crm-layer1-bg-color);
   --crm-filter-item-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   --crm-f-label-weight: 500;
@@ -314,6 +320,7 @@ td,
 .crm-container .crm-status a,
 .crm-container .status a,
 #civicrm-footer a,
+.crm-container .crm-footer a,
 #bootstrap-theme .help a,
 .crm-container table.form-layout a,
 .crm-container table.form-layout-compressed a,
@@ -321,15 +328,16 @@ td,
   text-decoration: underline;
 }
 
-/* Icon-only controls caught by the underline rules above (help "?" icons,
-   hover buttons like clear-attachment): an underline beneath a bare icon
-   is visual noise — their accessible name comes from aria-label/title,
-   which the live axe suite checks (link-name). The [class] bump lifts
+/* Controls caught by the underline rules above: icon-only links (help "?"
+   icons, hover buttons like clear-attachment), whose accessible name comes
+   from aria-label/title (live axe suite: link-name), and select2 dropdowns,
+   which are form controls rendered as <a>. The [class] bump lifts
    these exemptions (0,3,1) above every underline context, including
    table.form-layout a (0,2,2) and #help a (via the id-prefixed line). */
 .crm-container a.helpicon[class],
 #help a.helpicon[class],
-.crm-container a.crm-hover-button[class] {
+.crm-container a.crm-hover-button[class],
+.crm-container a.select2-choice[class] {
   text-decoration: none;
 }
 
@@ -366,14 +374,81 @@ td,
   margin: 0.5rem 0;
 }
 
-/* Links inside tinted boxes (help/alerts/messages) inherit the box's
-   ink color — the global link color is not contrast-managed against
-   alert backgrounds (dark mode: 1.02:1). Underline above marks them. */
+/* Links and <summary> inside tinted boxes (help/alerts/messages) inherit
+   the box's ink — the global link and summary colors are not contrast-managed
+   against alert backgrounds (dark mode: 1.02:1). Underline above marks links.
+   List items too: Riverlea inks them --crm-alert-success-text-color even in error boxes. */
+.crm-container .help li,
+.crm-container .status li,
+.crm-container .messages li,
 .crm-container .help a,
 #help a,
 .crm-container .messages a,
 .crm-container .alert a,
-#bootstrap-theme .help a {
+#bootstrap-theme .help a,
+.crm-container .help summary,
+.crm-container .messages summary,
+.crm-container .alert summary {
+  color: inherit;
+}
+
+/* Hovered status rows get a readable tint: --crm-alert-success-border-color, --crm-alert-warning-border-color,
+   --crm-alert-danger-border-color and --crm-alert-info-border-color also draw alert borders, so they stay. */
+.crm-container .table-hover > tbody > tr > td.success:hover,
+.crm-container .table-hover > tbody > tr > th.success:hover,
+.crm-container .table-hover > tbody > tr.success:hover > td,
+.crm-container .table-hover > tbody > tr:hover > .success,
+.crm-container .table-hover > tbody > tr.success:hover > th,
+.crm-container table tr.crm-row-ok:hover > td,
+.crm-container table tr.crm-row-ok > td:hover {
+  background-color: var(--crm-alert-success-row-hover-color);
+}
+.crm-container .table-hover > tbody > tr > td.warning:hover,
+.crm-container .table-hover > tbody > tr > th.warning:hover,
+.crm-container .table-hover > tbody > tr.warning:hover > td,
+.crm-container .table-hover > tbody > tr:hover > .warning,
+.crm-container .table-hover > tbody > tr.warning:hover > th {
+  background-color: var(--crm-alert-warning-row-hover-color);
+}
+.crm-container .table-hover > tbody > tr > td.danger:hover,
+.crm-container .table-hover > tbody > tr > th.danger:hover,
+.crm-container .table-hover > tbody > tr.danger:hover > td,
+.crm-container .table-hover > tbody > tr:hover > .danger,
+.crm-container .table-hover > tbody > tr.danger:hover > th,
+.crm-container table tr.crm-row-error:hover > td,
+.crm-container table tr.crm-row-error > td:hover {
+  background-color: var(--crm-alert-danger-row-hover-color);
+}
+.crm-container .table-hover > tbody > tr > td.info:hover,
+.crm-container .table-hover > tbody > tr > th.info:hover,
+.crm-container .table-hover > tbody > tr.info:hover > td,
+.crm-container .table-hover > tbody > tr:hover > .info,
+.crm-container .table-hover > tbody > tr.info:hover > th {
+  background-color: var(--crm-alert-info-row-hover-color);
+}
+
+/* SearchKit's select-all button inks itself with --crm-text-color, which
+   vanishes on dark table headers; follow the header ink. */
+#bootstrap-theme .crm-search-display th.crm-search-result-select button.btn {
+  background: color-mix(in srgb, var(--crm-table-header-color) 15%, transparent);
+  color: var(--crm-table-header-color);
+}
+#bootstrap-theme .crm-search-display th.crm-search-result-select button.btn i.crm-i {
+  color: inherit;
+}
+/* Riverlea leaves placeholders at the browser grey, which stays dark in dark mode. */
+.crm-container ::placeholder {
+  color: var(--crm-input-placeholder-color);
+  opacity: 1;
+}
+/* Select-all checkboxes in painted table headers: fill with the header ink, which
+   contrasts with the header ground; compressed form tables have no header ground. */
+.crm-container table:not(.form-layout-compressed) th input[type="checkbox"] {
+  accent-color: var(--crm-table-header-color);
+}
+/* Compressed form tables drop the header background but keep --crm-table-header-color;
+   their headers sit on the table ground, so they take the body ink. */
+.crm-container table.form-layout-compressed th {
   color: inherit;
 }
 
@@ -394,12 +469,24 @@ td,
 .crm-container .ui-tabs-active a * {
   color: #ffffff;
 }
+/* Active contact tab: Riverlea paints its anchor with --crm-contact-tab-hover-bg-color,
+   which would cover the accent under the white text. */
+.crm-contact-page #mainTabContainer .ui-tabs-nav.crm-contact-tabs-list li.ui-tabs-active a {
+  background: var(--crm-primary-color);
+}
+/* Its count badge keeps --crm-contact-tab-count-color, dark ink on the accent. */
+.crm-contact-page #mainTabContainer .ui-tabs-nav.crm-contact-tabs-list li.ui-tabs-active a em {
+  color: var(--crm-primary-text-color);
+}
 
 /* CiviCRM Menubar: dark accent, clean.
-   Colors via --crm-menubar-* vars so dark mode can restyle it. */
-#civicrm-menu-nav {
-  background: var(--crm-menubar-bg) !important;
-  border-bottom: 2px solid var(--crm-menubar-accent);
+   Colors via --crm-menubar-* vars so dark mode can restyle it. Below core's
+   768px menubar breakpoint the nav is a transparent overlay over the page title. */
+@media (width >= 768px) {
+  #civicrm-menu-nav {
+    background: var(--crm-menubar-bg) !important;
+    border-bottom: 2px solid var(--crm-menubar-accent);
+  }
 }
 #civicrm-menu a {
   color: var(--crm-menubar-ink) !important;
@@ -441,17 +528,30 @@ html.berlinnav-vertical #berlinnav-toggle {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* Drupal Claro: neutralize green focus ring on CiviCRM */
+/* Drupal Claro: neutralize green focus ring on CiviCRM, own ring for keyboard focus */
 .page-wrapper .crm-container *:focus,
 .page-wrapper #crm-main-content-wrapper *:focus {
   box-shadow: none !important;
   outline: none !important;
 }
+.page-wrapper .crm-container *:focus-visible,
+.page-wrapper #crm-main-content-wrapper *:focus-visible {
+  outline: 2px solid var(--crm-focus-color) !important;
+  outline-offset: 2px;
+}
+/* Input focus border in the primary color, which differs from --crm-focus-color
+   (the accent); !important outranks Claro's input focus rules. */
 .crm-container input:focus,
 .crm-container textarea:focus,
 .crm-container select:focus {
   border-color: var(--crm-primary-color) !important;
 }
+/* Riverlea _base.css rings every focused link in -webkit-focus-ring-color;
+   keep a ring for keyboard focus only, in the stream's focus color. */
 .crm-container a:focus {
-  outline: none !important;
+  outline: none;
+}
+.crm-container a:focus-visible {
+  outline: 2px solid var(--crm-focus-color);
+  outline-offset: 2px;
 }

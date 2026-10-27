@@ -5,7 +5,7 @@
  */
 
 import { resolve } from 'path';
-import { compositeOver, contrastRatio, formatRgba, parseColor, type RGBA } from './lib/color';
+import { compositeOver, contrastRatio, formatRgba, mixSrgb, parseColor, type RGBA } from './lib/color';
 import { extractVars, extractVarsFromFile, listStreams, readStream } from './lib/css-vars';
 import { findRiverleaSource } from './lib/paths';
 import { finding, type CheckResult, type Finding } from './lib/report';
@@ -54,6 +54,82 @@ const PAIRS: Pair[] = [
   },
   { fg: '--crm-info-text-color', bg: '--crm-info-color', min: 4.5, what: 'info button/badge' },
   { fg: '--crm-focus-color', bg: '--crm-container-bg-color', min: 3.0, what: 'focus indicator' },
+  { fg: '--crm-heading-color', bg: '--crm-heading-bg-color', min: 4.5, what: 'section heading' },
+  { fg: '--crm-btn-cancel-text-color', bg: '--crm-btn-cancel-bg-color', min: 4.5, what: 'cancel button' },
+  // Riverlea forces a light ground under --crm-text-dark-color: datepicker today
+  // and month-arrow hover on gray-100, <mark> on yellow.
+  { fg: '--crm-text-dark-color', bg: '--crm-c-gray-100', min: 4.5, what: 'datepicker today' },
+  { fg: '--crm-text-dark-color', bg: '--crm-c-yellow', min: 4.5, what: 'marked text' },
+  { fg: '--crm-input-placeholder-color', bg: '--crm-input-bg-color', min: 4.5, what: 'input placeholder' },
+  // accent-color: fill of checked checkboxes and radios.
+  { fg: '--crm-input-radio-color', bg: '--crm-container-bg-color', min: 3.0, what: 'checked checkbox' },
+  {
+    fg: '--crm-accordion-header-color',
+    bg: '--crm-accordion-header-bg-color',
+    min: 4.5,
+    what: 'accordion header',
+  },
+  {
+    fg: '--crm-dashlet-header-color',
+    bg: '--crm-dashlet-header-bg-color',
+    min: 4.5,
+    what: 'dashlet header',
+  },
+  {
+    fg: '--crm-dashlet-dashlets-color',
+    bg: '--crm-dashlet-dashlets-bg-color',
+    min: 4.5,
+    what: 'available-dashlets summary',
+  },
+  {
+    fg: '--crm-dialog-header-color',
+    bg: '--crm-dialog-header-bg-color',
+    min: 4.5,
+    what: 'dialog header',
+  },
+  {
+    fg: '--crm-contact-header-color',
+    bg: '--crm-contact-header-bg-color',
+    min: 4.5,
+    what: 'contact header',
+  },
+  {
+    fg: '--crm-table-header-color',
+    bg: '--crm-table-header-bg-color',
+    min: 4.5,
+    what: 'table header',
+  },
+  { fg: '--crm-tab-color', bg: '--crm-tab-bg-color', min: 4.5, what: 'inactive tab' },
+  { fg: '--crm-input-color', bg: '--crm-input-bg-color', min: 4.5, what: 'input text' },
+  {
+    fg: '--crm-contact-tab-count-color',
+    bg: '--crm-contact-tab-count-bg-color',
+    min: 4.5,
+    what: 'contact tab count',
+  },
+  { fg: '--crm-wizard-active-color', bg: '--crm-wizard-active-bg-color', min: 4.5, what: 'active wizard step' },
+  {
+    fg: '--crm-accordion2-header-color',
+    bg: '--crm-accordion2-header-bg-color',
+    min: 4.5,
+    what: 'secondary accordion header',
+  },
+  // searchForm.css: letter links sit on their own item ground, inactive letters on the bar.
+  { fg: '--crm-link-color', bg: '--crm-filter-item-bg-color', min: 4.5, what: 'alpha filter link' },
+  { fg: '--crm-text-color', bg: '--crm-filter-bg-color', min: 4.5, what: 'alpha filter letter' },
+  // Riverlea paints checked checkbox-list items with this token; their labels keep the text colour.
+  {
+    fg: '--crm-text-color',
+    bg: '--crm-form-checkbox-list-bg-color',
+    min: 4.5,
+    what: 'checked checkbox-list item',
+  },
+  {
+    fg: '--crm-input-label-color',
+    bg: '--crm-container-bg-color',
+    min: 4.5,
+    what: 'input label',
+  },
   {
     fg: '--crm-alert-success-text-color',
     bg: '--crm-alert-success-bg-color',
@@ -78,6 +154,12 @@ const PAIRS: Pair[] = [
     min: 4.5,
     what: 'info alert',
   },
+  ...(['success', 'warning', 'danger', 'info'] as const).map((k) => ({
+    fg: `--crm-alert-${k}-text-color`,
+    bg: `--crm-alert-${k}-row-hover-color`,
+    min: 4.5,
+    what: `hovered ${k} table row`,
+  })),
 ];
 
 type VarMap = Map<string, string>;
@@ -104,15 +186,49 @@ function resolveValue(map: VarMap, value: string, depth = 0): string | null {
   return m[2] !== undefined ? resolveValue(map, m[2].trim(), depth + 1) : null;
 }
 
+/** Splits on commas outside parentheses. */
+function topLevelArgs(s: string): string[] {
+  const args: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '(') depth++;
+    else if (s[i] === ')') depth--;
+    else if (s[i] === ',' && depth === 0) {
+      args.push(s.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  args.push(s.slice(start).trim());
+  return args;
+}
+
+/** Resolves a literal, a var() chain or `color-mix(in srgb, A [p%], B [q%])`. */
+function resolveColorValue(map: VarMap, value: string, depth = 0): RGBA | null {
+  const resolved = resolveValue(map, value.trim());
+  if (!resolved || depth > 20) return null;
+  const mix = resolved.match(/^color-mix\(\s*in srgb\s*,([\s\S]+)\)$/i);
+  if (!mix) return parseColor(resolved);
+  const parts = topLevelArgs(mix[1]).map((arg) => {
+    const m = arg.match(/^([\s\S]+?)\s+(\d+(?:\.\d+)?|\.\d+)%$/);
+    return { color: resolveColorValue(map, m ? m[1] : arg, depth + 1), pct: m ? Number(m[2]) : null };
+  });
+  if (parts.length !== 2 || !parts[0].color || !parts[1].color) return null;
+  return mixSrgb(parts[0].color, parts[0].pct, parts[1].color, parts[1].pct);
+}
+
 function resolveColor(map: VarMap, varName: string): RGBA | null {
   const raw = map.get(varName);
   if (raw === undefined) return null;
-  const resolved = resolveValue(map, raw.trim());
-  return resolved ? parseColor(resolved) : null;
+  return resolveColorValue(map, raw);
 }
 
 /** Resolve a background to an opaque color by compositing over page bg over white. */
 function resolveOpaqueBg(map: VarMap, varName: string): RGBA | null {
+  // An unset ground paints nothing; the element sits on its container.
+  if (resolveValue(map, map.get(varName) ?? '') === 'unset') {
+    return resolveOpaqueBg(map, '--crm-container-bg-color');
+  }
   const color = resolveColor(map, varName);
   if (!color) return null;
   if (color.a >= 1) return color;
@@ -158,7 +274,12 @@ export function run(): CheckResult {
       for (const pair of PAIRS) {
         const bg = resolveOpaqueBg(map, pair.bg);
         let fg = resolveColor(map, pair.fg);
-        if (!fg || !bg) continue; // not a resolvable color (gradient, unset, …)
+        if (!fg || !bg) {
+          findings.push(
+            finding('error', `${id} (${mode})`, `${pair.what}: ${pair.fg} / ${pair.bg} does not resolve to a colour`),
+          );
+          continue;
+        }
         if (fg.a < 1) fg = compositeOver(fg, bg);
 
         const ratio = contrastRatio(fg, bg);

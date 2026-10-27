@@ -174,7 +174,7 @@ export const THEME_BASES: Record<string, ThemeBase> = {
       '--crm-shadow-bottom': 'none',
       '--crm-btn-font': '"IBM Plex Sans", var(--crm-font-system)',
       '--crm-btn-cancel-bg-color': 'var(--crm-paper)',
-      '--crm-btn-cancel-text-color': 'var(--crm-text-dark-color)',
+      '--crm-btn-cancel-text-color': 'var(--crm-text-color)',
       '--crm-table-header-bg-color': 'var(--crm-c-gray-900)',
       '--crm-table-header-color': '#ffffff',
       '--crm-table-row-alternate-mix': '4%',
@@ -268,6 +268,13 @@ export const THEME_BASES: Record<string, ThemeBase> = {
   letter-spacing: 0.05em;
   font-size: 12px;
 }
+/* Radio/checkbox option labels are answer text, not field captions */
+.crm-container input[type="radio"] + label,
+.crm-container input[type="checkbox"] + label {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: inherit;
+}
 
 /* Buttons: brutalist hard shadow, bold weight, uppercase tracking.
    Riverlea _buttons.css hardcodes box-shadow:none (line 28) and omits
@@ -299,22 +306,35 @@ export const THEME_BASES: Record<string, ThemeBase> = {
   box-shadow: 5px 5px 0 var(--crm-c-gray-900) !important;
   transform: translate(-1px, -1px);
 }
-/* Cancel button: white bg, same brutalist treatment */
+/* The admin gear on Afform/SearchKit blocks is an icon on a transparent ground. */
+.crm-container .crm-admin-block-context-dropdown .btn,
+.crm-container .crm-admin-block-context-dropdown .btn:hover,
+#bootstrap-theme .crm-admin-block-context-dropdown .btn,
+#bootstrap-theme .crm-admin-block-context-dropdown .btn:hover {
+  box-shadow: none !important;
+  transform: none;
+  margin: 0;
+}
+/* Cancel button: white bg, same brutalist treatment. --crm-secondary-color and
+   --crm-secondary-text-color stay white-on-dark: they also paint the dashlet headers. */
 .crm-container .crm-button-type-cancel,
 .crm-container .cancel.crm-button,
 .crm-container button.cancel,
 .crm-container .crm-button-type-back {
-  background: var(--crm-paper);
-  color: var(--crm-text-dark-color);
+  background: var(--crm-btn-cancel-bg-color);
+  color: var(--crm-btn-cancel-text-color);
   box-shadow: 3px 3px 0 var(--crm-c-gray-900);
   border: 2px solid var(--crm-border-color);
 }
 
 /* CiviCRM Menubar: darkest bg, accent hover, brutalist border-bottom.
-   Colors via --crm-menubar-* vars so dark mode can restyle it. */
-#civicrm-menu-nav {
-  background: var(--crm-menubar-bg) !important;
-  border-bottom: 3px solid var(--crm-menubar-accent);
+   Colors via --crm-menubar-* vars so dark mode can restyle it. Below core's
+   768px menubar breakpoint the nav is a transparent overlay over the page title. */
+@media (width >= 768px) {
+  #civicrm-menu-nav {
+    background: var(--crm-menubar-bg) !important;
+    border-bottom: 3px solid var(--crm-menubar-accent);
+  }
 }
 #civicrm-menu a {
   color: var(--crm-menubar-ink) !important;
@@ -358,22 +378,33 @@ html.berlinnav-vertical #berlinnav-toggle {
 }
 
 /* Drupal Claro applies green focus via .page-wrapper *:focus { box-shadow: var(--focus-box-shadow) }
-   We neutralize it on CiviCRM pages by resetting the focus styles entirely.
+   We neutralize it on CiviCRM pages and draw our own ring for keyboard focus.
    Riverlea's own focus handling (border-color change on inputs) still works. */
 .page-wrapper .crm-container *:focus,
 .page-wrapper #crm-main-content-wrapper *:focus {
   box-shadow: none !important;
   outline: none !important;
 }
-/* Restore focus indicator on inputs/buttons only (accessibility) */
+.page-wrapper .crm-container *:focus-visible,
+.page-wrapper #crm-main-content-wrapper *:focus-visible {
+  outline: 2px solid var(--crm-focus-color) !important;
+  outline-offset: 2px;
+}
+/* Input focus border in the primary color, which differs from --crm-focus-color
+   (the accent); !important outranks Claro's input focus rules. */
 .crm-container input:focus,
 .crm-container textarea:focus,
 .crm-container select:focus {
   border-color: var(--crm-primary-color) !important;
 }
-/* Riverlea _base.css: remove blue -webkit-focus-ring-color outline on links */
+/* Riverlea _base.css rings every focused link in -webkit-focus-ring-color;
+   keep a ring for keyboard focus only, in the stream's focus color. */
 .crm-container a:focus {
-  outline: none !important;
+  outline: none;
+}
+.crm-container a:focus-visible {
+  outline: 2px solid var(--crm-focus-color);
+  outline-offset: 2px;
 }
 
 /* Active tab: accent with white text */
@@ -411,7 +442,8 @@ html.berlinnav-vertical #berlinnav-toggle {
     inputBoxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
     contactBoxShadow: 'var(--crm-shadow-block)',
     btnTransform: 'inherit',
-    btnBorder: '0 solid transparent',
+    // Invisible normally; forced-colors mode paints it, so buttons keep a boundary.
+    btnBorder: '1px solid transparent',
     tableOutsideBorder: 'var(--crm-border)',
     tableRowBorder: 'var(--crm-border)',
     tableColumnBorder: '0 solid transparent',
@@ -446,7 +478,7 @@ html.berlinnav-vertical #berlinnav-toggle {
       '--crm-secondary-ink-color': c.gray800,
       '--crm-info-light-color': 'var(--crm-c-gray-100)',
       '--crm-shadow-bottom': '0 2px 8px rgba(0, 0, 0, 0.06)',
-      '--crm-heading-bg-color': 'var(--crm-c-green-light)',
+      '--crm-heading-bg-color': 'var(--crm-c-blue-light)',
       '--crm-heading-color': 'var(--crm-primary-ink-color)',
       '--crm-heading-padding': 'var(--crm-l-small-1) var(--crm-l-medium-1)',
       '--crm-heading-margin': 'var(--crm-l-medium) 0',
@@ -457,7 +489,7 @@ html.berlinnav-vertical #berlinnav-toggle {
       '--crm-table-header-bg-color': 'var(--crm-c-gray-050)',
       '--crm-table-row-bg-color': 'var(--crm-paper)',
       '--crm-table-row-alternate-mix': '3%',
-      '--crm-table-row-hover-color': 'var(--crm-c-green-light)',
+      '--crm-table-row-hover-color': 'var(--crm-c-blue-light)',
       '--crm-table-sort-active-color': 'var(--crm-primary-color)',
       '--crm-table-nested-padding': 'var(--crm-l-reg) var(--crm-l-medium)',
       '--crm-table-nested-border': 'var(--crm-border)',
@@ -491,7 +523,7 @@ html.berlinnav-vertical #berlinnav-toggle {
       '--crm-form-fieldset-border-color': 'var(--crm-c-gray-300)',
       '--crm-form-fieldset-border-width': '1px 0 0 0',
       '--crm-form-fieldset-padding': 'var(--crm-padding-reg) var(--crm-padding-small)',
-      '--crm-form-checkbox-list-bg-color': 'var(--crm-c-green-light)',
+      '--crm-form-checkbox-list-bg-color': 'var(--crm-c-blue-light)',
       '--crm-input-bg-color': 'var(--crm-paper)',
       '--crm-input-border-radius': '8px',
       '--crm-input-label-weight': '500',
@@ -551,7 +583,7 @@ html.berlinnav-vertical #berlinnav-toggle {
       '--crm-wizard-active-bg-color': 'var(--crm-primary-color)',
       '--crm-wizard-border': 'var(--crm-border)',
       '--crm-wizard-box-shadow': 'var(--crm-shadow-block)',
-      '--crm-filter-bg-color': 'var(--crm-c-green-light)',
+      '--crm-filter-bg-color': 'var(--crm-c-blue-light)',
       '--crm-filter-item-bg-color': 'var(--crm-layer1-bg-color)',
       '--crm-filter-item-shadow': '0 1px 3px rgba(0, 0, 0, 0.06)',
       '--crm-f-label-weight': '500',
@@ -581,12 +613,24 @@ html.berlinnav-vertical #berlinnav-toggle {
 .crm-container .ui-tabs-active a * {
   color: #ffffff;
 }
+/* Active contact tab: Riverlea paints its anchor with --crm-contact-tab-hover-bg-color,
+   which would cover the accent under the white text. */
+.crm-contact-page #mainTabContainer .ui-tabs-nav.crm-contact-tabs-list li.ui-tabs-active a {
+  background: var(--crm-primary-color);
+}
+/* Its count badge keeps --crm-contact-tab-count-color, dark ink on the accent. */
+.crm-contact-page #mainTabContainer .ui-tabs-nav.crm-contact-tabs-list li.ui-tabs-active a em {
+  color: var(--crm-primary-text-color);
+}
 
 /* CiviCRM Menubar: dark accent, clean.
-   Colors via --crm-menubar-* vars so dark mode can restyle it. */
-#civicrm-menu-nav {
-  background: var(--crm-menubar-bg) !important;
-  border-bottom: 2px solid var(--crm-menubar-accent);
+   Colors via --crm-menubar-* vars so dark mode can restyle it. Below core's
+   768px menubar breakpoint the nav is a transparent overlay over the page title. */
+@media (width >= 768px) {
+  #civicrm-menu-nav {
+    background: var(--crm-menubar-bg) !important;
+    border-bottom: 2px solid var(--crm-menubar-accent);
+  }
 }
 #civicrm-menu a {
   color: var(--crm-menubar-ink) !important;
@@ -628,19 +672,32 @@ html.berlinnav-vertical #berlinnav-toggle {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* Drupal Claro: neutralize green focus ring on CiviCRM */
+/* Drupal Claro: neutralize green focus ring on CiviCRM, own ring for keyboard focus */
 .page-wrapper .crm-container *:focus,
 .page-wrapper #crm-main-content-wrapper *:focus {
   box-shadow: none !important;
   outline: none !important;
 }
+.page-wrapper .crm-container *:focus-visible,
+.page-wrapper #crm-main-content-wrapper *:focus-visible {
+  outline: 2px solid var(--crm-focus-color) !important;
+  outline-offset: 2px;
+}
+/* Input focus border in the primary color, which differs from --crm-focus-color
+   (the accent); !important outranks Claro's input focus rules. */
 .crm-container input:focus,
 .crm-container textarea:focus,
 .crm-container select:focus {
   border-color: var(--crm-primary-color) !important;
 }
+/* Riverlea _base.css rings every focused link in -webkit-focus-ring-color;
+   keep a ring for keyboard focus only, in the stream's focus color. */
 .crm-container a:focus {
-  outline: none !important;
+  outline: none;
+}
+.crm-container a:focus-visible {
+  outline: 2px solid var(--crm-focus-color);
+  outline-offset: 2px;
 }`,
   },
   mitte: {

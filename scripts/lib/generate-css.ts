@@ -3,7 +3,16 @@
  * Kept side-effect free so checks and comparison tools can import it.
  */
 
+import { compositeOver, formatRgba, parseColor } from '../../checks/lib/color';
 import { THEME_BASES, type StreamVariant, type ThemeBase } from './stream-definitions';
+
+/** `share` of `color` over `base`, as an opaque hex the contrast check can read. */
+function tint(color: string, base: string, share: number): string {
+  const fg = parseColor(color);
+  const bg = parseColor(base);
+  if (!fg || !bg) throw new Error(`tint: unparseable color ${color} / ${base}`);
+  return formatRgba(compositeOver({ ...fg, a: share }, bg));
+}
 
 /** Emit `  <name>: <value>;\n` when value is set, else nothing. */
 function opt(value: string | undefined, name: string): string {
@@ -160,7 +169,13 @@ ${opt(c.yellowLight, '--crm-c-yellow-light')}  --crm-c-teal: ${c.accent};
   --crm-alert-success-text-color: var(--crm-success-ink-color);
   --crm-alert-danger-text-color: var(--crm-danger-ink-color);
   --crm-alert-info-text-color: var(--crm-info-ink-color);
-
+  /* own vars: hover tint for status table rows (docs/upstream-issues.md #17) */
+${(['success', 'warning', 'danger', 'info'] as const)
+  .map(
+    (k) =>
+      `  --crm-alert-${k}-row-hover-color: color-mix(in srgb, var(--crm-alert-${k}-bg-color) 60%, var(--crm-paper));\n`,
+  )
+  .join('')}
 /* FORM */
   --crm-form-block-padding: var(--crm-l-reg);
   --crm-form-block-border-radius: ${base.radius};
@@ -171,6 +186,7 @@ ${opt(c.yellowLight, '--crm-c-yellow-light')}  --crm-c-teal: ${c.accent};
   --crm-input-padding: var(--crm-l-xsmall-1) var(--crm-l-medium-1);
   --crm-input-label-weight: bold;
   --crm-input-radio-color: var(--crm-primary-color);
+  --crm-input-placeholder-color: color-mix(in srgb, var(--crm-text-color) 75%, var(--crm-input-bg-color));
   --crm-form-fieldset-border-color: unset;
   --crm-form-fieldset-border-width: 0;
   --crm-form-fieldset-padding: 0;
@@ -290,6 +306,7 @@ td,
 .crm-container .crm-status a,
 .crm-container .status a,
 #civicrm-footer a,
+.crm-container .crm-footer a,
 #bootstrap-theme .help a,
 .crm-container table.form-layout a,
 .crm-container table.form-layout-compressed a,
@@ -297,15 +314,16 @@ td,
   text-decoration: underline;
 }
 
-/* Icon-only controls caught by the underline rules above (help "?" icons,
-   hover buttons like clear-attachment): an underline beneath a bare icon
-   is visual noise — their accessible name comes from aria-label/title,
-   which the live axe suite checks (link-name). The [class] bump lifts
+/* Controls caught by the underline rules above: icon-only links (help "?"
+   icons, hover buttons like clear-attachment), whose accessible name comes
+   from aria-label/title (live axe suite: link-name), and select2 dropdowns,
+   which are form controls rendered as <a>. The [class] bump lifts
    these exemptions (0,3,1) above every underline context, including
    table.form-layout a (0,2,2) and #help a (via the id-prefixed line). */
 .crm-container a.helpicon[class],
 #help a.helpicon[class],
-.crm-container a.crm-hover-button[class] {
+.crm-container a.crm-hover-button[class],
+.crm-container a.select2-choice[class] {
   text-decoration: none;
 }
 
@@ -342,14 +360,64 @@ td,
   margin: 0.5rem 0;
 }
 
-/* Links inside tinted boxes (help/alerts/messages) inherit the box's
-   ink color — the global link color is not contrast-managed against
-   alert backgrounds (dark mode: 1.02:1). Underline above marks them. */
+/* Links and <summary> inside tinted boxes (help/alerts/messages) inherit
+   the box's ink — the global link and summary colors are not contrast-managed
+   against alert backgrounds (dark mode: 1.02:1). Underline above marks links.
+   List items too: Riverlea inks them --crm-alert-success-text-color even in error boxes. */
+.crm-container .help li,
+.crm-container .status li,
+.crm-container .messages li,
 .crm-container .help a,
 #help a,
 .crm-container .messages a,
 .crm-container .alert a,
-#bootstrap-theme .help a {
+#bootstrap-theme .help a,
+.crm-container .help summary,
+.crm-container .messages summary,
+.crm-container .alert summary {
+  color: inherit;
+}
+
+/* Hovered status rows get a readable tint: --crm-alert-success-border-color, --crm-alert-warning-border-color,
+   --crm-alert-danger-border-color and --crm-alert-info-border-color also draw alert borders, so they stay. */
+${(['success', 'warning', 'danger', 'info'] as const)
+  .map((k) => {
+    const legacy = { success: 'crm-row-ok', danger: 'crm-row-error' } as Record<string, string>;
+    const rows = [
+      `.crm-container .table-hover > tbody > tr > td.${k}:hover`,
+      `.crm-container .table-hover > tbody > tr > th.${k}:hover`,
+      `.crm-container .table-hover > tbody > tr.${k}:hover > td`,
+      `.crm-container .table-hover > tbody > tr:hover > .${k}`,
+      `.crm-container .table-hover > tbody > tr.${k}:hover > th`,
+      ...(legacy[k]
+        ? [`.crm-container table tr.${legacy[k]}:hover > td`, `.crm-container table tr.${legacy[k]} > td:hover`]
+        : []),
+    ];
+    return `${rows.join(',\n')} {\n  background-color: var(--crm-alert-${k}-row-hover-color);\n}\n`;
+  })
+  .join('')}
+/* SearchKit's select-all button inks itself with --crm-text-color, which
+   vanishes on dark table headers; follow the header ink. */
+#bootstrap-theme .crm-search-display th.crm-search-result-select button.btn {
+  background: color-mix(in srgb, var(--crm-table-header-color) 15%, transparent);
+  color: var(--crm-table-header-color);
+}
+#bootstrap-theme .crm-search-display th.crm-search-result-select button.btn i.crm-i {
+  color: inherit;
+}
+/* Riverlea leaves placeholders at the browser grey, which stays dark in dark mode. */
+.crm-container ::placeholder {
+  color: var(--crm-input-placeholder-color);
+  opacity: 1;
+}
+/* Select-all checkboxes in painted table headers: fill with the header ink, which
+   contrasts with the header ground; compressed form tables have no header ground. */
+.crm-container table:not(.form-layout-compressed) th input[type="checkbox"] {
+  accent-color: var(--crm-table-header-color);
+}
+/* Compressed form tables drop the header background but keep --crm-table-header-color;
+   their headers sit on the table ground, so they take the body ink. */
+.crm-container table.form-layout-compressed th {
   color: inherit;
 }
 ${base.customCSS ? `\n${base.customCSS(variant.light).trim()}\n` : ''}`);
@@ -399,7 +467,8 @@ function extraVarLines(base: ThemeBase, variant: StreamVariant): string {
  * Dark palette. Status colors are light pastels in dark mode; the white
  * *-text-color values inherited from _main.css would be unreadable on
  * them (WCAG ratios 1.4-2.5:1), so they are paired with the darkest
- * surface ink (gray-900).
+ * surface ink (gray-900). Alerts get a dark status tint with the normal
+ * text ink and a status-colored border instead of a full pastel surface.
  */
 export function generateDarkCSS(variant: StreamVariant): string {
   const d = variant.dark;
@@ -415,10 +484,10 @@ export function generateDarkCSS(variant: StreamVariant): string {
 
 /* PRACTICAL COLOURS */
   --crm-text-color: ${d.textColor};
-  --crm-text-dark-color: ${d.textColor};
   --crm-link-color: ${d.linkColor};
   --crm-link-hover-color: ${d.accentFg || d.linkColor};
   --crm-focus-color: ${d.linkColor};
+  --crm-input-radio-color: var(--crm-focus-color);
   --crm-paper: ${d.paper};
   --crm-page-bg-color: ${d.pageBg};
   --crm-container-bg-color: ${d.containerBg};
@@ -435,11 +504,14 @@ ${opt(d.secondary, '--crm-secondary-color')}${opt(d.secondaryText, '--crm-second
   --crm-warning-text-color: ${d.gray900};
   --crm-danger-text-color: ${d.gray900};
   --crm-info-text-color: ${d.gray900};
-  --crm-alert-success-text-color: ${d.gray900};
-  --crm-alert-warning-text-color: ${d.gray900};
-  --crm-alert-danger-text-color: ${d.gray900};
-  --crm-alert-info-text-color: ${d.gray900};
-
+${(['success', 'warning', 'danger', 'info'] as const)
+  .map(
+    (k) =>
+      `  --crm-alert-${k}-bg-color: ${tint(d[k], d.containerBg, 0.16)};\n` +
+      `  --crm-alert-${k}-border-color: ${d[k]};\n` +
+      `  --crm-alert-${k}-text-color: ${d.textColor};\n`,
+  )
+  .join('')}
 /* MENUBAR (own vars — Riverlea has none, docs/upstream-issues.md #2) */
   --crm-menubar-bg: ${d.gray900};
   --crm-menubar-ink: ${d.textColor};
@@ -455,8 +527,11 @@ ${opt(d.secondary, '--crm-secondary-color')}${opt(d.secondaryText, '--crm-second
 /* FORM */
   --crm-form-block-bg-color: var(--crm-container-bg-color);
   --crm-input-border-color: var(--crm-c-gray-700);
+  --crm-form-checkbox-list-bg-color: var(--crm-table-row-hover-color);
+  --crm-filter-bg-color: var(--crm-heading-bg-color);
 
 /* TABLES */
+  --crm-table-header-bg-color: var(--crm-c-gray-800);
   --crm-table-row-hover-color: var(--crm-c-gray-700);
 
 /* PANELS */

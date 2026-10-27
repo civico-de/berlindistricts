@@ -9,6 +9,7 @@ import {
   setTheme,
   waitForCiviCRM,
 } from '../scripts/lib/civi';
+import { compositeOver, contrastRatio, parseColor } from '../checks/lib/color';
 
 /**
  * axe-core against the live instance, per stream × light/dark. Fails on
@@ -16,6 +17,13 @@ import {
  *
  * Run: playwright test tests/accessibility-live.spec.ts (dev stack must be up)
  */
+
+const ICON_PAGES = [
+  '/civicrm/dashboard?reset=1',
+  '/civicrm/berlinstreams-searchkit',
+  '/civicrm/contribute/search?reset=1&force=1',
+  '/civicrm/contact/add?reset=1&ct=Individual',
+];
 
 const STREAMS = [
   'neukoelln',
@@ -33,6 +41,8 @@ const STREAMS = [
 const PAGES = [
   { name: 'dashboard', path: '/civicrm/dashboard?reset=1' },
   { name: 'new-contact', path: '/civicrm/contact/add?reset=1&ct=Individual' },
+  { name: 'contact-view', path: '/civicrm/contact/view?reset=1&cid=2' },
+  { name: 'contribution-search', path: '/civicrm/contribute/search?reset=1&force=1' },
   { name: 'afform-demo', path: '/civicrm/berlinstreams-demo', optional: true },
   {
     name: 'public-contribution',
@@ -42,6 +52,21 @@ const PAGES = [
 ];
 
 const DARK_MODES = ['light', 'dark'] as const;
+
+function color(value: string) {
+  const parsed = parseColor(value);
+  if (!parsed) throw new Error(`unparseable computed colour: ${value}`);
+  return parsed;
+}
+
+// Contrast of an ink over the ground stack collected from the element outwards
+// up to the first opaque background, composited onto white.
+function ratioOver(ink: string, grounds: string[], opacity = 1) {
+  let ground = color('#fff');
+  for (const g of [...grounds].reverse()) ground = compositeOver(color(g), ground);
+  const fg = color(ink);
+  return contrastRatio(compositeOver({ ...fg, a: fg.a * opacity }, ground), ground);
+}
 
 test.beforeAll(() => {
   assertInstanceUp();
@@ -105,7 +130,10 @@ for (const stream of STREAMS) {
                   id: v.id,
                   impact: v.impact,
                   help: v.help,
-                  nodes: v.nodes.length,
+                  nodes: v.nodes.slice(0, 5).map((n) => ({
+                    target: n.target.join(' '),
+                    summary: n.failureSummary,
+                  })),
                 })),
                 null,
                 2,
@@ -115,6 +143,283 @@ for (const stream of STREAMS) {
           expect(blocking, `serious/critical axe violations on ${pageDef.name}`).toEqual([]);
         });
       }
+
+      // axe cannot see focus indicators: tab to the first links and buttons in
+      // the CiviCRM area; each must look different focused than unfocused.
+      test('keyboard focus is visible', async ({ page }) => {
+        await gotoAuthed(page, '/civicrm/contact/add?reset=1&ct=Individual');
+        await waitForCiviCRM(page);
+        await page.addStyleTag({ content: '* { transition: none !important; }' });
+        const invisible: string[] = [];
+        let checked = 0;
+        for (let i = 0; i < 40 && checked < 12; i++) {
+          await page.keyboard.press('Tab');
+          const focus = await page.evaluate(() => {
+            const el = document.activeElement;
+            if (!(el instanceof HTMLElement) || !el.closest('.crm-container')) return null;
+            if (!el.matches('a, button, [type="submit"]')) return null;
+            const look = () => {
+              const cs = getComputedStyle(el);
+              const outline =
+                cs.outlineStyle !== 'none' &&
+                parseFloat(cs.outlineWidth) > 0 &&
+                !/rgba\(.*, 0\)$|transparent/.test(cs.outlineColor)
+                  ? `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}`
+                  : 'none';
+              return [outline, cs.boxShadow, cs.borderColor, cs.backgroundColor].join(' | ');
+            };
+            const focused = look();
+            el.blur();
+            const unfocused = look();
+            el.focus();
+            return {
+              el: `${el.tagName.toLowerCase()} "${el.textContent?.trim().slice(0, 30)}"`,
+              visible: focused !== unfocused,
+            };
+          });
+          if (!focus) continue;
+          checked++;
+          if (!focus.visible) invisible.push(focus.el);
+        }
+        expect(checked, 'no focusable link or button reached').toBeGreaterThan(0);
+        expect(invisible, 'focus changes neither outline, shadow, border nor background').toEqual(
+          [],
+        );
+      });
+
+      // Below core's 768px breakpoint the menubar is a fixed overlay on top of the
+      // page; any paint on it hides the page title.
+      test('phone width: menubar overlay stays unpainted', async ({ page }) => {
+        await page.setViewportSize({ width: 767, height: 844 });
+        await gotoAuthed(page, '/civicrm/dashboard?reset=1');
+        await waitForCiviCRM(page);
+        const nav = page.locator('#civicrm-menu-nav');
+        const box = await nav.boundingBox();
+        expect(box?.height, 'menubar nav rendered').toBeGreaterThan(0);
+        const paint = await nav.evaluate((el) => {
+          const cs = getComputedStyle(el);
+          const sides = ['Top', 'Right', 'Bottom', 'Left'] as const;
+          return {
+            color: cs.backgroundColor,
+            image: cs.backgroundImage,
+            position: cs.position,
+            shadow: cs.boxShadow,
+            borders: sides
+              .filter((k) => cs[`border${k}Style`] !== 'none' && parseFloat(cs[`border${k}Width`]) > 0)
+              .map((k) => cs[`border${k}Color`]),
+          };
+        });
+        expect(paint.position).toBe('fixed');
+        expect({
+          alpha: color(paint.color).a,
+          image: paint.image,
+          shadow: paint.shadow,
+          visibleBorders: paint.borders.filter((c) => color(c).a > 0),
+        }).toEqual({ alpha: 0, image: 'none', shadow: 'none', visibleBorders: [] });
+      });
+
+      // Forced-colors mode drops backgrounds and shadows; a button with text then
+      // needs a border to read as a button.
+      test('forced colors: text buttons keep a border', async ({ page }) => {
+        await page.emulateMedia({ forcedColors: 'active' });
+        const borderless: string[] = [];
+        let checked = 0;
+        for (const path of ['/civicrm/contact/add?reset=1&ct=Individual', '/civicrm/berlinstreams-searchkit']) {
+          await gotoAuthed(page, path);
+          await waitForCiviCRM(page);
+          const buttons = await page.evaluate(() =>
+            [...document.querySelectorAll('.crm-container :is(button, .btn, a.button, [type="submit"])')]
+              .map((el) => {
+                const label = el.querySelector('.sr-only')?.textContent ?? '';
+                const text =
+                  el instanceof HTMLInputElement ? el.value : (el.textContent ?? '').replace(label, '');
+                return { el, text: text.trim() };
+              })
+              .filter(({ el, text }) => {
+                const r = el.getBoundingClientRect();
+                return text !== '' && r.width > 0 && getComputedStyle(el).visibility === 'visible';
+              })
+              .map(({ el, text }) => {
+                const cs = getComputedStyle(el);
+                const sides = ['Top', 'Right', 'Bottom', 'Left'] as const;
+                return {
+                  el: `${el.tagName.toLowerCase()} "${text.slice(0, 30)}"`,
+                  border: sides.every(
+                    (k) => cs[`border${k}Style`] !== 'none' && parseFloat(cs[`border${k}Width`]) > 0,
+                  ),
+                  colors: sides.map((k) => cs[`border${k}Color`]),
+                };
+              }),
+          );
+          checked += buttons.length;
+          borderless.push(
+            ...buttons
+              .filter((b) => !b.border || b.colors.some((c) => color(c).a === 0))
+              .map((b) => `${path} ${b.el}`),
+          );
+        }
+        expect(checked, 'no text button found').toBeGreaterThan(0);
+        expect(borderless, 'text buttons without a border in forced-colors mode').toEqual([]);
+      });
+
+      // The datepicker renders outside .crm-container; disabled days are inactive
+      // controls and exempt from contrast requirements.
+      test('axe: open datepicker', async ({ page }) => {
+        await gotoAuthed(page, '/civicrm/contact/add?reset=1&ct=Individual');
+        await waitForCiviCRM(page);
+        await page.getByText('Demographics', { exact: true }).click();
+        await page.locator('input.crm-form-date').first().click();
+        await page.locator('#ui-datepicker-div td.ui-datepicker-today').waitFor();
+        await page.mouse.move(0, 0);
+        const results = await new AxeBuilder({ page })
+          .withRules(['color-contrast'])
+          .include('#ui-datepicker-div')
+          .exclude('#ui-datepicker-div .ui-datepicker-unselectable')
+          .analyze();
+        const nodes = results.violations.flatMap((v) =>
+          v.nodes.map((n) => `${n.target.join(' ')}: ${n.any[0]?.message ?? v.help}`),
+        );
+        expect(nodes, 'contrast violations in the open datepicker').toEqual([]);
+      });
+
+      // axe skips tab counts as too short to judge; measure the badge on the
+      // active tab, whose ground is the tab's own paint.
+      test('active tab count reaches 4.5:1', async ({ page }) => {
+        await gotoAuthed(page, '/civicrm/contact/view?reset=1&cid=2');
+        await waitForCiviCRM(page);
+        const tab = page
+          .locator('#mainTabContainer li.crm-tab-button:not(.crm-count-0)')
+          .filter({ has: page.locator('a em') })
+          .first();
+        await tab.locator('a').click();
+        await expect(tab).toHaveClass(/ui-tabs-active/);
+        await page.mouse.move(0, 0);
+        const badge = await tab.locator('a em').evaluate((el) => {
+          const grounds: string[] = [];
+          for (let h: Element | null = el; h; h = h.parentElement) {
+            const bg = getComputedStyle(h).backgroundColor;
+            grounds.push(bg);
+            if (/^rgb\(/.test(bg)) break;
+          }
+          return { ink: getComputedStyle(el).color, grounds };
+        });
+        expect(ratioOver(badge.ink, badge.grounds), `${badge.ink} on ${badge.grounds.join(' > ')}`).toBeGreaterThanOrEqual(4.5);
+      });
+
+      // axe does not check ::placeholder; placeholder text is text and needs 4.5:1.
+      test('placeholders reach 4.5:1', async ({ page }) => {
+        await gotoAuthed(page, '/civicrm/contact/add?reset=1&ct=Individual');
+        await waitForCiviCRM(page);
+        const fields = await page.evaluate(() =>
+          [...document.querySelectorAll('.crm-container input[placeholder]:not([placeholder=""])')]
+            .filter((el) => el.getBoundingClientRect().width > 0)
+            .map((el) => {
+              const grounds: string[] = [];
+              for (let h: Element | null = el; h; h = h.parentElement) {
+                const bg = getComputedStyle(h).backgroundColor;
+                grounds.push(bg);
+                if (/^rgb\(/.test(bg)) break;
+              }
+              const placeholder = getComputedStyle(el, '::placeholder');
+              return {
+                el: `input[name="${el.getAttribute('name')}"]`,
+                ink: placeholder.color,
+                opacity: parseFloat(placeholder.opacity),
+                grounds,
+              };
+            }),
+        );
+        const low: string[] = [];
+        for (const f of fields) {
+          const ratio = ratioOver(f.ink, f.grounds, f.opacity);
+          if (ratio < 4.5) low.push(`${f.el}: ${f.ink} = ${ratio.toFixed(2)}:1`);
+        }
+        expect(fields.length, 'no field with a placeholder found').toBeGreaterThan(0);
+        expect(low, 'placeholders below 4.5:1').toEqual([]);
+      });
+
+      // A checked checkbox is filled with its accent-color; WCAG 1.4.11 asks 3:1
+      // against the ground, including select-all boxes in table headers.
+      test('checked checkboxes reach 3:1', async ({ page }) => {
+        await gotoAuthed(page, '/civicrm/contact/search?reset=1&force=1');
+        await waitForCiviCRM(page);
+        // Select-all checks the header box and every row.
+        await page.locator('.crm-container th input[type="checkbox"]:visible').first().check();
+        const boxes = await page.evaluate(() =>
+          [...document.querySelectorAll('.crm-container input[type="checkbox"]:checked')]
+            .filter((el) => el.getBoundingClientRect().width > 0)
+            .map((el) => {
+              const grounds: string[] = [];
+              for (let h = el.parentElement; h; h = h.parentElement) {
+                const bg = getComputedStyle(h).backgroundColor;
+                grounds.push(bg);
+                if (/^rgb\(/.test(bg)) break;
+              }
+              return {
+                el: `${el.closest('th') ? 'th' : 'td'} #${el.id || el.getAttribute('name')}`,
+                fill: getComputedStyle(el).accentColor,
+                grounds,
+              };
+            }),
+        );
+        const low: string[] = [];
+        for (const b of boxes) {
+          const ratio = ratioOver(b.fill, b.grounds);
+          if (ratio < 3) low.push(`${b.el}: ${b.fill} = ${ratio.toFixed(2)}:1`);
+        }
+        expect(boxes.some((b) => b.el.startsWith('th')), 'header checkbox not checked').toBe(true);
+        expect(boxes.some((b) => b.el.startsWith('td')), 'no row checkbox checked').toBe(true);
+        expect(low, 'checked checkboxes below 3:1').toEqual([]);
+      });
+
+      // axe skips icon-only controls; WCAG 1.4.11 asks 3:1 for the icon against
+      // its ground, composited through translucent ancestors. Disabled ones are exempt.
+      test('icon-only controls reach 3:1', async ({ page }) => {
+        const low: string[] = [];
+        let checked = 0;
+        for (const path of ICON_PAGES) {
+          await gotoAuthed(page, path);
+          await waitForCiviCRM(page);
+          const controls = await page.evaluate(() =>
+            [...document.querySelectorAll('.crm-container a, .crm-container button')]
+              .filter((el) => {
+                const r = el.getBoundingClientRect();
+                const label = el.querySelector('.sr-only')?.textContent?.trim() ?? '';
+                const visibleText = el.textContent?.replace(label, '').replace(/\s/g, '') ?? '';
+                return (
+                  (el.querySelector('i.crm-i') || el.matches('a.helpicon')) &&
+                  visibleText === '' &&
+                  r.width > 0 &&
+                  r.height > 0 &&
+                  getComputedStyle(el).visibility === 'visible' &&
+                  !el.matches(':disabled, [aria-disabled="true"], .disabled')
+                );
+              })
+              .map((el) => {
+                const grounds: string[] = [];
+                for (let h: Element | null = el; h; h = h.parentElement) {
+                  const bg = getComputedStyle(h).backgroundColor;
+                  grounds.push(bg);
+                  if (/^rgb\(/.test(bg)) break;
+                }
+                const icon = el.querySelector('i.crm-i');
+                const name = el.getAttribute('title') ?? el.getAttribute('aria-label') ?? '';
+                return {
+                  el: `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${name}"`,
+                  ink: icon ? getComputedStyle(icon).color : getComputedStyle(el, '::before').color,
+                  grounds,
+                };
+              }),
+          );
+          for (const c of controls) {
+            const ratio = ratioOver(c.ink, c.grounds);
+            checked++;
+            if (ratio < 3) low.push(`${path} ${c.el}: ${c.ink} = ${ratio.toFixed(2)}:1`);
+          }
+        }
+        expect(checked, 'no icon-only control found').toBeGreaterThan(0);
+        expect(low, 'icon-only controls below 3:1').toEqual([]);
+      });
     });
   }
 }

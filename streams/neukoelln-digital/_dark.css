@@ -8,10 +8,10 @@
 
 /* PRACTICAL COLOURS */
   --crm-text-color: #e8e8ff;
-  --crm-text-dark-color: #e8e8ff;
   --crm-link-color: #CCFF44;
   --crm-link-hover-color: #CCFF44;
   --crm-focus-color: #CCFF44;
+  --crm-input-radio-color: var(--crm-focus-color);
   --crm-paper: #111118;
   --crm-page-bg-color: #0f0f0f;
   --crm-container-bg-color: #1a1a28;
@@ -28,10 +28,18 @@
   --crm-warning-text-color: #111118;
   --crm-danger-text-color: #111118;
   --crm-info-text-color: #111118;
-  --crm-alert-success-text-color: #111118;
-  --crm-alert-warning-text-color: #111118;
-  --crm-alert-danger-text-color: #111118;
-  --crm-alert-info-text-color: #111118;
+  --crm-alert-success-bg-color: #273c3d;
+  --crm-alert-success-border-color: #69f0ae;
+  --crm-alert-success-text-color: #e8e8ff;
+  --crm-alert-warning-bg-color: #3f3636;
+  --crm-alert-warning-border-color: #ffcc80;
+  --crm-alert-warning-text-color: #e8e8ff;
+  --crm-alert-danger-bg-color: #3c2e3a;
+  --crm-alert-danger-border-color: #ef9a9a;
+  --crm-alert-danger-text-color: #e8e8ff;
+  --crm-alert-info-bg-color: #2d3649;
+  --crm-alert-info-border-color: #90caf9;
+  --crm-alert-info-text-color: #e8e8ff;
 
 /* MENUBAR (own vars — Riverlea has none, docs/upstream-issues.md #2) */
   --crm-menubar-bg: #111118;
@@ -48,8 +56,11 @@
 /* FORM */
   --crm-form-block-bg-color: var(--crm-container-bg-color);
   --crm-input-border-color: var(--crm-c-gray-700);
+  --crm-form-checkbox-list-bg-color: var(--crm-table-row-hover-color);
+  --crm-filter-bg-color: var(--crm-heading-bg-color);
 
 /* TABLES */
+  --crm-table-header-bg-color: var(--crm-c-gray-800);
   --crm-table-row-hover-color: var(--crm-c-gray-700);
 
 /* PANELS */
