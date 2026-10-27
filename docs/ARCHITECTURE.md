@@ -153,6 +153,7 @@ docker compose -p berlinstreams exec -T app bash -c \
   "cd /var/www/html && cv ev 'Civi::settings()->set(\"theme_backend\", \"neukoelln\");'"
 
 # Browse: http://localhost:8080/civicrm/dashboard?reset=1 (admin/admin)
+# Port taken? BERLINSTREAMS_PORT=8097 for compose and the test scripts
 ```
 
 ### 5. Run checks & tests
@@ -160,7 +161,7 @@ docker compose -p berlinstreams exec -T app bash -c \
 ```bash
 npm run check               # All static checks (see "Checks" below)
 npm run test:a11y           # axe on the static mockups
-playwright test tests/accessibility-live.spec.ts   # axe on the live instance (needs Docker)
+playwright test tests/accessibility-live.spec.ts   # axe, keyboard focus, icon-only contrast, phone-width menubar, forced-colors buttons, checked checkboxes, active tab counts (axe skips them as too short), placeholders and the datepicker on the live instance (needs Docker)
 npm run test:visual         # Screenshot all streams (needs Docker)
 ```
 
@@ -175,8 +176,8 @@ severities **error** (breaks `check`, exit 1), **warn** and **info**.
 | `check:consistency` | definitions ↔ streams/ ↔ managed/ ↔ `$fontMap` in berlinstreams.php out of sync |
 | `check:coverage` | too few Riverlea variables overridden (benchmark: core + Walbrook), missing critical/dark vars, missing font files |
 | `check:references` | `var(--crm-…)` referenced but defined neither in stream nor upstream (typos, removed vars) |
-| `check:contrast` | WCAG 2.1 contrast of declared token pairs (text/page, buttons, status colors, focus) per stream × light/dark, computed over the effective cascade incl. Riverlea core |
-| `check:custom-css` | custom CSS after `:root` that could be a variable; unexplained `!important` |
+| `check:contrast` | WCAG 2.1 contrast of declared token pairs (text/page, buttons, status colors, focus) per stream × light/dark, computed over the effective cascade incl. Riverlea core; a pair that does not resolve to a colour in a stream and mode is an error |
+| `check:custom-css` | custom CSS after `:root` without an explaining comment; declarations Riverlea drives through a variable on the same selector (unless the group comment names that variable) |
 | `check:stylelint` | standard CSS validation via stylelint (syntax, unknown properties/values, duplicates); rules in `.stylelintrc.json` — stylistic rules are off, only error-finders on |
 | `check:drift` | upstream variable inventory changed vs. committed snapshot; **error** if a removed variable is still used by our streams |
 
@@ -195,6 +196,7 @@ back to the checkouts listed in `checks/lib/paths.ts`.
 | `npm run check:drift:update` | Refresh the upstream variable snapshot | No |
 | `npm run build` (alias `generate`) | Regenerate streams/, managed/ and streams/fontmap.php from definitions, then validate all CSS with Lightning CSS against browser targets | No |
 | `npm run typecheck` | TypeScript `tsc --noEmit` | No |
+| `npm run test:unit` | Unit tests of the checks (`node:test`, run by `bun test`) with coverage | No |
 | `npm run fixtures` | Theme fixtures: Afform, contribution page, event, sample data, SearchKit demo | Yes |
 | `npm run screenshots:index` | Regenerate screenshots/index.html from existing screenshots | No |
 | `npm run extract:css` | Extract Riverlea core CSS + variable map | No |
