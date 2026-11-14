@@ -5,7 +5,7 @@
 # Port:  BERLINSTREAMS_PORT=8097 docker compose ... (scripts and specs follow it)
 #
 # The repo is mounted as the extension; CSS changes are live after `cv flush`.
-# First boot provisions the "verein,mailing" profiles (realistic screenshot
+# First boot provisions the "common,dach" profiles (realistic screenshot
 # data). Provisioning runs once; changed envs need `down -v`.
 
 services:
@@ -25,7 +25,7 @@ services:
       CIVIKITCHEN_SITE_URL: "http://localhost:${BERLINSTREAMS_PORT:-8080}"
       CIVIKITCHEN_DEMO_USER: admin
       CIVIKITCHEN_ENABLE_EXTENSIONS: "riverlea,berlinstreams"
-      CIVIKITCHEN_PROFILE: "verein,mailing"
+      CIVIKITCHEN_PROFILE: "common,dach"
     volumes:
       - ./:/var/www/html/ext/berlinstreams:ro
   db:

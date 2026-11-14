@@ -214,10 +214,10 @@ back to the checkouts listed in `checks/lib/paths.ts`.
 `docker-compose.yml` runs a **civikitchen standalone** instance
 (`ghcr.io/civico-de/civikitchen:standalone`) on port 8080 with the repo
 bind-mounted as extension, riverlea + berlinstreams enabled and the
-civikitchen **`verein,mailing` profiles** applied in order on first boot
+civikitchen **`common,dach` profiles** applied in order on first boot
 (Musterverein e.V. with members, memberships, contributions, SEPA, plus
-CiviMail/Mosaico with newsletter demo data — realistic data for
-screenshots). Login: `admin`/`admin` at `/civicrm/login`.
+donors, events and CiviMail/Mosaico with newsletter demo data — realistic
+data for screenshots). Login: `admin`/`admin` at `/civicrm/login`.
 
 ```bash
 docker compose -p berlinstreams up -d      # boot (first install + profiles, a few minutes)
