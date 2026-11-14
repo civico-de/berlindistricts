@@ -205,7 +205,9 @@ for (const stream of STREAMS) {
             position: cs.position,
             shadow: cs.boxShadow,
             borders: sides
-              .filter((k) => cs[`border${k}Style`] !== 'none' && parseFloat(cs[`border${k}Width`]) > 0)
+              .filter(
+                (k) => cs[`border${k}Style`] !== 'none' && parseFloat(cs[`border${k}Width`]) > 0,
+              )
               .map((k) => cs[`border${k}Color`]),
           };
         });
@@ -224,15 +226,24 @@ for (const stream of STREAMS) {
         await page.emulateMedia({ forcedColors: 'active' });
         const borderless: string[] = [];
         let checked = 0;
-        for (const path of ['/civicrm/contact/add?reset=1&ct=Individual', '/civicrm/berlinstreams-searchkit']) {
+        for (const path of [
+          '/civicrm/contact/add?reset=1&ct=Individual',
+          '/civicrm/berlinstreams-searchkit',
+        ]) {
           await gotoAuthed(page, path);
           await waitForCiviCRM(page);
           const buttons = await page.evaluate(() =>
-            [...document.querySelectorAll('.crm-container :is(button, .btn, a.button, [type="submit"])')]
+            [
+              ...document.querySelectorAll(
+                '.crm-container :is(button, .btn, a.button, [type="submit"])',
+              ),
+            ]
               .map((el) => {
                 const label = el.querySelector('.sr-only')?.textContent ?? '';
                 const text =
-                  el instanceof HTMLInputElement ? el.value : (el.textContent ?? '').replace(label, '');
+                  el instanceof HTMLInputElement
+                    ? el.value
+                    : (el.textContent ?? '').replace(label, '');
                 return { el, text: text.trim() };
               })
               .filter(({ el, text }) => {
@@ -245,7 +256,8 @@ for (const stream of STREAMS) {
                 return {
                   el: `${el.tagName.toLowerCase()} "${text.slice(0, 30)}"`,
                   border: sides.every(
-                    (k) => cs[`border${k}Style`] !== 'none' && parseFloat(cs[`border${k}Width`]) > 0,
+                    (k) =>
+                      cs[`border${k}Style`] !== 'none' && parseFloat(cs[`border${k}Width`]) > 0,
                   ),
                   colors: sides.map((k) => cs[`border${k}Color`]),
                 };
@@ -303,7 +315,10 @@ for (const stream of STREAMS) {
           }
           return { ink: getComputedStyle(el).color, grounds };
         });
-        expect(ratioOver(badge.ink, badge.grounds), `${badge.ink} on ${badge.grounds.join(' > ')}`).toBeGreaterThanOrEqual(4.5);
+        expect(
+          ratioOver(badge.ink, badge.grounds),
+          `${badge.ink} on ${badge.grounds.join(' > ')}`,
+        ).toBeGreaterThanOrEqual(4.5);
       });
 
       // axe does not check ::placeholder; placeholder text is text and needs 4.5:1.
@@ -367,8 +382,14 @@ for (const stream of STREAMS) {
           const ratio = ratioOver(b.fill, b.grounds);
           if (ratio < 3) low.push(`${b.el}: ${b.fill} = ${ratio.toFixed(2)}:1`);
         }
-        expect(boxes.some((b) => b.el.startsWith('th')), 'header checkbox not checked').toBe(true);
-        expect(boxes.some((b) => b.el.startsWith('td')), 'no row checkbox checked').toBe(true);
+        expect(
+          boxes.some((b) => b.el.startsWith('th')),
+          'header checkbox not checked',
+        ).toBe(true);
+        expect(
+          boxes.some((b) => b.el.startsWith('td')),
+          'no row checkbox checked',
+        ).toBe(true);
         expect(low, 'checked checkboxes below 3:1').toEqual([]);
       });
 
@@ -387,7 +408,7 @@ for (const stream of STREAMS) {
                 const label = el.querySelector('.sr-only')?.textContent?.trim() ?? '';
                 const visibleText = el.textContent?.replace(label, '').replace(/\s/g, '') ?? '';
                 return (
-                  (el.querySelector('i.crm-i') || el.matches('a.helpicon')) &&
+                  (el.querySelector('i.crm-i') !== null || el.matches('a.helpicon')) &&
                   visibleText === '' &&
                   r.width > 0 &&
                   r.height > 0 &&
@@ -405,7 +426,7 @@ for (const stream of STREAMS) {
                 const icon = el.querySelector('i.crm-i');
                 const name = el.getAttribute('title') ?? el.getAttribute('aria-label') ?? '';
                 return {
-                  el: `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${name}"`,
+                  el: `${el.tagName.toLowerCase()}.${el.className.split(' ')[0]} "${name}"`,
                   ink: icon ? getComputedStyle(icon).color : getComputedStyle(el, '::before').color,
                   grounds,
                 };

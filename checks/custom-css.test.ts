@@ -18,8 +18,8 @@ const stream = (custom: string) => `:root {\n  --crm-text-color: #111;\n}\n${cus
 const warnings = (custom: string) =>
   analyze('s', stream(custom), riverlea).filter((f) => f.severity === 'warn');
 
-describe('custom-css', () => {
-  test('a documented stream with no variable-driven overrides produces no warning', () => {
+await describe('custom-css', async () => {
+  await test('a documented stream with no variable-driven overrides produces no warning', () => {
     assert.deepEqual(
       warnings(`
 /* Tabular numbers — no variable available */
@@ -38,7 +38,7 @@ describe('custom-css', () => {
     );
   });
 
-  test('an undocumented group warns once', () => {
+  await test('an undocumented group warns once', () => {
     const found = warnings(`
 .crm-container td {
   font-variant-numeric: tabular-nums;
@@ -51,7 +51,7 @@ describe('custom-css', () => {
     assert.match(found[0].message, /no comment/);
   });
 
-  test('a top-level comment mid-paragraph starts its own documented group', () => {
+  await test('a top-level comment mid-paragraph starts its own documented group', () => {
     assert.deepEqual(
       warnings(`/* first */
 .a { color: red; }
@@ -61,7 +61,7 @@ describe('custom-css', () => {
     );
   });
 
-  test('overriding a property Riverlea drives through a variable warns', () => {
+  await test('overriding a property Riverlea drives through a variable warns', () => {
     const found = warnings(`/* white cancel */
 .crm-container .crm-button-type-cancel {
   background: #fff;
@@ -70,7 +70,7 @@ describe('custom-css', () => {
     assert.match(found[0].message, /--crm-secondary-color/);
   });
 
-  test('naming the variable in the group comment documents the override', () => {
+  await test('naming the variable in the group comment documents the override', () => {
     assert.deepEqual(
       warnings(`/* white cancel: --crm-secondary-color also paints dashlet headers */
 .crm-container .crm-button-type-cancel {
@@ -80,7 +80,7 @@ describe('custom-css', () => {
     );
   });
 
-  test('properties Riverlea sets without a variable do not warn', () => {
+  await test('properties Riverlea sets without a variable do not warn', () => {
     assert.deepEqual(
       warnings(`/* border */
 .crm-container .crm-button-type-cancel { border: 2px solid; }`),
@@ -88,7 +88,7 @@ describe('custom-css', () => {
     );
   });
 
-  test('rules inside at-rules are indexed and parsed', () => {
+  await test('rules inside at-rules are indexed and parsed', () => {
     assert.equal(
       warnings(`/* tabs */
 .crm-container .crm-tab { padding: 0; }`).length,
@@ -99,7 +99,7 @@ describe('custom-css', () => {
     ]);
   });
 
-  test('braces and semicolons inside strings do not derail parsing', () => {
+  await test('braces and semicolons inside strings do not derail parsing', () => {
     const found = warnings(`/* decorative */
 .x { content: "};"; }
 
@@ -109,7 +109,7 @@ describe('custom-css', () => {
     assert.match(found[0].message, /--crm-secondary-color/);
   });
 
-  test('group lines point at the group start', () => {
+  await test('group lines point at the group start', () => {
     assert.deepEqual(
       parseGroups('\n/* c */\n.a { color: red; }').map((g) => g.line),
       [2],

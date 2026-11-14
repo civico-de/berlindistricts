@@ -45,7 +45,11 @@ function blankStringsAndComments(css: string): string {
   );
 }
 
-const normalizeSelector = (s: string) => s.replace(/\s+/g, ' ').replace(/\s*>\s*/g, ' > ').trim();
+const normalizeSelector = (s: string) =>
+  s
+    .replace(/\s+/g, ' ')
+    .replace(/\s*>\s*/g, ' > ')
+    .trim();
 
 /** Top-level rules of a CSS string; at-rule blocks are descended into. String contents come back blanked. */
 export function parseRules(css: string): Rule[] {
@@ -126,7 +130,7 @@ export function buildRiverleaIndex(cssFiles: string[]): RiverleaIndex {
         for (const selector of rule.selectors) {
           const byProp = index.get(selector) ?? new Map<string, Set<string>>();
           const set = byProp.get(decl.property) ?? new Set<string>();
-          vars.forEach((v) => set.add(v));
+          for (const v of vars) set.add(v);
           byProp.set(decl.property, set);
           index.set(selector, byProp);
         }

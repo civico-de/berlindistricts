@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { compositeOver, contrastRatio, formatRgba, mixSrgb, parseColor } from './color';
 
-describe('color', () => {
-  test('parses hex, rgb(), color(srgb) and keywords; rejects the rest', () => {
+await describe('color', async () => {
+  await test('parses hex, rgb(), color(srgb) and keywords; rejects the rest', () => {
     assert.deepEqual(parseColor('#fA0'), { r: 255, g: 170, b: 0, a: 1 });
     assert.deepEqual(parseColor('#00000080'), { r: 0, g: 0, b: 0, a: 128 / 255 });
     assert.deepEqual(parseColor('rgba(1, 2, 3, 0.5)'), { r: 1, g: 2, b: 3, a: 0.5 });
@@ -13,7 +13,7 @@ describe('color', () => {
     assert.equal(parseColor('var(--crm-c-gray-900)'), null);
   });
 
-  test('contrast ratio matches the WCAG reference values', () => {
+  await test('contrast ratio matches the WCAG reference values', () => {
     const black = parseColor('#000')!;
     const white = parseColor('#fff')!;
     assert.equal(contrastRatio(black, white), 21);
@@ -21,14 +21,14 @@ describe('color', () => {
     assert.equal(contrastRatio(parseColor('#777')!, white).toFixed(2), '4.48');
   });
 
-  test('compositing a translucent colour mixes it into the base', () => {
+  await test('compositing a translucent colour mixes it into the base', () => {
     const half = compositeOver(parseColor('rgba(255, 0, 0, 0.5)')!, parseColor('#000')!);
     assert.equal(formatRgba(half), '#800000');
     const opaque = parseColor('#123456')!;
     assert.equal(compositeOver(opaque, parseColor('#fff')!), opaque);
   });
 
-  test('color-mix follows CSS Color 5', () => {
+  await test('color-mix follows CSS Color 5', () => {
     const white = parseColor('#fff')!;
     const black = parseColor('#000')!;
     const clear = parseColor('transparent')!;

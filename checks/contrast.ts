@@ -5,7 +5,14 @@
  */
 
 import { resolve } from 'path';
-import { compositeOver, contrastRatio, formatRgba, mixSrgb, parseColor, type RGBA } from './lib/color';
+import {
+  compositeOver,
+  contrastRatio,
+  formatRgba,
+  mixSrgb,
+  parseColor,
+  type RGBA,
+} from './lib/color';
 import { extractVars, extractVarsFromFile, listStreams, readStream } from './lib/css-vars';
 import { findRiverleaSource } from './lib/paths';
 import { finding, type CheckResult, type Finding } from './lib/report';
@@ -55,14 +62,29 @@ const PAIRS: Pair[] = [
   { fg: '--crm-info-text-color', bg: '--crm-info-color', min: 4.5, what: 'info button/badge' },
   { fg: '--crm-focus-color', bg: '--crm-container-bg-color', min: 3.0, what: 'focus indicator' },
   { fg: '--crm-heading-color', bg: '--crm-heading-bg-color', min: 4.5, what: 'section heading' },
-  { fg: '--crm-btn-cancel-text-color', bg: '--crm-btn-cancel-bg-color', min: 4.5, what: 'cancel button' },
+  {
+    fg: '--crm-btn-cancel-text-color',
+    bg: '--crm-btn-cancel-bg-color',
+    min: 4.5,
+    what: 'cancel button',
+  },
   // Riverlea forces a light ground under --crm-text-dark-color: datepicker today
   // and month-arrow hover on gray-100, <mark> on yellow.
   { fg: '--crm-text-dark-color', bg: '--crm-c-gray-100', min: 4.5, what: 'datepicker today' },
   { fg: '--crm-text-dark-color', bg: '--crm-c-yellow', min: 4.5, what: 'marked text' },
-  { fg: '--crm-input-placeholder-color', bg: '--crm-input-bg-color', min: 4.5, what: 'input placeholder' },
+  {
+    fg: '--crm-input-placeholder-color',
+    bg: '--crm-input-bg-color',
+    min: 4.5,
+    what: 'input placeholder',
+  },
   // accent-color: fill of checked checkboxes and radios.
-  { fg: '--crm-input-radio-color', bg: '--crm-container-bg-color', min: 3.0, what: 'checked checkbox' },
+  {
+    fg: '--crm-input-radio-color',
+    bg: '--crm-container-bg-color',
+    min: 3.0,
+    what: 'checked checkbox',
+  },
   {
     fg: '--crm-accordion-header-color',
     bg: '--crm-accordion-header-bg-color',
@@ -107,7 +129,12 @@ const PAIRS: Pair[] = [
     min: 4.5,
     what: 'contact tab count',
   },
-  { fg: '--crm-wizard-active-color', bg: '--crm-wizard-active-bg-color', min: 4.5, what: 'active wizard step' },
+  {
+    fg: '--crm-wizard-active-color',
+    bg: '--crm-wizard-active-bg-color',
+    min: 4.5,
+    what: 'active wizard step',
+  },
   {
     fg: '--crm-accordion2-header-color',
     bg: '--crm-accordion2-header-bg-color',
@@ -211,7 +238,10 @@ function resolveColorValue(map: VarMap, value: string, depth = 0): RGBA | null {
   if (!mix) return parseColor(resolved);
   const parts = topLevelArgs(mix[1]).map((arg) => {
     const m = arg.match(/^([\s\S]+?)\s+(\d+(?:\.\d+)?|\.\d+)%$/);
-    return { color: resolveColorValue(map, m ? m[1] : arg, depth + 1), pct: m ? Number(m[2]) : null };
+    return {
+      color: resolveColorValue(map, m ? m[1] : arg, depth + 1),
+      pct: m ? Number(m[2]) : null,
+    };
   });
   if (parts.length !== 2 || !parts[0].color || !parts[1].color) return null;
   return mixSrgb(parts[0].color, parts[0].pct, parts[1].color, parts[1].pct);
@@ -276,7 +306,11 @@ export function run(): CheckResult {
         let fg = resolveColor(map, pair.fg);
         if (!fg || !bg) {
           findings.push(
-            finding('error', `${id} (${mode})`, `${pair.what}: ${pair.fg} / ${pair.bg} does not resolve to a colour`),
+            finding(
+              'error',
+              `${id} (${mode})`,
+              `${pair.what}: ${pair.fg} / ${pair.bg} does not resolve to a colour`,
+            ),
           );
           continue;
         }

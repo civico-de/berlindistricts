@@ -390,7 +390,10 @@ ${(['success', 'warning', 'danger', 'info'] as const)
       `.crm-container .table-hover > tbody > tr:hover > .${k}`,
       `.crm-container .table-hover > tbody > tr.${k}:hover > th`,
       ...(legacy[k]
-        ? [`.crm-container table tr.${legacy[k]}:hover > td`, `.crm-container table tr.${legacy[k]} > td:hover`]
+        ? [
+            `.crm-container table tr.${legacy[k]}:hover > td`,
+            `.crm-container table tr.${legacy[k]} > td:hover`,
+          ]
         : []),
     ];
     return `${rows.join(',\n')} {\n  background-color: var(--crm-alert-${k}-row-hover-color);\n}\n`;

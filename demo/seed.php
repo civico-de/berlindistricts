@@ -272,13 +272,13 @@ function seed_ensureEvent(): void {
  * ASCII slug for fixture e-mail addresses (Ayşe → ayse). */
 function seed_slug(string $s): string {
   $normalized = Normalizer::normalize($s, Normalizer::FORM_D);
-  if ($normalized === FALSE) {
+  if (!is_string($normalized)) {
     // Normalization failure (malformed input) — fall back to the raw
     // string rather than fatally erroring the seed.
     $normalized = $s;
   }
   $noAccents = preg_replace('/\p{Mn}/u', '', $normalized);
-  if ($noAccents === NULL) {
+  if (!is_string($noAccents)) {
     // preg_replace only returns null on a regex engine error; fall back to
     // the un-stripped (but still normalized) string.
     $noAccents = $normalized;
