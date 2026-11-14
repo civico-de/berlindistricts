@@ -1,6 +1,5 @@
 {
   "name": "civico/berlinstreams",
-  "description": "CiviCRM extension berlinstreams",
   "type": "civicrm-ext",
   "license": "proprietary",
   "require": {
