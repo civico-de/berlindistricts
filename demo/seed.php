@@ -2,6 +2,12 @@
 
 declare(strict_types = 1);
 
+// The seed opens public routes; a web request to this file must never run it.
+if (PHP_SAPI !== 'cli') {
+  http_response_code(404);
+  exit;
+}
+
 /**
  * Demo fixture seed for hosted demos: `cv scr demo/seed.php` (idempotent).
  * Canonical twin of scripts/setup-fixtures.ts, which the local Docker workflow

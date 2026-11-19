@@ -168,7 +168,9 @@ function ensureProfilePage(): void {
     console.log('✅ Profile 1 already exposed as standalone form');
   }
 
-  // … and anonymous visitors need the profile permissions.
+  // … and anonymous visitors need the permission for that ONE route.
+  // "profile create" already satisfies CRM_Core_Permission::ufGroup(CREATE);
+  // "profile listings and forms" would open every profile with listings.
   const roles = api4('Role.get', {
     select: ['id', 'permissions'],
     where: [['name', '=', 'everyone']],
@@ -176,7 +178,7 @@ function ensureProfilePage(): void {
   if (roles.length > 0) {
     const granted = roles[0].permissions;
     const permissions = Array.isArray(granted) ? granted.filter((p) => typeof p === 'string') : [];
-    const needed = ['profile create', 'profile listings and forms'];
+    const needed = ['profile create'];
     const missing = needed.filter((p) => !permissions.includes(p));
     if (missing.length > 0) {
       api4('Role.update', {
@@ -185,7 +187,7 @@ function ensureProfilePage(): void {
       });
       console.log(`✅ Granted to everyone role: ${missing.join(', ')}`);
     } else {
-      console.log('✅ everyone role already has profile permissions');
+      console.log('✅ everyone role already has the profile permission');
     }
   }
 }
