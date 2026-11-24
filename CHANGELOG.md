@@ -6,6 +6,8 @@ All notable changes to this extension are documented in this file. The format fo
 
 ## [Unreleased]
 
+## [0.1.0-alpha4] - 2026-11-24
+
 ### Changed
 
 - Requires PHP 8.2 or later.
@@ -15,6 +17,10 @@ All notable changes to this extension are documented in this file. The format fo
 - Contrast, keyboard focus and icon gaps across all streams in light and dark mode: alerts,
   links in tinted boxes, table headers and row hover, checkboxes, placeholders, tabs, the alpha
   filter, cancel buttons, button borders in forced-colors mode and the menubar at phone width.
+
+### Security
+
+- The demo seed refuses HTTP execution, and the anonymous fixture grant is narrowed.
 
 ## [0.1.0-alpha3] - 2026-09-29
 
@@ -38,7 +44,8 @@ All notable changes to this extension are documented in this file. The format fo
 - The menubar follows dark mode, and the streams style the vertical sidebar of the Berlin Nav
   extension.
 
-[Unreleased]: https://github.com/civico-de/berlinstreams/compare/v0.1.0-alpha3...HEAD
+[Unreleased]: https://github.com/civico-de/berlinstreams/compare/v0.1.0-alpha4...HEAD
+[0.1.0-alpha4]: https://github.com/civico-de/berlinstreams/compare/v0.1.0-alpha3...v0.1.0-alpha4
 [0.1.0-alpha3]: https://github.com/civico-de/berlinstreams/compare/v0.1.0-alpha2...v0.1.0-alpha3
 [0.1.0-alpha2]: https://github.com/civico-de/berlinstreams/compare/v0.1.0-alpha1...v0.1.0-alpha2
 [0.1.0-alpha1]: https://github.com/civico-de/berlinstreams/releases/tag/v0.1.0-alpha1
