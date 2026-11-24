@@ -5,7 +5,7 @@ declare(strict_types = 1);
 // The seed opens public routes; a web request to this file must never run it.
 if (PHP_SAPI !== 'cli') {
   http_response_code(404);
-  exit;
+  exit();
 }
 
 /**
