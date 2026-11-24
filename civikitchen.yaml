@@ -20,10 +20,8 @@ policy:
     reason: 'Tailwind Play CDN build for the static mockups, not available from npm'
 
   # Template files this repo deliberately does not have: there is no PHPUnit
-  # suite to configure or bootstrap.
+  # suite to configure.
   template_custom:
     paths:
       - phpunit.xml.dist
-      - tests/phpunit/bootstrap.php
-      - tests/phpunit/ckHeadless.php
-    reason: 'generator-driven theme repo: no PHPUnit suite, so no phpunit config, bootstrap or headless base class to carry'
+    reason: 'generator-driven theme repo: no PHPUnit suite, so no phpunit config to carry'
