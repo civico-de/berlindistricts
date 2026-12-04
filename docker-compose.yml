@@ -29,7 +29,7 @@ services:
     volumes:
       - ./:/var/www/html/ext/berlinstreams:ro
   db:
-    image: mariadb:11.4
+    image: mariadb:11.7
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: civicrm
