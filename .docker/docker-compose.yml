@@ -50,9 +50,7 @@ services:
       # Outbound mail lands in maildev.
       CIVIKITCHEN_SMTP_HOST: maildev
       CIVIKITCHEN_SMTP_PORT: "1025"
-      # riverlea first: without it `ext:enable berlinstreams` fails and the first
-      # boot aborts. CI and the local themes workflow use ../docker-compose.yml.
-      CIVIKITCHEN_ENABLE_EXTENSIONS: "riverlea,berlinstreams"
+      CIVIKITCHEN_ENABLE_EXTENSIONS: "riverlea,civicrm_admin_ui,berlinstreams"
     volumes:
       - ..:/var/www/html/ext/berlinstreams
       - ./profiles:/civikitchen-profiles:ro

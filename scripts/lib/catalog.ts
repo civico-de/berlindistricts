@@ -45,10 +45,20 @@ export interface PageDef {
   optional?: boolean;
 }
 
+export const MEMBERSHIP_TYPES: PageDef = {
+  name: 'admin-membership-types',
+  path: '/civicrm/admin/member/membershipType?reset=1',
+  desc: 'Membership types (AdminUI SearchKit display)',
+};
+
+export const MEMBERSHIP_TYPES_TABLE =
+  '[search-name="Administer_Membership_Types"][display-name="Membership_Types_Table"] table';
+
 // CiviCRM pages to screenshot — chosen to exercise the most CSS variables.
 // {demoContact} is resolved at runtime to the seeded demo contact
 // (external_identifier "berlinstreams-demo", see scripts/setup-fixtures.ts).
 export const PAGES: PageDef[] = [
+  MEMBERSHIP_TYPES,
   { name: 'dashboard', path: '/civicrm/dashboard?reset=1', desc: 'Dashboard with dashlets' },
   {
     name: 'contact',

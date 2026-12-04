@@ -6,6 +6,10 @@ All notable changes to this extension are documented in this file. The format fo
 
 ## [Unreleased]
 
+### Changed
+
+- Berlin Streams requires AdminUI (`civicrm_admin_ui`). The visual catalog and accessibility suite cover its Membership Types screen in every stream and color mode.
+
 ## [0.1.0-alpha4] - 2026-11-24
 
 ### Changed

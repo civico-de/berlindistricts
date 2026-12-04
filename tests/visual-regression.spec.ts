@@ -1,6 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { generateIndex } from '../scripts/generate-screenshot-index';
-import { DARK_MODES, PAGES, STREAMS } from '../scripts/lib/catalog';
+import {
+  DARK_MODES,
+  MEMBERSHIP_TYPES,
+  MEMBERSHIP_TYPES_TABLE,
+  PAGES,
+  STREAMS,
+} from '../scripts/lib/catalog';
 import {
   assertInstanceUp,
   CRM_CONTENT_SELECTOR,
@@ -11,7 +17,7 @@ import {
   setTheme,
   waitForCiviCRM,
 } from '../scripts/lib/civi';
-import { errorMessage } from '../scripts/lib/errors';
+import { VARIANTS } from '../scripts/lib/stream-definitions';
 
 /**
  * Screenshots every stream variant across CiviCRM page types, light and dark,
@@ -55,23 +61,7 @@ test.beforeAll(() => {
   console.log('Setting up Berlin Streams visual regression tests...');
 
   assertInstanceUp();
-
-  try {
-    const extList = cv('ext:list --local 2>&1');
-    if (!extList.includes('berlinstreams')) {
-      console.log('Installing berlinstreams extension...');
-      cv('ext:enable berlinstreams');
-    }
-  } catch (e) {
-    console.log('Warning: Could not check extension status:', errorMessage(e));
-  }
-
-  try {
-    const streams = cv('api4 RiverleaStream.get +s name 2>&1');
-    console.log('Available streams:', streams.trim());
-  } catch (e) {
-    console.log('Warning: Could not list streams:', errorMessage(e));
-  }
+  cv('ext:enable civicrm_admin_ui berlinstreams');
 });
 
 // ===== SCREENSHOT TESTS =====
@@ -81,18 +71,17 @@ for (const stream of STREAMS) {
     test.describe(`${stream} — ${darkMode} mode`, () => {
       test.beforeAll(() => {
         console.log(`\nSetting theme: ${stream}, dark mode: ${darkMode}`);
-        try {
-          setTheme(stream);
-          setDarkMode(darkMode);
-          flush();
-        } catch (e) {
-          console.log(`Warning: Could not set theme/mode: ${errorMessage(e)}`);
-        }
+        setTheme(stream);
+        setDarkMode(darkMode);
+        flush();
       });
 
       for (const pageDef of PAGES) {
         test(pageDef.name, async ({ page }) => {
-          await gotoAuthed(page, pageDef.path.replace('{demoContact}', demoContactId()));
+          const path = pageDef.path.includes('{demoContact}')
+            ? pageDef.path.replace('{demoContact}', demoContactId())
+            : pageDef.path;
+          await gotoAuthed(page, path);
           await waitForCiviCRM(page);
 
           const hasCrm = await page.locator(CRM_CONTENT_SELECTOR).count();
@@ -106,11 +95,24 @@ for (const stream of STREAMS) {
             return;
           }
 
-          const filename = `screenshots/${stream}/${darkMode}/${pageDef.name}.png`;
-          await page.screenshot({ path: filename, fullPage: true, type: 'png' });
-
           expect(isErrorPage, `error page title: ${title}`).toBe(false);
           expect(hasCrm).toBeGreaterThan(0);
+          if (pageDef === MEMBERSHIP_TYPES) {
+            await expect(
+              page.locator(MEMBERSHIP_TYPES_TABLE).getByRole('columnheader').last(),
+            ).toBeVisible();
+            const palette = VARIANTS[stream][darkMode];
+            const colors = await page.locator(MEMBERSHIP_TYPES_TABLE).evaluate((table) => {
+              const style = getComputedStyle(table);
+              return ['--crm-primary-color', '--crm-page-bg-color'].map((property) =>
+                style.getPropertyValue(property).trim().toLowerCase(),
+              );
+            });
+            expect(colors).toEqual([palette.accent.toLowerCase(), palette.pageBg.toLowerCase()]);
+          }
+
+          const filename = `screenshots/${stream}/${darkMode}/${pageDef.name}.png`;
+          await page.screenshot({ path: filename, fullPage: true, type: 'png' });
         });
       }
     });

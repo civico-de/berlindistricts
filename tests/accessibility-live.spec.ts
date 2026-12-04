@@ -1,4 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
+import {
+  DARK_MODES,
+  MEMBERSHIP_TYPES,
+  MEMBERSHIP_TYPES_TABLE,
+  STREAMS,
+} from '../scripts/lib/catalog';
 import { expect, test } from '@playwright/test';
 import {
   assertInstanceUp,
@@ -25,20 +31,9 @@ const ICON_PAGES = [
   '/civicrm/contact/add?reset=1&ct=Individual',
 ];
 
-const STREAMS = [
-  'neukoelln',
-  'neukoelln-club',
-  'neukoelln-digital',
-  'prenzlauerberg',
-  'prenzlauerberg-atelier',
-  'prenzlauerberg-nordic',
-  'mitte',
-  'mitte-bauhaus',
-  'mitte-galerie',
-];
-
 // Slim page set — representative surfaces, not the full screenshot matrix
 const PAGES = [
+  MEMBERSHIP_TYPES,
   { name: 'dashboard', path: '/civicrm/dashboard?reset=1' },
   { name: 'new-contact', path: '/civicrm/contact/add?reset=1&ct=Individual' },
   { name: 'contact-view', path: '/civicrm/contact/view?reset=1&cid=2' },
@@ -50,8 +45,6 @@ const PAGES = [
     optional: true,
   },
 ];
-
-const DARK_MODES = ['light', 'dark'] as const;
 
 function color(value: string) {
   const parsed = parseColor(value);
@@ -90,6 +83,12 @@ for (const stream of STREAMS) {
           if (hasCrm === 0 && pageDef.optional) {
             test.skip(true, `${pageDef.name}: route/fixture missing`);
             return;
+          }
+
+          if (pageDef === MEMBERSHIP_TYPES) {
+            await expect(
+              page.locator(MEMBERSHIP_TYPES_TABLE).getByRole('columnheader').last(),
+            ).toBeVisible();
           }
 
           const results = await new AxeBuilder({ page })

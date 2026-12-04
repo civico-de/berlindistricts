@@ -25,6 +25,7 @@
   </php_compatibility>
   <requires>
     <ext>riverlea</ext>
+    <ext>civicrm_admin_ui</ext>
   </requires>
   <classloader>
     <psr0 prefix="CRM_" path="."/>

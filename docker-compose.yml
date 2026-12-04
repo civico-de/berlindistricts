@@ -24,8 +24,8 @@ services:
       CIVICRM_DB_PASSWORD: civicrm
       CIVIKITCHEN_SITE_URL: "http://localhost:${BERLINSTREAMS_PORT:-8080}"
       CIVIKITCHEN_DEMO_USER: admin
-      CIVIKITCHEN_ENABLE_EXTENSIONS: "riverlea,berlinstreams"
-      CIVIKITCHEN_PROFILE: "common,dach"
+      CIVIKITCHEN_ENABLE_EXTENSIONS: "riverlea,civicrm_admin_ui,berlinstreams"
+      CIVIKITCHEN_PROFILE: "${CIVIKITCHEN_PROFILE:-common,dach}"
     volumes:
       - ./:/var/www/html/ext/berlinstreams:ro
   db:
