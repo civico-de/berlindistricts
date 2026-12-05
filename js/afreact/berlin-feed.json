@@ -1,0 +1,19 @@
+{
+  "tag": "berlin-activity-feed",
+  "element": "afreact-compiled-berlin-feed",
+  "entry": "js/afreact/berlin-feed.bundle.js",
+  "scripts": [
+    "ang/berlinActivityFeed.js",
+    "ang/berlinActivityFeed/data.js"
+  ],
+  "template": "~/berlinActivityFeed/feed.html",
+  "requires": [
+    "api4"
+  ],
+  "files": {
+    "ang/berlinActivityFeed.js": "152f158be88e0d8c80439d3133d38c7eb3243c1cae8fdc827bae010d1d5233d3",
+    "ang/berlinActivityFeed/data.js": "abed89e5950275e9a898387eeb7a999301e41851438d7303b7f9db9ca380a355",
+    "js/afreact/berlin-feed.bundle.js": "02d5b932859e420c78f850f1ca45749429f859a85601d32dda0107803d44a96f"
+  },
+  "templateHash": "0e90fbc10a9d8d3e68a8a116924a33bc3f2f9d572897927f2baf4f0a8dea2a32"
+}

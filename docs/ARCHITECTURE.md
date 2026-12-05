@@ -33,6 +33,16 @@ Tooling is TypeScript, executed directly with Bun (`bun <script>.ts`); Playwrigh
 
 ## Architecture
 
+### Activity feed with afreact
+
+The optional afreact renderer can compile the feed’s existing AngularJS controller, data service and HTML template into a React custom element. The generated module and its source hashes ship under `js/afreact/`. The regular build checks those hashes. After editing a feed source, run the compiler from the Berlin Districts root with an afreact development checkout and its JavaScript dependencies installed:
+
+```sh
+node "$AFREACT/scripts/compile-component.mjs" js/afreact/berlin-feed.json
+```
+
+Set `AFREACT` to the path of that checkout. The installed extension uses the generated module with afreact’s React and the current user’s API permissions. The same source files supply the AngularJS feed.
+
 ### Riverlea Theming System
 
 CiviCRM uses the **Riverlea** theme framework. Each "stream" is a CSS file that overrides Riverlea's CSS custom properties (variables; the current inventory is the committed snapshot `checks/snapshots/riverlea-vars.json`). The themes add CSS for components whose layout or behavior Riverlea does not expose through variables.

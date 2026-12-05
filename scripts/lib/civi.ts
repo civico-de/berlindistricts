@@ -13,6 +13,7 @@ declare global {
   interface Window {
     CRM?: { config?: { cid?: number | string; locale?: string } };
     angular?: {
+      module: (name: string) => unknown;
       getTestability?: (el: Element) => { whenStable: (cb: () => void) => void };
     };
   }

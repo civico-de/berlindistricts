@@ -14,7 +14,9 @@ import { browserslistToTargets, transform } from 'lightningcss';
 import { STREAMS_DIR } from '../checks/lib/paths';
 import { writeStreams } from './lib/build-streams';
 import { errorMessage } from './lib/errors';
+import { checkFeedBuild } from './lib/check-feed-build';
 
+checkFeedBuild();
 writeStreams();
 
 console.log('\nValidating CSS with Lightning CSS…');
