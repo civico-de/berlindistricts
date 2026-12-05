@@ -26,6 +26,7 @@
     "test:visual": "playwright test tests/visual-regression.spec.ts",
     "screenshots": "BERLIN_SCREENSHOTS_ENGLISH=1 playwright test tests/visual-regression.spec.ts",
     "screenshots:english": "bun scripts/capture-english.ts",
+    "screenshots:afreact": "CK_COMPOSE_PROJECT=berlindistricts-afreact bun scripts/capture-afreact-comparison.ts",
     "screenshots:index": "bun scripts/generate-screenshot-index.ts",
     "flush": "bun scripts/flush.ts",
     "fixtures": "bun scripts/setup-fixtures.ts",

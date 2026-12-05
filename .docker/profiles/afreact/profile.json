@@ -1,0 +1,9 @@
+{
+  "description": "Render supported forms, search displays and editors with afreact in the comparison site.",
+  "dependencies": [],
+  "config": {
+    "settings": {
+      "afreact_production": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+services:
+  app:
+    environment:
+      CIVIKITCHEN_ENABLE_EXTENSIONS: riverlea,civicrm_admin_ui,berlindistricts,afreact
+      CIVIKITCHEN_PROFILE: dev,preview,afreact
+    volumes:
+      - type: bind
+        source: ${AFREACT_DIR:-../../afreact}
+        target: /var/www/html/ext/afreact
+        bind:
+          create_host_path: false

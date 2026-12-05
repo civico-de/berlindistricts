@@ -288,6 +288,22 @@ DressCode (component gallery, optional) is not in the standard extension
 feed; install with:
 `cv ext:download 'dresscode@https://lab.civicrm.org/extensions/dresscode/-/archive/main/dresscode-main.zip'`
 
+### Comparing the themes with afreact
+
+To try the React renderer on the same fixtures, build a neighboring afreact checkout with `bun install --frozen-lockfile` and `bun run build` in that checkout. If it lives elsewhere, set `AFREACT_DIR` to its absolute path. From the Berlin Districts root, start the comparison site:
+
+```bash
+COMPOSE_PROJECT_NAME=berlindistricts-afreact \
+  COMPOSE_FILE="$PWD/.docker/docker-compose.yml:$PWD/.docker/compose.preview.yml:$PWD/.docker/compose.afreact.yml" \
+  ../../core/civikitchen/scaffold/ckup --wait --wait-timeout 900
+```
+
+Open [the contact directory](http://berlindistricts-afreact.localhost/civicrm/berlindistricts-searchkit) or [the contact form](http://berlindistricts-afreact.localhost/civicrm/berlindistricts-demo) and sign in with `admin` / `admin`. The comparison profile enables afreact’s automatic rendering of supported forms and both editors. Choose a palette in **Theme Settings** and use **Account → Color mode** to compare light and dark. The regular preview has its own database and theme selection.
+
+Run `bun run screenshots:afreact` to refresh the [local comparison gallery](http://berlindistricts-afreact.localhost/ext/berlindistricts/design/afreact-comparison/). It shows the contact form and directory filters in each theme’s default palette, in light and dark mode. The same command checks both screens, SearchKit and FormBuilder at desktop and phone widths.
+
+To stop the comparison site and keep its data, run `docker compose -p berlindistricts-afreact -f .docker/docker-compose.yml stop`.
+
 ## Upstream issues
 
 The [upstream issue notes](upstream-issues.md) describe Riverlea and CiviCRM core behavior that the themes work around.
