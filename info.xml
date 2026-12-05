@@ -16,7 +16,7 @@
   </urls>
   <releaseDate>2026-12-05</releaseDate>
   <version>0.1.0-alpha5</version>
-  <develStage>alpha</develStage>
+  <develStage>stable</develStage>
   <compatibility>
     <ver>6.20</ver>
   </compatibility>

@@ -12,6 +12,10 @@ policy:
   coverage:
     minimum: 58
 
+  untagged_versions:
+    - version: "0.1.0-alpha5"
+      reason: Internal development version superseded by the first stable release.
+
   dist:
     exclude:
       - mockups/
