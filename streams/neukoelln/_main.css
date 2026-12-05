@@ -785,6 +785,23 @@ td,
   }
 }
 
+/* Keep report descriptions and their actions together as columns wrap on phones. */
+@media screen and (width < 768px) {
+  .crm-report-instanceList-form-block .report-layout > tbody {
+    display: block;
+  }
+  .crm-report-instanceList {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .crm-report-instanceList > td {
+    flex: 1 1 12rem;
+    min-inline-size: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* On small screens the public form grid puts each label above its control. */
 @media (width <= 40rem) {
   .crm-container.crm-public .crm-section:has(> .label):has(> .content) {

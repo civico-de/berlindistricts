@@ -20,7 +20,7 @@
     "typecheck": "tsc --noEmit",
     "test": "bun checks/run.ts && bun test checks && bun tsc --noEmit",
     "test:unit": "bun test --coverage checks",
-    "test:e2e": "bun run test:a11y && bun playwright test tests/sidebar.spec.ts --grep 'desktop sidebar and mobile drawer'",
+    "test:e2e": "bun run test:a11y && bun playwright test tests/sidebar.spec.ts --grep 'desktop sidebar and mobile drawer|report list fits'",
     "test:a11y": "bun playwright test tests/accessibility.spec.js tests/mockup-fonts.spec.js tests/breadcrumb.spec.ts tests/handbook-viewer.spec.ts",
     "test:sidebar": "playwright test tests/sidebar.spec.ts",
     "test:visual": "playwright test tests/visual-regression.spec.ts",

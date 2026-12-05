@@ -13,6 +13,34 @@ test('desktop sidebar and mobile drawer', async ({ page }) => {
   await expect(menu).toBeVisible();
 });
 
+test.describe('mobile reports', () => {
+  test.use({ isMobile: true, hasTouch: true });
+
+  test('report list fits the viewport and keeps the mobile menu reachable', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await gotoAuthed(page, '/civicrm/report/list?compid=1&reset=1');
+    const row = page.locator('.crm-report-instanceList:visible').first();
+    await expect(row).toBeVisible();
+    const menuButton = page.locator('label[for="crm-menubar-state"]');
+    for (const width of [320, 390, 767]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+        .toBe(width);
+      await expect(menuButton).toBeInViewport({ ratio: 1 });
+      await expect(row.locator('a.action-item').first()).toBeInViewport({ ratio: 1 });
+      await row.locator('.btn-slide').tap();
+      await expect(row.locator('.panel')).toBeInViewport({ ratio: 1 });
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+        .toBe(width);
+      await menuButton.tap();
+      await expect(page.locator('#crm-menubar-state')).toBeChecked();
+      await menuButton.tap();
+    }
+  });
+});
+
 test('home opens the dashboard and menu search is keyboard accessible under Search', async ({ page }) => {
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 850 });
