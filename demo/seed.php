@@ -139,9 +139,10 @@ function seed_existingDemoId(string $entity, string $title): ?int {
  * Translate known fixture text while preserving edits made on the demo site.
  *
  * @param array<int, array<int, mixed>> $where
+ * @param list<string> $sourceValues
  */
-function seed_translateValue(string $entity, array $where, string $field, string $english, string $german, string $value): void {
-  $where[] = [$field, 'IN', [$english, $german]];
+function seed_translateValue(string $entity, array $where, string $field, array $sourceValues, string $value): void {
+  $where[] = [$field, 'IN', $sourceValues];
   $where[] = [$field, '!=', $value];
   civicrm_api4($entity, 'update', [
     'checkPermissions' => FALSE,
@@ -266,10 +267,10 @@ function seed_translateSampleData(): void {
     ['Pankow Community Garden', 'Nachbarschaftsgarten Pankow', E::ts('Pankow Community Garden')],
     ['Wedding Neighborhood Association', 'Stadtteilinitiative Wedding', E::ts('Wedding Neighborhood Association')],
   ] as [$english, $german, $value]) {
-    seed_translateValue('Contact', $sample, 'organization_name', $english, $german, $value);
+    seed_translateValue('Contact', $sample, 'organization_name', [$english, $german], $value);
   }
   $contact = [...$sample, ['external_identifier', '=', 'berlinstreams-demo']];
-  seed_translateValue('Contact', $contact, 'job_title', 'Community manager', 'Quartiersmanagerin', E::ts('Community manager'));
+  seed_translateValue('Contact', $contact, 'job_title', ['Community manager', 'Quartiersmanagerin'], E::ts('Community manager'));
   $id = seed_id(civicrm_api4('Contact', 'get', [
     'checkPermissions' => FALSE, 'select' => ['id'], 'where' => $contact,
   ])->single());
@@ -278,7 +279,7 @@ function seed_translateSampleData(): void {
     ['Follow up on a donation receipt', 'Rückruf wegen Spendenquittung', E::ts('Follow up on a donation receipt')],
     ['Sent the summer festival invitation', 'Einladung Sommerfest verschickt', E::ts('Sent the summer festival invitation')],
   ] as [$english, $german, $value]) {
-    seed_translateValue('Activity', [['source_contact_id', '=', $id]], 'subject', $english, $german, $value);
+    seed_translateValue('Activity', [['source_contact_id', '=', $id]], 'subject', [$english, $german], $value);
   }
 }
 

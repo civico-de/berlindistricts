@@ -10,8 +10,8 @@ function seed_ensureContributionPage(): void {
   // Both branches set $pageId; the function continues, so no guard clause.
   if ($pageId !== NULL) {
     $where = [['id', '=', $pageId]];
-    seed_translateValue('ContributionPage', $where, 'pay_later_text', 'I will pay by bank transfer', 'Ich überweise den Betrag');
-    seed_translateValue('ContributionPage', $where, 'pay_later_receipt', 'Please pay by bank transfer.', 'Bitte überweisen Sie den Betrag.');
+    seed_translateValue('ContributionPage', $where, 'pay_later_text', ['I will pay by bank transfer', 'Ich überweise den Betrag'], E::ts('I will pay by bank transfer'));
+    seed_translateValue('ContributionPage', $where, 'pay_later_receipt', ['Please pay by bank transfer.', 'Bitte überweisen Sie den Betrag.'], E::ts('Please pay by bank transfer.'));
     echo "Contribution page exists: id {$pageId}\n";
   }
   else {
@@ -106,7 +106,7 @@ function seed_translateDonationAmounts(int $setId): void {
     'values' => ['title' => 'Berlin Districts Demo Amounts'],
   ]);
   $field = [['price_set_id', '=', $setId], ['name', '=', 'contribution_amount']];
-  seed_translateValue('PriceField', $field, 'label', 'Donation amount', 'Spendenbetrag');
+  seed_translateValue('PriceField', $field, 'label', ['Donation amount', 'Spendenbetrag'], E::ts('Donation amount'));
   foreach ([10, 25, 50] as $amount) {
     // Core renders the amount and currency for each choice when is_display_amounts is set.
     civicrm_api4('PriceFieldValue', 'update', [

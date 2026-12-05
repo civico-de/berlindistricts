@@ -59,6 +59,8 @@ export function writeStreams(): void {
   const paletteIds = Object.keys(VARIANTS).map((id) => `  '${id}',`);
   writeFileSync(join(STREAMS_DIR, 'palette-order.php'), `<?php
 
+declare(strict_types = 1);
+
 // Generated from stream-definitions.ts. The first palette is the installation default.
 return [
 ${paletteIds.join('\n')}
