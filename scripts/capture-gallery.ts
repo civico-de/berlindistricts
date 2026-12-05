@@ -42,6 +42,7 @@ try {
     const context = await browser.newContext({
       viewport: { width: 1120, height: 640 },
       colorScheme: mode,
+      locale: 'en-US',
     });
     await context.route('**/*', async (route) => {
       const url = new URL(route.request().url());

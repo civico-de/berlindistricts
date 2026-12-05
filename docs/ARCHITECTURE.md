@@ -170,6 +170,47 @@ playwright test tests/accessibility-live.spec.ts   # axe, keyboard focus, icon-o
 npm run test:visual         # Screenshot all streams (needs Docker)
 ```
 
+## Generating screenshots
+
+From the repository root, install the development dependencies and browser.
+
+```sh
+bun install --frozen-lockfile
+bun playwright install chromium
+```
+
+### Local fixture previews
+
+To compare the district styles without starting CiviCRM, render the local membership types fixture. Set `RIVERLEA_SRC` to the `ext/riverlea` directory of a CiviCRM 6.20 checkout, or run `bun run sync:riverlea` against the local demo. The first command below updates the thumbnails in `docs/images/`. The second creates a separate dark preview of Mitte · Sage.
+
+```sh
+bun run screenshots:gallery
+bun run screenshots:gallery --palette mitte-galerie --mode dark --output screenshots/previews
+```
+
+### English handbook gallery
+
+Start the CiviKitchen proxy and make the development stack’s Docker images available locally. Install `cwebp` from libwebp for the export and use Git LFS for the resulting WebP files.
+
+```sh
+bun run screenshots:english /tmp/berlin-districts-english
+bun run screenshots:handbook /tmp/berlin-districts-english
+```
+
+Choose a new directory for the first command. It starts a separate English demo, seeds synthetic records, captures the palette and mode combinations, then removes the temporary stack. The second command reads the capture manifest and generates full-resolution lossless images and Markdown in the [handbook gallery](handbook/gallery/index.md). The README and handbook compare the directory, contact summary, dashboard and FormBuilder contact form across all three themes. Staff captures use the desktop viewport so the fixed sidebar appears alongside the visible content. Public forms retain their full page height.
+
+### Local development catalog
+
+Use a dedicated demo since the capture suite switches its active theme.
+
+```sh
+bun run fixtures
+bun run screenshots
+bun run screenshots:index
+```
+
+Open `screenshots/index.html` to browse the local captures. The demo dates are relative to the day of capture. The catalog stays in the ignored `screenshots/` directory.
+
 ## Checks
 
 `npm run check` runs all static checks (`checks/run.ts`); findings have
@@ -204,6 +245,8 @@ back to the checkouts listed in `checks/lib/paths.ts`.
 | `npm run test:unit` | Unit tests of the checks (`node:test`, run by `bun test`) with coverage | No |
 | `npm run fixtures` | Theme fixtures: Afform, contribution page, event, sample data, SearchKit demo | Yes |
 | `npm run screenshots:index` | Regenerate screenshots/index.html from existing screenshots | No |
+| `bun run screenshots:english <new-directory>` | Capture the full English catalog on a fresh synthetic demo | Yes |
+| `bun run screenshots:handbook <capture-directory>` | Build the public handbook gallery from the verified English capture | No |
 | `npm run extract:css` | Extract Riverlea core CSS + variable map | No |
 | `npm run extract` | Extract HTML from ~25 CiviCRM pages (incl. public/anonymous) | Yes |
 | `npm run design` | Generate standalone design pages | No* |
@@ -245,12 +288,9 @@ DressCode (component gallery, optional) is not in the standard extension
 feed; install with:
 `cv ext:download 'dresscode@https://lab.civicrm.org/extensions/dresscode/-/archive/main/dresscode-main.zip'`
 
-## Upstream-Befunde
+## Upstream issues
 
-Beim Theming/Testen gefundene Riverlea-/Core-Probleme (mit lokalen
-Workarounds) sind in **[docs/upstream-issues.md](docs/upstream-issues.md)**
-dokumentiert. Neue Funde dort ergänzen; nach Upstream-Fix den Workaround
-zurückbauen und den Eintrag als erledigt markieren.
+The [upstream issue notes](upstream-issues.md) describe Riverlea and CiviCRM core behavior that the themes work around.
 
 ## Stream CSS Variables
 

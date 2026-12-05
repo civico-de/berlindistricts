@@ -1,27 +1,72 @@
-# Using Berlin Districts
+---
+title: Berlin Districts handbook
+---
 
-![Three district themes for CiviCRM Standalone. Appearance settings → Mitte, Prenzlauer Berg, Neukölln.](images/cover.png)
+# Berlin Districts handbook
 
-Berlin Districts provides three themes for CiviCRM Standalone. Choose a district for its typography and layout, then choose a palette for its colors. Light and dark mode are available in every palette.
+![Berlin Districts with the TV Tower and samples of Mitte, Prenzlauer Berg and Neukölln](images/cover.png)
 
-| Theme | Available palettes |
-| --- | --- |
-| Mitte | Sage, Navy, Red |
-| Prenzlauer Berg | Emerald, Violet, Blue |
-| Neukölln | Orange, Magenta, Lime |
+Berlin Districts brings three modern themes to CiviCRM Standalone in one extension. Choose Mitte, Prenzlauer Berg or Neukölln for its typography and layout, then pick one of its three color palettes. Every palette works in light and dark mode.
 
-## Choose the site theme
+<a id="contact-directory-in-mitte-sage"></a>
 
-With permission to administer CiviCRM, open **Theme Settings** at `civicrm/admin/theme`. Choose a palette by its district and color, for example **Mitte · Sage**. Riverlea lets you select separate themes for staff pages and public pages. On a fresh site, installing Berlin Districts selects Mitte · Sage for both.
+## Three themes in use
 
-## Choose a personal appearance
+Compare the same screens in Mitte, Prenzlauer Berg and Neukölln. Select a screenshot to enlarge it.
 
-Open the account menu in the sidebar and choose **System**, **Light** or **Dark**. System follows the color scheme of your device. Your appearance setting follows your CiviCRM account across browsers.
+### SearchKit contact directory
 
-On a wide screen, you can collapse the sidebar to its icons. On a small screen, use the menu button to open the drawer. Open Search in the navigation to look up a contact or menu entry.
+FormBuilder filters sit above the SearchKit results table.
 
-## Adjust the dashboard
+- **Mitte · Sage**
+    [![SearchKit contact directory in Mitte · Sage](gallery/images/mitte-sage/light/searchkit-table.webp)](gallery/images/mitte-sage/light/searchkit-table.webp)
+- **Prenzlauer Berg · Emerald**
+    [![SearchKit contact directory in Prenzlauer Berg · Emerald](gallery/images/prenzlauer-berg-emerald/light/searchkit-table.webp)](gallery/images/prenzlauer-berg-emerald/light/searchkit-table.webp)
+- **Neukölln · Orange**
+    [![SearchKit contact directory in Neukölln · Orange](gallery/images/neukoelln-orange/light/searchkit-table.webp)](gallery/images/neukoelln-orange/light/searchkit-table.webp)
 
-On the dashboard, open the edit control below the widgets. You can show or hide dashlets, change their positions, or choose the height of an individual dashlet. Finish editing to return to the dashboard. The height is saved for your contact and dashlet in the current browser.
+### Contact summary
 
-The optional demo fixtures add an activity feed and a SearchKit contact directory. Open a feed filter to narrow the events shown, or select a linked contact to open their record.
+The contact record brings details and activity tabs together.
+
+- **Mitte · Sage**
+    [![Contact summary in Mitte · Sage](gallery/images/mitte-sage/light/contact.webp)](gallery/images/mitte-sage/light/contact.webp)
+- **Prenzlauer Berg · Emerald**
+    [![Contact summary in Prenzlauer Berg · Emerald](gallery/images/prenzlauer-berg-emerald/light/contact.webp)](gallery/images/prenzlauer-berg-emerald/light/contact.webp)
+- **Neukölln · Orange**
+    [![Contact summary in Neukölln · Orange](gallery/images/neukoelln-orange/light/contact.webp)](gallery/images/neukoelln-orange/light/contact.webp)
+
+### Dashboard
+
+The demo dashboard shows recent activity alongside other dashlets.
+
+- **Mitte · Sage**
+    [![Dashboard in Mitte · Sage](gallery/images/mitte-sage/light/dashboard.webp)](gallery/images/mitte-sage/light/dashboard.webp)
+- **Prenzlauer Berg · Emerald**
+    [![Dashboard in Prenzlauer Berg · Emerald](gallery/images/prenzlauer-berg-emerald/light/dashboard.webp)](gallery/images/prenzlauer-berg-emerald/light/dashboard.webp)
+- **Neukölln · Orange**
+    [![Dashboard in Neukölln · Orange](gallery/images/neukoelln-orange/light/dashboard.webp)](gallery/images/neukoelln-orange/light/dashboard.webp)
+
+<a id="compare-the-three-themes"></a>
+
+## FormBuilder contact form
+
+The previews show the same FormBuilder contact form. Select an image to enlarge it. In the web gallery, use the arrow keys to move between previews.
+
+| Mitte · Sage | Prenzlauer Berg · Emerald | Neukölln · Orange |
+| --- | --- | --- |
+| [![Contact form in Mitte · Sage](gallery/images/mitte-sage/light/afform-demo.webp)](gallery/images/mitte-sage/light/afform-demo.webp) | [![Contact form in Prenzlauer Berg · Emerald](gallery/images/prenzlauer-berg-emerald/light/afform-demo.webp)](gallery/images/prenzlauer-berg-emerald/light/afform-demo.webp) | [![Contact form in Neukölln · Orange](gallery/images/neukoelln-orange/light/afform-demo.webp)](gallery/images/neukoelln-orange/light/afform-demo.webp) |
+| Fine rules and compact, flat panels. | Serif headings and rounded controls. | Square corners, bold borders and offset shadows. |
+
+Browse the [screenshot gallery](gallery/index.md) to compare all nine palettes on contact records, SearchKit tables, public forms and the dashboard.
+
+## Use Berlin Districts
+
+- **Setting up a site?** [Install Berlin Districts on CiviCRM Standalone](installation.md).
+- **Choosing a theme for staff or the public?** [Compare palettes and change the site theme](appearance.md#choose-the-site-theme).
+- **Looking for dark mode or a contact?** [Use the account menu and sidebar search](appearance.md#choose-your-color-mode).
+- **Want more room for a dashboard widget?** [Adjust a dashlet or follow recent activity](dashboard.md).
+
+<link rel="stylesheet" href="viewer/tour.css">
+<link rel="stylesheet" href="viewer/screenshot.css">
+<script defer src="viewer/screenshot.js"></script>

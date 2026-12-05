@@ -2,7 +2,7 @@
 <extension key="berlindistricts" type="module">
   <file>berlindistricts</file>
   <name>Berlin Districts</name>
-  <description>Three themes for CiviCRM Standalone 6.20.x with AdminUI, a vertical sidebar and a personal appearance setting. Choose Mitte, Prenzlauer Berg or Neukölln. Each theme has three colors and supports light and dark mode.</description>
+  <description>Three modern themes for CiviCRM Standalone 6.20.x with AdminUI, a vertical sidebar and a personal appearance setting. Choose Mitte, Prenzlauer Berg or Neukölln. Each theme has three colors and supports light and dark mode.</description>
   <license>AGPL-3.0-or-later</license>
   <authors>
     <author>

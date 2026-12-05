@@ -1,0 +1,30 @@
+/* Each list compares one screen across the three themes. */
+article.md-typeset ul:has(> li > a[href] > img) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin-inline: 0;
+  padding: 0;
+  list-style: none;
+}
+
+article.md-typeset ul:has(> li > a[href] > img) > li {
+  margin: 0;
+}
+
+article li > a:has(> img) {
+  display: block;
+  margin-top: .25rem;
+}
+
+article li > a > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  article.md-typeset ul:has(> li > a[href] > img) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

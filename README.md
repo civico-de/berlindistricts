@@ -1,78 +1,80 @@
-![Three district themes for CiviCRM Standalone. Appearance settings → Mitte, Prenzlauer Berg, Neukölln.](docs/handbook/images/cover.png)
-
 # Berlin Districts
 
-Berlin Districts is one extension with three themes for CiviCRM Standalone 6.20.x. **Mitte · Sage** is the default on a fresh installation. Each district has its own typography and layout. Its three palettes change the colors in both light and dark mode.
+Berlin Districts brings three modern themes to CiviCRM Standalone in one extension. Choose a theme for its typography, spacing and borders, then pick a color palette. All nine palettes support light and dark mode. **Mitte · Sage** is the default for a fresh Standalone site.
 
-| District | Palettes |
-| --- | --- |
-| Mitte | **Sage**, Navy, Red |
-| Prenzlauer Berg | **Emerald**, Violet, Blue |
-| Neukölln | **Orange**, Magenta, Lime |
+![Mitte, Prenzlauer Berg and Neukölln in CiviCRM Standalone](docs/handbook/images/cover.png)
 
-These previews show the same synthetic membership-types table in each district’s first palette. Select an image to view it at full size.
+<a id="contact-directory-in-mitte-sage"></a>
+
+## Three themes in use
+
+Compare the same screens in Mitte, Prenzlauer Berg and Neukölln. Select a screenshot to enlarge it.
+
+### SearchKit contact directory
+
+FormBuilder filters sit above the SearchKit results table.
 
 | Mitte · Sage | Prenzlauer Berg · Emerald | Neukölln · Orange |
 | --- | --- | --- |
-| [![Mitte in sage green](docs/images/mitte.png)](docs/images/mitte.png) | [![Prenzlauer Berg in emerald](docs/images/prenzlauerberg.png)](docs/images/prenzlauerberg.png) | [![Neukölln in orange](docs/images/neukoelln.png)](docs/images/neukoelln.png) |
+| [![SearchKit contact directory in Mitte · Sage](docs/handbook/gallery/images/mitte-sage/light/searchkit-table.webp)](docs/handbook/gallery/images/mitte-sage/light/searchkit-table.webp) | [![SearchKit contact directory in Prenzlauer Berg · Emerald](docs/handbook/gallery/images/prenzlauer-berg-emerald/light/searchkit-table.webp)](docs/handbook/gallery/images/prenzlauer-berg-emerald/light/searchkit-table.webp) | [![SearchKit contact directory in Neukölln · Orange](docs/handbook/gallery/images/neukoelln-orange/light/searchkit-table.webp)](docs/handbook/gallery/images/neukoelln-orange/light/searchkit-table.webp) |
 
-## Install
+### Contact summary
 
-If **Berlin Streams** (`berlinstreams`) or **Berlin Nav** (`berlinnav`) is already installed, follow the [upgrade instructions](docs/migration.md). They preserve managed records, theme selections and dashboard placements.
+The contact record brings details and activity tabs together.
 
-For a new installation:
+| Mitte · Sage | Prenzlauer Berg · Emerald | Neukölln · Orange |
+| --- | --- | --- |
+| [![Contact summary in Mitte · Sage](docs/handbook/gallery/images/mitte-sage/light/contact.webp)](docs/handbook/gallery/images/mitte-sage/light/contact.webp) | [![Contact summary in Prenzlauer Berg · Emerald](docs/handbook/gallery/images/prenzlauer-berg-emerald/light/contact.webp)](docs/handbook/gallery/images/prenzlauer-berg-emerald/light/contact.webp) | [![Contact summary in Neukölln · Orange](docs/handbook/gallery/images/neukoelln-orange/light/contact.webp)](docs/handbook/gallery/images/neukoelln-orange/light/contact.webp) |
 
-1. Use CiviCRM Standalone 6.20.x with PHP 8.3 or 8.4. Enable the bundled Riverlea (`riverlea`) and AdminUI (`civicrm_admin_ui`) extensions.
-2. Unpack Berlin Districts into the configured extensions directory as `berlindistricts/`. From the CiviCRM site directory, run:
+### Dashboard
+
+The demo dashboard shows recent activity alongside other dashlets.
+
+| Mitte · Sage | Prenzlauer Berg · Emerald | Neukölln · Orange |
+| --- | --- | --- |
+| [![Dashboard in Mitte · Sage](docs/handbook/gallery/images/mitte-sage/light/dashboard.webp)](docs/handbook/gallery/images/mitte-sage/light/dashboard.webp) | [![Dashboard in Prenzlauer Berg · Emerald](docs/handbook/gallery/images/prenzlauer-berg-emerald/light/dashboard.webp)](docs/handbook/gallery/images/prenzlauer-berg-emerald/light/dashboard.webp) | [![Dashboard in Neukölln · Orange](docs/handbook/gallery/images/neukoelln-orange/light/dashboard.webp)](docs/handbook/gallery/images/neukoelln-orange/light/dashboard.webp) |
+
+<a id="compare-the-themes"></a>
+
+## FormBuilder contact form
+
+These previews show the same FormBuilder contact form. Select a preview to see it at full size, or open a palette below it to see the rest of the interface.
+
+| Mitte | Prenzlauer Berg | Neukölln |
+| --- | --- | --- |
+| [![Contact form in Mitte · Sage](docs/handbook/gallery/images/mitte-sage/light/afform-demo.webp)](docs/handbook/gallery/images/mitte-sage/light/afform-demo.webp) | [![Contact form in Prenzlauer Berg · Emerald](docs/handbook/gallery/images/prenzlauer-berg-emerald/light/afform-demo.webp)](docs/handbook/gallery/images/prenzlauer-berg-emerald/light/afform-demo.webp) | [![Contact form in Neukölln · Orange](docs/handbook/gallery/images/neukoelln-orange/light/afform-demo.webp)](docs/handbook/gallery/images/neukoelln-orange/light/afform-demo.webp) |
+| Inter, fine dividers and flat panels. | Serif page titles, rounded panels and soft shadows. | IBM Plex Sans, square corners and heavy borders. |
+| [Sage](docs/handbook/gallery/mitte-sage.md) · [Navy](docs/handbook/gallery/mitte-navy.md) · [Red](docs/handbook/gallery/mitte-red.md) | [Emerald](docs/handbook/gallery/prenzlauer-berg-emerald.md) · [Violet](docs/handbook/gallery/prenzlauer-berg-violet.md) · [Blue](docs/handbook/gallery/prenzlauer-berg-blue.md) | [Orange](docs/handbook/gallery/neukoelln-orange.md) · [Magenta](docs/handbook/gallery/neukoelln-magenta.md) · [Lime](docs/handbook/gallery/neukoelln-lime.md) |
+
+Compare contact records, SearchKit tables, FormBuilder, the dashboard and public pages in light and dark mode. The [full screenshot gallery](docs/handbook/gallery/index.md) uses an English demo with synthetic records.
+
+## Install on CiviCRM Standalone
+
+Berlin Districts requires **CiviCRM Standalone 6.20.x with PHP 8.3 or 8.4**.
+
+1. Enable the bundled Riverlea (`riverlea`) and AdminUI (`civicrm_admin_ui`) extensions.
+2. Unpack Berlin Districts into `berlindistricts/` inside your configured extensions directory.
+3. From the CiviCRM site directory, enable the extension.
 
    ```sh
    cv ext:enable berlindistricts
    ```
 
-Open Riverlea at `civicrm/admin/theme` to choose another palette for the backend or public pages. Each choice is listed as **District · Color**. Berlin Districts provides the collapsible desktop sidebar and uses CiviCRM’s drawer on small screens. Signed-in users can choose System, Light or Dark in the account menu.
+Open **Theme Settings** at `civicrm/admin/theme` to choose a palette for staff pages and one for public pages. Installation selects Mitte · Sage wherever the site still uses the Standalone default. On staff pages, each signed-in user can choose **System**, **Light** or **Dark** in the sidebar’s account menu.
 
-The [user handbook](docs/handbook/index.md) covers appearance, navigation and dashboard controls.
+## Using Berlin Districts
 
-## Screenshots
-
-The gallery renders a local fixture with the same Riverlea variables as the demo. Set `RIVERLEA_SRC` to the `ext/riverlea` directory of a CiviCRM 6.20 checkout, or run `bun run sync:riverlea` against the local demo. Generate the three previews with the following commands.
-
-```sh
-bun install --frozen-lockfile
-bun playwright install chromium
-bun run screenshots:gallery
-```
-
-To capture a single palette in dark mode into a separate directory:
-
-```sh
-bun run screenshots:gallery --palette mitte-galerie --mode dark --output screenshots/previews
-```
-
-For screenshots of real CiviCRM screens, use a dedicated local demo instance. The capture suite switches the site’s active theme while it runs. The resulting catalog stays under the ignored `screenshots/` directory.
-
-```sh
-bun run fixtures
-bun run screenshots
-bun run screenshots:index
-```
-
-Open `screenshots/index.html` to browse the captured screens. Each image shows its last update time in the enlarged view. The [theme reference](docs/ARCHITECTURE.md) lists the palette IDs, fixture routes and local instance settings.
+| I want to… | Read |
+| --- | --- |
+| Install Berlin Districts | [Installation](docs/handbook/installation.md) |
+| Get oriented in the themed interface | [User handbook](docs/handbook/index.md) |
+| Pick a site palette, change my color mode or use the collapsed sidebar | [Appearance and navigation](docs/handbook/appearance.md) |
+| Arrange dashboard widgets, change their height or explore the demo feed | [Dashboard](docs/handbook/dashboard.md) |
 
 ## Development
 
-The PHP extension ships generated styles and fonts. Bun is used to develop the themes and generate previews. Edit district definitions in `scripts/lib/stream-definitions.ts`, then regenerate the assets.
-
-```sh
-bun run build
-bun run test:unit
-bun run typecheck
-```
-
-To check Riverlea compatibility, point `RIVERLEA_SRC` at a 6.20 checkout’s `ext/riverlea` directory and run `bun run check`. With a running CiviKitchen instance, `bun run sync:riverlea` also provides that source.
-
-The included CiviKitchen configuration mounts this checkout and enables its bundled CiviCRM dependencies. Start the stack with CiviKitchen’s `ckup --wait` and open `http://berlindistricts.localhost`. For an existing demo at `berlinstreams.localhost`, follow the [local demo move](docs/local-demo-move.md) before starting the new project.
+The extension ships its generated styles and fonts. To change a theme, edit the [district and palette definitions](scripts/lib/stream-definitions.ts) and run `bun run build`. The [architecture reference](docs/ARCHITECTURE.md) covers the local CiviKitchen demo, Riverlea compatibility checks and tests. Its [screenshot guide](docs/ARCHITECTURE.md#generating-screenshots) covers both the previews and the English handbook gallery.
 
 ## License
 
-Copyright © 2026 civico GmbH. Berlin Districts is licensed under the [GNU Affero General Public License, version 3 or later](LICENSE.txt). The bundled fonts have their [own notices](licenses/). The mockup source tree carries the licenses alongside its third-party assets.
+Copyright © 2026 civico GmbH. Berlin Districts uses the [GNU Affero General Public License, version 3 or later](LICENSE.txt). The bundled fonts have their [own notices](licenses/). The mockup source tree carries the licenses alongside its third-party assets.

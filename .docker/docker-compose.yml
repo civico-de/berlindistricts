@@ -1,7 +1,6 @@
 # berlindistricts dev stack — CiviCRM (civikitchen standalone) + MariaDB + maildev
 # + phpMyAdmin.
 #
-# Existing berlinstreams.localhost demo: follow docs/local-demo-move.md before starting.
 # New demo:
 #   cd .docker && docker compose up -d        # first boot: auto-install + provisioning
 #

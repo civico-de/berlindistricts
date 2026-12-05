@@ -29,6 +29,8 @@ export const FAMILIES = [...new Set(STREAMS.map((id) => VARIANTS[id].base))].map
   return { id, label: streams[0].family, streams };
 });
 
+export const CAPTURE_VIEWPORT = { width: 1280, height: 720 };
+
 export interface PageDef {
   name: string;
   path: string;
@@ -61,6 +63,20 @@ export const ACCOUNT_MENU: PageDef = {
 // {demoContact} is resolved at runtime to the seeded demo contact
 // (external_identifier "berlinstreams-demo", see scripts/setup-fixtures.ts).
 export const PAGES: PageDef[] = [
+  {
+    name: 'searchkit-table',
+    path: '/civicrm/berlindistricts-searchkit',
+    desc: 'Contact directory with FormBuilder filters and a SearchKit results table',
+    readySelector: 'crm-search-display-table tr[data-entity-id] td[data-field-name]',
+    optional: true,
+  },
+  {
+    name: 'afform-demo',
+    path: '/civicrm/berlindistricts-demo',
+    desc: 'Afform fixture with common field types',
+    readySelector: 'af-form .af-button.btn-primary',
+    optional: true,
+  },
   MEMBERSHIP_TYPES,
   ACCOUNT_MENU,
   {
@@ -106,13 +122,6 @@ export const PAGES: PageDef[] = [
   },
   // SearchKit / FormBuilder / Afform
   {
-    name: 'searchkit-table',
-    path: '/civicrm/berlindistricts-searchkit',
-    desc: 'SearchKit table display with data (fixture)',
-    readySelector: 'crm-search-display-table tr[data-entity-id] td[data-field-name]',
-    optional: true,
-  },
-  {
     name: 'searchkit-admin',
     path: '/civicrm/admin/search',
     desc: 'SearchKit admin listing (Angular)',
@@ -127,13 +136,6 @@ export const PAGES: PageDef[] = [
   {
     name: 'formbuilder', path: '/civicrm/admin/afform', desc: 'FormBuilder listing (Angular)',
     readySelector: 'af-admin-form-list crm-search-display-table tr[data-entity-id] td[data-field-name]',
-  },
-  {
-    name: 'afform-demo',
-    path: '/civicrm/berlindistricts-demo',
-    desc: 'Afform fixture with common field types',
-    readySelector: 'af-form .af-button.btn-primary',
-    optional: true,
   },
   // Component gallery
   {

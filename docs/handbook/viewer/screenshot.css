@@ -1,0 +1,83 @@
+.screenshot-viewer {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #131619;
+  color: #f7f8fa;
+  color-scheme: dark;
+  font: 500 15px/1.35 system-ui, sans-serif;
+}
+
+.screenshot-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.screenshot-viewer::backdrop { background: #131619; }
+html:has(.screenshot-viewer[open]) { overflow: hidden; }
+
+.screenshot-viewer header,
+.screenshot-viewer footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+}
+
+.screenshot-viewer header {
+  justify-content: space-between;
+  padding-top: max(8px, env(safe-area-inset-top));
+}
+
+.screenshot-viewer h2 { margin: 0; font: 600 16px/1.35 system-ui, sans-serif; }
+.screenshot-viewer footer { justify-content: center; flex-wrap: wrap; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+.screenshot-viewer output { min-width: 6ch; text-align: center; font-variant-numeric: tabular-nums; }
+
+.screenshot-viewer button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #57616a;
+  border-radius: 6px;
+  background: #24292e;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.screenshot-viewer button:hover:enabled { background: #384149; }
+.screenshot-viewer button:disabled { opacity: .48; cursor: default; }
+.screenshot-viewer button:focus-visible,
+.screenshot-viewer .image-stage:focus-visible { outline: 3px solid #abd4ff; outline-offset: -3px; }
+
+.screenshot-viewer .image-stage {
+  display: flex;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #0c0e10;
+}
+
+.screenshot-viewer .image-stage img {
+  flex: none;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  cursor: zoom-in;
+}
+
+.screenshot-viewer .image-stage.is-zoomed img { max-width: none; max-height: none; cursor: zoom-out; }
+@media (max-width: 440px) {
+  .screenshot-viewer footer { gap: 4px; padding-inline: 4px; }
+  .screenshot-viewer footer button { padding-inline: 8px; }
+}

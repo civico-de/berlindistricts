@@ -13,8 +13,7 @@ import { DARK_MODES, FAMILIES, PAGES } from './lib/catalog';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /** Build the catalog from the screenshots present on disk. */
-export function generateIndex(): string {
-  const screenshotsDir = path.resolve(__dirname, '../screenshots');
+export function generateIndex(screenshotsDir = path.resolve(__dirname, '../screenshots')): string {
   let imageCount = 0;
 
   let html = `<!DOCTYPE html>

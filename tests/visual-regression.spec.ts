@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { generateIndex } from '../scripts/generate-screenshot-index';
 import {
   ACCOUNT_MENU,
+  CAPTURE_VIEWPORT,
   DARK_MODES,
   MEMBERSHIP_TYPES,
   MEMBERSHIP_TYPES_TABLE,
@@ -30,6 +32,16 @@ import { VARIANTS } from '../scripts/lib/stream-definitions';
  * Run: bun run fixtures, then bun run test:visual on the local demo stack.
  */
 
+const captureDir = process.env.BERLIN_CAPTURE_DIR ?? 'screenshots';
+const captureHandbook = Boolean(process.env.BERLIN_CAPTURE_DIR);
+const verifyEnglish = captureHandbook || process.env.BERLIN_SCREENSHOTS_ENGLISH === '1';
+const englishLabels: Record<string, string> = {
+  dashboard: 'Edit dashboard',
+  'afform-demo': 'Create contact',
+  'searchkit-table': 'Demo contacts',
+  'public-contribution': 'Berlin Districts Demo Donation',
+};
+test.use({ viewport: CAPTURE_VIEWPORT, ...(verifyEnglish ? { locale: 'en-US' } : {}) });
 const anonymousTest = test.extend({ storageState: { cookies: [], origins: [] } });
 
 // ===== SETUP =====
@@ -94,10 +106,11 @@ for (const stream of STREAMS) {
       for (const pageDef of PAGES) {
         const audienceTest = pageDef.publicSelector ? anonymousTest : test;
         audienceTest(pageDef.name, async ({ page }) => {
-          const filename = `screenshots/${stream}/${darkMode}/${pageDef.name}.png`;
+          const filename = join(captureDir, stream, darkMode, pageDef.name + '.png');
           rmSync(filename, { force: true });
           const path = resolveFixturePath(pageDef.path);
           if (!path) {
+            if (captureHandbook) throw new Error(`Missing fixture for ${pageDef.name}`);
             test.skip(true, 'Demo fixture is missing');
             return;
           }
@@ -107,6 +120,10 @@ for (const stream of STREAMS) {
               status = response.status();
             }
           });
+          if (captureHandbook) {
+            await page.context().route(/^https?:/, route => new URL(route.request().url()).origin === new URL(BASE_URL).origin
+              ? route.continue() : route.abort());
+          }
           if (pageDef.publicSelector) {
             await page.goto(`${BASE_URL}${path}`);
             await page.waitForLoadState('networkidle');
@@ -122,7 +139,7 @@ for (const stream of STREAMS) {
             pageDef.name !== 'dashboard' && (await page.locator('#civicrm-dashboard').count()) > 0;
           if (status === undefined) throw new Error('Missing response for the requested page.');
           const isErrorPage = status >= 400 || /Error|Sorry|404|Not Found/i.test(title) || wrongDashboard;
-          if ((hasCrm === 0 || isErrorPage) && pageDef.optional) {
+          if ((hasCrm === 0 || isErrorPage) && pageDef.optional && (!captureHandbook || pageDef.name === 'dresscode')) {
             test.skip(
               true,
               `${pageDef.name}: route/fixture/component missing (run "npm run fixtures")`,
@@ -132,6 +149,14 @@ for (const stream of STREAMS) {
 
           expect(isErrorPage, `error page title: ${title}`).toBe(false);
           expect(hasCrm).toBeGreaterThan(0);
+          if (verifyEnglish) {
+            const language = await page.evaluate(() => ({
+              ui: window.CRM?.config?.locale,
+              document: document.documentElement.lang,
+            }));
+            expect(language.ui, 'CiviCRM screenshot locale').toBe('en_US');
+            expect(language.document, 'Document language').toMatch(/^en(?:-|$)/i);
+          }
           if (pageDef.publicSelector) {
             await expect(page.locator(pageDef.publicSelector).first()).toBeVisible();
             await expect(page.locator('#civicrm-menu')).toHaveCount(0);
@@ -197,6 +222,13 @@ for (const stream of STREAMS) {
           if (pageDef.readySelector) {
             await page.locator(pageDef.readySelector).filter({ visible: true }).first().waitFor();
           }
+          if (verifyEnglish) {
+            const label = englishLabels[pageDef.name];
+            if (label) await expect(page.getByText(label, { exact: true }).filter({ visible: true }).first()).toBeVisible();
+            if (pageDef.name === 'dashboard') {
+              await expect(page.getByRole('group', { name: 'Filter activities' })).toBeVisible();
+            }
+          }
           const loading = page.locator(
             '#crm-container :is(.crm-search-loading-placeholder, .fa-spin, [aria-busy="true"], .dataTables_processing)',
           ).filter({ visible: true });
@@ -222,7 +254,7 @@ for (const stream of STREAMS) {
           }));
           expect(layout.page, `${pageDef.name} overflows horizontally`).toBeLessThanOrEqual(layout.viewport);
 
-          await page.screenshot({ path: filename, fullPage: true, type: 'png' });
+          await page.screenshot({ path: filename, fullPage: Boolean(pageDef.publicSelector), type: 'png' });
           if (pageDef.name === 'formbuilder') {
             const sortedHeader = page.locator('af-admin-form-list th:visible').filter({
               has: page.locator('.fa-sort-asc'),
@@ -249,5 +281,5 @@ for (const stream of STREAMS) {
 // ===== INDEX PAGE GENERATOR =====
 
 test('Generate screenshot index', () => {
-  console.log(`Screenshot index generated: ${generateIndex()}`);
+  console.log(`Screenshot index generated: ${generateIndex(captureDir)}`);
 });

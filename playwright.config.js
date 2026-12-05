@@ -18,7 +18,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     video: 'retain-on-failure',
     // Authenticated CiviCRM session from global-setup (harmless for mockup tests)
-    storageState: 'tests/.auth/admin.json',
+    storageState: process.env.BERLIN_CAPTURE_AUTH ?? 'tests/.auth/admin.json',
   },
   webServer: {
     command: 'python3 -m http.server 8787 --directory mockups',

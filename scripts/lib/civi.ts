@@ -11,7 +11,7 @@ import type { Page } from 'playwright-core';
 
 declare global {
   interface Window {
-    CRM?: { config?: { cid?: number | string } };
+    CRM?: { config?: { cid?: number | string; locale?: string } };
     angular?: {
       getTestability?: (el: Element) => { whenStable: (cb: () => void) => void };
     };
@@ -51,25 +51,20 @@ export function cv(cmd: string, opts: { timeout?: number; input?: string } = {})
   return execDocker(`cd /var/www/html && cv ${cmd}`, opts);
 }
 
-export const DEMO_TITLES = {
-  Event: 'Berlin Districts Demo Event',
-  ContributionPage: 'Berlin Districts Demo Spende',
+const demoTitles = {
+  Event: ['Berlin Districts Demo Event', 'Berlin Streams Demo Event'],
+  ContributionPage: ['Berlin Districts Demo Donation', 'Berlin Districts Demo Spende', 'Berlin Streams Demo Spende'],
 } as const;
 
-export function findDemoRecord(entity: keyof typeof DEMO_TITLES): { id: number; title: string } | undefined {
-  const title = DEMO_TITLES[entity];
-  const titles = [title, title.replace('Berlin Districts', 'Berlin Streams')];
+function demoRecordId(entity: keyof typeof demoTitles): number | undefined {
   const rows: unknown = JSON.parse(cv(`api4 ${entity}.get --in=json`, {
-    input: JSON.stringify({ select: ['id', 'title'], where: [['title', 'IN', titles]], limit: 2 }),
+    input: JSON.stringify({ select: ['id'], where: [['title', 'IN', demoTitles[entity]]], limit: 2 }),
   }));
-  if (!Array.isArray(rows) || rows.length > 1) throw new Error(`Expected at most one fixture for ${title}`);
-  if (rows.length === 0) return undefined;
-  const row: unknown = rows[0];
-  if (!row || typeof row !== 'object' || !('id' in row) || typeof row.id !== 'number' ||
-    !('title' in row) || typeof row.title !== 'string') {
-    throw new Error(`Invalid API result for ${title}`);
-  }
-  return { id: row.id, title: row.title };
+  if (!Array.isArray(rows) || rows.length > 1) throw new Error(`Expected at most one ${entity} fixture.`);
+  if (!rows.length) return undefined;
+  const id = rows[0]?.id;
+  if (!Number.isSafeInteger(id) || id < 1) throw new Error(`Invalid ${entity} fixture ID.`);
+  return id;
 }
 
 let demoCid: number | undefined;
@@ -100,8 +95,8 @@ export function resolveFixturePath(path: string): string | undefined {
     ['{demoEvent}', 'Event'],
   ] as const) {
     if (!path.includes(token)) continue;
-    const record = findDemoRecord(entity);
-    return record ? path.replace(token, String(record.id)) : undefined;
+    const id = demoRecordId(entity);
+    return id === undefined ? undefined : path.replace(token, String(id));
   }
   return path;
 }
@@ -173,7 +168,7 @@ export async function login(page: Page): Promise<void> {
 }
 
 /** Where global-setup stores the authenticated session for reuse. */
-export const STORAGE_STATE = 'tests/.auth/admin.json';
+export const STORAGE_STATE = process.env.BERLIN_CAPTURE_AUTH ?? 'tests/.auth/admin.json';
 
 /**
  * Navigate to a page as an authenticated user. Contexts normally start

@@ -21,10 +21,11 @@
     "test": "bun checks/run.ts && bun test checks && bun tsc --noEmit",
     "test:unit": "bun test --coverage checks",
     "test:e2e": "bun run test:a11y && bun playwright test tests/sidebar.spec.ts --grep 'desktop sidebar and mobile drawer'",
-    "test:a11y": "bun playwright test tests/accessibility.spec.js tests/mockup-fonts.spec.js tests/breadcrumb.spec.ts",
+    "test:a11y": "bun playwright test tests/accessibility.spec.js tests/mockup-fonts.spec.js tests/breadcrumb.spec.ts tests/handbook-viewer.spec.ts",
     "test:sidebar": "playwright test tests/sidebar.spec.ts",
     "test:visual": "playwright test tests/visual-regression.spec.ts",
-    "screenshots": "playwright test tests/visual-regression.spec.ts",
+    "screenshots": "BERLIN_SCREENSHOTS_ENGLISH=1 playwright test tests/visual-regression.spec.ts",
+    "screenshots:english": "bun scripts/capture-english.ts",
     "screenshots:index": "bun scripts/generate-screenshot-index.ts",
     "flush": "bun scripts/flush.ts",
     "fixtures": "bun scripts/setup-fixtures.ts",
@@ -33,7 +34,8 @@
     "extract:css": "bun scripts/extract-css.ts",
     "design": "node scripts/generate-design-pages.js",
     "preview": "python3 -m http.server 8788",
-    "screenshots:gallery": "bun scripts/capture-gallery.ts"
+    "screenshots:gallery": "bun scripts/capture-gallery.ts",
+    "screenshots:handbook": "bun scripts/export-handbook-gallery.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.1",
