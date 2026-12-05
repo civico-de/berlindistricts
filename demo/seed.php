@@ -17,7 +17,7 @@ if (PHP_SAPI !== 'cli') {
 const SEED_AFFORM_LAYOUT = <<<'HTML'
   <af-form ctrl="afform">
     <af-entity data="{contact_type: 'Individual', source: 'berlinstreams-demo'}" type="Contact" name="Individual1" label="Individual 1" actions="{create: true, update: false}" security="RBAC" />
-    <fieldset af-fieldset="Individual1" class="af-container" af-title="Berlin Streams Demo Form">
+    <fieldset af-fieldset="Individual1" class="af-container" af-title="Kontaktdaten">
       <af-field name="first_name" />
       <af-field name="last_name" />
       <af-field name="email_primary.email" defn="{required: true}" />
@@ -26,7 +26,7 @@ const SEED_AFFORM_LAYOUT = <<<'HTML'
       <af-field name="do_not_email" />
       <af-field name="preferred_communication_method" />
     </fieldset>
-    <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()">Submit</button>
+    <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()">Kontakt anlegen</button>
   </af-form>
   HTML;
 
@@ -89,8 +89,8 @@ function seed_installAfform(): void {
     'records' => [
       [
         'name' => 'berlinstreamsDemo',
-        'title' => 'Berlin Streams Demo',
-        'description' => 'Fixture form with common field types for theme testing',
+        'title' => 'Demo-Kontakt anlegen',
+        'navigation' => ['parent' => 'Contacts', 'label' => 'Demo-Kontakt anlegen'],
         'type' => 'form',
         'server_route' => 'civicrm/berlinstreams-demo',
         'permission' => ['*always allow*'],
@@ -102,23 +102,43 @@ function seed_installAfform(): void {
   echo "Afform fixture \"berlinstreams-demo\" installed\n";
 }
 
-function seed_ensureContributionPage(): void {
-  $rows = civicrm_api4('ContributionPage', 'get', [
+function seed_existingDemoId(string $entity, string $title): ?int {
+  $rows = civicrm_api4($entity, 'get', [
     'checkPermissions' => FALSE,
     'select' => ['id', 'title'],
-    'limit' => 1,
+    'where' => [['title', 'IN', [$title, str_replace('Berlin Districts', 'Berlin Streams', $title)]]],
+    'limit' => 2,
   ]);
+  if (count($rows) > 1) {
+    throw new RuntimeException("Expected at most one fixture for {$title}");
+  }
+  if (count($rows) === 0) {
+    return NULL;
+  }
+  $row = seed_row($rows[0]);
+  $id = seed_id($row);
+  if ($row['title'] !== $title) {
+    civicrm_api4($entity, 'update', [
+      'checkPermissions' => FALSE,
+      'where' => [['id', '=', $id]],
+      'values' => ['title' => $title],
+    ]);
+  }
+  return $id;
+}
+
+function seed_ensureContributionPage(): void {
+  $pageId = seed_existingDemoId('ContributionPage', 'Berlin Districts Demo Spende');
   // @mago-expect lint:no-else-clause
   // Both branches set $pageId; the function continues, so no guard clause.
-  if (count($rows) > 0) {
-    $pageId = seed_id($rows[0]);
+  if ($pageId !== NULL) {
     echo "Contribution page exists: id {$pageId}\n";
   }
   else {
     $created = civicrm_api4('ContributionPage', 'create', [
       'checkPermissions' => FALSE,
       'values' => [
-        'title' => 'Berlin Streams Demo Spende',
+        'title' => 'Berlin Districts Demo Spende',
         'financial_type_id' => 1,
         'is_active' => TRUE,
         'is_monetary' => TRUE,
@@ -130,9 +150,14 @@ function seed_ensureContributionPage(): void {
       ],
     ]);
     $pageId = seed_id($created[0]);
-    echo "Contribution page created: id {$pageId} (page lists assume id 1)\n";
+    echo "Contribution page created: id {$pageId}\n";
   }
 
+  civicrm_api4('PriceSet', 'update', [
+    'checkPermissions' => FALSE,
+    'where' => [['name', '=', 'berlinstreams_demo_amounts'], ['title', '=', 'Berlin Streams Demo Amounts']],
+    'values' => ['title' => 'Berlin Districts Demo Amounts'],
+  ]);
   // Without a price set the public form fatals (isMembershipPriceSet() on null)
   $linked = civicrm_api4('PriceSetEntity', 'get', [
     'checkPermissions' => FALSE,
@@ -148,7 +173,7 @@ function seed_ensureContributionPage(): void {
     'checkPermissions' => FALSE,
     'values' => [
       'name' => 'berlinstreams_demo_amounts',
-      'title' => 'Berlin Streams Demo Amounts',
+      'title' => 'Berlin Districts Demo Amounts',
       // CiviContribute
       'extends' => [2],
       'financial_type_id' => 1,
@@ -247,31 +272,42 @@ function seed_ensureProfilePage(): void {
 }
 
 function seed_ensureEvent(): void {
-  $rows = civicrm_api4('Event', 'get', [
-    'checkPermissions' => FALSE,
-    'select' => ['id', 'title'],
-    'limit' => 1,
-  ]);
-  if (count($rows) > 0) {
-    echo 'Event exists: id ' . seed_id($rows[0]) . "\n";
-    return;
+  $eventId = seed_existingDemoId('Event', 'Berlin Districts Demo Event');
+  if ($eventId === NULL) {
+    $start = new DateTime('now');
+    $start->modify('+1 month');
+    $rows = civicrm_api4('Event', 'create', [
+      'checkPermissions' => FALSE,
+      'values' => [
+        'title' => 'Berlin Districts Demo Event',
+        'event_type_id' => 1,
+        'start_date' => $start->format('Y-m-d') . ' 18:00:00',
+        'is_active' => TRUE,
+        'is_public' => TRUE,
+        'is_online_registration' => TRUE,
+        'is_monetary' => FALSE,
+        'summary' => 'Fixture event for theme testing — public info + registration pages.',
+      ],
+    ]);
+    $eventId = seed_id($rows[0]);
   }
-  $start = new DateTime('now');
-  $start->modify('+1 month');
-  $created = civicrm_api4('Event', 'create', [
+  $profile = civicrm_api4('UFGroup', 'get', [
     'checkPermissions' => FALSE,
-    'values' => [
-      'title' => 'Berlin Streams Demo Event',
-      'event_type_id' => 1,
-      'start_date' => $start->format('Y-m-d') . ' 18:00:00',
-      'is_active' => TRUE,
-      'is_public' => TRUE,
-      'is_online_registration' => TRUE,
-      'is_monetary' => FALSE,
-      'summary' => 'Fixture event for theme testing — public info + registration pages.',
-    ],
+    'select' => ['id'],
+    'where' => [['name', '=', 'event_registration'], ['is_active', '=', TRUE]],
+  ])->single();
+  $join = [
+    'entity_table' => 'civicrm_event',
+    'entity_id' => $eventId,
+    'module' => 'CiviEvent',
+    'uf_group_id' => seed_id($profile),
+    'weight' => 1,
+  ];
+  civicrm_api4('UFJoin', 'save', [
+    'checkPermissions' => FALSE,
+    'match' => array_keys($join),
+    'records' => [$join + ['is_active' => TRUE]],
   ]);
-  echo 'Event created: id ' . seed_id($created[0]) . " (page lists assume id 1)\n";
 }
 
 /**
@@ -473,13 +509,264 @@ function seed_ensureSampleData(): void {
   );
 }
 
+/** The same Angular feed runs as a standalone page and a personal dashlet. */
+function seed_ensureActivityFeed(): void {
+  civicrm_api4('Afform', 'save', [
+    'checkPermissions' => FALSE,
+    'layoutFormat' => 'html',
+    'records' => [[
+      'name' => 'berlinstreamsActivityFeed',
+      'title' => 'Was ist neu?',
+      'type' => 'search',
+      'permission' => ['access CiviCRM'],
+      'server_route' => 'civicrm/berlinstreams-feed',
+      'placement' => ['dashboard_dashlet'],
+      'requires' => ['berlinActivityFeed'],
+      'layout' => '<div af-fieldset=""><berlin-activity-feed></berlin-activity-feed></div>',
+    ]],
+  ]);
+  // Retire the demo list, retaining its saved search if any other displays use it.
+  $name = 'berlinstreams_recent_activity';
+  civicrm_api4('SearchDisplay', 'delete', [
+    'checkPermissions' => FALSE,
+    'where' => [['name', '=', $name], ['saved_search_id.name', '=', $name]],
+  ]);
+  $otherDisplays = civicrm_api4('SearchDisplay', 'get', [
+    'checkPermissions' => FALSE,
+    'select' => ['id'],
+    'where' => [['saved_search_id.name', '=', $name]],
+    'limit' => 1,
+  ]);
+  if (count($otherDisplays) === 0) {
+    civicrm_api4('SavedSearch', 'delete', [
+      'checkPermissions' => FALSE,
+      'where' => [['name', '=', $name], ['api_entity', '=', 'Activity']],
+    ]);
+  }
+}
+
+/** Attribute the sample contact edit to the demo login in CiviCRM's change log. */
+function seed_updateProfileAsDemoUser(int $assignee): void {
+  $id = seed_id(civicrm_api4('Contact', 'get', [
+    'checkPermissions' => FALSE,
+    'select' => ['id'],
+    'where' => [['source', '=', SEED_SAMPLE_SOURCE], ['email_primary.email', '=', 'marta.kowalska@example.org']],
+  ])->single());
+  $title = 'Koordinatorin für Nachbarschaftsprojekte';
+  $session = CRM_Core_Session::singleton();
+  $previous = $session->get('userID');
+  try {
+    $session->set('userID', $assignee);
+    civicrm_api4('Contact', 'update', [
+      'checkPermissions' => FALSE,
+      'where' => [['id', '=', $id], ['OR', [['job_title', 'IS NULL'], ['job_title', '!=', $title]]]],
+      'values' => ['job_title' => $title],
+    ]);
+  }
+  finally {
+    $session->set('userID', $previous);
+  }
+}
+
+/**
+ * Assign the demo work to the configured Standalone login's contact.
+ */
+function seed_dashboardContent(int $source): void {
+  $login = getenv('BERLINSTREAMS_DEMO_USER') ?: getenv('CIVIKITCHEN_DEMO_USER');
+  if (!$login) {
+    echo "Dashboard tasks skipped. After creating the demo login, set BERLINSTREAMS_DEMO_USER and rerun the seed.\n";
+    return;
+  }
+  $users = civicrm_api4('User', 'get', [
+    'checkPermissions' => FALSE,
+    'select' => ['contact_id'],
+    'where' => [['username', '=', $login], ['is_active', '=', TRUE]],
+  ]);
+  if (count($users) === 0) {
+    throw new RuntimeException('The configured demo login does not identify an active Standalone user.');
+  }
+  $assignee = seed_row($users->single())['contact_id'] ?? NULL;
+  if (!is_int($assignee)) {
+    throw new RuntimeException('The demo login must have a contact.');
+  }
+  $today = new DateTimeImmutable('today');
+  $activities = [
+    ['Raum und Technik für den Kiezabend abstimmen', 'Phone Call', 'Scheduled', '+2 days 10:00', 20],
+    ['Programm für den Kiezrundgang besprechen', 'Meeting', 'Scheduled', '+5 days 14:00', 45],
+    ['Treffpunkt für den Kiezrundgang bestätigt', 'Phone Call', 'Completed', '-1 day 09:00', 10],
+    ['Ideen für das Sommerprogramm gesammelt', 'Meeting', 'Completed', '-3 days 16:00', 45],
+    ['Einladung an die Nachbarschaft verschickt', 'Email', 'Completed', '-2 days 11:30', 15],
+  ];
+  foreach ($activities as [$subject, $type, $status, $when, $duration]) {
+    $activity = civicrm_api4('Activity', 'get', [
+      'checkPermissions' => FALSE,
+      'select' => ['id'],
+      'where' => [
+        ['source_contact_id', '=', $source], ['subject', '=', $subject], ['is_deleted', '=', FALSE],
+        ['is_current_revision', '=', TRUE],
+      ],
+    ]);
+    if (count($activity) > 1) {
+      throw new RuntimeException("Duplicate demo activity: {$subject}");
+    }
+    $values = [
+      'subject' => $subject,
+      'activity_type_id:name' => $type,
+      'status_id:name' => $status,
+      'activity_date_time' => $today->modify($when)->format('Y-m-d H:i:s'),
+      'duration' => $duration,
+      'source_contact_id' => $source,
+      'target_contact_id' => [$source],
+      'assignee_contact_id' => [$assignee],
+    ];
+    if (count($activity) === 1) {
+      $values['id'] = seed_id($activity->single());
+    }
+    civicrm_api4('Activity', 'save', ['checkPermissions' => FALSE, 'records' => [$values]]);
+  }
+  seed_updateProfileAsDemoUser($assignee);
+  seed_placeActivityDashlets($assignee);
+  echo "Dashboard activity examples installed for the demo login.\n";
+}
+
+function seed_placeActivityDashlets(int $assignee): void {
+  civicrm_api4('DashboardContact', 'initialize', ['checkPermissions' => FALSE, 'contactId' => $assignee]);
+  // Core renders column 2 above its two side-by-side dashboard columns.
+  foreach (['berlinstreamsActivityFeed' => [2, -1], 'activity' => [1, 0]] as $name => [$column, $weight]) {
+    $dashlet = seed_id(civicrm_api4('Dashboard', 'get', [
+      'checkPermissions' => FALSE,
+      'select' => ['id'],
+      'where' => [['name', '=', $name], ['domain_id', '=', 'current_domain'], ['is_active', '=', TRUE]],
+    ])->single());
+    $existing = civicrm_api4('DashboardContact', 'get', [
+      'checkPermissions' => FALSE,
+      'select' => ['column_no', 'weight', 'is_active'],
+      'where' => [['contact_id', '=', $assignee], ['dashboard_id', '=', $dashlet]],
+    ])->first();
+    // Upgrade the original seeded position while respecting subsequent drag-and-drop changes.
+    if ($existing !== NULL) {
+      $row = seed_row($existing);
+      if ($name !== 'berlinstreamsActivityFeed' || !$row['is_active'] || $row['column_no'] !== 1 || $row['weight'] !== -1) {
+        continue;
+      }
+    }
+    civicrm_api4('DashboardContact', 'save', [
+      'checkPermissions' => FALSE,
+      'match' => ['contact_id', 'dashboard_id'],
+      'records' => [[
+        'contact_id' => $assignee, 'dashboard_id' => $dashlet, 'column_no' => $column,
+        'weight' => $weight, 'is_active' => TRUE,
+      ]],
+    ]);
+  }
+}
+
+function seed_feedMembership(int $member): void {
+  $organization = civicrm_api4('Contact', 'save', [
+    'checkPermissions' => FALSE,
+    'match' => ['external_identifier'],
+    'records' => [[
+      'external_identifier' => 'berlinstreams-demo-association', 'contact_type' => 'Organization',
+      'organization_name' => 'Forum für Bürgerrechte (Demo)', 'source' => SEED_SAMPLE_SOURCE,
+    ]],
+  ]);
+  $type = civicrm_api4('MembershipType', 'save', [
+    'checkPermissions' => FALSE,
+    'match' => ['member_of_contact_id', 'name'],
+    'records' => [[
+      'member_of_contact_id' => seed_id($organization->single()), 'name' => 'Fördermitgliedschaft (Demo)',
+      'financial_type_id:name' => 'Member Dues', 'duration_unit' => 'year', 'duration_interval' => 1,
+      'period_type' => 'rolling', 'minimum_fee' => 0, 'is_active' => TRUE,
+    ]],
+  ]);
+  $typeId = seed_id($type->single());
+  $existing = civicrm_api4('Membership', 'get', [
+    'checkPermissions' => FALSE, 'select' => ['id'],
+    'where' => [['contact_id', '=', $member], ['membership_type_id', '=', $typeId], ['source', '=', SEED_SAMPLE_SOURCE]],
+  ]);
+  if (count($existing) === 0) {
+    civicrm_api4('Membership', 'create', [
+      'checkPermissions' => FALSE,
+      'values' => ['contact_id' => $member, 'membership_type_id' => $typeId,
+        'start_date' => date('Y-m-d'), 'join_date' => date('Y-m-d'), 'source' => SEED_SAMPLE_SOURCE],
+    ]);
+  }
+}
+
+function seed_eventContent(): int {
+  $id = seed_existingDemoId('Event', 'Berlin Districts Demo Event');
+  if ($id === NULL) {
+    throw new RuntimeException('The demo event must exist before installing its program.');
+  }
+  $date = (new DateTimeImmutable('+28 days'))->format('Y-m-d');
+  civicrm_api4('Event', 'update', [
+    'checkPermissions' => FALSE,
+    'where' => [['id', '=', $id]],
+    'values' => [
+      'summary' => 'Ein gemeinsamer Abend für alle, die ihren Kiez mitgestalten möchten.',
+      'description' => '<p>Beim Nachbarschaftsabend im Kiezbüro Mitte stellen lokale Initiativen ihre Projekte vor. Der Eintritt ist frei.</p>'
+        . '<ul><li>18:00 Uhr · Ankommen und Kennenlernen</li><li>18:30 Uhr · Ideen für den Kiezrundgang</li>'
+        . '<li>19:15 Uhr · Austausch in kleinen Gruppen</li></ul>',
+      'start_date' => $date . ' 18:00:00',
+      'end_date' => $date . ' 20:00:00',
+      'max_participants' => 36,
+    ],
+  ]);
+  return $id;
+}
+
+/** Seed the donation and registration shown alongside contact activity. */
+function seed_feedContent(): void {
+  $source = seed_id(civicrm_api4('Contact', 'get', [
+    'checkPermissions' => FALSE,
+    'select' => ['id'],
+    'where' => [['external_identifier', '=', 'berlinstreams-demo'], ['source', '=', SEED_SAMPLE_SOURCE]],
+  ])->single());
+  $event = seed_eventContent();
+  $donation = [
+    'contact_id' => $source,
+    'source' => SEED_SAMPLE_SOURCE,
+    'trxn_id' => 'berlinstreams-demo-donation-70-eur',
+    'financial_type_id:name' => 'Donation',
+    'contribution_status_id:name' => 'Completed',
+    'total_amount' => 70,
+    'currency' => 'EUR',
+    'receive_date' => (new DateTimeImmutable('-5 minutes'))->format('Y-m-d H:i:s'),
+  ];
+  civicrm_api4('Contribution', 'save', [
+    'checkPermissions' => FALSE,
+    'records' => [$donation],
+    'match' => ['trxn_id', 'source', 'contact_id'],
+  ]);
+  $attendee = seed_id(civicrm_api4('Contact', 'get', [
+    'checkPermissions' => FALSE,
+    'select' => ['id'],
+    'where' => [['source', '=', SEED_SAMPLE_SOURCE], ['email_primary.email', '=', 'clara.schmidt@example.org']],
+  ])->single());
+  civicrm_api4('Participant', 'save', [
+    'checkPermissions' => FALSE,
+    'match' => ['contact_id', 'event_id', 'source'],
+    'records' => [[
+      'contact_id' => $attendee,
+      'event_id' => $event,
+      'source' => SEED_SAMPLE_SOURCE,
+      'status_id:name' => 'Registered',
+      'role_id:name' => ['Attendee'],
+      'register_date' => (new DateTimeImmutable('-20 minutes'))->format('Y-m-d H:i:s'),
+    ]],
+  ]);
+  seed_feedMembership($source);
+  seed_ensureActivityFeed();
+  seed_dashboardContent($source);
+}
+
 /**
  * Saved search + table display + Afform route at /civicrm/berlinstreams-searchkit.
  */
 function seed_ensureSearchkitDemo(): void {
   $savedSearch = [
     'name' => 'berlinstreams_contacts',
-    'label' => 'Berlin Streams Kontakte',
+    'label' => 'Berlin Districts Kontakte',
     'api_entity' => 'Contact',
     'api_params' => [
       'version' => 4,
@@ -492,7 +779,7 @@ function seed_ensureSearchkitDemo(): void {
         'created_date',
       ],
       'orderBy' => new stdClass(),
-      'where' => [['is_deleted', '=', FALSE]],
+      'where' => [['is_deleted', '=', FALSE], ['source', 'IN', [SEED_SAMPLE_SOURCE, 'berlinstreams-demo']]],
     ],
   ];
   $search = civicrm_api4('SavedSearch', 'save', [
@@ -503,11 +790,18 @@ function seed_ensureSearchkitDemo(): void {
 
   $searchDisplay = [
     'name' => 'berlinstreams_contacts_table',
-    'label' => 'Berlin Streams Kontakte',
+    'label' => 'Berlin Districts Kontakte',
     'saved_search_id' => seed_id($search[0]),
     'type' => 'table',
     'settings' => [
       'actions' => TRUE,
+      'headerCount' => TRUE,
+      'toolbar' => [[
+        'text' => 'Demo-Kontakt anlegen',
+        'icon' => 'fa-plus',
+        'style' => 'primary',
+        'path' => 'civicrm/berlinstreams-demo',
+      ]],
       'limit' => 15,
       'classes' => ['table', 'table-striped'],
       'pager' => ['show_count' => TRUE, 'expose_limit' => TRUE],
@@ -535,13 +829,18 @@ function seed_ensureSearchkitDemo(): void {
 
   $searchAfform = [
     'name' => 'berlinstreamsSearchkit',
-    'title' => 'Berlin Streams SearchKit Demo',
-    'description' => 'Fixture: SearchKit table display for theme testing',
+    'title' => 'Demo-Kontakte',
+    'navigation' => ['parent' => 'Contacts', 'label' => 'Demo-Kontakte'],
     'type' => 'search',
     'server_route' => 'civicrm/berlinstreams-searchkit',
     'permission' => ['access CiviCRM'],
     'layout' => <<<'HTML'
-      <div af-fieldset="">
+      <div af-fieldset="" class="berlin-contact-directory">
+        <div class="af-container af-layout-cols" af-title="Kontakte filtern">
+          <af-field name="sort_name" defn="{label: 'Name'}" />
+          <af-field name="address_primary.city" defn="{label: 'Stadt'}" />
+          <af-field name="contact_type" defn="{label: 'Kontakttyp', input_attrs: {placeholder: 'Alle Kontakttypen'}}" />
+        </div>
         <crm-search-display-table search-name="berlinstreams_contacts" display-name="berlinstreams_contacts_table"></crm-search-display-table>
       </div>
       HTML,
@@ -574,15 +873,32 @@ function seed_assertDemoEnvironment(): void {
   );
 }
 
-function seed_main(): void {
+function seed_main(string $mode): void {
   seed_assertDemoEnvironment();
+  if ($mode === 'check') {
+    return;
+  }
+  if ($mode === 'content') {
+    seed_feedContent();
+    return;
+  }
+  if ($mode === 'pages') {
+    seed_installAfform();
+    seed_ensureSearchkitDemo();
+    return;
+  }
+  if ($mode !== 'all') {
+    throw new InvalidArgumentException('Expected seed mode all, check, content or pages.');
+  }
   seed_installAfform();
   seed_ensureContributionPage();
   seed_ensureEvent();
   seed_ensureProfilePage();
   seed_ensureSampleData();
+  seed_feedContent();
   seed_ensureSearchkitDemo();
   echo "\nFixtures done.\n";
 }
 
-seed_main();
+// Hosted demo provisioners may include this file from their own CLI script.
+seed_main(isset($argv[1]) && realpath($argv[0]) === __FILE__ ? $argv[1] : 'all');

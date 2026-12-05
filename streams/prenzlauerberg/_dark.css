@@ -1,4 +1,4 @@
-/* Prenzlauer Berg dark mode */
+/* Prenzlauer Berg · Emerald dark mode */
 
 :root {
 /* COLOUR NAMES */
@@ -42,6 +42,9 @@
   --crm-alert-info-border-color: #60a5fa;
   --crm-alert-info-text-color: #e8edf4;
 
+  --crm-input-toggle-disabled-bg: #979faa;
+  --crm-input-toggle-enabled-bg: #34d399;
+
 /* MENUBAR (own vars — Riverlea has none, docs/upstream-issues.md #2) */
   --crm-menubar-bg: #0f172a;
   --crm-menubar-ink: #e8edf4;
@@ -49,7 +52,7 @@
   --crm-menubar-dropdown-bg: #1e293b;
 
 /* SHADOWS */
-  --crm-shadow-popup: 0 8px 32px rgba(0,0,0,0.4);
+  --crm-shadow-popup: 0 8px 32px rgb(0 0 0 / 40%);
 
 /* BACKGROUNDS */
   --crm-heading-bg-color: var(--crm-c-gray-800);

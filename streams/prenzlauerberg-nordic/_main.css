@@ -1,9 +1,10 @@
 /*
-    Name: Prenzlauer Berg Nordic;
-    Description: Glassmorphism theme (Nordic variant). Ocean blue accent, Scandinavian minimal.;
+    Name: Prenzlauer Berg · Blue;
+    Description: The Prenzlauer Berg theme in blue, with light and dark modes.;
 */
 
 :root {
+
 /* COLOUR NAMES */
   --crm-c-gray-900: #1f2937;
   --crm-c-gray-800: #374151;
@@ -192,8 +193,6 @@
   --crm-heading-margin: var(--crm-l-medium) 0;
   --crm-btn-radius: 9999px;
   --crm-btn-font: "Geist", "Inter", var(--crm-font-system);
-  --crm-btn-cancel-bg-color: var(--crm-c-gray-200);
-  --crm-btn-cancel-text-color: var(--crm-text-dark-color);
   --crm-table-header-bg-color: var(--crm-c-gray-050);
   --crm-table-row-bg-color: var(--crm-paper);
   --crm-table-row-alternate-mix: 3%;
@@ -359,19 +358,98 @@ td,
   color: var(--crm-text-color);
 }
 
-/* Standalone breadcrumb: core separates crumbs with content " \BB " —
-   the trailing space of generated inline content collapses, rendering
-   "Home »CiviCRM". Explicit margins instead, separator in muted ink. */
-.crm-container nav.breadcrumb ol li:not(:first-child)::before {
-  content: "\203A";
-  margin: 0 0.5em;
-  /* muted via opacity on the mode-aware text ink — there is no dedicated
-     muted-text token, and --crm-secondary-text-color is button ink */
-  color: var(--crm-text-color);
-  opacity: 0.55;
+/* Standalone and Afform supply their own page titles. */
+#crm-container :is(h1.crm-page-title, h1[crm-page-title]) {
+  font-size: clamp(1.75rem, 2.8vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-block: 0.55em 0.6em;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+  border-inline-start: 0.14em solid var(--crm-focus-color);
+  padding-inline-start: 0.42em;
 }
-.crm-container nav.breadcrumb > ol {
-  margin: 0.5rem 0;
+#crm-container .af-markup > .help {
+  color: var(--crm-text-color);
+  background: color-mix(in srgb, var(--crm-focus-color) 6%, var(--crm-container-bg-color));
+  border-inline-start: 3px solid var(--crm-focus-color);
+  border-radius: var(--crm-form-block-border-radius);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding: 0.75rem 1rem;
+}
+#crm-container .af-markup > .help p {
+  color: inherit;
+  margin-block: 0;
+}
+#crm-container .af-markup > .help p + p {
+  margin-block-start: 0.5rem;
+}
+.crm-standalone #crm-container.crm-public {
+  box-sizing: border-box;
+  max-width: 62rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Standalone outputs an ordered breadcrumb trail above the page title. */
+#crm-container > nav.breadcrumb {
+  margin-block: 0.75rem 0.25rem;
+  padding: 0;
+  color: var(--crm-text-color);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+#crm-container > nav.breadcrumb > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#crm-container > nav.breadcrumb li {
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+/* Draw a decorative chevron so list navigation announces only the destinations. */
+#crm-container > nav.breadcrumb li + li::before {
+  content: "";
+  align-self: flex-start;
+  flex: none;
+  inline-size: 0.4em;
+  block-size: 0.4em;
+  margin-block-start: 0.85em;
+  border-block-start: 1px solid currentcolor;
+  border-inline-end: 1px solid currentcolor;
+  transform: rotate(45deg);
+}
+#crm-container > nav.breadcrumb:dir(rtl) li + li::before {
+  transform: rotate(-45deg);
+}
+#crm-container > nav.breadcrumb :is(a, [aria-current]) {
+  display: inline-block;
+  box-sizing: border-box;
+  min-block-size: 1.75rem;
+  padding-block: 0.25rem;
+  overflow-wrap: anywhere;
+}
+#crm-container > nav.breadcrumb a {
+  color: var(--crm-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+#crm-container > nav.breadcrumb a:focus-visible {
+  outline: 2px solid var(--crm-focus-color);
+  outline-offset: 2px;
+}
+#crm-container > nav.breadcrumb [aria-current] {
+  color: var(--crm-text-color);
+  font-weight: 600;
 }
 
 /* Links and <summary> inside tinted boxes (help/alerts/messages) inherit
@@ -427,15 +505,6 @@ td,
   background-color: var(--crm-alert-info-row-hover-color);
 }
 
-/* SearchKit's select-all button inks itself with --crm-text-color, which
-   vanishes on dark table headers; follow the header ink. */
-#bootstrap-theme .crm-search-display th.crm-search-result-select button.btn {
-  background: color-mix(in srgb, var(--crm-table-header-color) 15%, transparent);
-  color: var(--crm-table-header-color);
-}
-#bootstrap-theme .crm-search-display th.crm-search-result-select button.btn i.crm-i {
-  color: inherit;
-}
 /* Riverlea leaves placeholders at the browser grey, which stays dark in dark mode. */
 .crm-container ::placeholder {
   color: var(--crm-input-placeholder-color);
@@ -451,6 +520,180 @@ td,
 .crm-container table.form-layout-compressed th {
   color: inherit;
 }
+/* SmartMenus paints both the list and each link with Core's menubar tokens. */
+:where(.berlinnav-vertical) #civicrm-menu-nav {
+  --crm-menubar-color: var(--crm-menubar-bg);
+  --crm-menubar-item-color: var(--crm-menubar-bg);
+  --crm-menubar-text-color: var(--crm-menubar-ink);
+  --crm-menubar-highlight-color: var(--crm-menubar-accent);
+  --crm-menubar-highlight-text-color: #fff;
+  background-color: var(--crm-menubar-bg);
+}
+:where(.berlinnav-vertical) #civicrm-menu ul {
+  --crm-menubar-item-color: var(--crm-menubar-dropdown-bg);
+}
+
+/* The contact directory groups its filters above the native SearchKit toolbar. */
+#bootstrap-theme .berlin-contact-directory > .af-container {
+  background: var(--crm-container-bg-color);
+  border: var(--crm-border);
+  border-radius: var(--crm-form-block-border-radius);
+  padding: var(--crm-l-reg);
+  margin-block-end: var(--crm-l-reg);
+}
+
+/* Select2 sets an inline width on the replacement control. */
+#bootstrap-theme .berlin-contact-directory .crm-af-field :is(input.form-control, .select2-container) {
+  inline-size: 100%;
+  min-inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+/* The toolbar shares one wrapping row between selection, count and creation. */
+#bootstrap-theme .berlin-contact-directory .crm-search-display-table > .form-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--crm-l-medium-1);
+}
+
+/* Keep the create action at the trailing edge when the toolbar fits on one line. */
+#bootstrap-theme .berlin-contact-directory .form-inline > .pull-right {
+  margin-inline-start: auto;
+}
+
+/* The bulk menu uses the secondary surface while the create action uses the accent. */
+#bootstrap-theme .berlin-contact-directory .crm-search-task-menu:not(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--crm-container-bg-color);
+  color: var(--crm-text-color);
+  border-color: var(--crm-border-color);
+  box-shadow: none;
+}
+
+/* Contact links need contrast on both alternating row backgrounds. */
+#bootstrap-theme .berlin-contact-directory td.crm-search-col-type-field a {
+  color: color-mix(in srgb, var(--crm-link-color) 75%, var(--crm-text-color));
+  text-decoration: underline;
+}
+
+/* On narrow screens the create action occupies its own row. */
+@media (width <= 36rem) {
+  #bootstrap-theme .berlin-contact-directory .form-inline > .pull-right,
+  #bootstrap-theme .berlin-contact-directory .pull-right > .btn-group,
+  #bootstrap-theme .berlin-contact-directory .pull-right > .btn-group > .btn {
+    inline-size: 100%;
+  }
+}
+
+/* SearchKit headers need a separate baseline and spacing above editable results. */
+#bootstrap-theme .crm-search-display-table > table.table > thead > tr > th {
+  padding: var(--crm-l-medium-2) var(--crm-l-medium-1);
+  line-height: 1.35;
+  vertical-align: middle;
+  box-shadow: inset 0 -2px color-mix(in srgb, var(--crm-table-header-color) 25%, var(--crm-table-header-bg-color));
+}
+
+/* Keep SearchKit's split selection button together and aligned with the row checkboxes. */
+#bootstrap-theme .crm-search-display-table > table.table > thead > tr > th.crm-search-result-select {
+  inline-size: 1%;
+  padding-inline-start: 0;
+}
+#bootstrap-theme .crm-search-display-table th.crm-search-result-select > .btn-group {
+  display: inline-flex;
+  vertical-align: middle;
+}
+#bootstrap-theme .crm-search-display-table th.crm-search-result-select > .btn-group > button.btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-inline-size: 2rem;
+  block-size: 2rem;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--crm-table-header-color) 12%, transparent);
+  color: var(--crm-table-header-color);
+  box-shadow: none;
+}
+#bootstrap-theme .crm-search-display-table th.crm-search-result-select > .btn-group > button.dropdown-toggle {
+  min-inline-size: 1.5rem;
+  border-inline-start: 1px solid color-mix(in srgb, currentcolor 45%, transparent);
+}
+#bootstrap-theme .crm-search-display-table th.crm-search-result-select > .btn-group > button.btn:is(:hover, [aria-expanded="true"]) {
+  background: color-mix(in srgb, var(--crm-table-header-color) 25%, transparent);
+}
+#bootstrap-theme .crm-search-display-table th.crm-search-result-select > .btn-group > button.btn:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+}
+#bootstrap-theme .crm-search-display-table th.crm-search-result-select button.btn i.crm-i {
+  color: inherit;
+}
+
+/* Space ordinary data cells independently of row actions and inline editors. */
+#bootstrap-theme .crm-search-display-table > table.table > tbody > tr > td.crm-search-col-type-field:not(.crm-search-field-editing) {
+  padding: var(--crm-l-medium-2) var(--crm-l-medium-1);
+  line-height: 1.5;
+}
+#bootstrap-theme .crm-search-display-table td.crm-search-col-type-field.text-right {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Limit multiword heading widths while keeping short labels together. */
+#bootstrap-theme .crm-search-display-table > table > thead .crm-search-display-table-column-label {
+  display: inline-block;
+  inline-size: max-content;
+  max-inline-size: 15ch;
+  text-wrap: balance;
+}
+
+/* Stacked entity fields need a rhythm between label/control pairs and more room for email. */
+#bootstrap-theme fieldset[af-fieldset] > af-field {
+  display: block;
+  margin-block-end: var(--crm-l-reg);
+}
+#bootstrap-theme fieldset[af-fieldset] > af-field > .crm-af-field-label {
+  margin-block-end: var(--crm-l-small);
+}
+#bootstrap-theme fieldset[af-fieldset] .crm-af-field > input.form-control:is([type="text"], [type="email"]) {
+  box-sizing: border-box;
+  inline-size: min(100%, 36ch);
+  min-block-size: 2.5rem;
+}
+#bootstrap-theme fieldset[af-fieldset] .crm-af-field > input.form-control[type="email"] {
+  inline-size: min(100%, 44ch);
+}
+
+/* Public profile controls use --crm-input-width even for email and combine fixed heights with block padding. */
+.crm-container.crm-public .crm-section .content > input.crm-form-text:is(.big, .email, [type="email"]) {
+  --crm-input-width: min(100%, 36ch);
+  box-sizing: border-box;
+  inline-size: min(100%, 36ch);
+  min-block-size: 2.5rem;
+  padding-block: .375rem;
+}
+.crm-container.crm-public .crm-section .content > input.crm-form-text:is(.email, [type="email"], [name^="email-"], [autocomplete="email"]) {
+  --crm-input-width: min(100%, 44ch);
+  inline-size: min(100%, 44ch);
+}
+
+/* Keep wide results locally scrollable when the desktop sidebar styles are inactive. */
+@media (width < 768px) {
+  #bootstrap-theme .crm-search-display-table:has(> table.table) {
+    overflow-x: auto;
+  }
+}
+
+/* On small screens the public form grid puts each label above its control. */
+@media (width <= 40rem) {
+  .crm-container.crm-public .crm-section:has(> .label):has(> .content) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--crm-l-small);
+  }
+}
+
 
 /* Glassmorphism: backdrop blur on key surfaces */
 .crm-container .panel,
@@ -507,19 +750,17 @@ td,
   background: var(--crm-menubar-accent) !important;
 }
 
-/* Berlin Nav sidebar (rules are inert without the berlinnav extension —
-   its html classes only exist when it is active): glass treatment. */
+/* Desktop sidebar */
 html.berlinnav-vertical #civicrm-menu-nav {
   border-bottom: none;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
 html.berlinnav-vertical #civicrm-menu > li > a {
   border-radius: 8px;
-  margin: 2px 8px;
+  margin-block: 2px;
 }
 html.berlinnav-vertical #civicrm-menu ul {
   border-radius: 0 12px 12px 0;
-  overflow: hidden;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
@@ -554,4 +795,121 @@ html.berlinnav-vertical #berlinnav-toggle {
 .crm-container a:focus-visible {
   outline: 2px solid var(--crm-focus-color);
   outline-offset: 2px;
+}
+
+
+/* Core's SmartMenus uses fixed link metrics and an icon-only Home entry. */
+html.berlinnav-vertical #civicrm-menu,
+#crm-menubar-state:checked ~ #civicrm-menu {
+  font-family: var(--crm-font);
+}
+html.berlinnav-vertical:not(.berlinnav-collapsed) #civicrm-menu > li:not(#crm-qsearch) > a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  height: auto;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+html.berlinnav-vertical:not(.berlinnav-collapsed) #civicrm-menu > li > a::after {
+  display: none;
+}
+html.berlinnav-vertical:not(.berlinnav-collapsed) #civicrm-menu > li > a > i {
+  flex: 0 0 1.25rem;
+  text-align: center;
+  margin: 0;
+}
+html.berlinnav-vertical:not(.berlinnav-collapsed) #civicrm-menu > [data-name="Home"] > a > .sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+}
+html.berlinnav-vertical:not(.berlinnav-collapsed) #civicrm-menu > li > a > .sub-arrow {
+  margin-inline-start: auto;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-block-start: 1.5px solid currentcolor;
+  border-inline-end: 1.5px solid currentcolor;
+  transform: rotate(45deg);
+}
+html.berlinnav-vertical #crm-qsearch > a > .sub-arrow {
+  display: none;
+}
+/* Utilities sit below the main destinations and retain their status icon colors. */
+html.berlinnav-vertical:not(.berlinnav-collapsed) #civicrm-menu > li:is(#berlinnav-toggle, #berlinnav-colormode, #berlinnav-status) > a {
+  min-height: 2rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+/* Status icons sit on the dark navigation surface in both color modes. */
+html.berlinnav-vertical #berlinnav-status.crm-ok i {
+  color: color-mix(in srgb, var(--crm-success-color), var(--crm-menubar-ink));
+}
+html.berlinnav-vertical #berlinnav-status:is(.crm-warning, .crm-alert) i {
+  color: color-mix(in srgb, var(--crm-warning-color), var(--crm-menubar-ink));
+}
+html.berlinnav-vertical #berlinnav-status.crm-error i {
+  color: color-mix(in srgb, var(--crm-danger-color), var(--crm-menubar-ink));
+}
+html.berlinnav-collapsed #civicrm-menu > li > a {
+  padding-inline: 0;
+  margin-inline: 0;
+}
+/* Quicksearch needs room for its field label inside the sidebar. */
+html.berlinnav-vertical #civicrm-menu #crm-qsearch > a {
+  box-sizing: border-box;
+  height: auto;
+  padding: 0.5rem 0.4rem;
+}
+#civicrm-menu input#crm-qsearch-input {
+  margin-block: 0;
+  padding-inline: 0.65rem;
+  height: 2.15rem;
+}
+/* Core assigns fixed backgrounds to both menu inputs, including the focused menu finder. */
+#civicrm-menu input:is(#crm-qsearch-input, #crm-menubar-drilldown) {
+  transition: none;
+  border: 1px solid var(--crm-input-border-color);
+  border-radius: var(--crm-input-border-radius);
+  background: var(--crm-input-bg-color);
+  color: var(--crm-input-color);
+  font-family: var(--crm-font);
+  font-size: 0.875rem;
+}
+#civicrm-menu input:is(#crm-qsearch-input, #crm-menubar-drilldown)::placeholder {
+  color: var(--crm-input-placeholder-color);
+  opacity: 1;
+}
+/* Inset focus rings stay visible beside the sidebar and within mobile flyouts. */
+#civicrm-menu a:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -3px;
+}
+#civicrm-menu input:is(#crm-qsearch-input, #crm-menubar-drilldown):focus-visible {
+  outline: 2px solid var(--crm-focus-color);
+  outline-offset: -2px;
+}
+/* Core controls the mobile drawer's position, disclosure and focus order. */
+@media (width < 768px) {
+  #crm-menubar-state:checked ~ #civicrm-menu {
+    background: var(--crm-menubar-bg);
+  }
+  #crm-menubar-state:checked ~ #civicrm-menu li > a {
+    text-align: start;
+    color: var(--crm-menubar-ink);
+  }
+  #crm-menubar-state:checked ~ #civicrm-menu li > a:is(:hover, :focus, .highlighted) {
+    background-color: var(--crm-menubar-accent);
+    color: #fff;
+  }
+  #crm-menubar-state:checked ~ #civicrm-menu ul {
+    background: var(--crm-menubar-dropdown-bg);
+  }
 }

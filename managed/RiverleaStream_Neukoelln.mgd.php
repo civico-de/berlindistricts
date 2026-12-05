@@ -14,8 +14,8 @@ return [
       'version' => 4,
       'values' => [
         'name' => 'neukoelln',
-        'label' => E::ts('Neukölln'),
-        'description' => E::ts('Neo-brutalist theme (Industrial variant). Electric orange accent with IBM Plex Sans.'),
+        'label' => E::ts('Neukölln · Orange'),
+        'description' => E::ts('The Neukölln theme in orange, with light and dark modes.'),
         'is_reserved' => TRUE,
         'extension' => E::SHORT_NAME,
         'file_prefix' => 'streams/neukoelln/',

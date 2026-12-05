@@ -1,6 +1,7 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { VARIANTS } from '../scripts/lib/stream-definitions.ts';
 import { readdirSync } from 'node:fs';
 
 /**
@@ -49,18 +50,18 @@ const VARIANT_IDS_2 = [
 ];
 
 const VARIANT_NAMES = {
-  nk1: 'Neukölln Industrial',
-  nk2: 'Neukölln Club',
-  nk3: 'Neukölln Digital',
-  pb1: 'Prenzlauer Berg Garden',
-  pb2: 'Prenzlauer Berg Atelier',
-  pb3: 'Prenzlauer Berg Nordic',
+  nk1: VARIANTS['neukoelln'].label,
+  nk2: VARIANTS['neukoelln-club'].label,
+  nk3: VARIANTS['neukoelln-digital'].label,
+  pb1: VARIANTS['prenzlauerberg'].label,
+  pb2: VARIANTS['prenzlauerberg-atelier'].label,
+  pb3: VARIANTS['prenzlauerberg-nordic'].label,
   kb1: 'Kreuzberg Protest',
   kb2: 'Kreuzberg Graffiti',
   kb3: 'Kreuzberg Zine',
-  mt1: 'Mitte Museum',
-  mt2: 'Mitte Bauhaus',
-  mt3: 'Mitte Galerie',
+  mt1: VARIANTS['mitte'].label,
+  mt2: VARIANTS['mitte-bauhaus'].label,
+  mt3: VARIANTS['mitte-galerie'].label,
   ch1: 'Charlottenburg Opera',
   ch2: 'Charlottenburg Kudamm',
   ch3: 'Charlottenburg Villa',
@@ -317,5 +318,35 @@ test.describe('District and concept pages', () => {
         expect(details, `${path} ${dark ? 'dark' : 'light'}`).toHaveLength(0);
       }
     });
+  }
+});
+
+test('color choices preserve the district layout', async ({ page }) => {
+  for (const [family, district] of [
+    ['nk', '01-neukoelln'],
+    ['pb', '02-prenzlauer-berg'],
+    ['mt', '04-mitte'],
+  ]) {
+    for (const path of [VARIANTS_PAGE, `/districts/${district}.html`]) {
+      await page.goto(path);
+      for (const dark of [false, true]) {
+        await setDarkMode(page, dark);
+        const layouts = await page.locator(`.variant-card.${family}`).evaluateAll((cards) =>
+          cards.map((card) =>
+            [card, ...card.querySelectorAll('*')].map((element) => {
+              const style = getComputedStyle(element);
+              return [
+                element.tagName, style.fontFamily, style.fontSize, style.fontWeight,
+                style.borderRadius, style.borderWidth, style.padding, style.margin,
+                style.display, style.boxShadow.replace(/rgba?\([^)]+\)/g, 'color'),
+              ];
+            }),
+          ),
+        );
+        expect(layouts).toHaveLength(3);
+        expect(layouts[1], `${path} / ${family} / ${dark}`).toEqual(layouts[0]);
+        expect(layouts[2], `${path} / ${family} / ${dark}`).toEqual(layouts[0]);
+      }
+    }
   }
 });

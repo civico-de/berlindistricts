@@ -21,6 +21,7 @@ import {
   CRM_CONTENT_SELECTOR,
   flush,
   login,
+  resolveFixturePath,
   setTheme,
   waitForCiviCRM,
 } from './lib/civi';
@@ -65,19 +66,19 @@ const PAGES: PageDef[] = [
   // Public-facing pages — captured anonymously
   {
     name: 'public-contribution',
-    path: '/civicrm/contribute/transact?reset=1&id=1',
+    path: '/civicrm/contribute/transact?reset=1&id={demoContribution}',
     frontend: true,
     optional: true,
   },
   {
     name: 'public-event-info',
-    path: '/civicrm/event/info?reset=1&id=1',
+    path: '/civicrm/event/info?reset=1&id={demoEvent}',
     frontend: true,
     optional: true,
   },
   {
     name: 'public-event-register',
-    path: '/civicrm/event/register?reset=1&id=1',
+    path: '/civicrm/event/register?reset=1&id={demoEvent}',
     frontend: true,
     optional: true,
   },
@@ -96,7 +97,12 @@ const PAGES: PageDef[] = [
 ];
 
 async function extractPage(page: Page, p: PageDef): Promise<boolean> {
-  await page.goto(`${BASE_URL}${p.path}`);
+  const path = resolveFixturePath(p.path);
+  if (!path) {
+    console.warn(`  Skipped ${p.name}: demo fixture missing`);
+    return false;
+  }
+  await page.goto(`${BASE_URL}${path}`);
   await waitForCiviCRM(page);
 
   const hasCrm = await page.locator(CRM_CONTENT_SELECTOR).count();

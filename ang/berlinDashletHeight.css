@@ -1,0 +1,22 @@
+.crm-dashlet-header berlin-dashlet-height label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  cursor: default;
+}
+
+.crm-dashlet-header berlin-dashlet-height select {
+  inline-size: auto;
+  min-block-size: 1.75rem;
+  margin: 0;
+}
+
+#civicrm-dashboard crm-dashlet.berlin-dashlet-sized > .crm-dashlet-content {
+  box-sizing: border-box;
+  block-size: var(--berlin-dashlet-height);
+  min-block-size: 0;
+  overflow: auto;
+}

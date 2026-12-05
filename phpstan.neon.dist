@@ -1,6 +1,6 @@
 parameters:
 	level: 10
-	phpVersion: 80200
+	phpVersion: 80300
 	# Runtime checks on decoded JSON / APIv4 rows must not be reported as
 	# redundant; PEAR-era PHPDocs lie (a documented "array" can be a PEAR_Error).
 	treatPhpDocTypesAsCertain: false
@@ -8,6 +8,7 @@ parameters:
 	# path that reads it before writing it; APIv4 action parameters are exempt.
 	checkUninitializedProperties: true
 	paths:
+		- Civi
 		- managed
 		- berlinstreams.php
 		- demo/seed.php

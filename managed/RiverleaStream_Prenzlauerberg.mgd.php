@@ -14,8 +14,8 @@ return [
       'version' => 4,
       'values' => [
         'name' => 'prenzlauerberg',
-        'label' => E::ts('Prenzlauer Berg'),
-        'description' => E::ts('Glassmorphism theme (Garden variant). Emerald accent with Geist font.'),
+        'label' => E::ts('Prenzlauer Berg · Emerald'),
+        'description' => E::ts('The Prenzlauer Berg theme in emerald, with light and dark modes.'),
         'is_reserved' => TRUE,
         'extension' => E::SHORT_NAME,
         'file_prefix' => 'streams/prenzlauerberg/',

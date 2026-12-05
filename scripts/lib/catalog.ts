@@ -10,32 +10,24 @@ export const STREAMS = Object.keys(VARIANTS);
 
 export const DARK_MODES = ['light', 'dark'] as const;
 
-const FAMILY_LABELS: Record<string, string> = {
-  neukoelln: 'Neukölln',
-  prenzlauerberg: 'Prenzlauer Berg',
-  mitte: 'Mitte',
-};
-
 export interface StreamMeta {
   id: string;
   label: string;
   family: string;
+  color: string;
   accent: string;
 }
 
-export const STREAM_META: StreamMeta[] = STREAMS.map((id) => ({
-  id,
-  label: VARIANTS[id].label,
-  family: FAMILY_LABELS[VARIANTS[id].base] ?? VARIANTS[id].base,
-  accent: VARIANTS[id].light.accent,
-}));
+export const STREAM_META: StreamMeta[] = STREAMS.map((id) => {
+  const { label, light } = VARIANTS[id];
+  const [family, color] = label.split(' · ');
+  return { id, label, family, color, accent: light.accent };
+});
 
-export const FAMILIES: Array<{ label: string; streams: StreamMeta[] }> = Object.keys(
-  THEME_BASES,
-).map((base) => ({
-  label: FAMILY_LABELS[base] ?? base,
-  streams: STREAM_META.filter((s) => VARIANTS[s.id].base === base),
-}));
+export const FAMILIES = Object.keys(THEME_BASES).map((id) => {
+  const streams = STREAM_META.filter((stream) => VARIANTS[stream.id].base === id);
+  return { id, label: streams[0].family, streams };
+});
 
 export interface PageDef {
   name: string;
@@ -43,12 +35,19 @@ export interface PageDef {
   desc: string;
   /** Skip (instead of fail) when the route/fixture is missing. */
   optional?: boolean;
+  publicSelector?: string;
 }
 
 export const MEMBERSHIP_TYPES: PageDef = {
   name: 'admin-membership-types',
   path: '/civicrm/admin/member/membershipType?reset=1',
   desc: 'Membership types (AdminUI SearchKit display)',
+};
+
+export const ACCOUNT_MENU: PageDef = {
+  name: 'account-menu',
+  path: MEMBERSHIP_TYPES.path,
+  desc: 'Personal account menu and appearance setting',
 };
 
 export const MEMBERSHIP_TYPES_TABLE =
@@ -59,6 +58,7 @@ export const MEMBERSHIP_TYPES_TABLE =
 // (external_identifier "berlinstreams-demo", see scripts/setup-fixtures.ts).
 export const PAGES: PageDef[] = [
   MEMBERSHIP_TYPES,
+  ACCOUNT_MENU,
   { name: 'dashboard', path: '/civicrm/dashboard?reset=1', desc: 'Dashboard with dashlets' },
   {
     name: 'contact',
@@ -131,20 +131,23 @@ export const PAGES: PageDef[] = [
   // Public-facing pages (theme_frontend applies)
   {
     name: 'public-contribution',
-    path: '/civicrm/contribute/transact?reset=1&id=1',
+    path: '/civicrm/contribute/transact?reset=1&id={demoContribution}',
     desc: 'Public contribution page',
+    publicSelector: '.crm-contribution-main-form-block input[name^="price_"]',
     optional: true,
   },
   {
     name: 'public-event-info',
-    path: '/civicrm/event/info?reset=1&id=1',
+    path: '/civicrm/event/info?reset=1&id={demoEvent}',
     desc: 'Public event info',
+    publicSelector: '.crm-event-info-form-block',
     optional: true,
   },
   {
     name: 'public-event-register',
-    path: '/civicrm/event/register?reset=1&id=1',
+    path: '/civicrm/event/register?reset=1&id={demoEvent}',
     desc: 'Public event registration',
+    publicSelector: '.crm-event-register-form-block input[name="first_name"]',
     optional: true,
   },
 ];

@@ -14,8 +14,8 @@ return [
       'version' => 4,
       'values' => [
         'name' => 'prenzlauerberg-nordic',
-        'label' => E::ts('Prenzlauer Berg Nordic'),
-        'description' => E::ts('Glassmorphism theme (Nordic variant). Ocean blue accent, Scandinavian minimal.'),
+        'label' => E::ts('Prenzlauer Berg · Blue'),
+        'description' => E::ts('The Prenzlauer Berg theme in blue, with light and dark modes.'),
         'is_reserved' => TRUE,
         'extension' => E::SHORT_NAME,
         'file_prefix' => 'streams/prenzlauerberg-nordic/',

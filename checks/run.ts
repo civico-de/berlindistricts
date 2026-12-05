@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 
 /**
- * Berlin Streams check runner.
+ * Berlin Districts check runner.
  *
  *   npm run check                  run all checks
  *   npm run check -- --only drift  run one check

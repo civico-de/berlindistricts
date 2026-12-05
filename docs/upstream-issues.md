@@ -1,6 +1,6 @@
 # Upstream-Befunde — Issue-Kandidaten für Riverlea / CiviCRM Core
 
-Beim Theming und Testen der Berlin Streams gefundene Upstream-Probleme.
+Beim Theming und Testen der Berlin Districts gefundene Upstream-Probleme.
 Jeder Eintrag hat lokal einen Workaround; Ziel ist, sie zu melden (Riverlea:
 https://lab.civicrm.org/extensions/riverlea / Core: lab.civicrm.org/dev/core)
 und die Workarounds nach dem Fix zurückzubauen.
@@ -113,8 +113,7 @@ gerendert wird „Home »CiviCRM".
 
 **Vorschlag upstream:** Abstände als `margin`/`padding` am `::before`
 statt als Spaces im `content`-String.
-**Workaround:** Shared-Block im Generator ersetzt den Separator
-(`\203A` mit `margin: 0 0.5em`, mode-aware Text-Ink mit Opacity).
+**Workaround:** Berlin Districts zeichnet den dekorativen Pfeil mit CSS-Rahmen. Flex-Abstände trennen ihn von den Einträgen und halten ihn beim Umbruch beim zugehörigen Eintrag.
 
 ## 9. Riverlea StyleLoader: Cache-Buster ignoriert Datei-mtimes
 

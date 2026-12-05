@@ -1,4 +1,4 @@
-/* Mitte dark mode */
+/* Mitte · Navy dark mode */
 
 :root {
 /* COLOUR NAMES */
@@ -43,6 +43,9 @@
   --crm-alert-info-border-color: #90caf9;
   --crm-alert-info-text-color: #e2e2f0;
 
+  --crm-input-toggle-disabled-bg: #9494a1;
+  --crm-input-toggle-enabled-bg: #9fa8da;
+
 /* MENUBAR (own vars — Riverlea has none, docs/upstream-issues.md #2) */
   --crm-menubar-bg: #121212;
   --crm-menubar-ink: #e2e2f0;
@@ -50,7 +53,7 @@
   --crm-menubar-dropdown-bg: #1e1e2a;
 
 /* SHADOWS */
-  --crm-shadow-popup: 0 4px 20px rgba(0,0,0,0.25);
+  --crm-shadow-popup: 0 4px 20px rgb(0 0 0 / 25%);
 
 /* BACKGROUNDS */
   --crm-heading-bg-color: var(--crm-c-gray-800);

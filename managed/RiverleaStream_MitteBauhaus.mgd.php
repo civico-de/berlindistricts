@@ -14,8 +14,8 @@ return [
       'version' => 4,
       'values' => [
         'name' => 'mitte-bauhaus',
-        'label' => E::ts('Mitte Bauhaus'),
-        'description' => E::ts('Swiss modern theme (Bauhaus variant). Red + yellow accent, modernist heritage.'),
+        'label' => E::ts('Mitte · Red'),
+        'description' => E::ts('The Mitte theme in red, with light and dark modes.'),
         'is_reserved' => TRUE,
         'extension' => E::SHORT_NAME,
         'file_prefix' => 'streams/mitte-bauhaus/',

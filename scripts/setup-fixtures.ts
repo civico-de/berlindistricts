@@ -7,22 +7,8 @@
  * Usage: npm run fixtures
  */
 
-import { assertInstanceUp, cv } from './lib/civi';
+import { assertInstanceUp, cv, DEMO_TITLES, findDemoRecord } from './lib/civi';
 import { errorSummary } from './lib/errors';
-
-const AFFORM_LAYOUT = `<af-form ctrl="afform">
-  <af-entity data="{contact_type: 'Individual', source: 'berlinstreams-demo'}" type="Contact" name="Individual1" label="Individual 1" actions="{create: true, update: false}" security="RBAC" />
-  <fieldset af-fieldset="Individual1" class="af-container" af-title="Berlin Streams Demo Form">
-    <af-field name="first_name" />
-    <af-field name="last_name" />
-    <af-field name="email_primary.email" defn="{required: true}" />
-    <af-field name="gender_id" />
-    <af-field name="birth_date" />
-    <af-field name="do_not_email" />
-    <af-field name="preferred_communication_method" />
-  </fieldset>
-  <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()">Submit</button>
-</af-form>`;
 
 type Row = Record<string, unknown>;
 
@@ -48,34 +34,22 @@ function rowId(row: Row | undefined, entityAction: string): number {
   return id;
 }
 
-function installAfform(): void {
-  api4('Afform.save', {
-    records: [
-      {
-        name: 'berlinstreamsDemo',
-        title: 'Berlin Streams Demo',
-        description: 'Fixture form with common field types for theme testing',
-        type: 'form',
-        server_route: 'civicrm/berlinstreams-demo',
-        permission: ['*always allow*'],
-        layout: AFFORM_LAYOUT,
-      },
-    ],
-    layoutFormat: 'html',
-  });
-  console.log('✅ Afform fixture "berlinstreams-demo" installed');
+function existingDemoId(entity: keyof typeof DEMO_TITLES): number | undefined {
+  const record = findDemoRecord(entity);
+  if (record && record.title !== DEMO_TITLES[entity]) {
+    api4(`${entity}.update`, { where: [['id', '=', record.id]], values: { title: DEMO_TITLES[entity] } });
+  }
+  return record?.id;
 }
 
 function ensureContributionPage(): void {
-  let pageId: number;
-  const rows = api4('ContributionPage.get', { select: ['id', 'title'], limit: 1 });
-  if (rows.length > 0) {
-    pageId = rowId(rows[0], 'ContributionPage.get');
-    console.log(`✅ Contribution page exists: ${JSON.stringify(rows[0])}`);
+  let pageId = existingDemoId('ContributionPage');
+  if (pageId !== undefined) {
+    console.log(`✅ Contribution page exists: id ${pageId}`);
   } else {
     const created = api4('ContributionPage.create', {
       values: {
-        title: 'Berlin Streams Demo Spende',
+        title: DEMO_TITLES.ContributionPage,
         financial_type_id: 1,
         is_active: true,
         is_monetary: true,
@@ -87,9 +61,13 @@ function ensureContributionPage(): void {
       },
     });
     pageId = rowId(created[0], 'ContributionPage.create');
-    console.log(`✅ Contribution page created: id ${pageId} (page lists assume id 1)`);
+    console.log(`✅ Contribution page created: id ${pageId}`);
   }
 
+  api4('PriceSet.update', {
+    where: [['name', '=', 'berlinstreams_demo_amounts'], ['title', '=', 'Berlin Streams Demo Amounts']],
+    values: { title: 'Berlin Districts Demo Amounts' },
+  });
   // Without a price set the public form fatals (isMembershipPriceSet() on null)
   const linked = api4('PriceSetEntity.get', {
     where: [
@@ -105,7 +83,7 @@ function ensureContributionPage(): void {
   const priceSet = api4('PriceSet.create', {
     values: {
       name: 'berlinstreams_demo_amounts',
-      title: 'Berlin Streams Demo Amounts',
+      title: 'Berlin Districts Demo Amounts',
       extends: [2], // CiviContribute
       financial_type_id: 1,
       is_active: true,
@@ -193,26 +171,39 @@ function ensureProfilePage(): void {
 }
 
 function ensureEvent(): void {
-  const rows = api4('Event.get', { select: ['id', 'title'], limit: 1 });
-  if (rows.length > 0) {
-    console.log(`✅ Event exists: ${JSON.stringify(rows[0])}`);
-    return;
+  let eventId = existingDemoId('Event');
+  if (eventId === undefined) {
+    const start = new Date();
+    start.setMonth(start.getMonth() + 1);
+    const rows = api4('Event.create', {
+      values: {
+        title: DEMO_TITLES.Event,
+        event_type_id: 1,
+        start_date: start.toISOString().slice(0, 10) + ' 18:00:00',
+        is_active: true,
+        is_public: true,
+        is_online_registration: true,
+        is_monetary: false,
+        summary: 'Fixture event for theme testing — public info + registration pages.',
+      },
+    });
+    eventId = rowId(rows[0], 'demo event');
   }
-  const start = new Date();
-  start.setMonth(start.getMonth() + 1);
-  const created = api4('Event.create', {
-    values: {
-      title: 'Berlin Streams Demo Event',
-      event_type_id: 1,
-      start_date: start.toISOString().slice(0, 10) + ' 18:00:00',
-      is_active: true,
-      is_public: true,
-      is_online_registration: true,
-      is_monetary: false,
-      summary: 'Fixture event for theme testing — public info + registration pages.',
-    },
+  const profiles = api4('UFGroup.get', {
+    select: ['id'],
+    where: [['name', '=', 'event_registration'], ['is_active', '=', true]],
   });
-  console.log(`✅ Event created: id ${rowId(created[0], 'Event.create')} (page lists assume id 1)`);
+  const join = {
+    entity_table: 'civicrm_event',
+    entity_id: eventId,
+    module: 'CiviEvent',
+    uf_group_id: rowId(profiles[0], 'event_registration profile'),
+    weight: 1,
+  };
+  api4('UFJoin.save', {
+    match: Object.keys(join),
+    records: [{ ...join, is_active: true }],
+  });
 }
 
 /** ASCII slug for fixture e-mail addresses (Ayşe → ayse). */
@@ -377,85 +368,6 @@ function ensureSampleData(): void {
   );
 }
 
-/**
- * Saved search + table display + Afform route at /civicrm/berlinstreams-searchkit.
- */
-function ensureSearchkitDemo(): void {
-  const search = api4('SavedSearch.save', {
-    records: [
-      {
-        name: 'berlinstreams_contacts',
-        label: 'Berlin Streams Kontakte',
-        api_entity: 'Contact',
-        api_params: {
-          version: 4,
-          select: [
-            'id',
-            'sort_name',
-            'contact_type:label',
-            'email_primary.email',
-            'address_primary.city',
-            'created_date',
-          ],
-          orderBy: {},
-          where: [['is_deleted', '=', false]],
-        },
-      },
-    ],
-    match: ['name'],
-  });
-
-  api4('SearchDisplay.save', {
-    records: [
-      {
-        name: 'berlinstreams_contacts_table',
-        label: 'Berlin Streams Kontakte',
-        saved_search_id: rowId(search[0], 'SavedSearch.save'),
-        type: 'table',
-        settings: {
-          actions: true,
-          limit: 15,
-          classes: ['table', 'table-striped'],
-          pager: { show_count: true, expose_limit: true },
-          sort: [['sort_name', 'ASC']],
-          columns: [
-            {
-              type: 'field',
-              key: 'sort_name',
-              label: 'Name',
-              sortable: true,
-              link: { entity: 'Contact', action: 'view', join: '', target: '' },
-            },
-            { type: 'field', key: 'contact_type:label', label: 'Typ', sortable: true },
-            { type: 'field', key: 'email_primary.email', label: 'E-Mail', sortable: true },
-            { type: 'field', key: 'address_primary.city', label: 'Stadt', sortable: true },
-            { type: 'field', key: 'created_date', label: 'Erstellt', sortable: true },
-          ],
-        },
-      },
-    ],
-    match: ['name'],
-  });
-
-  api4('Afform.save', {
-    records: [
-      {
-        name: 'berlinstreamsSearchkit',
-        title: 'Berlin Streams SearchKit Demo',
-        description: 'Fixture: SearchKit table display for theme testing',
-        type: 'search',
-        server_route: 'civicrm/berlinstreams-searchkit',
-        permission: ['access CiviCRM'],
-        layout: `<div af-fieldset="">
-  <crm-search-display-table search-name="berlinstreams_contacts" display-name="berlinstreams_contacts_table"></crm-search-display-table>
-</div>`,
-      },
-    ],
-    layoutFormat: 'html',
-  });
-  console.log('✅ SearchKit fixture installed (/civicrm/berlinstreams-searchkit)');
-}
-
 function reportDressCode(): void {
   try {
     const rows = api4('Extension.get', {
@@ -476,12 +388,13 @@ function reportDressCode(): void {
 
 function main(): void {
   assertInstanceUp();
-  installAfform();
+  cv('scr ext/berlinstreams/demo/seed.php check');
   ensureContributionPage();
   ensureEvent();
   ensureProfilePage();
   ensureSampleData();
-  ensureSearchkitDemo();
+  console.log(cv('scr ext/berlinstreams/demo/seed.php content').trim());
+  console.log(cv('scr ext/berlinstreams/demo/seed.php pages').trim());
   reportDressCode();
   cv('flush');
   console.log('\nFixtures done. Re-run "npm run extract" / "npm run test:visual" to include them.');

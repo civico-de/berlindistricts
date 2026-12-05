@@ -3,7 +3,7 @@
  * Generate standalone design pages: extracted CiviCRM HTML (absolute URLs to
  * the Docker instance's CSS) with the stream CSS injected on top.
  *
- * Prerequisites: Docker running on localhost:8080
+ * Prerequisites: the CiviKitchen dev stack used for extraction
  *
  * Usage: node scripts/generate-design-pages.js [stream-name]
  *   Default: neukoelln
@@ -15,6 +15,8 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { resolve, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
 import process from 'node:process';
+import { VARIANTS } from './lib/stream-definitions.ts';
+import { BASE_URL } from './lib/civi.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -32,19 +34,20 @@ function main() {
     console.error('No extracted HTML found. Run: npm run extract');
     process.exit(1);
   }
-  if (!existsSync(resolve(STREAM_DIR, '_main.css'))) {
+  if (!Object.hasOwn(VARIANTS, streamName) || !existsSync(resolve(STREAM_DIR, '_main.css'))) {
     console.error(`Stream "${streamName}" not found at ${STREAM_DIR}`);
     process.exit(1);
   }
 
+  const { label } = VARIANTS[streamName];
   mkdirSync(OUT_DIR, { recursive: true });
 
   const streamCss = readFileSync(resolve(STREAM_DIR, '_main.css'), 'utf-8');
   const darkCss = existsSync(resolve(STREAM_DIR, '_dark.css'))
     ? readFileSync(resolve(STREAM_DIR, '_dark.css'), 'utf-8')
     : '';
-  const fontsCss = existsSync(resolve(STREAM_DIR, 'fonts.css'))
-    ? readFileSync(resolve(STREAM_DIR, 'fonts.css'), 'utf-8')
+  const fontLink = existsSync(resolve(STREAM_DIR, 'fonts.css'))
+    ? `<link rel="stylesheet" href="../../streams/${streamName}/fonts.css">`
     : '';
 
   const htmlFiles = readdirSync(HTML_DIR).filter((f) => f.endsWith('.html'));
@@ -58,10 +61,8 @@ function main() {
     let rawHtml = readFileSync(resolve(HTML_DIR, file), 'utf-8');
 
     const injection = `
-  <!-- Berlin Streams: ${streamName} -->
-  <style id="stream-fonts">
-${fontsCss}
-  </style>
+  <!-- Berlin Districts: ${label} -->
+  ${fontLink}
   <style id="stream-css">
 ${streamCss}
   </style>
@@ -89,11 +90,11 @@ ${darkCss}
 
     const toolbarHtml = `
   <div class="design-toolbar">
-    <span style="font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">BS</span>
-    <span class="label">Stream:</span>
-    <span style="color:#ff8a65;font-weight:600;">${streamName}</span>
-    <span class="label">Page:</span>
-    <select onchange="location.href=this.value+'.html'">
+    <span style="font-weight:700;letter-spacing:0.05em;text-transform:uppercase;">Berlin Districts</span>
+    <span class="label">Theme · Color</span>
+    <span style="color:#ff8a65;font-weight:600;">${label}</span>
+    <label class="label" for="design-page">Page</label>
+    <select id="design-page" onchange="location.href=this.value+'.html'">
       ${htmlFiles
         .map((f) => {
           const n = basename(f, '.html');
@@ -133,7 +134,7 @@ ${darkCss}
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${streamName} — Berlin Streams Design</title>
+  <title>${label} — Berlin Districts</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; }
     h1 { font-size: 1.8rem; margin-bottom: 4px; }
@@ -146,22 +147,21 @@ ${darkCss}
   </style>
 </head>
 <body>
-  <h1>${streamName}</h1>
-  <p class="sub">${pageList.length} CiviCRM pages — requires Docker on localhost:8080 for CSS/fonts</p>
+  <h1>${label}</h1>
+  <p class="sub">${pageList.length} CiviCRM pages</p>
   <div class="grid">
     ${pageList.map((p) => `<a class="card" href="${p}.html">${p}</a>`).join('\n    ')}
   </div>
   <div class="note">
-    These pages load CSS from Docker (localhost:8080). Make sure the container is running.<br>
-    The stream CSS (${streamName}) is injected inline. Edit <code>streams/${streamName}/_main.css</code> and regenerate with <code>npm run design</code>.
+    These pages load styles and fonts from the CiviCRM instance used for extraction.<br>
+    The theme CSS (${label}) is injected inline. Edit <code>streams/${streamName}/_main.css</code> and regenerate with <code>npm run design</code>.
   </div>
 </body>
 </html>`;
 
   writeFileSync(resolve(OUT_DIR, 'index.html'), indexHtml);
   console.log(`\n  index.html`);
-  console.log(`\nDone. Open: http://localhost:8789/design/${streamName}/index.html`);
-  console.log('(requires Docker on :8080 and HTTP server on :8789)');
+  console.log(`\nDone. Open: ${BASE_URL}/ext/berlinstreams/design/${streamName}/index.html`);
 }
 
 main();

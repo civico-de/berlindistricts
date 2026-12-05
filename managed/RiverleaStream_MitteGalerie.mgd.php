@@ -14,8 +14,8 @@ return [
       'version' => 4,
       'values' => [
         'name' => 'mitte-galerie',
-        'label' => E::ts('Mitte Galerie'),
-        'description' => E::ts('Swiss modern theme (Galerie variant). Sage green accent, gallery-minimal.'),
+        'label' => E::ts('Mitte · Sage'),
+        'description' => E::ts('The Mitte theme in sage, with light and dark modes.'),
         'is_reserved' => TRUE,
         'extension' => E::SHORT_NAME,
         'file_prefix' => 'streams/mitte-galerie/',

@@ -14,8 +14,8 @@ return [
       'version' => 4,
       'values' => [
         'name' => 'prenzlauerberg-atelier',
-        'label' => E::ts('Prenzlauer Berg Atelier'),
-        'description' => E::ts('Glassmorphism theme (Atelier variant). Lavender accent, creative design-tool feel.'),
+        'label' => E::ts('Prenzlauer Berg · Violet'),
+        'description' => E::ts('The Prenzlauer Berg theme in violet, with light and dark modes.'),
         'is_reserved' => TRUE,
         'extension' => E::SHORT_NAME,
         'file_prefix' => 'streams/prenzlauerberg-atelier/',

@@ -1,6 +1,4 @@
-# Weekly browser run, kept out of ci.yml so pushes stay fast. Only the mockup
-# spec runs here (needs no CiviCRM); visual-regression and accessibility-live
-# need a live stack and stay a local task.
+# Weekly browser checks cover the mockups and authenticated desktop/mobile navigation.
 name: Compatibility
 
 on:
@@ -19,3 +17,7 @@ jobs:
       playwright: true       # runs `bun run test:e2e`
       bun: true
       check_template: false  # ci.yml already checks drift on every push
+      composer_app_repositories: berlinnav
+    secrets:
+      composer_app_id: ${{ vars.CIVICO_APP_CLIENT_ID }}
+      composer_app_private_key: ${{ secrets.CIVICO_APP_KEY }}

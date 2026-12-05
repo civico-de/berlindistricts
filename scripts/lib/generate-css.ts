@@ -1,9 +1,11 @@
 /**
- * Pure CSS/managed-record generation for Berlin Streams.
+ * Pure CSS/managed-record generation for Berlin Districts.
  * Kept side-effect free so checks and comparison tools can import it.
  */
 
 import { compositeOver, formatRgba, parseColor } from '../../checks/lib/color';
+import { navigationDesign } from './navigation-design';
+import { formTableDesign } from './form-table-design';
 import { THEME_BASES, type StreamVariant, type ThemeBase } from './stream-definitions';
 
 /** `share` of `color` over `base`, as an opaque hex the contrast check can read. */
@@ -33,6 +35,11 @@ export function generateMainCSS(variant: StreamVariant): string {
 */
 
 :root {
+  --crm-menubar-bg: ${c.gray900};
+  --crm-menubar-ink: #fff;
+  --crm-menubar-accent: ${c.accent};
+  --crm-menubar-dropdown-bg: ${c.gray800};
+
 /* COLOUR NAMES */
   --crm-c-gray-900: ${c.gray900};
   --crm-c-gray-800: ${c.gray800};
@@ -77,6 +84,7 @@ ${opt(c.yellowLight, '--crm-c-yellow-light')}  --crm-c-teal: ${c.accent};
   --crm-primary-hover-color: ${c.accentHover};
   --crm-primary-text-color: #ffffff;
   --crm-secondary-color: ${c.secondary};
+  --crm-secondary-hover-text-color: ${c.secondaryHoverText ?? '#ffffff'};
   --crm-secondary-text-color: ${c.secondaryText ?? '#ffffff'};
   --crm-success-color: ${c.success};
   --crm-success-text-color: #ffffff;
@@ -345,19 +353,96 @@ td,
   color: var(--crm-text-color);
 }
 
-/* Standalone breadcrumb: core separates crumbs with content " \\BB " —
-   the trailing space of generated inline content collapses, rendering
-   "Home »CiviCRM". Explicit margins instead, separator in muted ink. */
-.crm-container nav.breadcrumb ol li:not(:first-child)::before {
-  content: "\\203A";
-  margin: 0 0.5em;
-  /* muted via opacity on the mode-aware text ink — there is no dedicated
-     muted-text token, and --crm-secondary-text-color is button ink */
-  color: var(--crm-text-color);
-  opacity: 0.55;
+/* Standalone and Afform supply their own page titles. */
+#crm-container :is(h1.crm-page-title, h1[crm-page-title]) {
+  font-size: clamp(1.75rem, 2.8vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-block: 0.55em 0.6em;
+  overflow-wrap: anywhere;
+  ${base.pageTitleStyle}
 }
-.crm-container nav.breadcrumb > ol {
-  margin: 0.5rem 0;
+#crm-container .af-markup > .help {
+  color: var(--crm-text-color);
+  background: color-mix(in srgb, var(--crm-focus-color) 6%, var(--crm-container-bg-color));
+  border-inline-start: 3px solid var(--crm-focus-color);
+  border-radius: var(--crm-form-block-border-radius);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding: 0.75rem 1rem;
+}
+#crm-container .af-markup > .help p {
+  color: inherit;
+  margin-block: 0;
+}
+#crm-container .af-markup > .help p + p {
+  margin-block-start: 0.5rem;
+}
+.crm-standalone #crm-container.crm-public {
+  box-sizing: border-box;
+  max-width: 62rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Standalone outputs an ordered breadcrumb trail above the page title. */
+#crm-container > nav.breadcrumb {
+  margin-block: 0.75rem 0.25rem;
+  padding: 0;
+  color: var(--crm-text-color);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+#crm-container > nav.breadcrumb > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#crm-container > nav.breadcrumb li {
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+/* Draw a decorative chevron so list navigation announces only the destinations. */
+#crm-container > nav.breadcrumb li + li::before {
+  content: "";
+  align-self: flex-start;
+  flex: none;
+  inline-size: 0.4em;
+  block-size: 0.4em;
+  margin-block-start: 0.85em;
+  border-block-start: 1px solid currentcolor;
+  border-inline-end: 1px solid currentcolor;
+  transform: rotate(45deg);
+}
+#crm-container > nav.breadcrumb:dir(rtl) li + li::before {
+  transform: rotate(-45deg);
+}
+#crm-container > nav.breadcrumb :is(a, [aria-current]) {
+  display: inline-block;
+  box-sizing: border-box;
+  min-block-size: 1.75rem;
+  padding-block: 0.25rem;
+  overflow-wrap: anywhere;
+}
+#crm-container > nav.breadcrumb a {
+  color: var(--crm-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+#crm-container > nav.breadcrumb a:focus-visible {
+  outline: 2px solid var(--crm-focus-color);
+  outline-offset: 2px;
+}
+#crm-container > nav.breadcrumb [aria-current] {
+  color: var(--crm-text-color);
+  font-weight: 600;
 }
 
 /* Links and <summary> inside tinted boxes (help/alerts/messages) inherit
@@ -399,15 +484,6 @@ ${(['success', 'warning', 'danger', 'info'] as const)
     return `${rows.join(',\n')} {\n  background-color: var(--crm-alert-${k}-row-hover-color);\n}\n`;
   })
   .join('')}
-/* SearchKit's select-all button inks itself with --crm-text-color, which
-   vanishes on dark table headers; follow the header ink. */
-#bootstrap-theme .crm-search-display th.crm-search-result-select button.btn {
-  background: color-mix(in srgb, var(--crm-table-header-color) 15%, transparent);
-  color: var(--crm-table-header-color);
-}
-#bootstrap-theme .crm-search-display th.crm-search-result-select button.btn i.crm-i {
-  color: inherit;
-}
 /* Riverlea leaves placeholders at the browser grey, which stays dark in dark mode. */
 .crm-container ::placeholder {
   color: var(--crm-input-placeholder-color);
@@ -423,7 +499,21 @@ ${(['success', 'warning', 'danger', 'info'] as const)
 .crm-container table.form-layout-compressed th {
   color: inherit;
 }
-${base.customCSS ? `\n${base.customCSS(variant.light).trim()}\n` : ''}`);
+/* SmartMenus paints both the list and each link with Core's menubar tokens. */
+:where(.berlinnav-vertical) #civicrm-menu-nav {
+  --crm-menubar-color: var(--crm-menubar-bg);
+  --crm-menubar-item-color: var(--crm-menubar-bg);
+  --crm-menubar-text-color: var(--crm-menubar-ink);
+  --crm-menubar-highlight-color: var(--crm-menubar-accent);
+  --crm-menubar-highlight-text-color: #fff;
+  background-color: var(--crm-menubar-bg);
+}
+:where(.berlinnav-vertical) #civicrm-menu ul {
+  --crm-menubar-item-color: var(--crm-menubar-dropdown-bg);
+}
+${formTableDesign}
+${base.customCSS ? `\n${base.customCSS(variant.light).trim()}\n` : ''}
+${navigationDesign}`);
 }
 
 /**
@@ -456,8 +546,7 @@ export function dedupeRootVars(css: string): string {
 
 /** Family design vars (base) + original-specific fine-tuning (variant). */
 function extraVarLines(base: ThemeBase, variant: StreamVariant): string {
-  const merged = { ...(base.extraVars?.(variant.light) ?? {}), ...(variant.extraVars ?? {}) };
-  const entries = Object.entries(merged);
+  const entries = Object.entries(base.extraVars?.(variant.light) ?? {});
   if (entries.length === 0) {
     return '';
   }
@@ -499,7 +588,7 @@ export function generateDarkCSS(variant: StreamVariant): string {
 /* EMPHASIS COLOURS */
   --crm-primary-color: ${d.accent};
   --crm-primary-hover-color: ${d.accent};
-${opt(d.secondary, '--crm-secondary-color')}${opt(d.secondaryText, '--crm-secondary-text-color')}  --crm-success-color: ${d.success};
+${opt(d.secondaryHoverText, '--crm-secondary-hover-text-color')}${opt(d.secondary, '--crm-secondary-color')}${opt(d.secondaryText, '--crm-secondary-text-color')}  --crm-success-color: ${d.success};
   --crm-warning-color: ${d.warning};
   --crm-danger-color: ${d.danger};
   --crm-info-color: ${d.info};
@@ -515,6 +604,9 @@ ${(['success', 'warning', 'danger', 'info'] as const)
       `  --crm-alert-${k}-text-color: ${d.textColor};\n`,
   )
   .join('')}
+  --crm-input-toggle-disabled-bg: ${tint(d.textColor, d.containerBg, 0.6)};
+  --crm-input-toggle-enabled-bg: ${d.accentFg};
+
 /* MENUBAR (own vars — Riverlea has none, docs/upstream-issues.md #2) */
   --crm-menubar-bg: ${d.gray900};
   --crm-menubar-ink: ${d.textColor};
@@ -522,7 +614,7 @@ ${(['success', 'warning', 'danger', 'info'] as const)
   --crm-menubar-dropdown-bg: ${d.gray800};
 
 /* SHADOWS */
-  --crm-shadow-popup: ${d.shadowPopup ?? base.shadowPopup};
+  --crm-shadow-popup: ${base.darkShadowPopup};
 
 /* BACKGROUNDS */
   --crm-heading-bg-color: var(--crm-c-gray-800);

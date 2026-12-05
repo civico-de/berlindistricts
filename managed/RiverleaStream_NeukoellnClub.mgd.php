@@ -14,8 +14,8 @@ return [
       'version' => 4,
       'values' => [
         'name' => 'neukoelln-club',
-        'label' => E::ts('Neukölln Club'),
-        'description' => E::ts('Neo-brutalist theme (Club variant). Hot magenta accent, Berlin nightlife energy.'),
+        'label' => E::ts('Neukölln · Magenta'),
+        'description' => E::ts('The Neukölln theme in magenta, with light and dark modes.'),
         'is_reserved' => TRUE,
         'extension' => E::SHORT_NAME,
         'file_prefix' => 'streams/neukoelln-club/',

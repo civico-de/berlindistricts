@@ -17,11 +17,14 @@ declare global {
   }
 }
 
+export const COMPOSE_PROJECT = process.env.CK_COMPOSE_PROJECT ?? process.env.COMPOSE_PROJECT_NAME ?? 'berlinstreams';
 export const BASE_URL =
-  process.env.BASE_URL ?? `http://localhost:${process.env.BERLINSTREAMS_PORT ?? '8080'}`;
-export const COMPOSE_PROJECT = process.env.CK_COMPOSE_PROJECT ?? 'berlinstreams';
-export const ADMIN_USER = process.env.CIVI_ADMIN_USER ?? 'admin';
-export const ADMIN_PASS = process.env.CIVI_ADMIN_PASS ?? 'admin';
+  process.env.BASE_URL ??
+  process.env.CIVICRM_BASE_URL ??
+  process.env.CIVIKITCHEN_SITE_URL ??
+  `http://${COMPOSE_PROJECT}.localhost`;
+export const ADMIN_USER = process.env.CIVI_ADMIN_USER ?? process.env.DEMO_USER ?? 'admin';
+export const ADMIN_PASS = process.env.CIVI_ADMIN_PASS ?? process.env.DEMO_PASS ?? 'admin';
 
 /** Selector matching "some CiviCRM content rendered" across page types. */
 export const CRM_CONTENT_SELECTOR =
@@ -47,12 +50,46 @@ export function cv(cmd: string, opts: { timeout?: number; input?: string } = {})
   return execDocker(`cd /var/www/html && cv ${cmd}`, opts);
 }
 
+export const DEMO_TITLES = {
+  Event: 'Berlin Districts Demo Event',
+  ContributionPage: 'Berlin Districts Demo Spende',
+} as const;
+
+export function findDemoRecord(entity: keyof typeof DEMO_TITLES): { id: number; title: string } | undefined {
+  const title = DEMO_TITLES[entity];
+  const titles = [title, title.replace('Berlin Districts', 'Berlin Streams')];
+  const rows: unknown = JSON.parse(cv(`api4 ${entity}.get --in=json`, {
+    input: JSON.stringify({ select: ['id', 'title'], where: [['title', 'IN', titles]], limit: 2 }),
+  }));
+  if (!Array.isArray(rows) || rows.length > 1) throw new Error(`Expected at most one fixture for ${title}`);
+  if (rows.length === 0) return undefined;
+  const row: unknown = rows[0];
+  if (!row || typeof row !== 'object' || !('id' in row) || typeof row.id !== 'number' ||
+    !('title' in row) || typeof row.title !== 'string') {
+    throw new Error(`Invalid API result for ${title}`);
+  }
+  return { id: row.id, title: row.title };
+}
+
+/** Resolve fixture IDs in catalog URLs against the active demo installation. */
+export function resolveFixturePath(path: string): string | undefined {
+  for (const [token, entity] of [
+    ['{demoContribution}', 'ContributionPage'],
+    ['{demoEvent}', 'Event'],
+  ] as const) {
+    if (!path.includes(token)) continue;
+    const record = findDemoRecord(entity);
+    return record ? path.replace(token, String(record.id)) : undefined;
+  }
+  return path;
+}
+
 export function assertInstanceUp(): void {
   try {
     execDocker('echo ok', { timeout: 5000 });
   } catch {
     throw new Error(
-      `CiviCRM Docker instance not running — start with: docker compose -p ${COMPOSE_PROJECT} up -d`,
+      `CiviCRM instance ${COMPOSE_PROJECT} is unavailable. Start the dev stack with ckup.`,
     );
   }
 }
@@ -63,11 +100,9 @@ export function setTheme(streamName: string): void {
   );
 }
 
-/** mode: 'light' | 'dark' | 'inherit' */
-export function setDarkMode(mode: string): void {
-  cv(
-    `ev 'Civi::settings()->set("riverlea_dark_mode_backend", "${mode}"); Civi::settings()->set("riverlea_dark_mode_frontend", "${mode}");'`,
-  );
+/** Berlin Nav follows the browser color scheme. Public forms use Riverlea's setting. */
+export function setFrontendDarkMode(mode: 'light' | 'dark'): void {
+  cv(`ev 'Civi::settings()->set("riverlea_dark_mode_frontend", "${mode}");'`);
 }
 
 export function flush(): void {

@@ -14,8 +14,8 @@ return [
       'version' => 4,
       'values' => [
         'name' => 'neukoelln-digital',
-        'label' => E::ts('Neukölln Digital'),
-        'description' => E::ts('Neo-brutalist theme (Digital variant). Neon lime accent, cyberpunk/hacker aesthetic.'),
+        'label' => E::ts('Neukölln · Lime'),
+        'description' => E::ts('The Neukölln theme in lime, with light and dark modes.'),
         'is_reserved' => TRUE,
         'extension' => E::SHORT_NAME,
         'file_prefix' => 'streams/neukoelln-digital/',

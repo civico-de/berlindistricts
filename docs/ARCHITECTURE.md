@@ -1,6 +1,6 @@
-# Berlin Streams architecture reference
+# Berlin Districts architecture reference
 
-Custom CiviCRM themes (Riverlea "streams") inspired by Berlin districts.
+Berlin Districts provides three Riverlea themes for CiviCRM Standalone 6.20.x. It requires AdminUI (`civicrm_admin_ui`), Riverlea (`riverlea`) and Berlin Nav (`berlinnav`).
 
 ## Quick Start
 
@@ -11,8 +11,8 @@ bun install
 # 1. Run all checks (no Docker needed; wants a civicrm-core checkout, see below)
 npm run check
 
-# 2. Start Docker (civikitchen standalone, CiviCRM on localhost:8080)
-docker compose -p berlinstreams up -d
+# 2. Start the CiviKitchen proxy and the Standalone 6.20.x dev stack
+../../core/civikitchen/scaffold/ckup --wait --wait-timeout 900
 
 # 3. Extract Riverlea base CSS (no Docker needed)
 npm run extract:css
@@ -25,9 +25,8 @@ npm run extract
 npm run design              # default: neukoelln
 npm run design -- mitte     # or any other stream
 
-# 6. Start local server + open design pages
-python3 -m http.server 8789
-# Open: http://localhost:8789/design/neukoelln/index.html
+# 6. Open the design pages through the dev stack
+open http://berlinstreams.localhost/ext/berlinstreams/design/neukoelln/index.html
 ```
 
 Tooling is TypeScript, executed directly with Bun (`bun <script>.ts`); Playwright specs run on the official Playwright runner. `npm run typecheck` runs `tsc --noEmit`.
@@ -83,10 +82,18 @@ berlinstreams/
 ├── screenshots/                # Visual regression screenshots
 ├── berlinstreams.php           # Extension entry point (font loading hook)
 ├── info.xml                    # CiviCRM extension metadata
-└── docker-compose.yml          # Simple Docker setup
+└── .docker/docker-compose.yml  # CiviKitchen development stack
 ```
 
-**Everything in `streams/` and `managed/` is generated** from `scripts/lib/stream-definitions.ts` — edit the definitions, then `npm run build`. The former hand-maintained originals (neukoelln, prenzlauerberg) are fully folded into the definitions: family-wide design decisions live in the base's `extraVars`/`customCSS` (all variants of a base inherit them), original-specific fine-tuning in the variant's `extraVars`, and per-variant colors in the palettes (including optional slots like `gray500`, `greenLight`, `darkest`, `menubarAccent`). Redundant copies of Riverlea core defaults were dropped; the fold-in was verified declaration-by-declaration over the resolved cascade.
+Berlin Districts is one CiviCRM extension. Each of its three themes has three color choices. Riverlea lists each combination as a stream, using a label such as `Mitte · Red`. The extension key `berlinstreams` and the following stream names identify existing installations and saved selections.
+
+| Theme | Riverlea color and stream name |
+| --- | --- |
+| Neukölln | Orange (`neukoelln`), Magenta (`neukoelln-club`), Lime (`neukoelln-digital`) |
+| Prenzlauer Berg | Emerald (`prenzlauerberg`), Violet (`prenzlauerberg-atelier`), Blue (`prenzlauerberg-nordic`) |
+| Mitte | Navy (`mitte`), Red (`mitte-bauhaus`), Sage (`mitte-galerie`) |
+
+Edit `scripts/lib/stream-definitions.ts` and run `npm run build` to regenerate `streams/` and `managed/`. Each theme base owns its typography, layout, and effects. Each palette supplies light and dark colors.
 
 ## Development Workflow
 
@@ -103,7 +110,7 @@ npm run check:coverage
 
 ### 2. Extract CiviCRM HTML for design reference
 
-Requires the Docker instance (see "Docker Setup") on port 8080.
+Requires the dev stack at `http://berlinstreams.localhost` (see “Docker Setup”).
 
 ```bash
 # Install fixtures once (Afform demo, contribution page + price set,
@@ -125,9 +132,8 @@ Creates standalone HTML files with real CiviCRM markup + your stream CSS. Open i
 npm run design              # generates design/neukoelln/
 npm run design -- mitte     # generates design/mitte/
 
-# Serve locally (CSS loads from Docker on :8080)
-python3 -m http.server 8789
-open http://localhost:8789/design/neukoelln/index.html
+# The dev stack serves the generated HTML, CSS and fonts.
+open http://berlinstreams.localhost/ext/berlinstreams/design/neukoelln/index.html
 ```
 
 Each design page has:
@@ -148,12 +154,9 @@ and BROWSERS keep serving the old CSS from HTTP cache
 ```bash
 npm run flush
 
-# Set the active theme
-docker compose -p berlinstreams exec -T app bash -c \
-  "cd /var/www/html && cv ev 'Civi::settings()->set(\"theme_backend\", \"neukoelln\");'"
-
-# Browse: http://localhost:8080/civicrm/dashboard?reset=1 (admin/admin)
-# Port taken? BERLINSTREAMS_PORT=8097 for compose and the test scripts
+# Set the active backend stream
+../../core/civikitchen/scaffold/ckx cv ev 'Civi::settings()->set("theme_backend", "neukoelln");'
+open 'http://berlinstreams.localhost/civicrm/dashboard?reset=1'
 ```
 
 ### 5. Run checks & tests
@@ -207,25 +210,19 @@ back to the checkouts listed in `checks/lib/paths.ts`.
 | `npm run test:a11y` | axe accessibility tests on mockups | No |
 | `npm run test:visual` | Visual regression screenshots (incl. SearchKit, FormBuilder, Afform, DressCode, public pages) | Yes |
 
-*Design pages need Docker running to load CSS/fonts from localhost:8080
+*Generating design pages uses the extracted HTML. Viewing them also requires the running CiviCRM instance for its stylesheets and fonts.
 
 ## Docker Setup
 
-`docker-compose.yml` runs a **civikitchen standalone** instance
-(`ghcr.io/civico-de/civikitchen:standalone`) on port 8080 with the repo
-bind-mounted as extension, riverlea + berlinstreams enabled and the
-civikitchen **`common,dach` profiles** applied in order on first boot
-(Musterverein e.V. with members, memberships, contributions, SEPA, plus
-donors, events and CiviMail/Mosaico with newsletter demo data — realistic
-data for screenshots). Login: `admin`/`admin` at `/civicrm/login`.
+`.docker/docker-compose.yml` mounts this repository and the sibling `../berlinnav`. It enables Riverlea, AdminUI, Berlin Nav and Berlin Districts on CiviCRM Standalone 6.20.x. From the extension root, start the stack with CiviKitchen’s `scaffold/ckup`. The command also starts the shared proxy.
 
 ```bash
-docker compose -p berlinstreams up -d      # boot (first install + profiles, a few minutes)
-npm run fixtures                           # theme fixtures on top, see below
-docker compose -p berlinstreams down -v    # full reset (provisioning reruns on next boot)
+../../core/civikitchen/scaffold/ckup --wait --wait-timeout 900
+open http://berlinstreams.localhost/civicrm/login
+bun run fixtures
 ```
 
-`npm run fixtures` layers the theme-specific fixtures on top (idempotent):
+The development login is `admin`/`admin`. The `dev` profile defines no seed records. `npm run fixtures` layers the theme-specific fixtures on top (idempotent):
 demo Afform, contribution page + price set, public event, profile exposure
 + anonymous permissions, ~24 sample contacts with contributions, an
 enriched demo contact (external_identifier `berlinstreams-demo` — the
@@ -236,9 +233,12 @@ saved search + table display + Afform route at
 `cv` inside the container runs as www-data automatically. All scripts and
 specs talk to the instance via `scripts/lib/civi.ts` — overridable with
 `BASE_URL`, `CK_COMPOSE_PROJECT`, `CIVI_ADMIN_USER`/`CIVI_ADMIN_PASS`.
-Sibling experiment: `../berlinnav` (berlinnav, vertical sidebar navigation extension)
-syncs into this instance via its `scripts/dev-sync.sh` (no bind mount —
-recreating the app container would re-run provisioning).
+Berlin Nav places the backend menu in a collapsible left sidebar from 768 px. Smaller
+screens use the mobile drawer. The Account menu groups My Account, Log out and the System, Light and Dark
+appearance options. The choice follows the account across browsers. System follows
+the device color scheme. The sidebar width preference stays in the browser. Run `bun run test:sidebar`
+against this stack to check keyboard order, short windows, the mobile drawer,
+and the controls when the browser stops accepting preferences.
 DressCode (component gallery, optional) is not in the standard extension
 feed; install with:
 `cv ext:download 'dresscode@https://lab.civicrm.org/extensions/dresscode/-/archive/main/dresscode-main.zip'`
@@ -294,7 +294,6 @@ Fonts are loaded via the `hook_civicrm_coreResourceList` hook in `berlinstreams.
 | Active tab text color | No variable exists | Custom CSS on `.ui-tabs-active a` |
 | Button hover effect (transform/shift) | No hover variable exists | Custom CSS on the `:hover` button selectors |
 | Tabular numerals | No `font-variant-numeric` variable | Custom CSS |
-| Tab/link focus ring | Drupal Claro uses green `--color-focus` via `box-shadow` | Override `.page-wrapper .crm-container *:focus { box-shadow: none }` |
 | Link focus outline | Riverlea uses `-webkit-focus-ring-color` (blue) | Override `.crm-container a:focus { outline: none }` |
 | CiviCRM menubar | No Riverlea variables for menubar | Style `#civicrm-menu-nav` directly |
 
@@ -302,7 +301,6 @@ Fonts are loaded via the `hook_civicrm_coreResourceList` hook in `berlinstreams.
 
 - **`--crm-tab-bg-active`**: Used for BOTH tab header AND tab panel content. Set to white, use Custom CSS for orange tab header.
 - **`--crm-tab-color`**: Applies to ALL tabs globally. Don't set to white unless all tab bars are dark.
-- **Drupal Claro CSS loads AFTER stream CSS**: `:root` variable overrides don't work for Claro vars. Must override properties directly.
 - **`a.button` elements**: Riverlea's button selector doesn't include `a.button`. Add it explicitly.
 - **Button margin**: Hard shadows need `margin-right: 6px; margin-bottom: 6px` to prevent overlap.
 

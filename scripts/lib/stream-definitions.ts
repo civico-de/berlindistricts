@@ -11,12 +11,14 @@ export interface FontFace {
 }
 
 export interface ThemeBase {
+  pageTitleStyle: string;
   font: string;
   fontFaces: FontFace[];
   radius: string;
   border: string;
   shadowBlock: string;
   shadowPopup: string;
+  darkShadowPopup: string;
   inputBoxShadow: string;
   contactBoxShadow: string;
   btnTransform: string;
@@ -59,6 +61,7 @@ export interface LightPalette {
   secondary: string;
   /** Text on secondary — only needed when white fails WCAG on it. */
   secondaryText?: string;
+  secondaryHoverText?: string;
   success: string;
   warning: string;
   danger: string;
@@ -100,7 +103,7 @@ export interface DarkPalette {
   secondary?: string;
   /** Text on secondary — only needed when white fails WCAG on it. */
   secondaryText?: string;
-  shadowPopup?: string;
+  secondaryHoverText?: string;
 }
 
 export interface StreamVariant {
@@ -109,8 +112,6 @@ export interface StreamVariant {
   description: string;
   light: LightPalette;
   dark: DarkPalette;
-  /** Original-specific fine-tuning appended after the base extraVars. */
-  extraVars?: Record<string, string>;
 }
 
 // ======================================================================
@@ -119,6 +120,9 @@ export interface StreamVariant {
 
 export const THEME_BASES: Record<string, ThemeBase> = {
   neukoelln: {
+    pageTitleStyle: `font-weight: 750;
+  border-block-end: 3px solid currentcolor;
+  padding-block-end: 0.3em;`,
     font: '"IBM Plex Sans", var(--crm-font-system)',
     fontFaces: [
       { family: 'IBM Plex Sans', weight: 400, file: 'IBMPlexSans-Regular.woff2' },
@@ -133,6 +137,7 @@ export const THEME_BASES: Record<string, ThemeBase> = {
     border: '2px solid var(--crm-border-color)',
     shadowBlock: 'none',
     shadowPopup: '4px 4px 0 var(--crm-c-gray-900)',
+    darkShadowPopup: '4px 4px 0 var(--crm-primary-color)',
     inputBoxShadow: 'none',
     contactBoxShadow: '0',
     btnTransform: 'uppercase',
@@ -173,8 +178,6 @@ export const THEME_BASES: Record<string, ThemeBase> = {
       '--crm-info-light-color': 'var(--crm-c-gray-100)',
       '--crm-shadow-bottom': 'none',
       '--crm-btn-font': '"IBM Plex Sans", var(--crm-font-system)',
-      '--crm-btn-cancel-bg-color': 'var(--crm-paper)',
-      '--crm-btn-cancel-text-color': 'var(--crm-text-color)',
       '--crm-table-header-bg-color': 'var(--crm-c-gray-900)',
       '--crm-table-header-color': '#ffffff',
       '--crm-table-row-alternate-mix': '4%',
@@ -321,8 +324,8 @@ export const THEME_BASES: Record<string, ThemeBase> = {
 .crm-container .cancel.crm-button,
 .crm-container button.cancel,
 .crm-container .crm-button-type-back {
-  background: var(--crm-btn-cancel-bg-color);
-  color: var(--crm-btn-cancel-text-color);
+  background: var(--crm-paper);
+  color: var(--crm-text-color);
   box-shadow: 3px 3px 0 var(--crm-c-gray-900);
   border: 2px solid var(--crm-border-color);
 }
@@ -356,8 +359,7 @@ export const THEME_BASES: Record<string, ThemeBase> = {
   background: var(--crm-menubar-accent) !important;
 }
 
-/* Berlin Nav sidebar (rules are inert without the berlinnav extension —
-   its html classes only exist when it is active): brutalist treatment. */
+/* Desktop sidebar */
 html.berlinnav-vertical #civicrm-menu-nav {
   border-bottom: none;
   border-right: 3px solid var(--crm-menubar-accent);
@@ -425,6 +427,9 @@ html.berlinnav-vertical #berlinnav-toggle {
 }`,
   },
   prenzlauerberg: {
+    pageTitleStyle: `font-weight: 650;
+  border-inline-start: 0.14em solid var(--crm-focus-color);
+  padding-inline-start: 0.42em;`,
     font: '"Geist", "Inter", var(--crm-font-system)',
     fontFaces: [
       { family: 'Geist', weight: 400, file: 'Geist-Regular.woff2' },
@@ -439,6 +444,7 @@ html.berlinnav-vertical #berlinnav-toggle {
     border: '1px solid var(--crm-border-color)',
     shadowBlock: '0 4px 24px rgba(0,0,0,0.06)',
     shadowPopup: '0 8px 32px rgba(0,0,0,0.12)',
+    darkShadowPopup: '0 8px 32px rgb(0 0 0 / 40%)',
     inputBoxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
     contactBoxShadow: 'var(--crm-shadow-block)',
     btnTransform: 'inherit',
@@ -484,8 +490,6 @@ html.berlinnav-vertical #berlinnav-toggle {
       '--crm-heading-margin': 'var(--crm-l-medium) 0',
       '--crm-btn-radius': '9999px',
       '--crm-btn-font': '"Geist", "Inter", var(--crm-font-system)',
-      '--crm-btn-cancel-bg-color': 'var(--crm-c-gray-200)',
-      '--crm-btn-cancel-text-color': 'var(--crm-text-dark-color)',
       '--crm-table-header-bg-color': 'var(--crm-c-gray-050)',
       '--crm-table-row-bg-color': 'var(--crm-paper)',
       '--crm-table-row-alternate-mix': '3%',
@@ -651,19 +655,17 @@ html.berlinnav-vertical #berlinnav-toggle {
   background: var(--crm-menubar-accent) !important;
 }
 
-/* Berlin Nav sidebar (rules are inert without the berlinnav extension —
-   its html classes only exist when it is active): glass treatment. */
+/* Desktop sidebar */
 html.berlinnav-vertical #civicrm-menu-nav {
   border-bottom: none;
   border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
 html.berlinnav-vertical #civicrm-menu > li > a {
   border-radius: 8px;
-  margin: 2px 8px;
+  margin-block: 2px;
 }
 html.berlinnav-vertical #civicrm-menu ul {
   border-radius: 0 12px 12px 0;
-  overflow: hidden;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
@@ -701,6 +703,9 @@ html.berlinnav-vertical #berlinnav-toggle {
 }`,
   },
   mitte: {
+    pageTitleStyle: `font-weight: 700;
+  border-block-end: 1px solid var(--crm-border-color);
+  padding-block-end: 0.35em;`,
     font: '"Inter", var(--crm-font-system)',
     fontFaces: [], // uses core Inter
     // Structural: Swiss clean
@@ -708,6 +713,7 @@ html.berlinnav-vertical #berlinnav-toggle {
     border: '1px solid var(--crm-border-color)',
     shadowBlock: 'none',
     shadowPopup: '0 2px 12px rgba(0,0,0,0.08)',
+    darkShadowPopup: '0 4px 20px rgb(0 0 0 / 25%)',
     inputBoxShadow: 'none',
     contactBoxShadow: '0',
     btnTransform: 'inherit',
@@ -740,9 +746,8 @@ export const VARIANTS: Record<string, StreamVariant> = {
   // Neukölln variants
   'neukoelln': {
     base: 'neukoelln',
-    label: 'Neukölln',
-    description:
-      'Neo-brutalist theme (Industrial variant). Electric orange accent with IBM Plex Sans.',
+    label: 'Neukölln · Orange',
+    description: 'The Neukölln theme in orange, with light and dark modes.',
     light: {
       accent: '#BF360C',
       accentHover: '#A62F0A',
@@ -785,13 +790,12 @@ export const VARIANTS: Record<string, StreamVariant> = {
       warning: '#ffb74d',
       danger: '#ef9a9a',
       info: '#64b5f6',
-      shadowPopup: '4px 4px 0 #BF360C',
     },
   },
   'neukoelln-club': {
     base: 'neukoelln',
-    label: 'Neukölln Club',
-    description: 'Neo-brutalist theme (Club variant). Hot magenta accent, Berlin nightlife energy.',
+    label: 'Neukölln · Magenta',
+    description: 'The Neukölln theme in magenta, with light and dark modes.',
     light: {
       accent: '#AD1457',
       accentHover: '#880E4F',
@@ -827,14 +831,12 @@ export const VARIANTS: Record<string, StreamVariant> = {
       warning: '#ffb74d',
       danger: '#ef9a9a',
       info: '#64b5f6',
-      shadowPopup: '3px 3px 0 #AD1457',
     },
   },
   'neukoelln-digital': {
     base: 'neukoelln',
-    label: 'Neukölln Digital',
-    description:
-      'Neo-brutalist theme (Digital variant). Neon lime accent, cyberpunk/hacker aesthetic.',
+    label: 'Neukölln · Lime',
+    description: 'The Neukölln theme in lime, with light and dark modes.',
     light: {
       accent: '#456f00',
       accentHover: '#3a5f00',
@@ -870,15 +872,14 @@ export const VARIANTS: Record<string, StreamVariant> = {
       warning: '#ffcc80',
       danger: '#ef9a9a',
       info: '#90caf9',
-      shadowPopup: '4px 4px 0 rgba(170,255,0,0.6)',
     },
   },
 
   // Prenzlauer Berg variants
   'prenzlauerberg': {
     base: 'prenzlauerberg',
-    label: 'Prenzlauer Berg',
-    description: 'Glassmorphism theme (Garden variant). Emerald accent with Geist font.',
+    label: 'Prenzlauer Berg · Emerald',
+    description: 'The Prenzlauer Berg theme in emerald, with light and dark modes.',
     light: {
       accent: '#065F46',
       accentHover: '#064E3B',
@@ -904,16 +905,11 @@ export const VARIANTS: Record<string, StreamVariant> = {
       success: '#047857',
       warning: '#92400e',
       danger: '#991b1b',
-      info: '#1e40af',
+      info: '#1e293b',
       greenLight: '#ECFDF5',
       redLight: '#FEF2F2',
       amberLight: '#FFFBEB',
       yellowLight: '#FEFCE8',
-    },
-    extraVars: {
-      '--crm-c-blue-light': '#ECFDF5',
-      '--crm-info-color': '#1e293b',
-      '--crm-info-ink-color': '#1e293b',
     },
     dark: {
       accent: '#065F46',
@@ -933,14 +929,12 @@ export const VARIANTS: Record<string, StreamVariant> = {
       danger: '#fca5a5',
       info: '#60a5fa',
       secondary: '#3730a3',
-      shadowPopup: '0 8px 32px rgba(0,0,0,0.4)',
     },
   },
   'prenzlauerberg-atelier': {
     base: 'prenzlauerberg',
-    label: 'Prenzlauer Berg Atelier',
-    description:
-      'Glassmorphism theme (Atelier variant). Lavender accent, creative design-tool feel.',
+    label: 'Prenzlauer Berg · Violet',
+    description: 'The Prenzlauer Berg theme in violet, with light and dark modes.',
     light: {
       accent: '#6d28d9',
       accentHover: '#5b21b6',
@@ -977,13 +971,12 @@ export const VARIANTS: Record<string, StreamVariant> = {
       danger: '#fca5a5',
       info: '#60a5fa',
       secondary: '#831843',
-      shadowPopup: '0 8px 32px rgba(0,0,0,0.4)',
     },
   },
   'prenzlauerberg-nordic': {
     base: 'prenzlauerberg',
-    label: 'Prenzlauer Berg Nordic',
-    description: 'Glassmorphism theme (Nordic variant). Ocean blue accent, Scandinavian minimal.',
+    label: 'Prenzlauer Berg · Blue',
+    description: 'The Prenzlauer Berg theme in blue, with light and dark modes.',
     light: {
       accent: '#1d4ed8',
       accentHover: '#1e40af',
@@ -1020,15 +1013,14 @@ export const VARIANTS: Record<string, StreamVariant> = {
       danger: '#fca5a5',
       info: '#60a5fa',
       secondary: '#5b21b6',
-      shadowPopup: '0 8px 32px rgba(0,0,0,0.3)',
     },
   },
 
   // Mitte variants
   'mitte': {
     base: 'mitte',
-    label: 'Mitte',
-    description: 'Swiss modern theme (Museum variant). Deep navy accent, institutional authority.',
+    label: 'Mitte · Navy',
+    description: 'The Mitte theme in navy, with light and dark modes.',
     light: {
       accent: '#1a237e',
       accentHover: '#0d1551',
@@ -1066,13 +1058,12 @@ export const VARIANTS: Record<string, StreamVariant> = {
       info: '#90caf9',
       secondary: '#78909c',
       secondaryText: '#121212',
-      shadowPopup: '0 4px 20px rgba(0,0,0,0.25)',
     },
   },
   'mitte-bauhaus': {
     base: 'mitte',
-    label: 'Mitte Bauhaus',
-    description: 'Swiss modern theme (Bauhaus variant). Red + yellow accent, modernist heritage.',
+    label: 'Mitte · Red',
+    description: 'The Mitte theme in red, with light and dark modes.',
     light: {
       accent: '#c62828',
       accentHover: '#b71c1c',
@@ -1086,7 +1077,8 @@ export const VARIANTS: Record<string, StreamVariant> = {
       gray800: '#333333',
       gray700: '#555555',
       secondary: '#f57f17',
-      secondaryText: '#212121',
+      secondaryText: '#000000',
+      secondaryHoverText: '#000000',
       success: '#1b5e20',
       warning: '#7a5010',
       danger: '#991b1b',
@@ -1111,13 +1103,13 @@ export const VARIANTS: Record<string, StreamVariant> = {
       info: '#90caf9',
       secondary: '#fdd835',
       secondaryText: '#141414',
-      shadowPopup: '0 4px 20px rgba(0,0,0,0.25)',
+      secondaryHoverText: '#141414',
     },
   },
   'mitte-galerie': {
     base: 'mitte',
-    label: 'Mitte Galerie',
-    description: 'Swiss modern theme (Galerie variant). Sage green accent, gallery-minimal.',
+    label: 'Mitte · Sage',
+    description: 'The Mitte theme in sage, with light and dark modes.',
     light: {
       accent: '#3D5242',
       accentHover: '#2e4032',
@@ -1155,7 +1147,6 @@ export const VARIANTS: Record<string, StreamVariant> = {
       info: '#90caf9',
       secondary: '#a09080',
       secondaryText: '#141412',
-      shadowPopup: '0 4px 20px rgba(0,0,0,0.25)',
     },
   },
 };

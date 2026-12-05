@@ -1,4 +1,4 @@
-/* Mitte Bauhaus dark mode */
+/* Mitte · Red dark mode */
 
 :root {
 /* COLOUR NAMES */
@@ -20,6 +20,7 @@
 /* EMPHASIS COLOURS */
   --crm-primary-color: #c62828;
   --crm-primary-hover-color: #c62828;
+  --crm-secondary-hover-text-color: #141414;
   --crm-secondary-color: #fdd835;
   --crm-secondary-text-color: #141414;
   --crm-success-color: #81c784;
@@ -43,6 +44,9 @@
   --crm-alert-info-border-color: #90caf9;
   --crm-alert-info-text-color: #eaeaea;
 
+  --crm-input-toggle-disabled-bg: #999999;
+  --crm-input-toggle-enabled-bg: #ef9a9a;
+
 /* MENUBAR (own vars — Riverlea has none, docs/upstream-issues.md #2) */
   --crm-menubar-bg: #141414;
   --crm-menubar-ink: #eaeaea;
@@ -50,7 +54,7 @@
   --crm-menubar-dropdown-bg: #1f1f1f;
 
 /* SHADOWS */
-  --crm-shadow-popup: 0 4px 20px rgba(0,0,0,0.25);
+  --crm-shadow-popup: 0 4px 20px rgb(0 0 0 / 25%);
 
 /* BACKGROUNDS */
   --crm-heading-bg-color: var(--crm-c-gray-800);

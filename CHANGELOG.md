@@ -8,7 +8,16 @@ All notable changes to this extension are documented in this file. The format fo
 
 ### Changed
 
-- Berlin Streams requires AdminUI (`civicrm_admin_ui`). The visual catalog and accessibility suite cover its Membership Types screen in every stream and color mode.
+- Renamed the extension to Berlin Districts. The nine choices use district and color names and retain their existing Riverlea IDs.
+- Page titles reflect each theme family. SearchKit headings, Afform fields and public registration forms have distinct spacing for labels, values and actions.
+- The sidebar uses the active stream palette, with aligned icons, a visible Home label and keyboard focus rings. Dark-mode switches distinguish the thumb in both states.
+- Berlin Districts supports CiviCRM Standalone 6.20.x with PHP 8.3 or later. All nine streams use Berlin Nav’s desktop sidebar and the mobile drawer. The Account menu groups the account and logout links. Signed-in users can save their light, dark or automatic mode across browsers.
+- Berlin Districts requires AdminUI (`civicrm_admin_ui`). The visual catalog and accessibility suite cover its Membership Types screen in every stream and color mode.
+
+### Fixed
+
+- On CiviCRM 6.20, cancel and delete button checks use Riverlea's current colors. In Mitte · Red the cancel button text meets WCAG AA when hovered or focused in both color modes.
+- Public contribution and event previews use anonymous sessions with working form fixtures. The visual catalog omits optional routes that return the Standalone dashboard.
 
 ## [0.1.0-alpha4] - 2026-11-24
 

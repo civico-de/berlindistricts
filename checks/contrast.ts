@@ -26,6 +26,8 @@ interface Pair {
 }
 
 const PAIRS: Pair[] = [
+  { fg: '--crm-input-toggle-button-bg', bg: '--crm-input-toggle-disabled-bg', min: 3, what: 'off switch thumb' },
+  { fg: '--crm-input-toggle-button-bg', bg: '--crm-input-toggle-enabled-bg', min: 3, what: 'on switch thumb' },
   { fg: '--crm-text-color', bg: '--crm-page-bg-color', min: 4.5, what: 'body text on page' },
   {
     fg: '--crm-text-color',
@@ -33,13 +35,19 @@ const PAIRS: Pair[] = [
     min: 4.5,
     what: 'body text on container',
   },
+  {
+    fg: '--crm-dashlet-dashlets-color',
+    bg: '--crm-dashlet-dashlets-bg-color',
+    min: 4.5,
+    what: 'available-dashlets summary',
+  },
   { fg: '--crm-link-color', bg: '--crm-container-bg-color', min: 4.5, what: 'links' },
   { fg: '--crm-primary-text-color', bg: '--crm-primary-color', min: 4.5, what: 'primary button' },
   {
     fg: '--crm-secondary-text-color',
     bg: '--crm-secondary-color',
     min: 4.5,
-    what: 'secondary button',
+    what: 'secondary / cancel button',
   },
   {
     fg: '--crm-success-text-color',
@@ -63,10 +71,22 @@ const PAIRS: Pair[] = [
   { fg: '--crm-focus-color', bg: '--crm-container-bg-color', min: 3.0, what: 'focus indicator' },
   { fg: '--crm-heading-color', bg: '--crm-heading-bg-color', min: 4.5, what: 'section heading' },
   {
-    fg: '--crm-btn-cancel-text-color',
-    bg: '--crm-btn-cancel-bg-color',
+    fg: '--crm-secondary-hover-text-color',
+    bg: '--crm-secondary-hover-color',
     min: 4.5,
-    what: 'cancel button',
+    what: 'cancel button on hover or focus',
+  },
+  {
+    fg: '--crm-btn-danger-text-color',
+    bg: '--crm-btn-danger-bg-color',
+    min: 4.5,
+    what: 'delete button',
+  },
+  {
+    fg: '--crm-text-color',
+    bg: '--crm-paper',
+    min: 4.5,
+    what: 'text on paper, including Neukölln cancel buttons',
   },
   // Riverlea forces a light ground under --crm-text-dark-color: datepicker today
   // and month-arrow hover on gray-100, <mark> on yellow.
@@ -96,12 +116,6 @@ const PAIRS: Pair[] = [
     bg: '--crm-dashlet-header-bg-color',
     min: 4.5,
     what: 'dashlet header',
-  },
-  {
-    fg: '--crm-dashlet-dashlets-color',
-    bg: '--crm-dashlet-dashlets-bg-color',
-    min: 4.5,
-    what: 'available-dashlets summary',
   },
   {
     fg: '--crm-dialog-header-color',

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Berlin Streams — Preview</title>
+  <title>Berlin Districts — Preview</title>
   <style>
     * { box-sizing: border-box; margin: 0; }
     body { font-family: system-ui, sans-serif; background: #f5f5f5; height: 100vh; display: flex; flex-direction: column; }
@@ -42,9 +42,9 @@
 </head>
 <body>
   <div class="toolbar">
-    <h1>Berlin Streams</h1>
+    <h1>Berlin Districts</h1>
 
-    <label>Page:</label>
+    <label for="pagePicker">Page</label>
     <select id="pagePicker">
       <option value="dashboard">Dashboard</option>
       <option value="contact">Contact View</option>
@@ -55,23 +55,23 @@
       <option value="new-contact">New Contact</option>
     </select>
 
-    <label>Stream:</label>
+    <label for="streamPicker">Theme · Color</label>
     <select id="streamPicker">
-      <option value="">-- Riverlea Default --</option>
-      <optgroup label="Neukölln (Brutalist)">
-        <option value="neukoelln">Neukölln Industrial</option>
-        <option value="neukoelln-club">Neukölln Club</option>
-        <option value="neukoelln-digital">Neukölln Digital</option>
+      <option value="">Riverlea default</option>
+      <optgroup label="Neukölln">
+        <option value="neukoelln">Neukölln · Orange</option>
+        <option value="neukoelln-club">Neukölln · Magenta</option>
+        <option value="neukoelln-digital">Neukölln · Lime</option>
       </optgroup>
-      <optgroup label="Prenzlauer Berg (Glass)">
-        <option value="prenzlauerberg">Prenzlauer Berg Garden</option>
-        <option value="prenzlauerberg-atelier">Prenzlauer Berg Atelier</option>
-        <option value="prenzlauerberg-nordic">Prenzlauer Berg Nordic</option>
+      <optgroup label="Prenzlauer Berg">
+        <option value="prenzlauerberg">Prenzlauer Berg · Emerald</option>
+        <option value="prenzlauerberg-atelier">Prenzlauer Berg · Violet</option>
+        <option value="prenzlauerberg-nordic">Prenzlauer Berg · Blue</option>
       </optgroup>
-      <optgroup label="Mitte (Swiss)">
-        <option value="mitte">Mitte Museum</option>
-        <option value="mitte-bauhaus">Mitte Bauhaus</option>
-        <option value="mitte-galerie">Mitte Galerie</option>
+      <optgroup label="Mitte">
+        <option value="mitte">Mitte · Navy</option>
+        <option value="mitte-bauhaus">Mitte · Red</option>
+        <option value="mitte-galerie">Mitte · Sage</option>
       </optgroup>
     </select>
 
@@ -80,14 +80,14 @@
   </div>
 
   <div class="main">
-    <iframe id="previewFrame" class="preview-frame"></iframe>
+    <iframe title="CiviCRM theme preview" id="previewFrame" class="preview-frame"></iframe>
     <div id="sidebar" class="sidebar" style="display:none;">
       <h2>CSS Variables</h2>
       <div id="varList">Loading...</div>
     </div>
   </div>
 
-  <div class="status" id="status">Ready — select a page and stream to preview</div>
+  <div class="status" id="status">Ready — select a page and theme to preview</div>
 
   <script src="preview.js"></script>
 </body>

@@ -1,17 +1,28 @@
 $schema: https://raw.githubusercontent.com/civico-de/civikitchen/main/packages/civikitchen-scenario-schema/scenario.schema.json
 version: 1
 policy:
+  civicrm: '6.20'
+  civicrm_floor_reasons:
+    - version: '6.20'
+      reason: The themes and their Riverlea color tokens are maintained against CiviCRM 6.20.
+  extension_sources:
+    - key: berlinnav
+      version: '0.1.0-alpha3'
+      release:
+        repository: civico-de/berlinnav
+        tag: v0.1.0-alpha3
+        asset: berlinnav-0.1.0-alpha3.zip
+      sha256: 78ca3c333db09f04353a64779264541e0bba9f532f14524968e79e34bec30379
+      reason: private repository, no registry serves it
   # Expected values for ckconform (the checker lives in the public civikitchen
   # image; these values are ours and stay in this private repo).
   license: Proprietary
   npm_license: UNLICENSED
   copyright: 'civico GmbH'
   renovate_preset: github>civico-de/renovate
-  # One 17-line coreResourceList hook; behaviour is covered by the TypeScript
-  # harness in checks/ (incl. its own coverage check), not by PHPUnit.
   tests:
     mode: optional
-    reason: 'config/mgd-only extension, verified by the checks/ harness'
+    reason: 'Theme checks run in Bun. Playwright covers the dashboard, feed API and navigation on Standalone.'
 
   # The CI runner cannot reach the Tailwind CDN, so the mockups load the Play
   # CDN build from mockups/assets/; npm does not publish that build.

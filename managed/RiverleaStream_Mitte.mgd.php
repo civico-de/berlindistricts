@@ -14,8 +14,8 @@ return [
       'version' => 4,
       'values' => [
         'name' => 'mitte',
-        'label' => E::ts('Mitte'),
-        'description' => E::ts('Swiss modern theme (Museum variant). Deep navy accent, institutional authority.'),
+        'label' => E::ts('Mitte · Navy'),
+        'description' => E::ts('The Mitte theme in navy, with light and dark modes.'),
         'is_reserved' => TRUE,
         'extension' => E::SHORT_NAME,
         'file_prefix' => 'streams/mitte/',

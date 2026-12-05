@@ -11,7 +11,8 @@ import {
   CRM_CONTENT_SELECTOR,
   flush,
   gotoAuthed,
-  setDarkMode,
+  setFrontendDarkMode,
+  resolveFixturePath,
   setTheme,
   waitForCiviCRM,
 } from '../scripts/lib/civi';
@@ -41,7 +42,7 @@ const PAGES = [
   { name: 'afform-demo', path: '/civicrm/berlinstreams-demo', optional: true },
   {
     name: 'public-contribution',
-    path: '/civicrm/contribute/transact?reset=1&id=1',
+    path: '/civicrm/contribute/transact?reset=1&id={demoContribution}',
     optional: true,
   },
 ];
@@ -68,15 +69,70 @@ test.beforeAll(() => {
 for (const stream of STREAMS) {
   for (const darkMode of DARK_MODES) {
     test.describe(`${stream} — ${darkMode}`, () => {
+      test.use({ colorScheme: darkMode });
+
       test.beforeAll(() => {
         setTheme(stream);
-        setDarkMode(darkMode);
+        setFrontendDarkMode(darkMode);
         flush();
+      });
+
+      test('personal account menu accessibility', async ({ page }) => {
+        await gotoAuthed(page, MEMBERSHIP_TYPES.path);
+        const selector = '#civicrm-menu > [data-name="berlinnavAccount"]';
+        await page.locator(selector + ' > a').click();
+        await expect(page.locator('#berlinnav-color-mode')).toBeVisible();
+        const results = await new AxeBuilder({ page })
+          .include(selector)
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+          .analyze();
+        expect(results.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
+      });
+
+      test('sidebar flyouts align and mobile search remains readable', async ({ page }) => {
+        await gotoAuthed(page, MEMBERSHIP_TYPES.path);
+        await page.locator('#berlinnav-dark').evaluate((link: HTMLLinkElement, mode) => {
+          link.media = mode === 'dark' ? 'all' : 'not all';
+        }, darkMode);
+        const menu = page.locator('#civicrm-menu');
+        const account = menu.locator(':scope > [data-name="berlinnavAccount"]');
+        const trigger = account.locator(':scope > a');
+        for (const collapsed of [false, true]) {
+          if (collapsed) {
+            await page.locator('#berlinnav-toggle a').click();
+            const overflow = await page.locator('#civicrm-menu-nav').evaluate(el => el.scrollWidth - el.clientWidth);
+            expect(overflow).toBe(0);
+          }
+          await trigger.press('Enter');
+          const flyout = account.locator(':scope > ul');
+          await expect(flyout).toBeVisible();
+          const edge = await menu.evaluate(el => el.getBoundingClientRect().right);
+          expect(Math.abs((await flyout.boundingBox())!.x - edge)).toBeLessThanOrEqual(1);
+          await trigger.press('Escape');
+        }
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.locator('label[for="crm-menubar-state"]').click();
+        const search = menu.locator(':scope > [data-name="Search"] > a');
+        await search.click();
+        const finder = menu.locator('#crm-menubar-drilldown');
+        await finder.click();
+        await expect(finder).toBeFocused();
+        await search.hover();
+        const result = await new AxeBuilder({ page }).include('#civicrm-menu-nav')
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+        expect(result.violations.map(v => [v.id, v.nodes.map(node => node.target)])).toEqual([]);
+        await menu.locator(':scope > [data-name="Home"] > a').press('Enter');
+        await expect(page.locator('#civicrm-dashboard')).toBeVisible();
       });
 
       for (const pageDef of PAGES) {
         test(`axe: ${pageDef.name}`, async ({ page }) => {
-          await gotoAuthed(page, pageDef.path);
+          const path = resolveFixturePath(pageDef.path);
+          if (!path) {
+            test.skip(true, 'Demo fixture is missing');
+            return;
+          }
+          await gotoAuthed(page, path);
           await waitForCiviCRM(page);
 
           const hasCrm = await page.locator(CRM_CONTENT_SELECTOR).count();
@@ -91,11 +147,14 @@ for (const stream of STREAMS) {
             ).toBeVisible();
           }
 
-          const results = await new AxeBuilder({ page })
+          const scan = new AxeBuilder({ page })
             .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
             // Theme testing: scan the CiviCRM area, not CMS chrome
-            .include('.crm-container')
-            .analyze();
+            .include('.crm-container');
+          if (pageDef === MEMBERSHIP_TYPES) {
+            scan.include('#civicrm-menu-nav');
+          }
+          const results = await scan.analyze();
 
           // Only CSS-influenced rules block; markup semantics are upstream's
           // (logged here, tracked in docs/upstream-issues.md).

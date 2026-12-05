@@ -1,6 +1,6 @@
 {
-  "civicrmVersion": "6.19.2",
-  "capturedAt": "2026-10-27T01:57:14.504Z",
+  "civicrmVersion": "6.20.2",
+  "capturedAt": "2026-12-04T23:41:33.100Z",
   "light": [
     "--crm-accordion-body-bg-color",
     "--crm-accordion-body-box-shadow",
@@ -50,8 +50,6 @@
     "--crm-border",
     "--crm-border-color",
     "--crm-btn-border",
-    "--crm-btn-cancel-bg-color",
-    "--crm-btn-cancel-text-color",
     "--crm-btn-danger-bg-color",
     "--crm-btn-danger-text-color",
     "--crm-btn-height",
@@ -442,6 +440,7 @@
     "--crm-border-color",
     "--crm-code-bg-color",
     "--crm-contact-label-bg-color",
+    "--crm-container-bg-color",
     "--crm-danger-ink-color",
     "--crm-dialog-header-border-color",
     "--crm-heading-color",

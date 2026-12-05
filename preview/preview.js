@@ -123,7 +123,7 @@ function loadStream(streamName) {
       darkLink.href = '';
       darkLink.disabled = true;
     }
-    setStatus('Stream: Riverlea Default');
+    setStatus('Riverlea default');
   } else {
     const base = `../streams/${streamName}/`;
     if (streamLink) streamLink.href = `${base}_main.css`;
@@ -132,7 +132,7 @@ function loadStream(streamName) {
       darkLink.href = `${base}_dark.css`;
       darkLink.disabled = !isDark;
     }
-    setStatus(`Stream: ${streamName}${isDark ? ' (dark)' : ''}`);
+    setStatus(`${streamPicker.selectedOptions[0].textContent}${isDark ? ' (dark)' : ''}`);
   }
 
   if (showVars) setTimeout(updateVarInspector, 100);

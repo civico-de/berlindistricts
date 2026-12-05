@@ -1,6 +1,6 @@
 # berlinstreams
 
-Generated Riverlea stream themes for CiviCRM. The source of truth is
+Berlin Districts provides Riverlea themes for CiviCRM Standalone 6.20.x with AdminUI and Berlin Nav. Its extension key is `berlinstreams`. The source of truth is
 `scripts/lib/stream-definitions.ts`; `streams/`, `managed/`, and the generated
 font map are outputs.
 
@@ -22,8 +22,7 @@ npm run build
 npm run typecheck
 ```
 
-For live work, use the committed civikitchen stack, install fixtures, and run
-accessibility/visual tests. Use `npm run flush`, not plain `cv flush`, because
+For live work, run `../../core/civikitchen/scaffold/ckup --wait --wait-timeout 900` from the extension root. The proxy serves CiviCRM at `http://berlinstreams.localhost`. Run `bun run fixtures` to install examples for the accessibility and visual tests. Use `npm run flush`, not plain `cv flush`, because
 the script also changes stream modification dates and invalidates browser asset
 URLs.
 
