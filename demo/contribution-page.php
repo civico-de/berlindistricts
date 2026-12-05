@@ -51,9 +51,10 @@ function seed_ensureDonationAmounts(int $pageId): void {
     return;
   }
 
-  $priceSet = civicrm_api4('PriceSet', 'create', [
+  $priceSet = civicrm_api4('PriceSet', 'save', [
     'checkPermissions' => FALSE,
-    'values' => [
+    'match' => ['name'],
+    'records' => [[
       'name' => 'berlinstreams_demo_amounts',
       'title' => 'Berlin Districts Demo Amounts',
       // CiviContribute
@@ -61,31 +62,34 @@ function seed_ensureDonationAmounts(int $pageId): void {
       'financial_type_id' => 1,
       'is_active' => TRUE,
       'is_quick_config' => TRUE,
-    ],
+    ]],
   ]);
-  $priceField = civicrm_api4('PriceField', 'create', [
+  $priceField = civicrm_api4('PriceField', 'save', [
     'checkPermissions' => FALSE,
-    'values' => [
+    'match' => ['price_set_id', 'name'],
+    'records' => [[
       'price_set_id' => seed_id($priceSet[0]),
       'name' => 'contribution_amount',
       'label' => E::ts('Donation amount'),
       'html_type' => 'Radio',
       'is_active' => TRUE,
       'is_required' => TRUE,
-      'is_display_amounts' => TRUE,
-    ],
+      'is_display_amounts' => FALSE,
+    ]],
   ]);
   foreach ([10, 25, 50] as $amount) {
-    civicrm_api4('PriceFieldValue', 'create', [
+    civicrm_api4('PriceFieldValue', 'save', [
       'checkPermissions' => FALSE,
-      'values' => [
+      'match' => ['price_field_id', 'name'],
+      'records' => [[
         'price_field_id' => seed_id($priceField[0]),
         'name' => "amount_{$amount}",
+        'label' => CRM_Utils_Money::format($amount),
         'amount' => $amount,
         'financial_type_id' => 1,
         'is_active' => TRUE,
         'is_default' => $amount === 25,
-      ],
+      ]],
     ]);
   }
   civicrm_api4('PriceSetEntity', 'create', [
@@ -107,16 +111,19 @@ function seed_translateDonationAmounts(int $setId): void {
   ]);
   $field = [['price_set_id', '=', $setId], ['name', '=', 'contribution_amount']];
   seed_translateValue('PriceField', $field, 'label', ['Donation amount', 'Spendenbetrag'], E::ts('Donation amount'));
+  civicrm_api4('PriceField', 'update', [
+    'checkPermissions' => FALSE,
+    'where' => $field,
+    'values' => ['is_display_amounts' => FALSE],
+  ]);
   foreach ([10, 25, 50] as $amount) {
-    // Core renders the amount and currency for each choice when is_display_amounts is set.
     civicrm_api4('PriceFieldValue', 'update', [
       'checkPermissions' => FALSE,
       'where' => [
         ['price_field_id.price_set_id', '=', $setId], ['price_field_id.name', '=', 'contribution_amount'],
-        ['price_field_id.is_display_amounts', '=', TRUE], ['name', '=', "amount_{$amount}"], ['amount', '=', $amount],
-        ['label', 'IN', ["{$amount} €", CRM_Utils_Money::format($amount)]],
+        ['name', '=', "amount_{$amount}"], ['amount', '=', $amount],
       ],
-      'values' => ['label' => NULL],
+      'values' => ['label' => CRM_Utils_Money::format($amount)],
     ]);
   }
 }

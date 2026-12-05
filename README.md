@@ -48,6 +48,16 @@ These previews show the same FormBuilder contact form. Select a preview to see i
 
 Compare contact records, SearchKit tables, FormBuilder, the dashboard and public pages in light and dark mode. The [full screenshot gallery](docs/handbook/gallery/index.md) uses an English demo with synthetic records.
 
+## Try the themes locally
+
+From a CiviKitchen checkout, start a preview of your Berlin Districts checkout:
+
+```sh
+scaffold/ck preview ../berlindistricts
+```
+
+Open the URL it prints and sign in with `admin` / `admin`. The preview opens the SearchKit contact directory with sample data. In **Theme Settings**, choose **Set for Backend** on another palette, then return to the directory to compare it. Stop the preview with `scaffold/ck preview --stop ../berlindistricts`. Its database is kept for your next visit.
+
 ## Install on CiviCRM Standalone
 
 Berlin Districts requires **CiviCRM Standalone 6.20.x with PHP 8.3 or 8.4**.

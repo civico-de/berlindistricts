@@ -6,6 +6,16 @@ order: 10
 
 Berlin Districts is one extension for **CiviCRM Standalone 6.20.x**, with PHP **8.3 or 8.4**. It uses CiviCRM's bundled Riverlea theme engine and AdminUI, which provides FormBuilder and SearchKit versions of supported administration screens.
 
+## Try the themes locally
+
+With Docker running and both repositories checked out, run this from the CiviKitchen checkout, using the path to Berlin Districts:
+
+```sh
+scaffold/ck preview ../berlindistricts
+```
+
+Open the printed link and sign in with `admin` / `admin` to explore a SearchKit directory filled with sample data. [Choose a theme and palette](appearance.md) to compare the same records across themes. Run `scaffold/ck preview --stop ../berlindistricts` to stop the site and keep your selections.
+
 ## Enable Berlin Districts
 
 1. Enable the bundled Riverlea (`riverlea`) and AdminUI (`civicrm_admin_ui`) extensions.

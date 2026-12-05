@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- A CiviKitchen preview opens the SearchKit directory with sample data for comparing all nine palettes.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

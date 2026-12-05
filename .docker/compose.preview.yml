@@ -1,0 +1,6 @@
+services:
+  app:
+    labels:
+      civikitchen.preview: "http://${COMPOSE_PROJECT_NAME}.localhost/civicrm/berlindistricts-searchkit"
+    environment:
+      CIVIKITCHEN_PROFILE: dev,preview

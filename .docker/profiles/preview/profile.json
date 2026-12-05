@@ -1,0 +1,5 @@
+{
+  "description": "Sample contacts, contributions, events and forms for the theme preview.",
+  "dependencies": [],
+  "scripts": ["seed.php"]
+}
