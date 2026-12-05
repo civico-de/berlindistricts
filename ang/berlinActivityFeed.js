@@ -6,6 +6,10 @@
       templateUrl: '~/berlinActivityFeed/feed.html',
       controller: ['$q', '$element', '$timeout', 'berlinFeedData', function ($q, $element, $timeout, berlinFeedData) {
         const feed = this;
+        const ts = feed.ts = CRM.ts('berlindistricts');
+        const locale = CRM.config.locale.replace('_', '-');
+        const dateFormat = new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeZone: 'UTC'});
+        const dateTimeFormat = new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC'});
         const pageSize = 20;
         const seen = new Set();
         let request = 0;
@@ -13,13 +17,13 @@
         let destroyed = false;
 
         const filters = [
-          {key: 'all', label: 'Alle'},
-          {key: 'money', label: 'Spenden & Zahlungen', icon: 'fa-credit-card'},
-          {key: 'membership', label: 'Mitgliedschaften', icon: 'fa-id-card-o'},
-          {key: 'event', label: 'Veranstaltungen', icon: 'fa-calendar'},
-          {key: 'communication', label: 'Kommunikation', icon: 'fa-comments-o'},
-          {key: 'changes', label: 'Änderungen', icon: 'fa-pencil'},
-          {key: 'other', label: 'Sonstiges', icon: 'fa-circle-o'},
+          {key: 'all', label: ts('All')},
+          {key: 'money', label: ts('Donations and payments'), icon: 'fa-credit-card'},
+          {key: 'membership', label: ts('Memberships'), icon: 'fa-id-card-o'},
+          {key: 'event', label: ts('Events'), icon: 'fa-calendar'},
+          {key: 'communication', label: ts('Communication'), icon: 'fa-comments-o'},
+          {key: 'changes', label: ts('Changes'), icon: 'fa-pencil'},
+          {key: 'other', label: ts('Other'), icon: 'fa-circle-o'},
         ];
         const categories = Object.fromEntries(filters.map(item => [item.key, item]));
         feed.filters = filters.filter(filter => filter.key !== 'changes');
@@ -46,13 +50,14 @@
         // API dates are local CRM wall times. Keep their calendar day and hour as supplied.
         function present(entry) {
           const [date, time] = entry.date.split(/[T ]/);
-          const [year, month, day] = date.split('-');
+          const dateTime = time ? date + 'T' + time : date;
+          const wallTime = new Date((time ? dateTime : date + 'T00:00:00') + 'Z');
           return {
             key: entry.key,
             category: categories[entry.category],
             dateContext: entry.dateLabel,
-            dateTime: time ? date + 'T' + time : date,
-            dateLabel: day + '.' + month + '.' + year + (time ? ' · ' + time.slice(0, 5) + ' Uhr' : ''),
+            dateTime,
+            dateLabel: (time ? dateTimeFormat : dateFormat).format(wallTime),
             parts: entry.parts.map(part => ({
               text: part.text,
               url: part.contactId ? CRM.url('civicrm/contact/view', {reset: 1, cid: part.contactId}) : null,

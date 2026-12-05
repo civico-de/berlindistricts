@@ -52,8 +52,8 @@ msgstr "Startseite"
 msgid "Berlin Districts requires CiviCRM Standalone."
 msgstr "Berlin Districts benötigt CiviCRM Standalone."
 
-msgid "Migrate the installed Berlin Streams extension using the steps in docs/migration.md."
-msgstr "Migriere die installierte Erweiterung Berlin Streams wie in docs/migration.md beschrieben."
+msgid "A conflicting extension registration was found. Check it with %1 before installing Berlin Districts."
+msgstr "Es gibt einen widersprüchlichen Erweiterungseintrag. Prüfe ihn vor der Installation von Berlin Districts mit %1."
 
 msgid "Mitte · Navy"
 msgstr "Mitte · Navy"
@@ -108,3 +108,309 @@ msgstr "Neukölln · Lime"
 
 msgid "The Neukölln theme in lime, with light and dark modes."
 msgstr "Das Theme Neukölln in Limettengrün mit hellem und dunklem Modus."
+
+msgid "Create a demo contact"
+msgstr "Demo-Kontakt anlegen"
+
+msgid "Berlin Districts Demo Donation"
+msgstr "Berlin Districts Demo Spende"
+
+msgid "I will pay by bank transfer"
+msgstr "Ich überweise den Betrag"
+
+msgid "Please pay by bank transfer."
+msgstr "Bitte überweisen Sie den Betrag."
+
+msgid "Donation amount"
+msgstr "Spendenbetrag"
+
+msgid "Neukölln Community Center"
+msgstr "Kiezbüro Neukölln e.V."
+
+msgid "Mitte Arts Center"
+msgstr "Kulturhaus Mitte gGmbH"
+
+msgid "Pankow Community Garden"
+msgstr "Nachbarschaftsgarten Pankow"
+
+msgid "Wedding Neighborhood Association"
+msgstr "Stadtteilinitiative Wedding"
+
+msgid "Community manager"
+msgstr "Quartiersmanagerin"
+
+msgid "Meet the community center team"
+msgstr "Kennenlernen im Kiezbüro"
+
+msgid "Follow up on a donation receipt"
+msgstr "Rückruf wegen Spendenquittung"
+
+msgid "Sent the summer festival invitation"
+msgstr "Einladung Sommerfest verschickt"
+
+msgid "Recent activity"
+msgstr "Was ist neu?"
+
+msgid "Neighborhood projects coordinator"
+msgstr "Koordinatorin für Nachbarschaftsprojekte"
+
+msgid "Confirm the room and equipment for community night"
+msgstr "Raum und Technik für den Kiezabend abstimmen"
+
+msgid "Discuss the neighborhood walk program"
+msgstr "Programm für den Kiezrundgang besprechen"
+
+msgid "Confirmed the meeting point for the neighborhood walk"
+msgstr "Treffpunkt für den Kiezrundgang bestätigt"
+
+msgid "Collected ideas for the summer program"
+msgstr "Ideen für das Sommerprogramm gesammelt"
+
+msgid "Sent the neighborhood invitation"
+msgstr "Einladung an die Nachbarschaft verschickt"
+
+msgid "Civic Rights Forum (Demo)"
+msgstr "Forum für Bürgerrechte (Demo)"
+
+msgid "Supporting membership (Demo)"
+msgstr "Fördermitgliedschaft (Demo)"
+
+msgid "An evening for everyone who wants to help shape their neighborhood."
+msgstr "Ein gemeinsamer Abend für alle, die ihren Kiez mitgestalten möchten."
+
+msgid "Berlin Districts contacts"
+msgstr "Berlin Districts Kontakte"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "City"
+msgstr "Stadt"
+
+msgid "Created"
+msgstr "Erstellt"
+
+msgid "Demo contacts"
+msgstr "Demo-Kontakte"
+
+msgid "Contact details"
+msgstr "Kontaktdaten"
+
+msgid "Create contact"
+msgstr "Kontakt anlegen"
+
+msgid "Filter contacts"
+msgstr "Kontakte filtern"
+
+msgid "Contact type"
+msgstr "Kontakttyp"
+
+msgid "All contact types"
+msgstr "Alle Kontakttypen"
+
+msgid "Local groups will present their projects at the Mitte community center. Admission is free."
+msgstr "Beim Nachbarschaftsabend im Kiezbüro Mitte stellen lokale Initiativen ihre Projekte vor. Der Eintritt ist frei."
+
+msgid "6:00 PM · Welcome and introductions"
+msgstr "18:00 Uhr · Ankommen und Kennenlernen"
+
+msgid "6:30 PM · Ideas for the neighborhood walk"
+msgstr "18:30 Uhr · Ideen für den Kiezrundgang"
+
+msgid "7:15 PM · Small group discussions"
+msgstr "19:15 Uhr · Austausch in kleinen Gruppen"
+
+msgid "Activities"
+msgstr "Aktivitäten"
+
+msgid "Filter activities"
+msgstr "Aktivitäten filtern"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Some filters could not be loaded."
+msgstr "Die verfügbaren Filter konnten nicht vollständig geladen werden."
+
+msgid "Reload filters"
+msgstr "Filter erneut laden"
+
+msgid "View activity"
+msgstr "Aktivität ansehen"
+
+msgid "Loading activities…"
+msgstr "Aktivitäten werden geladen …"
+
+msgid "Activities could not be loaded."
+msgstr "Die Aktivitäten konnten nicht geladen werden."
+
+msgid "One activity shown."
+msgstr "Eine Aktivität angezeigt."
+
+msgid "%1 activities shown."
+msgstr "%1 Aktivitäten angezeigt."
+
+msgid "No activities match this selection."
+msgstr "Keine Aktivitäten für diese Auswahl."
+
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+msgid "Load more"
+msgstr "Mehr laden"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Donations and payments"
+msgstr "Spenden & Zahlungen"
+
+msgid "Memberships"
+msgstr "Mitgliedschaften"
+
+msgid "Events"
+msgstr "Veranstaltungen"
+
+msgid "Communication"
+msgstr "Kommunikation"
+
+msgid "Changes"
+msgstr "Änderungen"
+
+msgid "Other"
+msgstr "Sonstiges"
+
+msgid "Height"
+msgstr "Höhe"
+
+msgid "Height for %1"
+msgstr "Höhe für %1"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Filter available dashlets"
+msgstr "Verfügbare Dashlets filtern"
+
+msgid "Edit dashboard"
+msgstr "Dashboard bearbeiten"
+
+msgid "Finish editing"
+msgstr "Bearbeitung beenden"
+
+msgid "Activity"
+msgstr "Aktivität"
+
+msgid "Logged"
+msgstr "Protokolliert"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Administrative setting"
+msgstr "Verwaltungseinstellung"
+
+msgid "Option value"
+msgstr "Auswahlwert"
+
+msgid "Option group"
+msgstr "Optionsgruppe"
+
+msgid "Custom field"
+msgstr "Benutzerdefiniertes Feld"
+
+msgid "Custom field set"
+msgstr "Feldgruppe"
+
+msgid "contact %1"
+msgstr "den Kontakt %1"
+
+msgid "%1 created %2."
+msgstr "%1 hat %2 angelegt."
+
+msgid "Created: %1."
+msgstr "Neu angelegt: %1."
+
+msgid "%1 updated %2."
+msgstr "%1 hat %2 geändert."
+
+msgid "Updated: %1."
+msgstr "Geändert: %1."
+
+msgid "%1 deleted %2."
+msgstr "%1 hat %2 gelöscht."
+
+msgid "Deleted: %1."
+msgstr "Gelöscht: %1."
+
+msgid "%1 edited %2."
+msgstr "%1 hat %2 bearbeitet."
+
+msgid "Edited: %1."
+msgstr "Bearbeitet: %1."
+
+msgid "A financial transaction was recorded."
+msgstr "Ein finanzieller Vorgang wurde erfasst."
+
+msgid "%1 donated %2."
+msgstr "%1 hat %2 gespendet."
+
+msgid "A donation of %1 was received."
+msgstr "Eine Spende über %1 ist eingegangen."
+
+msgid "A transaction of %1 was recorded for %2 (%3)."
+msgstr "Eine Buchung über %1 für %2 wurde erfasst (%3)."
+
+msgid "A transaction of %1 was recorded (%2)."
+msgstr "Eine Buchung über %1 wurde erfasst (%2)."
+
+msgid "%1 was recorded for %2."
+msgstr "%1 wurde für %2 erfasst."
+
+msgid "%1 was recorded."
+msgstr "%1 wurde erfasst."
+
+msgid "%1 registered for “%2”."
+msgstr "%1 wurde für „%2“ angemeldet."
+
+msgid "A registration for “%1” was recorded."
+msgstr "Eine Anmeldung für „%1“ wurde erfasst."
+
+msgid "%1 registered for an event."
+msgstr "%1 wurde für eine Veranstaltung angemeldet."
+
+msgid "An event registration was recorded."
+msgstr "Eine Veranstaltungsanmeldung wurde erfasst."
+
+msgid "Membership signup"
+msgstr "Beitritt"
+
+msgid "Membership renewal"
+msgstr "Verlängerung der Mitgliedschaft"
+
+msgid "%1 is scheduled for %2."
+msgstr "%1 ist für %2 vorgemerkt."
+
+msgid "%1 is scheduled."
+msgstr "%1 ist vorgemerkt."
+
+msgid "%1 “%2”"
+msgstr "%1 „%2“"
+
+msgid "%1 and %2"
+msgstr "%1 und %2"
+
+msgid "%1, %2"
+msgstr "%1, %2"
+
+msgid "%1 with %2"
+msgstr "%1 mit %2"
+
+msgid "%1 scheduled %2."
+msgstr "%1 hat %2 geplant."
+
+msgid "%1 recorded %2."
+msgstr "%1 hat %2 dokumentiert."

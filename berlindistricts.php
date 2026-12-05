@@ -18,7 +18,7 @@ function berlindistricts_civicrm_preInstall(): void {
   $legacy = CRM_Utils_SQL_Select::from('civicrm_extension')
     ->select('id')->where('full_name = @key', ['key' => 'berlinstreams'])->execute()->fetchValue();
   if ($legacy) {
-    throw new CRM_Core_Exception(E::ts('Migrate the installed Berlin Streams extension using the steps in docs/migration.md.'));
+    throw new CRM_Core_Exception(E::ts('A conflicting extension registration was found. Check it with %1 before installing Berlin Districts.', [1 => 'cv scr ext/berlindistricts/upgrade/migrate-extension-key.php check']));
   }
 }
 
@@ -123,12 +123,12 @@ function berlindistricts_civicrm_alterAngular(\Civi\Angular\Manager $angular): v
       /** @var \phpQueryObject $filter */
       $filter = $summary->find('input');
       $filter->removeAttr('onclick');
-      $filter->attr('aria-label', 'Verfügbare Dashlets filtern');
+      $filter->attr('aria-label', E::ts('Filter available dashlets'));
       $body->prepend($summary->children('span[ng-if="$ctrl.inactive"], input'));
       $summary->attr('ng-attr-aria-disabled', '{{!$ctrl.inactive}}');
       $summary->append(
-        '<span ng-if="!$ctrl.showInactive">Dashboard bearbeiten</span>'
-        . '<span ng-if="$ctrl.showInactive">Bearbeitung beenden</span>',
+        '<span ng-if="!$ctrl.showInactive">' . E::ts('Edit dashboard') . '</span>'
+        . '<span ng-if="$ctrl.showInactive">' . E::ts('Finish editing') . '</span>',
       );
     })
     ->alterHtml('~/crmDashboard/Dashlet.html', static function (\phpQueryObject $doc): void {

@@ -1,7 +1,7 @@
-<section class="berlin-feed" aria-label="Aktivitäten">
-  <div class="berlin-feed-filters" role="group" aria-label="Aktivitäten filtern">
+<section class="berlin-feed" ng-attr-aria-label="{{$ctrl.ts('Activities')}}">
+  <div class="berlin-feed-filters" role="group" ng-attr-aria-label="{{$ctrl.ts('Filter activities')}}">
     <label class="berlin-feed-picker">
-      Filter
+      {{ $ctrl.ts('Filter') }}
       <select ng-model="$ctrl.select" ng-model-options="{getterSetter: true}"
         ng-options="filter.key as filter.label for filter in $ctrl.filters"></select>
     </label>
@@ -10,9 +10,9 @@
       ng-bind="filter.label"></button>
   </div>
   <div ng-if="$ctrl.accessFailed" class="berlin-feed-access">
-    <span role="status">Die verfügbaren Filter konnten nicht vollständig geladen werden.</span>
+    <span role="status">{{ $ctrl.ts('Some filters could not be loaded.') }}</span>
     <button type="button" class="berlin-feed-more" ng-attr-aria-disabled="{{$ctrl.checkingAccess}}"
-      ng-click="$ctrl.checkChangesAccess()">Filter erneut laden</button>
+      ng-click="$ctrl.checkChangesAccess()">{{ $ctrl.ts('Reload filters') }}</button>
   </div>
   <ol class="berlin-feed-list" ng-attr-aria-busy="{{$ctrl.busy}}">
     <li class="berlin-feed-card" ng-repeat="entry in $ctrl.entries track by entry.key" tabindex="-1">
@@ -21,20 +21,20 @@
         <p class="berlin-feed-sentence"><span ng-repeat="part in entry.parts track by $index"><a ng-if="part.url" ng-href="{{part.url}}" ng-bind="part.text"></a><span ng-if="!part.url" ng-bind="part.text"></span></span></p>
         <div class="berlin-feed-meta">
           <span><span ng-bind="entry.dateContext"></span> <time ng-attr-datetime="{{entry.dateTime}}" ng-bind="entry.dateLabel"></time></span>
-          <a ng-if="entry.activityUrl" class="crm-popup" ng-href="{{entry.activityUrl}}">Aktivität ansehen</a>
+          <a ng-if="entry.activityUrl" class="crm-popup" ng-href="{{entry.activityUrl}}">{{ $ctrl.ts('View activity') }}</a>
         </div>
       </div>
     </li>
   </ol>
   <div class="berlin-feed-status" role="status">
-    <span ng-if="$ctrl.busy">Aktivitäten werden geladen …</span>
-    <span ng-if="$ctrl.failed">Die Aktivitäten konnten nicht geladen werden.</span>
+    <span ng-if="$ctrl.busy">{{ $ctrl.ts('Loading activities…') }}</span>
+    <span ng-if="$ctrl.failed">{{ $ctrl.ts('Activities could not be loaded.') }}</span>
     <span class="sr-only" ng-if="!$ctrl.busy && !$ctrl.failed && $ctrl.entries.length">
-      {{$ctrl.entries.length === 1 ? 'Eine Aktivität' : $ctrl.entries.length + ' Aktivitäten'}} angezeigt.
+      {{$ctrl.entries.length === 1 ? $ctrl.ts('One activity shown.') : $ctrl.ts('%1 activities shown.', {1: $ctrl.entries.length})}}
     </span>
-    <span ng-if="!$ctrl.busy && !$ctrl.failed && !$ctrl.entries.length">Keine Aktivitäten für diese Auswahl.</span>
+    <span ng-if="!$ctrl.busy && !$ctrl.failed && !$ctrl.entries.length">{{ $ctrl.ts('No activities match this selection.') }}</span>
   </div>
   <button type="button" class="berlin-feed-more" ng-show="$ctrl.failed || $ctrl.hasMore || $ctrl.actionPending"
     ng-attr-aria-disabled="{{$ctrl.busy}}" ng-click="$ctrl.more($event)"
-    ng-bind="$ctrl.failed ? 'Erneut versuchen' : 'Mehr laden'"></button>
+    ng-bind="$ctrl.failed ? $ctrl.ts('Try again') : $ctrl.ts('Load more')"></button>
 </section>

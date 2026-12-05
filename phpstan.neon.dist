@@ -11,7 +11,7 @@ parameters:
 		- Civi
 		- managed
 		- berlindistricts.php
-		- demo/seed.php
+		- demo
 		- upgrade/migrate-extension-key.php
 	scanFiles:
 		- berlindistricts.civix.php

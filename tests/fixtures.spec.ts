@@ -6,12 +6,12 @@ test('demo dashboard shows assigned work and completed correspondence', async ({
   await expect(page.locator('#civicrm-dashboard > details > summary')).toHaveAttribute('aria-disabled', 'false');
   const dashlet = page.locator('.crm-activity-selector-dashlet');
   const rows = dashlet.locator('tbody');
-  await expect(rows.getByText('Raum und Technik für den Kiezabend abstimmen', { exact: true })).toBeVisible();
-  await expect(rows.getByText('Programm für den Kiezrundgang besprechen', { exact: true })).toBeVisible();
+  await expect(rows.getByText('Confirm the room and equipment for community night', { exact: true })).toBeVisible();
+  await expect(rows.getByText('Discuss the neighborhood walk program', { exact: true })).toBeVisible();
   const status = dashlet.locator('select#status_id');
   // Select2 exposes the underlying multi-select to CiviCRM's change handler.
   await status.selectOption({ label: 'Completed' }, { force: true });
-  await expect(rows.getByText('Einladung an die Nachbarschaft verschickt', { exact: true })).toBeVisible();
+  await expect(rows.getByText('Sent the neighborhood invitation', { exact: true })).toBeVisible();
 });
 
 test('dashboard feed uses the full width of its widget on a wide screen', async ({ page }) => {
@@ -27,7 +27,7 @@ test('dashboard feed uses the full width of its widget on a wide screen', async 
 test('feed filters and entries fit the available width on both feed pages', async ({ page }) => {
   for (const path of ['/civicrm/dashboard?reset=1', '/civicrm/berlindistricts-feed']) {
     const feed = page.locator('.berlin-feed');
-    const filters = feed.getByRole('group', { name: 'Aktivitäten filtern' });
+    const filters = feed.getByRole('group', { name: 'Filter activities' });
     await page.setViewportSize({ width: 320, height: 800 });
     await gotoAuthed(page, path);
     if (path.startsWith('/civicrm/dashboard')) {
@@ -50,16 +50,16 @@ test('feed filters and entries fit the available width on both feed pages', asyn
     await expect(picker).toBeVisible();
     await expect(filters.getByRole('button')).toHaveCount(0);
     await picker.focus();
-    await picker.press('k');
-    await expect(picker.locator('option:checked')).toHaveText('Kommunikation');
-    const call = feed.locator('.berlin-feed-card').filter({ hasText: 'Treffpunkt für den Kiezrundgang bestätigt' });
+    await picker.press('c');
+    await expect(picker.locator('option:checked')).toHaveText('Communication');
+    const call = feed.locator('.berlin-feed-card').filter({ hasText: 'Confirmed the meeting point for the neighborhood walk' });
     await expect(call).toBeVisible();
     expect(await filters.evaluate(el => el.scrollLeft)).toBe(0);
     await host.evaluate(el => { el.style.maxInlineSize = ''; });
-    await expect(filters.getByRole('button', { name: 'Kommunikation' })).toHaveAttribute('aria-pressed', 'true');
-    await filters.getByRole('button', { name: 'Alle', exact: true }).click();
+    await expect(filters.getByRole('button', { name: 'Communication' })).toHaveAttribute('aria-pressed', 'true');
+    await filters.getByRole('button', { name: 'All', exact: true }).click();
     await host.evaluate(el => { el.style.maxInlineSize = '18rem'; });
-    await expect(picker.locator('option:checked')).toHaveText('Alle');
+    await expect(picker.locator('option:checked')).toHaveText('All');
   }
 });
 
@@ -73,9 +73,9 @@ test('dashboard remembers independent dashlet heights after reload', async ({ pa
   const toggle = page.locator('#civicrm-dashboard > details > summary');
   const title = feed.locator('.berlin-dashlet-title');
   const toolbar = feed.locator('.crm-dashlet-header');
-  const filter = page.getByRole('searchbox', { name: 'Verfügbare Dashlets filtern' });
+  const filter = page.getByRole('searchbox', { name: 'Filter available dashlets' });
 
-  await expect(page.locator('#civicrm-dashboard > :last-child > summary')).toHaveText('Dashboard bearbeiten');
+  await expect(page.locator('#civicrm-dashboard > :last-child > summary')).toHaveText('Edit dashboard');
   const help = page.locator('#access');
   await expect(help).toHaveCSS('clip-path', 'inset(50%)');
   await help.getByRole('link').focus();
@@ -87,7 +87,7 @@ test('dashboard remembers independent dashlet heights after reload', async ({ pa
   await expect(toolbar).toBeHidden();
   await expect(height(feed)).toBeHidden();
   await toggle.press('Enter');
-  await expect(toggle).toHaveText('Bearbeitung beenden');
+  await expect(toggle).toHaveText('Finish editing');
   await expect(title).toBeHidden();
   await expect(toolbar).toBeVisible();
   await filter.fill('Berlin');
@@ -129,33 +129,33 @@ test('feed links people and filters real CRM events on the dashboard and feed pa
   for (const path of ['/civicrm/dashboard?reset=1', '/civicrm/berlindistricts-feed']) {
     await gotoAuthed(page, path);
     const feed = page.locator('.berlin-feed');
-    await expect(feed.getByRole('button', { name: 'Alle', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    const gift = feed.locator('.berlin-feed-card').filter({ hasText: 'hat 70 Euro gespendet.' });
+    await expect(feed.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    const gift = feed.locator('.berlin-feed-card').filter({ hasText: 'donated 70 euros.' });
     await expect(gift.locator('.berlin-feed-sentence a')).toHaveAttribute('href', /contact\/view.*cid=\d+/);
     const dates = await feed.locator('time').evaluateAll(nodes => nodes.map(n => n.getAttribute('datetime')));
     expect(dates).toEqual([...dates].sort().reverse());
-    await feed.getByRole('button', { name: 'Spenden & Zahlungen' }).click();
+    await feed.getByRole('button', { name: 'Donations and payments' }).click();
     await expect(gift).toBeVisible();
-    await expect(feed.getByRole('button', { name: 'Mehr laden' })).toBeVisible();
+    await expect(feed.getByRole('button', { name: 'Load more' })).toBeVisible();
     const count = await feed.locator('.berlin-feed-card').count();
-    await feed.getByRole('button', { name: 'Mehr laden' }).click();
+    await feed.getByRole('button', { name: 'Load more' }).click();
     await expect.poll(() => feed.locator('.berlin-feed-card').count()).toBeGreaterThan(count);
     const ids = await feed.locator('.berlin-feed-meta a').evaluateAll(links => links.map(link => link.getAttribute('href')));
     expect(new Set(ids).size).toBe(ids.length);
-    await feed.getByRole('button', { name: 'Veranstaltungen' }).click();
-    const registration = feed.locator('.berlin-feed-card').filter({ hasText: 'wurde für „Berlin Districts Demo Event“ angemeldet.' });
+    await feed.getByRole('button', { name: 'Events' }).click();
+    const registration = feed.locator('.berlin-feed-card').filter({ hasText: 'registered for “Berlin Districts Demo Event”.' });
     await expect(registration.locator('.berlin-feed-sentence a')).toBeVisible();
     await expect(gift).toHaveCount(0);
-    await feed.getByRole('button', { name: 'Mitgliedschaften' }).click();
-    await expect(feed.locator('.berlin-feed-card').filter({ hasText: 'Beitritt' }).first()).toBeVisible();
-    await feed.getByRole('button', { name: 'Änderungen' }).click();
-    const edit = feed.locator('.berlin-feed-sentence').filter({ hasText: 'hat den Kontakt' }).first();
+    await feed.getByRole('button', { name: 'Memberships' }).click();
+    await expect(feed.locator('.berlin-feed-card').filter({ hasText: 'Membership signup' }).first()).toBeVisible();
+    await feed.getByRole('button', { name: 'Changes' }).click();
+    const edit = feed.locator('.berlin-feed-sentence').filter({ hasText: 'edited contact' }).first();
     await expect(edit.locator('a')).toHaveCount(2);
-    await feed.getByRole('button', { name: 'Kommunikation' }).click();
-    const call = feed.locator('.berlin-feed-card').filter({ hasText: 'Treffpunkt für den Kiezrundgang bestätigt' });
+    await feed.getByRole('button', { name: 'Communication' }).click();
+    const call = feed.locator('.berlin-feed-card').filter({ hasText: 'Confirmed the meeting point for the neighborhood walk' });
     await expect(call).toBeVisible();
-    await expect(feed.locator('.berlin-feed-card').filter({ hasText: 'Raum und Technik für den Kiezabend abstimmen' })).toBeVisible();
-    await call.getByRole('link', { name: 'Aktivität ansehen' }).click();
+    await expect(feed.locator('.berlin-feed-card').filter({ hasText: 'Confirm the room and equipment for community night' })).toBeVisible();
+    await call.getByRole('link', { name: 'View activity' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
   }
 });
@@ -163,7 +163,7 @@ test('feed links people and filters real CRM events on the dashboard and feed pa
 test('demo contact directory filters SearchKit results and opens the Afform', async ({ page }) => {
   await gotoAuthed(page, '/civicrm/berlindistricts-searchkit');
   const results = page.locator('crm-search-display-table tbody tr');
-  const city = page.getByRole('textbox', { name: 'Stadt' });
+  const city = page.getByRole('textbox', { name: 'City' });
   await expect.poll(() => results.count()).toBeGreaterThan(1);
   await city.fill('Potsdam');
   await city.press('Tab');
@@ -178,9 +178,9 @@ test('demo contact directory filters SearchKit results and opens the Afform', as
   await expect(actions).toHaveAttribute('aria-expanded', 'true');
   await actions.press('Escape');
   await expect(actions).toHaveAttribute('aria-expanded', 'false');
-  await toolbar.getByRole('link', { name: 'Demo-Kontakt anlegen' }).click();
+  await toolbar.getByRole('link', { name: 'Create a demo contact' }).click();
   await expect(page).toHaveURL(/civicrm\/berlindistricts-demo/);
-  await expect(page.getByRole('button', { name: 'Kontakt anlegen' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Create contact' })).toBeVisible();
 });
 
 test('SearchKit keeps the bulk selection controls together at narrow and wide widths', async ({ page }) => {
@@ -237,7 +237,7 @@ test('public demo event shows the neighborhood program and registration', async 
   try {
     const page = await context.newPage();
     await page.goto(`${BASE_URL}${path}`);
-    await expect(page.getByText('18:30 Uhr · Ideen für den Kiezrundgang', { exact: true })).toBeVisible();
+    await expect(page.getByText('6:30 PM · Ideas for the neighborhood walk', { exact: true })).toBeVisible();
     await expect(page.locator('a[href*="/event/register"]').first()).toBeVisible();
   } finally {
     await context.close();
