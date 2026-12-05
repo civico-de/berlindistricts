@@ -44,12 +44,16 @@
     updateTitle();
     // Afform updates the Standalone H1 after its Angular route resolves.
     if (heading) {
-      new MutationObserver(updateTitle).observe(heading, {childList: true, characterData: true, subtree: true});
+      new MutationObserver(updateTitle).observe(heading, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
     }
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderBreadcrumb, {once: true});
+    document.addEventListener('DOMContentLoaded', renderBreadcrumb, { once: true });
   } else {
     renderBreadcrumb();
   }

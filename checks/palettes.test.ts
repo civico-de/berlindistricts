@@ -6,18 +6,24 @@ import { generateDarkCSS, generateMainCSS } from '../scripts/lib/generate-css';
 import { THEME_BASES, VARIANTS } from '../scripts/lib/stream-definitions';
 import { parseColor } from './lib/color';
 
-describe('district color choices', () => {
-  test('the catalog and installed selector share the default and district order', () => {
-    assert.deepEqual(FAMILIES.map(({ label }) => label), ['Mitte', 'Prenzlauer Berg', 'Neukölln']);
+await describe('district color choices', async () => {
+  await test('the catalog and installed selector share the default and district order', () => {
+    assert.deepEqual(
+      FAMILIES.map(({ label }) => label),
+      ['Mitte', 'Prenzlauer Berg', 'Neukölln'],
+    );
     assert.equal(FAMILIES[0].streams[0].label, 'Mitte · Sage');
-    const paletteOrder = readFileSync(new URL('../streams/palette-order.php', import.meta.url), 'utf8');
+    const paletteOrder = readFileSync(
+      new URL('../streams/palette-order.php', import.meta.url),
+      'utf8',
+    );
     const registered = [...paletteOrder.matchAll(/^  '([\w-]+)',$/gm)].map((match) => match[1]);
     assert.deepEqual(registered, STREAMS);
   });
 
   for (const [family, { fontFaces }] of Object.entries(THEME_BASES)) {
     if (fontFaces.length) {
-      test(`${family} declares the bundled WOFF2 faces used by its stylesheet`, () => {
+      await test(`${family} declares the bundled WOFF2 faces used by its stylesheet`, () => {
         const directory = new URL(`../streams/${family}/`, import.meta.url);
         const css = readFileSync(new URL('fonts.css', directory), 'utf8');
         const urls = [...css.matchAll(/url\('([^']+)'\)/g)].map((match) => match[1]);
@@ -28,12 +34,15 @@ describe('district color choices', () => {
       });
     }
 
-    test(`${family} shares one design across its colors`, () => {
+    await test(`${family} shares one design across its colors`, () => {
       const choices = Object.values(VARIANTS).filter((choice) => choice.base === family);
       assert.equal(choices.length, 3);
       const reference = choices[0];
       for (const choice of choices) {
-        for (const value of [...Object.values(choice.light), ...Object.values(choice.dark)]) {
+        const colors = [choice.light, choice.dark].flatMap((palette) =>
+          Object.values<string>({ ...palette }),
+        );
+        for (const value of colors) {
           assert.ok(parseColor(value), value);
         }
         // Identical palettes and CSS header metadata must produce identical styles.

@@ -7,7 +7,10 @@ import { findRiverleaSource, REPO_ROOT } from '../checks/lib/paths';
 
 const streamName = process.argv[2] ?? 'mitte-galerie';
 const riverlea = findRiverleaSource();
-if (!riverlea) throw new Error('Riverlea source checkout not found. Set RIVERLEA_SRC or run bun run sync:riverlea.');
+if (!riverlea)
+  throw new Error(
+    'Riverlea source checkout not found. Set RIVERLEA_SRC or run bun run sync:riverlea.',
+  );
 if (!listStreams().includes(streamName)) throw new Error(`Unknown stream: ${streamName}`);
 const css = readStream(streamName).main;
 if (!css) throw new Error(`Missing streams/${streamName}/_main.css`);
@@ -27,7 +30,10 @@ for (const rule of rootRules(core)) {
 }
 if (!inventory.size) throw new Error('Empty Riverlea :root variable inventory.');
 
-const lines = [`/* Global light-mode Riverlea variables for ${streamName}. Inherited values are commented out. */`, ':root {'];
+const lines = [
+  `/* Global light-mode Riverlea variables for ${streamName}. Inherited values are commented out. */`,
+  ':root {',
+];
 let lastSection = '';
 let set = 0;
 for (const [name, { section, value }] of inventory) {
@@ -50,5 +56,7 @@ lines.push('}', '');
 const output = resolve(REPO_ROOT, 'extracted/variable-template.css');
 mkdirSync(dirname(output), { recursive: true });
 writeFileSync(output, lines.join('\n'));
-console.log(`\n${streamName}: ${set}/${inventory.size} core variables set on :root, ${inventory.size - set} inherited.`);
+console.log(
+  `\n${streamName}: ${set}/${inventory.size} core variables set on :root, ${inventory.size - set} inherited.`,
+);
 console.log(`Variable template: ${output}`);

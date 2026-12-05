@@ -57,7 +57,9 @@ export function writeStreams(): void {
   }
 
   const paletteIds = Object.keys(VARIANTS).map((id) => `  '${id}',`);
-  writeFileSync(join(STREAMS_DIR, 'palette-order.php'), `<?php
+  writeFileSync(
+    join(STREAMS_DIR, 'palette-order.php'),
+    `<?php
 
 declare(strict_types = 1);
 
@@ -65,7 +67,8 @@ declare(strict_types = 1);
 return [
 ${paletteIds.join('\n')}
 ];
-`);
+`,
+  );
   writeFileSync(join(STREAMS_DIR, 'fontmap.php'), generateFontMap());
   console.log(`✅ streams/fontmap.php`);
   console.log(`\nGenerated ${generated} streams`);

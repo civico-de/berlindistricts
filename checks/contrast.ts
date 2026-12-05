@@ -26,8 +26,18 @@ interface Pair {
 }
 
 const PAIRS: Pair[] = [
-  { fg: '--crm-input-toggle-button-bg', bg: '--crm-input-toggle-disabled-bg', min: 3, what: 'off switch thumb' },
-  { fg: '--crm-input-toggle-button-bg', bg: '--crm-input-toggle-enabled-bg', min: 3, what: 'on switch thumb' },
+  {
+    fg: '--crm-input-toggle-button-bg',
+    bg: '--crm-input-toggle-disabled-bg',
+    min: 3,
+    what: 'off switch thumb',
+  },
+  {
+    fg: '--crm-input-toggle-button-bg',
+    bg: '--crm-input-toggle-enabled-bg',
+    min: 3,
+    what: 'on switch thumb',
+  },
   { fg: '--crm-text-color', bg: '--crm-page-bg-color', min: 4.5, what: 'body text on page' },
   {
     fg: '--crm-text-color',
@@ -68,8 +78,18 @@ const PAIRS: Pair[] = [
     what: 'danger button/badge',
   },
   { fg: '--crm-info-text-color', bg: '--crm-info-color', min: 4.5, what: 'info button/badge' },
-  { fg: '--crm-input-border-color', bg: '--crm-container-bg-color', min: 3, what: 'input outline on form panel' },
-  { fg: '--crm-input-border-color', bg: '--crm-page-bg-color', min: 3, what: 'input outline on page' },
+  {
+    fg: '--crm-input-border-color',
+    bg: '--crm-container-bg-color',
+    min: 3,
+    what: 'input outline on form panel',
+  },
+  {
+    fg: '--crm-input-border-color',
+    bg: '--crm-page-bg-color',
+    min: 3,
+    what: 'input outline on page',
+  },
   { fg: '--crm-focus-color', bg: '--crm-container-bg-color', min: 3.0, what: 'focus indicator' },
   { fg: '--crm-heading-color', bg: '--crm-heading-bg-color', min: 4.5, what: 'section heading' },
   {

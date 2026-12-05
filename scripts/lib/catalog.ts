@@ -80,8 +80,11 @@ export const PAGES: PageDef[] = [
   MEMBERSHIP_TYPES,
   ACCOUNT_MENU,
   {
-    name: 'dashboard', path: '/civicrm/dashboard?reset=1', desc: 'Dashboard with dashlets',
-    readySelector: '#civicrm-dashboard:has(.berlin-feed-card) .crm-activity-selector-dashlet tbody tr.crm-entity',
+    name: 'dashboard',
+    path: '/civicrm/dashboard?reset=1',
+    desc: 'Dashboard with dashlets',
+    readySelector:
+      '#civicrm-dashboard:has(.berlin-feed-card) .crm-activity-selector-dashlet tbody tr.crm-entity',
   },
   {
     name: 'contact',
@@ -125,7 +128,8 @@ export const PAGES: PageDef[] = [
     name: 'searchkit-admin',
     path: '/civicrm/admin/search',
     desc: 'SearchKit admin listing (Angular)',
-    readySelector: 'crm-search-admin-search-listing tbody :is(tr[data-entity-id] td[data-field-name], p.alert-info)',
+    readySelector:
+      'crm-search-admin-search-listing tbody :is(tr[data-entity-id] td[data-field-name], p.alert-info)',
   },
   {
     name: 'searchkit-create',
@@ -134,8 +138,11 @@ export const PAGES: PageDef[] = [
     readySelector: 'crm-search-admin-results-table thead th[ng-repeat] span.crm-draggable',
   },
   {
-    name: 'formbuilder', path: '/civicrm/admin/afform', desc: 'FormBuilder listing (Angular)',
-    readySelector: 'af-admin-form-list crm-search-display-table tr[data-entity-id] td[data-field-name]',
+    name: 'formbuilder',
+    path: '/civicrm/admin/afform',
+    desc: 'FormBuilder listing (Angular)',
+    readySelector:
+      'af-admin-form-list crm-search-display-table tr[data-entity-id] td[data-field-name]',
   },
   // Component gallery
   {

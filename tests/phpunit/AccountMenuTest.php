@@ -17,12 +17,20 @@ final class AccountMenuTest extends TestCase implements HeadlessInterface {
   }
 
   public function testMovesOnlyPersonalActionsAndKeepsRestrictions(): void {
-    $profile = ['attributes' => ['name' => 'My Account', 'parentID' => 3, 'url' => 'civicrm/my-account', 'permission' => 'access CiviCRM']];
+    $profile = ['attributes' => [
+      'name' => 'My Account',
+      'parentID' => 3,
+      'url' => 'civicrm/my-account',
+      'permission' => 'access CiviCRM',
+    ]];
     $logout = ['attributes' => ['name' => 'Log out', 'url' => 'civicrm/logout?reset=1']];
     $home = ['attributes' => ['name' => 'CiviCRM Home']];
     $menu = [
       ['attributes' => ['name' => 'Search']],
-      ['attributes' => ['name' => 'Home', 'active' => TRUE, 'permission' => 'access CiviCRM'], 'child' => [$home, $profile, $logout]],
+      [
+        'attributes' => ['name' => 'Home', 'active' => TRUE, 'permission' => 'access CiviCRM'],
+        'child' => [$home, $profile, $logout],
+      ],
     ];
     $subscriber = new AccountMenu();
     $subscriber->moveAccountLinks($menu);

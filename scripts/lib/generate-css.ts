@@ -6,7 +6,12 @@
 import { compositeOver, formatRgba, parseColor } from '../../checks/lib/color';
 import { navigationDesign } from './navigation-design';
 import { formTableDesign } from './form-table-design';
-import { TAB_LIST_SELECTOR, THEME_BASES, type StreamVariant, type ThemeBase } from './stream-definitions';
+import {
+  TAB_LIST_SELECTOR,
+  THEME_BASES,
+  type StreamVariant,
+  type ThemeBase,
+} from './stream-definitions';
 
 /** `share` of `color` over `base`, as an opaque hex the contrast check can read. */
 function tint(color: string, base: string, share: number): string {
@@ -148,7 +153,7 @@ ${(['success', 'warning', 'danger', 'info'] as const)
   .join('')}
 /* FORM */
   --crm-form-block-border-radius: ${base.radius};
-  --crm-input-border-color: ${tint(c.textColor, c.pageBg, 0.60)};
+  --crm-input-border-color: ${tint(c.textColor, c.pageBg, 0.6)};
   --crm-input-border-radius: ${base.radius};
   --crm-input-box-shadow: ${base.inputBoxShadow};
   --crm-input-padding: var(--crm-l-xsmall-1) var(--crm-l-medium-1);

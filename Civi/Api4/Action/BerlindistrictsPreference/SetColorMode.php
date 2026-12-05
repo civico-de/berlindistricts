@@ -4,9 +4,9 @@ declare(strict_types = 1);
 
 namespace Civi\Api4\Action\BerlindistrictsPreference;
 
-use Civi\Berlindistricts\ColorResources;
 use Civi\Api4\Generic\AbstractAction;
 use Civi\Api4\Generic\Result;
+use Civi\Berlindistricts\ColorResources;
 use CRM_Berlindistricts_ExtensionUtil as E;
 
 /**

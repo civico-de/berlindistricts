@@ -23,7 +23,9 @@ const streams = values.palette
   ? STREAM_META.filter((stream) => stream.id === values.palette)
   : FAMILIES.map((family) => family.streams[0]);
 if (!streams.length) {
-  throw new Error(`Unknown palette. Choose from ${STREAM_META.map((stream) => stream.id).join(', ')}`);
+  throw new Error(
+    `Unknown palette. Choose from ${STREAM_META.map((stream) => stream.id).join(', ')}`,
+  );
 }
 const fixture = resolve(values.fixture ?? resolve(root, 'scripts/fixtures/membership-types.html'));
 const output = resolve(values.output ?? resolve(root, 'docs/images'));
@@ -74,7 +76,9 @@ try {
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();
     if (audit.violations.length) {
-      const reasons = audit.violations.flatMap((rule) => rule.nodes.map((node) => node.failureSummary));
+      const reasons = audit.violations.flatMap((rule) =>
+        rule.nodes.map((node) => node.failureSummary),
+      );
       throw new Error(`${stream.label} ${mode}: ${reasons.join('\n')}`);
     }
     if (!audit.passes.some((rule) => rule.id === 'color-contrast')) {

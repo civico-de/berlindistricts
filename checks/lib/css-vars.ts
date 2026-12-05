@@ -28,12 +28,14 @@ export function extractRootVarsFromFile(path: string): Map<string, string> {
 /** Inventory all declarations, including component-local and conditional values. */
 export function extractVars(css: string): Map<string, string> {
   const values = new Map<string, string>();
-  parse(css).walkDecls(/^--crm-/, (decl) => { values.set(decl.prop, decl.value); });
+  parse(css).walkDecls(/^--crm-/, (decl) => {
+    values.set(decl.prop, decl.value);
+  });
   return values;
 }
 
 export function countOverrides(core: Map<string, string>, theme: Map<string, string>): number {
-  return [...core.keys()].filter(name => theme.has(name)).length;
+  return [...core.keys()].filter((name) => theme.has(name)).length;
 }
 
 /** With a set of available names, follow fallbacks and return only unresolved references. */
@@ -47,7 +49,8 @@ export function referencedVars(css: string, available?: ReadonlySet<string>): Se
         const name = variable.name.ident;
         // A defined variable consumes the value, so its fallback is never evaluated.
         if (available?.has(name)) return { raw: '0' };
-        if (name.startsWith('--crm-') && (!available || variable.fallback == null)) names.add(name);
+        if (name.startsWith('--crm-') && (!available || !variable.fallback)) names.add(name);
+        return undefined;
       },
     },
   });

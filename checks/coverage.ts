@@ -81,12 +81,14 @@ export function variableCoverage(
 
   const lightCount = countOverrides(coreVars, mainVars);
   const darkCount = countOverrides(darkInventory, darkVars);
-  findings.push(finding(
-    'info',
-    id,
-    `Light: ${lightCount}/${coreVars.size} core variables set on :root, ${coreVars.size - lightCount} inherited. ` +
-    `Dark stylesheet: ${darkCount}/${darkInventory.size} set, ${darkInventory.size - darkCount} supplied by the cascade.`,
-  ));
+  findings.push(
+    finding(
+      'info',
+      id,
+      `Light: ${lightCount}/${coreVars.size} core variables set on :root, ${coreVars.size - lightCount} inherited. ` +
+        `Dark stylesheet: ${darkCount}/${darkInventory.size} set, ${darkInventory.size - darkCount} supplied by the cascade.`,
+    ),
+  );
   return findings;
 }
 

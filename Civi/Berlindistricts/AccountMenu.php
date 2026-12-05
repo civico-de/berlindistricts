@@ -39,11 +39,12 @@ final class AccountMenu extends AutoService implements EventSubscriberInterface 
       }
       $menu[$key] = $home;
       $menu[] = [
-        'attributes' => [
-          'name' => 'berlinnavAccount',
-          'label' => E::ts('Account'),
-          'icon' => 'crm-i fa-user-circle',
-        ] + array_intersect_key($home['attributes'], array_flip(['active', 'permission', 'operator'])),
+        'attributes' =>
+          [
+            'name' => 'berlinnavAccount',
+            'label' => E::ts('Account'),
+            'icon' => 'crm-i fa-user-circle',
+          ] + array_intersect_key($home['attributes'], array_flip(['active', 'permission', 'operator'])),
         'child' => array_values($actions),
       ];
       return;

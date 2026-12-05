@@ -10,8 +10,20 @@ function seed_ensureContributionPage(): void {
   // Both branches set $pageId; the function continues, so no guard clause.
   if ($pageId !== NULL) {
     $where = [['id', '=', $pageId]];
-    seed_translateValue('ContributionPage', $where, 'pay_later_text', ['I will pay by bank transfer', 'Ich überweise den Betrag'], E::ts('I will pay by bank transfer'));
-    seed_translateValue('ContributionPage', $where, 'pay_later_receipt', ['Please pay by bank transfer.', 'Bitte überweisen Sie den Betrag.'], E::ts('Please pay by bank transfer.'));
+    seed_translateValue(
+      'ContributionPage',
+      $where,
+      'pay_later_text',
+      ['I will pay by bank transfer', 'Ich überweise den Betrag'],
+      E::ts('I will pay by bank transfer'),
+    );
+    seed_translateValue(
+      'ContributionPage',
+      $where,
+      'pay_later_receipt',
+      ['Please pay by bank transfer.', 'Bitte überweisen Sie den Betrag.'],
+      E::ts('Please pay by bank transfer.'),
+    );
     echo "Contribution page exists: id {$pageId}\n";
   }
   else {
@@ -120,8 +132,10 @@ function seed_translateDonationAmounts(int $setId): void {
     civicrm_api4('PriceFieldValue', 'update', [
       'checkPermissions' => FALSE,
       'where' => [
-        ['price_field_id.price_set_id', '=', $setId], ['price_field_id.name', '=', 'contribution_amount'],
-        ['name', '=', "amount_{$amount}"], ['amount', '=', $amount],
+        ['price_field_id.price_set_id', '=', $setId],
+        ['price_field_id.name', '=', 'contribution_amount'],
+        ['name', '=', "amount_{$amount}"],
+        ['amount', '=', $amount],
       ],
       'values' => ['label' => CRM_Utils_Money::format($amount)],
     ]);

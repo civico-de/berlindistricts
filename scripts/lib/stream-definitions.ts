@@ -105,7 +105,8 @@ export interface StreamVariant {
 // THEME BASES — structural design tokens shared across variants
 // ======================================================================
 
-export const TAB_LIST_SELECTOR = '#crm-container :is(.ui-tabs:not(.ui-tabs-collapsible) > .ui-tabs-nav, .nav.nav-tabs)[role="tablist"]:where(:not(#ContributionCharts *))';
+export const TAB_LIST_SELECTOR =
+  '#crm-container :is(.ui-tabs:not(.ui-tabs-collapsible) > .ui-tabs-nav, .nav.nav-tabs)[role="tablist"]:where(:not(#ContributionCharts *))';
 
 // Shared component styles for Mitte and Neukölln.
 const compactComponentVars = {
@@ -153,7 +154,8 @@ const compactComponentVars = {
   '--crm-dashlet-header-padding': 'var(--crm-padding-reg)',
   '--crm-dashlet-tabs-border': 'var(--crm-tabs-border)',
   '--crm-wizard-width': 'auto',
-  '--crm-wizard-margin': 'calc(-1 * var(--crm-form-block-padding)) calc(-1 * var(--crm-form-block-padding)) 0',
+  '--crm-wizard-margin':
+    'calc(-1 * var(--crm-form-block-padding)) calc(-1 * var(--crm-form-block-padding)) 0',
   '--crm-wizard-height': '50px',
   '--crm-wizard-arrow-thickness': '2px',
   '--crm-wizard-border': '1px solid var(--crm-page-bg-color)',
@@ -469,7 +471,8 @@ html.berlinnav-vertical #berlinnav-toggle {
     // Invisible normally; forced-colors mode paints it, so buttons keep a boundary.
     btnBorder: '1px solid transparent',
     tableHeaderBorder: '2px solid var(--crm-primary-color)',
-    searchTableHeadingStyle: 'border-bottom: var(--crm-table-header-border-bottom);\n  box-shadow: none;',
+    searchTableHeadingStyle:
+      'border-bottom: var(--crm-table-header-border-bottom);\n  box-shadow: none;',
     contactImageRadius: '9999px',
     alertBorderWidth: '0 0 0 3px',
     headingRadius: '12px',

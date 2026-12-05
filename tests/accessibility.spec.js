@@ -336,9 +336,16 @@ test('color choices preserve the district layout', async ({ page }) => {
             [card, ...card.querySelectorAll('*')].map((element) => {
               const style = getComputedStyle(element);
               return [
-                element.tagName, style.fontFamily, style.fontSize, style.fontWeight,
-                style.borderRadius, style.borderWidth, style.padding, style.margin,
-                style.display, style.boxShadow.replace(/rgba?\([^)]+\)/g, 'color'),
+                element.tagName,
+                style.fontFamily,
+                style.fontSize,
+                style.fontWeight,
+                style.borderRadius,
+                style.borderWidth,
+                style.padding,
+                style.margin,
+                style.display,
+                style.boxShadow.replace(/rgba?\([^)]+\)/g, 'color'),
               ];
             }),
           ),

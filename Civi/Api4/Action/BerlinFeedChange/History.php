@@ -18,9 +18,11 @@ final class History {
 
   /** @return array<string,string> */
   public static function sources(): array {
-    $sources = ['basic' => "SELECT CONCAT('basic-', id) AS id, modified_date,
+    $sources = [
+      'basic' => "SELECT CONCAT('basic-', id) AS id, modified_date,
       NULLIF(modified_id, entity_id) AS actor_id, entity_id AS contact_id, 'contact' AS kind, 'change' AS action
-      FROM civicrm_log WHERE entity_table = 'civicrm_contact' AND modified_date IS NOT NULL"];
+      FROM civicrm_log WHERE entity_table = 'civicrm_contact' AND modified_date IS NOT NULL",
+    ];
     if (!\Civi::settings()->get('logging')) {
       return $sources;
     }

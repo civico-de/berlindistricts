@@ -1,7 +1,13 @@
 /** Check stream variable references against global defaults and scoped component declarations. */
 import { resolve } from 'node:path';
 import { parse } from 'postcss';
-import { extractRootVars, extractRootVarsFromFile, listStreams, readStream, referencedVars } from './lib/css-vars';
+import {
+  extractRootVars,
+  extractRootVarsFromFile,
+  listStreams,
+  readStream,
+  referencedVars,
+} from './lib/css-vars';
 import { findRiverleaSource } from './lib/paths';
 import { finding, type CheckResult, type Finding } from './lib/report';
 
@@ -17,12 +23,12 @@ interface Scope {
 
 function readScopes(css: string): Scope[] {
   const scopes: Scope[] = [];
-  parse(css).walk(node => {
+  parse(css).walk((node) => {
     if (node.type !== 'rule' && node.type !== 'atrule') return;
-    const declarations = node.nodes?.filter(child => child.type === 'decl') ?? [];
+    const declarations = node.nodes?.filter((child) => child.type === 'decl') ?? [];
     if (!declarations.length) return;
-    const names = declarations.map(decl => decl.prop).filter(name => name.startsWith('--crm-'));
-    const block = `.probe { ${declarations.map(decl => decl.toString()).join(';')} }`;
+    const names = declarations.map((decl) => decl.prop).filter((name) => name.startsWith('--crm-'));
+    const block = `.probe { ${declarations.map((decl) => decl.toString()).join(';')} }`;
     const contexts: string[] = [];
     let parent = node.parent;
     while (parent && parent.type !== 'root') {
@@ -46,24 +52,39 @@ function providesTo(provider: Scope, consumer: Scope): boolean {
 }
 
 export function checkReferences(css: string, core: ReadonlySet<string>, baseCSS = ''): Finding[] {
-  const globals = new Set([...core, ...extractRootVars(baseCSS).keys(), ...extractRootVars(css).keys()]);
+  const globals = new Set([
+    ...core,
+    ...extractRootVars(baseCSS).keys(),
+    ...extractRootVars(css).keys(),
+  ]);
   if (!referencedVars(css, globals).size) return [];
 
   const consumers = readScopes(css);
-  const providers = [...readScopes(baseCSS), ...consumers].filter(scope => scope.names.length);
-  const possible = new Set([...globals, ...providers.flatMap(scope => scope.names)]);
+  const providers = [...readScopes(baseCSS), ...consumers].filter((scope) => scope.names.length);
+  const possible = new Set([...globals, ...providers.flatMap((scope) => scope.names)]);
   const findings: Finding[] = [];
   for (const scope of consumers) {
     const available = new Set(globals);
     for (const provider of providers) {
-      if (providesTo(provider, scope)) provider.names.forEach(name => available.add(name));
+      if (providesTo(provider, scope))
+        provider.names.forEach((name) => {
+          available.add(name);
+        });
     }
     const missing = referencedVars(scope.css, possible);
     for (const name of referencedVars(scope.css, available)) {
       if (missing.has(name) || scope.selector === ':root') {
-        findings.push(finding('error', scope.selector, `var(${name}) has no available declaration or fallback`));
+        findings.push(
+          finding('error', scope.selector, `var(${name}) has no available declaration or fallback`),
+        );
       } else {
-        findings.push(finding('info', scope.selector, `var(${name}) needs DOM or conditional scope verification`));
+        findings.push(
+          finding(
+            'info',
+            scope.selector,
+            `var(${name}) needs DOM or conditional scope verification`,
+          ),
+        );
       }
     }
   }
@@ -75,7 +96,13 @@ export function run(): CheckResult {
   const riverlea = findRiverleaSource();
 
   if (!riverlea) {
-    findings.push(finding('warn', 'riverlea', 'Riverlea source checkout not found (set RIVERLEA_SRC); skipping references check.'));
+    findings.push(
+      finding(
+        'warn',
+        'riverlea',
+        'Riverlea source checkout not found (set RIVERLEA_SRC); skipping references check.',
+      ),
+    );
     return { name: 'references', findings };
   }
 
@@ -83,7 +110,10 @@ export function run(): CheckResult {
     ...KNOWN_EXTERNAL,
     ...extractRootVarsFromFile(resolve(riverlea, 'core/css/_variables.css')).keys(),
   ]);
-  const dark = new Set([...light, ...extractRootVarsFromFile(resolve(riverlea, 'core/css/_dark.css')).keys()]);
+  const dark = new Set([
+    ...light,
+    ...extractRootVarsFromFile(resolve(riverlea, 'core/css/_dark.css')).keys(),
+  ]);
 
   for (const id of listStreams()) {
     const stream = readStream(id);

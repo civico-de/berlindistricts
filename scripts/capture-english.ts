@@ -1,5 +1,14 @@
 import { execFileSync } from 'node:child_process';
-import { lstatSync, mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync, rmdirSync, writeFileSync } from 'node:fs';
+import {
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  rmdirSync,
+  writeFileSync,
+} from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -7,9 +16,11 @@ import { fileURLToPath } from 'node:url';
 import { DARK_MODES, PAGES, STREAMS } from './lib/catalog';
 
 const target = process.argv[2];
-if (!target || process.argv.length !== 3) throw new Error('Usage: bun run screenshots:english <new-output-directory>');
+if (!target || process.argv.length !== 3)
+  throw new Error('Usage: bun run screenshots:english <new-output-directory>');
 const dest = resolve(target);
-if (lstatSync(dest, { throwIfNoEntry: false })) throw new Error(`Output directory already exists: ${dest}`);
+if (lstatSync(dest, { throwIfNoEntry: false }))
+  throw new Error(`Output directory already exists: ${dest}`);
 mkdirSync(dirname(dest), { recursive: true });
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
@@ -31,10 +42,36 @@ function run(command: string, args: string[]) {
 
 try {
   // A new Compose project contains only the stock installation and our synthetic fixtures.
-  run('docker', [...compose, 'up', '--detach', '--pull', 'never', '--wait', '--wait-timeout', '480', 'app', 'maildev']);
-  run('docker', [...compose, 'exec', '-T', 'app', 'cv', 'scr', 'ext/berlindistricts/demo/seed.php']);
+  run('docker', [
+    ...compose,
+    'up',
+    '--detach',
+    '--pull',
+    'never',
+    '--wait',
+    '--wait-timeout',
+    '480',
+    'app',
+    'maildev',
+  ]);
+  run('docker', [
+    ...compose,
+    'exec',
+    '-T',
+    'app',
+    'cv',
+    'scr',
+    'ext/berlindistricts/demo/seed.php',
+  ]);
   run('docker', [...compose, 'exec', '-T', 'app', 'cv', 'flush']);
-  run('bun', ['playwright', 'test', 'tests/visual-regression.spec.ts', '--max-failures=1', '--output', join(scratch, 'results')]);
+  run('bun', [
+    'playwright',
+    'test',
+    'tests/visual-regression.spec.ts',
+    '--max-failures=1',
+    '--output',
+    join(scratch, 'results'),
+  ]);
 
   const images: string[] = [];
   for (const stream of STREAMS) {
@@ -47,7 +84,10 @@ try {
       }
     }
   }
-  writeFileSync(join(files, 'capture.json'), JSON.stringify({ locale: 'en_US', images }, null, 2) + '\n');
+  writeFileSync(
+    join(files, 'capture.json'),
+    JSON.stringify({ locale: 'en_US', images }, null, 2) + '\n',
+  );
   // Reserve the name even if another run or a symlink appeared during capture.
   mkdirSync(dest);
   try {

@@ -38,9 +38,12 @@ final class ColorResources extends AutoService implements EventSubscriberInterfa
 
   public function removeRiverleaControls(\CRM_Core_Resources_Bundle $bundle): void {
     if ($bundle->name === 'coreResources' && !\CRM_Core_Config::singleton()->userSystem->isFrontEndPage()) {
-      $bundle->filter(static fn (array $snippet): bool =>
-        ($snippet['scriptFile'] ?? NULL) !== ['riverlea', 'elements/civi-riverlea-user-controls.js']
-        && ($snippet['styleFile'] ?? NULL) !== ['riverlea', 'elements/civi-riverlea-user-controls.css']);
+      $bundle->filter(
+        static fn (array $snippet): bool => (
+          ($snippet['scriptFile'] ?? NULL) !== ['riverlea', 'elements/civi-riverlea-user-controls.js']
+          && ($snippet['styleFile'] ?? NULL) !== ['riverlea', 'elements/civi-riverlea-user-controls.css']
+        ),
+      );
     }
   }
 

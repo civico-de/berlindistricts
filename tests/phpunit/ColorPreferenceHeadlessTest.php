@@ -3,8 +3,8 @@
 declare(strict_types = 1);
 
 use Civi\Api4\BerlindistrictsPreference;
-use Civi\Berlindistricts\ColorResources;
 use Civi\Api4\Contact;
+use Civi\Berlindistricts\ColorResources;
 use Civi\Test\CiviEnvBuilder;
 use Civi\Test\HeadlessInterface;
 use Civi\Test\TransactionalInterface;
@@ -36,7 +36,8 @@ final class ColorPreferenceHeadlessTest extends TestCase implements HeadlessInte
     $id = (int) Contact::create(FALSE)
       ->addValue('contact_type', 'Individual')
       ->addValue('last_name', 'Preference fixture')
-      ->execute()->single()['id'];
+      ->execute()
+      ->single()['id'];
     CRM_Core_Session::singleton()->set('userID', $id);
     return $id;
   }

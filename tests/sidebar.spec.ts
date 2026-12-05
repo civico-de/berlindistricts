@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { MEMBERSHIP_TYPES } from '../scripts/lib/catalog';
-import { BASE_URL, flush, gotoAuthed, login, resolveFixturePath, setTheme } from '../scripts/lib/civi';
+import {
+  BASE_URL,
+  flush,
+  gotoAuthed,
+  login,
+  resolveFixturePath,
+  setTheme,
+} from '../scripts/lib/civi';
 
 test('desktop sidebar and mobile drawer', async ({ page }) => {
   await gotoAuthed(page, '/civicrm/admin?reset=1');
@@ -41,7 +48,9 @@ test.describe('mobile reports', () => {
   });
 });
 
-test('home opens the dashboard and menu search is keyboard accessible under Search', async ({ page }) => {
+test('home opens the dashboard and menu search is keyboard accessible under Search', async ({
+  page,
+}) => {
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 850 });
     await gotoAuthed(page, '/civicrm/berlindistricts-searchkit');
@@ -88,11 +97,15 @@ test('collapsed Search offers the native contact quicksearch and menu finder', a
   await expect(contact).toBeFocused();
   await expect(search.getByRole('textbox', { name: 'Find menu item...' })).toBeVisible();
 
-  await page.route('**/civicrm/ajax/api4/Contact/autocomplete*', route => route.fulfill({
-    json: { values: [{ id: 987654, label: 'Navigation fixture', description: [] }], count: 1 },
-  }));
+  await page.route('**/civicrm/ajax/api4/Contact/autocomplete*', (route) =>
+    route.fulfill({
+      json: { values: [{ id: 987654, label: 'Navigation fixture', description: [] }], count: 1 },
+    }),
+  );
   await contact.pressSequentially('fixture');
-  const suggestion = page.locator('.crm-quickSearch-results').getByRole('link', { name: 'Navigation fixture' });
+  const suggestion = page
+    .locator('.crm-quickSearch-results')
+    .getByRole('link', { name: 'Navigation fixture' });
   await expect(suggestion).toBeVisible();
   await expect(suggestion).toHaveAttribute('href', /contact\/view.*cid=987654/);
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
@@ -101,7 +114,9 @@ test('collapsed Search offers the native contact quicksearch and menu finder', a
   await expect(suggestion).toBeHidden();
 
   await toggle.click();
-  await expect(menu.locator(':scope > #crm-qsearch input#crm-qsearch-input')).toHaveValue('fixture');
+  await expect(menu.locator(':scope > #crm-qsearch input#crm-qsearch-input')).toHaveValue(
+    'fixture',
+  );
   await toggle.click();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('label[for="crm-menubar-state"]').click();
@@ -109,7 +124,10 @@ test('collapsed Search offers the native contact quicksearch and menu finder', a
   await expect(menu.locator('#crm-qsearch-input')).toHaveCount(1);
 });
 
-test('public event shows the sidebar only for visitors with a core menu', async ({ page, browser }) => {
+test('public event shows the sidebar only for visitors with a core menu', async ({
+  page,
+  browser,
+}) => {
   const path = resolveFixturePath('/civicrm/event/info?reset=1&id={demoEvent}');
   if (!path) throw new Error('Public event fixture missing. Run bun run fixtures.');
   await gotoAuthed(page, path);
@@ -181,7 +199,10 @@ test('mobile drawer offers the color switch on first load', async ({ page, brows
       await login(otherDevice);
       await gotoAuthed(otherDevice, MEMBERSHIP_TYPES.path);
       await expect(otherDevice.locator('#berlinnav-dark')).toHaveAttribute('data-color-mode', mode);
-      await expect(otherDevice.locator('#berlinnav-dark')).toHaveAttribute('media', mode === 'dark' ? 'all' : 'not all');
+      await expect(otherDevice.locator('#berlinnav-dark')).toHaveAttribute(
+        'media',
+        mode === 'dark' ? 'all' : 'not all',
+      );
     } finally {
       await fresh.close();
     }
@@ -213,7 +234,9 @@ test('sidebar follows the visible order after desktop and mobile resizing', asyn
   }
 });
 
-test('sidebar controls remain usable if browser storage is blocked after loading', async ({ page }) => {
+test('sidebar controls remain usable if browser storage is blocked after loading', async ({
+  page,
+}) => {
   setTheme('mitte');
   flush();
   await gotoAuthed(page, MEMBERSHIP_TYPES.path);
@@ -269,7 +292,9 @@ test('desktop keeps the footer when Core supplies no status shortcut', async ({ 
   await expect(footer).toBeVisible();
 });
 
-test('personal account actions are reachable from the expanded sidebar, icon rail and mobile drawer', async ({ page }) => {
+test('personal account actions are reachable from the expanded sidebar, icon rail and mobile drawer', async ({
+  page,
+}) => {
   await gotoAuthed(page, MEMBERSHIP_TYPES.path);
   const menu = page.locator('#civicrm-menu');
   const account = menu.locator(':scope > [data-name="berlinnavAccount"]');

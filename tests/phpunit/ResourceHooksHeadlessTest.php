@@ -140,7 +140,8 @@ final class ResourceHooksHeadlessTest extends TestCase implements HeadlessInterf
     $id = \Civi\Api4\Contact::create(FALSE)
       ->addValue('contact_type', 'Individual')
       ->addValue('last_name', 'Color preference fixture')
-      ->execute()->single()['id'];
+      ->execute()
+      ->single()['id'];
     $user = \CRM_Core_Session::getLoggedInContactID();
     try {
       \CRM_Core_Session::singleton()->set('userID', $id);
@@ -176,13 +177,25 @@ final class ResourceHooksHeadlessTest extends TestCase implements HeadlessInterf
     $dispatcher = new \Civi\Core\CiviEventDispatcher();
     $dispatcher->addSubscriberServiceMap('riverlea.style_loader', \Civi\Riverlea\StyleLoader::getSubscribedEvents());
     $dispatcher->dispatch('hook_civicrm_alterBundle', $event);
-    self::assertContains(['riverlea', 'elements/civi-riverlea-user-controls.js'], array_column($bundle->getAll(), 'scriptFile'));
-    $dispatcher->addSubscriberServiceMap('berlindistricts.color_resources', \Civi\Berlindistricts\ColorResources::getSubscribedEvents());
+    self::assertContains(
+      ['riverlea', 'elements/civi-riverlea-user-controls.js'],
+      array_column($bundle->getAll(), 'scriptFile'),
+    );
+    $dispatcher->addSubscriberServiceMap(
+      'berlindistricts.color_resources',
+      \Civi\Berlindistricts\ColorResources::getSubscribedEvents(),
+    );
     $dispatcher->dispatch('hook_civicrm_alterBundle', $event);
     $resources = $bundle->getAll();
     self::assertContains(['berlindistricts', 'js/navigation.js'], array_column($resources, 'scriptFile'));
-    self::assertNotContains(['riverlea', 'elements/civi-riverlea-user-controls.js'], array_column($resources, 'scriptFile'));
-    self::assertNotContains(['riverlea', 'elements/civi-riverlea-user-controls.css'], array_column($resources, 'styleFile'));
+    self::assertNotContains(
+      ['riverlea', 'elements/civi-riverlea-user-controls.js'],
+      array_column($resources, 'scriptFile'),
+    );
+    self::assertNotContains(
+      ['riverlea', 'elements/civi-riverlea-user-controls.css'],
+      array_column($resources, 'styleFile'),
+    );
   }
 
   /**

@@ -1,6 +1,7 @@
 (() => {
-  const links = Array.from(document.querySelectorAll('article a[href$=".webp"]'))
-    .filter(link => link.querySelector('img'));
+  const links = Array.from(document.querySelectorAll('article a[href$=".webp"]')).filter((link) =>
+    link.querySelector('img'),
+  );
   if (!links.length || typeof HTMLDialogElement === 'undefined') return;
 
   const dialog = document.createElement('dialog');
@@ -44,7 +45,7 @@
     image.alt = link.querySelector('img').alt;
     image.src = link.href;
     dialog.querySelector('h2').textContent = image.alt || 'Screenshot';
-    dialog.querySelector('output').textContent = (index + 1) + ' / ' + links.length;
+    dialog.querySelector('output').textContent = index + 1 + ' / ' + links.length;
     previous.disabled = index === 0;
     next.disabled = index === links.length - 1;
     setZoom(false);
@@ -52,8 +53,9 @@
 
   for (const [index, link] of links.entries()) {
     link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
+        return;
       event.preventDefault();
       opener = link;
       show(index);
@@ -63,25 +65,30 @@
 
   previous.addEventListener('click', () => show(current - 1));
   next.addEventListener('click', () => show(current + 1));
-  dialog.addEventListener('keydown', event => {
-    if (stage.classList.contains('is-zoomed') || event.altKey || event.ctrlKey || event.metaKey) return;
+  dialog.addEventListener('keydown', (event) => {
+    if (stage.classList.contains('is-zoomed') || event.altKey || event.ctrlKey || event.metaKey)
+      return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       show(current + (event.key === 'ArrowLeft' ? -1 : 1));
     }
   });
 
-  stage.addEventListener('click', event => {
+  stage.addEventListener('click', (event) => {
     if (event.target === stage) dialog.close();
   });
   zoom.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
-  image.addEventListener('click', event => {
+  image.addEventListener('click', (event) => {
     const bounds = image.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width;
     const y = (event.clientY - bounds.top) / bounds.height;
     const actual = !stage.classList.contains('is-zoomed');
     setZoom(actual);
-    if (actual) stage.scrollTo(x * image.clientWidth - stage.clientWidth / 2, y * image.clientHeight - stage.clientHeight / 2);
+    if (actual)
+      stage.scrollTo(
+        x * image.clientWidth - stage.clientWidth / 2,
+        y * image.clientHeight - stage.clientHeight / 2,
+      );
   });
 
   fullscreen.hidden = !document.fullscreenEnabled;

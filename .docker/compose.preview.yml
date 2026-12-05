@@ -1,3 +1,5 @@
+name: berlindistricts-preview
+
 services:
   app:
     labels:

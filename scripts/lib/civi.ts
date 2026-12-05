@@ -18,7 +18,8 @@ declare global {
   }
 }
 
-export const COMPOSE_PROJECT = process.env.CK_COMPOSE_PROJECT ?? process.env.COMPOSE_PROJECT_NAME ?? 'berlindistricts';
+export const COMPOSE_PROJECT =
+  process.env.CK_COMPOSE_PROJECT ?? process.env.COMPOSE_PROJECT_NAME ?? 'berlindistricts';
 export const BASE_URL =
   process.env.BASE_URL ??
   process.env.CIVICRM_BASE_URL ??
@@ -53,17 +54,34 @@ export function cv(cmd: string, opts: { timeout?: number; input?: string } = {})
 
 const demoTitles = {
   Event: ['Berlin Districts Demo Event', 'Berlin Streams Demo Event'],
-  ContributionPage: ['Berlin Districts Demo Donation', 'Berlin Districts Demo Spende', 'Berlin Streams Demo Spende'],
+  ContributionPage: [
+    'Berlin Districts Demo Donation',
+    'Berlin Districts Demo Spende',
+    'Berlin Streams Demo Spende',
+  ],
 } as const;
 
+function fixtureId(row: unknown): number | undefined {
+  if (typeof row !== 'object' || row === null || !('id' in row)) return undefined;
+  const { id } = row;
+  return typeof id === 'number' && Number.isSafeInteger(id) && id > 0 ? id : undefined;
+}
+
 function demoRecordId(entity: keyof typeof demoTitles): number | undefined {
-  const rows: unknown = JSON.parse(cv(`api4 ${entity}.get --in=json`, {
-    input: JSON.stringify({ select: ['id'], where: [['title', 'IN', demoTitles[entity]]], limit: 2 }),
-  }));
-  if (!Array.isArray(rows) || rows.length > 1) throw new Error(`Expected at most one ${entity} fixture.`);
+  const rows: unknown = JSON.parse(
+    cv(`api4 ${entity}.get --in=json`, {
+      input: JSON.stringify({
+        select: ['id'],
+        where: [['title', 'IN', demoTitles[entity]]],
+        limit: 2,
+      }),
+    }),
+  );
+  if (!Array.isArray(rows) || rows.length > 1)
+    throw new Error(`Expected at most one ${entity} fixture.`);
   if (!rows.length) return undefined;
-  const id = rows[0]?.id;
-  if (!Number.isSafeInteger(id) || id < 1) throw new Error(`Invalid ${entity} fixture ID.`);
+  const id = fixtureId(rows[0]);
+  if (id === undefined) throw new Error(`Invalid ${entity} fixture ID.`);
   return id;
 }
 
@@ -71,15 +89,17 @@ let demoCid: number | undefined;
 function demoContactId(): string {
   if (demoCid === undefined) {
     // This external identifier is shared with installations upgraded from Berlin Streams.
-    const rows = JSON.parse(cv('api4 Contact.get --in=json', {
-      input: JSON.stringify({
-        select: ['id'],
-        where: [['external_identifier', '=', 'berlinstreams-demo']],
-        limit: 1,
+    const rows: unknown = JSON.parse(
+      cv('api4 Contact.get --in=json', {
+        input: JSON.stringify({
+          select: ['id'],
+          where: [['external_identifier', '=', 'berlinstreams-demo']],
+          limit: 1,
+        }),
       }),
-    }));
-    const id = Array.isArray(rows) ? rows[0]?.id : undefined;
-    if (typeof id !== 'number' || !Number.isSafeInteger(id) || id < 1) {
+    );
+    const id = Array.isArray(rows) ? fixtureId(rows[0]) : undefined;
+    if (id === undefined) {
       throw new Error('Demo contact is missing. Run bun run fixtures before capturing contacts.');
     }
     demoCid = id;
@@ -113,11 +133,16 @@ export function assertInstanceUp(): void {
 
 export function preserveThemeSettings() {
   const keys = ['theme_backend', 'theme_frontend', 'riverlea_dark_mode_frontend'];
-  const values: unknown = JSON.parse(cv(
-    `ev 'echo json_encode(array_map([Civi::settings(), "getExplicit"], ${JSON.stringify(keys)}));'`,
-  ));
-  if (!Array.isArray(values) || values.length !== keys.length ||
-      !values.every(value => value === null || typeof value === 'string')) {
+  const values: unknown = JSON.parse(
+    cv(
+      `ev 'echo json_encode(array_map([Civi::settings(), "getExplicit"], ${JSON.stringify(keys)}));'`,
+    ),
+  );
+  if (
+    !Array.isArray(values) ||
+    values.length !== keys.length ||
+    !values.every((value) => value === null || typeof value === 'string')
+  ) {
     throw new Error('Cannot read site theme settings before capture.');
   }
   return () => {
@@ -127,15 +152,19 @@ export function preserveThemeSettings() {
         if (values[i] === null) {
           cv(`ev 'Civi::settings()->revert("${name}");'`);
         } else {
-          cv(`ev 'Civi::settings()->set("${name}", json_decode(file_get_contents("php://stdin")));'`, {
-            input: JSON.stringify(values[i]),
-          });
+          cv(
+            `ev 'Civi::settings()->set("${name}", json_decode(file_get_contents("php://stdin")));'`,
+            {
+              input: JSON.stringify(values[i]),
+            },
+          );
         }
       } catch (error) {
         errors.push(error);
       }
     }
-    if (errors.length) throw new AggregateError(errors, 'Could not restore all site theme settings.');
+    if (errors.length)
+      throw new AggregateError(errors, 'Could not restore all site theme settings.');
   };
 }
 
@@ -162,8 +191,10 @@ export async function login(page: Page): Promise<void> {
   await page.locator('form input[type="password"]').first().fill(ADMIN_PASS);
   await page.locator('form button[type="submit"], form input[type="submit"]').first().click();
   await page.waitForFunction(
-    () => Number(window.CRM?.config?.cid) > 0 && !document.querySelector('form input[type="password"]'),
-    undefined, { timeout: 15000 },
+    () =>
+      Number(window.CRM?.config?.cid) > 0 && !document.querySelector('form input[type="password"]'),
+    undefined,
+    { timeout: 15000 },
   );
 }
 

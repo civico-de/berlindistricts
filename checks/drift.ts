@@ -7,7 +7,13 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
-import { extractVars, extractRootVarsFromFile, referencedVars, listStreams, readStream } from './lib/css-vars';
+import {
+  extractVars,
+  extractRootVarsFromFile,
+  referencedVars,
+  listStreams,
+  readStream,
+} from './lib/css-vars';
 import { civicrmVersionFor, findRiverleaSource, SNAPSHOTS_DIR } from './lib/paths';
 import { finding, type CheckResult, type Finding } from './lib/report';
 

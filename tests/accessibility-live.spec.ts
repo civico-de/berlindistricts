@@ -86,7 +86,9 @@ for (const stream of STREAMS) {
           .include(selector)
           .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
           .analyze();
-        expect(results.violations.map(({ id, nodes }) => [id, nodes.map(node => node.target)])).toEqual([]);
+        expect(
+          results.violations.map(({ id, nodes }) => [id, nodes.map((node) => node.target)]),
+        ).toEqual([]);
       });
 
       test('sidebar flyouts align and mobile search remains readable', async ({ page }) => {
@@ -100,13 +102,15 @@ for (const stream of STREAMS) {
         for (const collapsed of [false, true]) {
           if (collapsed) {
             await page.locator('#berlinnav-toggle a').click();
-            const overflow = await page.locator('#civicrm-menu-nav').evaluate(el => el.scrollWidth - el.clientWidth);
+            const overflow = await page
+              .locator('#civicrm-menu-nav')
+              .evaluate((el) => el.scrollWidth - el.clientWidth);
             expect(overflow).toBe(0);
           }
           await trigger.press('Enter');
           const flyout = account.locator(':scope > ul');
           await expect(flyout).toBeVisible();
-          const edge = await menu.evaluate(el => el.getBoundingClientRect().right);
+          const edge = await menu.evaluate((el) => el.getBoundingClientRect().right);
           expect(Math.abs((await flyout.boundingBox())!.x - edge)).toBeLessThanOrEqual(1);
           await trigger.press('Escape');
         }
@@ -118,9 +122,13 @@ for (const stream of STREAMS) {
         await finder.click();
         await expect(finder).toBeFocused();
         await search.hover();
-        const result = await new AxeBuilder({ page }).include('#civicrm-menu-nav')
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-        expect(result.violations.map(v => [v.id, v.nodes.map(node => node.target)])).toEqual([]);
+        const result = await new AxeBuilder({ page })
+          .include('#civicrm-menu-nav')
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+          .analyze();
+        expect(result.violations.map((v) => [v.id, v.nodes.map((node) => node.target)])).toEqual(
+          [],
+        );
         await menu.locator(':scope > [data-name="Home"] > a').press('Enter');
         await expect(page.locator('#civicrm-dashboard')).toBeVisible();
       });
@@ -352,7 +360,9 @@ for (const stream of STREAMS) {
         expect(nodes, 'contrast violations in the open datepicker').toEqual([]);
       });
 
-      test('contact activity results scroll inside the panel and keep the filters and pager in view', async ({ page }) => {
+      test('contact activity results scroll inside the panel and keep the filters and pager in view', async ({
+        page,
+      }) => {
         await gotoAuthed(page, '/civicrm/contact/view?reset=1&cid=3');
         await page.locator('#tab_activity > a').click();
         const activity = page.locator('#mainTabContainer .crm-activity-selector-activity');
@@ -362,31 +372,43 @@ for (const stream of STREAMS) {
         await activity.locator('#activity_date_time_relative').selectOption('0', { force: true });
         for (const width of [1440, 1024, 768, 390, 320]) {
           await page.setViewportSize({ width, height: 900 });
-          const fits = await activity.evaluate(el => {
+          const fits = await activity.evaluate((el) => {
             const panel = el.closest('.ui-tabs-panel')!;
             const filters = el.querySelector('.activity-search-options')!;
-            return [document.documentElement, panel, filters].every(n => n.scrollWidth <= n.clientWidth + 1);
+            return [document.documentElement, panel, filters].every(
+              (n) => n.scrollWidth <= n.clientWidth + 1,
+            );
           });
           expect(fits).toBe(true);
         }
-        const scrolled = await results.evaluate(el => {
+        const scrolled = await results.evaluate((el) => {
           el.scrollLeft = el.scrollWidth;
           const area = el.getBoundingClientRect();
           const last = el.querySelector('thead th:last-child')!.getBoundingClientRect();
-          const pagers = [...el.querySelectorAll('.crm-datatable-pager-top, .crm-datatable-pager-bottom')];
+          const pagers = [
+            ...el.querySelectorAll('.crm-datatable-pager-top, .crm-datatable-pager-bottom'),
+          ];
           return {
             moved: el.scrollLeft > 0,
             lastColumnVisible: last.left >= area.left - 1 && last.right <= area.right + 2,
-            pagersFit: pagers.length === 2 && pagers.every(n => {
-              const box = n.getBoundingClientRect();
-              return box.left >= area.left - 1 && box.right <= area.right + 1 && n.scrollWidth <= n.clientWidth + 1;
-            }),
+            pagersFit:
+              pagers.length === 2 &&
+              pagers.every((n) => {
+                const box = n.getBoundingClientRect();
+                return (
+                  box.left >= area.left - 1 &&
+                  box.right <= area.right + 1 &&
+                  n.scrollWidth <= n.clientWidth + 1
+                );
+              }),
           };
         });
         expect(scrolled).toEqual({ moved: true, lastColumnVisible: true, pagersFit: true });
       });
 
-      test('tab bars size to their labels, wrap and preserve contact keyboard navigation', async ({ page }) => {
+      test('tab bars size to their labels, wrap and preserve contact keyboard navigation', async ({
+        page,
+      }) => {
         for (const [path, selector] of [
           ['/civicrm/contact/view?reset=1&cid=2', '#mainTabContainer > .crm-contact-tabs-list'],
           ['/civicrm/admin/afform', '.nav.nav-tabs.crm-tab-list'],
@@ -399,17 +421,20 @@ for (const stream of STREAMS) {
           await expect(list).toHaveCSS('display', 'flex');
           const firstTab = list.locator(':scope > li').first();
           const label = firstTab.locator('a').first();
-          const changeLabel = (text: string) => label.evaluate((link, value) => {
-            const parent = link.querySelector('span:not(.badge)') ?? link;
-            const node = [...parent.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
-            if (!node) throw new Error('Missing tab label');
-            const original = node.textContent!;
-            node.textContent = value;
-            return original;
-          }, text);
+          const changeLabel = (text: string) =>
+            label.evaluate((link, value) => {
+              const parent = link.querySelector('span:not(.badge)') ?? link;
+              const node = [...parent.childNodes].find(
+                (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim(),
+              );
+              if (!node) throw new Error('Missing tab label');
+              const original = node.textContent!;
+              node.textContent = value;
+              return original;
+            }, text);
           await page.setViewportSize({ width: 1440, height: 900 });
           const original = await changeLabel('Kurz');
-          const tabWidth = () => firstTab.evaluate(tab => tab.getBoundingClientRect().width);
+          const tabWidth = () => firstTab.evaluate((tab) => tab.getBoundingClientRect().width);
           const shortWidth = await tabWidth();
           await changeLabel('Kurze Liste');
           const mediumWidth = await tabWidth();
@@ -420,21 +445,37 @@ for (const stream of STREAMS) {
 
           for (const width of [320, 390, 1440]) {
             await page.setViewportSize({ width, height: 900 });
-            await expect.poll(() => list.evaluate(el => {
-              const items = [...el.querySelectorAll(':scope > li')].filter(tab => tab.getClientRects().length);
-              const style = getComputedStyle(el);
-              const gap = parseFloat(style.columnGap) || 0;
-              const boxes = items.map(tab => tab.getBoundingClientRect());
-              return {
-                aligned: boxes.every((box, i) => !i || box.top !== boxes[i - 1].top ||
-                  Math.abs(box.left - boxes[i - 1].right - gap) < 1),
-                inOrder: boxes.every((box, i) => !i || box.top > boxes[i - 1].top ||
-                  (box.top === boxes[i - 1].top && box.left > boxes[i - 1].left)),
-                wraps: innerWidth !== 320 || boxes.at(-1)!.top > boxes[0].top,
-                fits: el.scrollWidth <= el.clientWidth + 1 && boxes.every(box => box.right <= innerWidth + 1)
-                  && items.every(tab => tab.scrollWidth <= tab.clientWidth + 1),
-              };
-            })).toEqual({ aligned: true, inOrder: true, wraps: true, fits: true });
+            await expect
+              .poll(() =>
+                list.evaluate((el) => {
+                  const items = [...el.querySelectorAll(':scope > li')].filter(
+                    (tab) => tab.getClientRects().length,
+                  );
+                  const style = getComputedStyle(el);
+                  const gap = parseFloat(style.columnGap) || 0;
+                  const boxes = items.map((tab) => tab.getBoundingClientRect());
+                  return {
+                    aligned: boxes.every(
+                      (box, i) =>
+                        !i ||
+                        box.top !== boxes[i - 1].top ||
+                        Math.abs(box.left - boxes[i - 1].right - gap) < 1,
+                    ),
+                    inOrder: boxes.every(
+                      (box, i) =>
+                        !i ||
+                        box.top > boxes[i - 1].top ||
+                        (box.top === boxes[i - 1].top && box.left > boxes[i - 1].left),
+                    ),
+                    wraps: innerWidth !== 320 || boxes.at(-1)!.top > boxes[0].top,
+                    fits:
+                      el.scrollWidth <= el.clientWidth + 1 &&
+                      boxes.every((box) => box.right <= innerWidth + 1) &&
+                      items.every((tab) => tab.scrollWidth <= tab.clientWidth + 1),
+                  };
+                }),
+              )
+              .toEqual({ aligned: true, inOrder: true, wraps: true, fits: true });
           }
           await changeLabel('Kurz');
           await expect.poll(tabWidth).toBeCloseTo(shortWidth, 0);
@@ -447,8 +488,11 @@ for (const stream of STREAMS) {
             await expect(tabs.nth(1)).toBeFocused();
             await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
           }
-          const results = await new AxeBuilder({ page }).include(selector).withRules(['color-contrast']).analyze();
-          expect(results.violations.map(v => v.nodes.map(n => n.target))).toEqual([]);
+          const results = await new AxeBuilder({ page })
+            .include(selector)
+            .withRules(['color-contrast'])
+            .analyze();
+          expect(results.violations.map((v) => v.nodes.map((n) => n.target))).toEqual([]);
         }
       });
 

@@ -99,7 +99,8 @@ function seed_installAfform(): void {
         'server_route' => 'civicrm/berlindistricts-demo',
         'permission' => ['*always allow*'],
         'layout' => strtr(SEED_AFFORM_LAYOUT, [
-          'Contact details' => E::ts('Contact details'), 'Create contact' => E::ts('Create contact'),
+          'Contact details' => E::ts('Contact details'),
+          'Create contact' => E::ts('Create contact'),
         ]),
       ],
     ],
@@ -111,7 +112,11 @@ function seed_installAfform(): void {
 function seed_existingDemoId(string $entity, string $title): ?int {
   $titles = [$title, str_replace('Berlin Districts', 'Berlin Streams', $title)];
   if ($entity === 'ContributionPage') {
-    $titles = array_merge($titles, ['Berlin Districts Demo Donation', 'Berlin Districts Demo Spende', 'Berlin Streams Demo Spende']);
+    $titles = array_merge($titles, [
+      'Berlin Districts Demo Donation',
+      'Berlin Districts Demo Spende',
+      'Berlin Streams Demo Spende',
+    ]);
   }
   $rows = civicrm_api4($entity, 'get', [
     'checkPermissions' => FALSE,
@@ -272,14 +277,26 @@ function seed_translateSampleData(): void {
     seed_translateValue('Contact', $sample, 'organization_name', [$english, $german], $value);
   }
   $contact = [...$sample, ['external_identifier', '=', 'berlinstreams-demo']];
-  seed_translateValue('Contact', $contact, 'job_title', ['Community manager', 'Quartiersmanagerin'], E::ts('Community manager'));
+  seed_translateValue(
+    'Contact',
+    $contact,
+    'job_title',
+    ['Community manager', 'Quartiersmanagerin'],
+    E::ts('Community manager'),
+  );
   $id = seed_id(civicrm_api4('Contact', 'get', [
-    'checkPermissions' => FALSE, 'select' => ['id'], 'where' => $contact,
+    'checkPermissions' => FALSE,
+    'select' => ['id'],
+    'where' => $contact,
   ])->single());
   foreach ([
     ['Meet the community center team', 'Kennenlernen im Kiezbüro', E::ts('Meet the community center team')],
     ['Follow up on a donation receipt', 'Rückruf wegen Spendenquittung', E::ts('Follow up on a donation receipt')],
-    ['Sent the summer festival invitation', 'Einladung Sommerfest verschickt', E::ts('Sent the summer festival invitation')],
+    [
+      'Sent the summer festival invitation',
+      'Einladung Sommerfest verschickt',
+      E::ts('Sent the summer festival invitation'),
+    ],
   ] as [$english, $german, $value]) {
     seed_translateValue('Activity', [['source_contact_id', '=', $id]], 'subject', [$english, $german], $value);
   }
@@ -516,8 +533,17 @@ function seed_updateProfileAsDemoUser(int $assignee): void {
     $session->set('userID', $assignee);
     civicrm_api4('Contact', 'update', [
       'checkPermissions' => FALSE,
-      'where' => [['id', '=', $id], ['OR', [['job_title', 'IS NULL'], ['job_title', 'IN', ['Neighborhood projects coordinator', 'Koordinatorin für Nachbarschaftsprojekte']]]],
-        ['OR', [['job_title', 'IS NULL'], ['job_title', '!=', $title]]]],
+      'where' => [
+        ['id', '=', $id],
+        [
+          'OR',
+          [
+            ['job_title', 'IS NULL'],
+            ['job_title', 'IN', ['Neighborhood projects coordinator', 'Koordinatorin für Nachbarschaftsprojekte']],
+          ],
+        ],
+        ['OR', [['job_title', 'IS NULL'], ['job_title', '!=', $title]]],
+      ],
       'values' => ['job_title' => $title],
     ]);
   }
@@ -549,18 +575,60 @@ function seed_dashboardContent(int $source): void {
   }
   $today = new DateTimeImmutable('today');
   $activities = [
-    ['Confirm the room and equipment for community night', E::ts('Confirm the room and equipment for community night'), 'Raum und Technik für den Kiezabend abstimmen', 'Phone Call', 'Scheduled', '+2 days 10:00', 20],
-    ['Discuss the neighborhood walk program', E::ts('Discuss the neighborhood walk program'), 'Programm für den Kiezrundgang besprechen', 'Meeting', 'Scheduled', '+5 days 14:00', 45],
-    ['Confirmed the meeting point for the neighborhood walk', E::ts('Confirmed the meeting point for the neighborhood walk'), 'Treffpunkt für den Kiezrundgang bestätigt', 'Phone Call', 'Completed', '-1 day 09:00', 10],
-    ['Collected ideas for the summer program', E::ts('Collected ideas for the summer program'), 'Ideen für das Sommerprogramm gesammelt', 'Meeting', 'Completed', '-3 days 16:00', 45],
-    ['Sent the neighborhood invitation', E::ts('Sent the neighborhood invitation'), 'Einladung an die Nachbarschaft verschickt', 'Email', 'Completed', '-2 days 11:30', 15],
+    [
+      'Confirm the room and equipment for community night',
+      E::ts('Confirm the room and equipment for community night'),
+      'Raum und Technik für den Kiezabend abstimmen',
+      'Phone Call',
+      'Scheduled',
+      '+2 days 10:00',
+      20,
+    ],
+    [
+      'Discuss the neighborhood walk program',
+      E::ts('Discuss the neighborhood walk program'),
+      'Programm für den Kiezrundgang besprechen',
+      'Meeting',
+      'Scheduled',
+      '+5 days 14:00',
+      45,
+    ],
+    [
+      'Confirmed the meeting point for the neighborhood walk',
+      E::ts('Confirmed the meeting point for the neighborhood walk'),
+      'Treffpunkt für den Kiezrundgang bestätigt',
+      'Phone Call',
+      'Completed',
+      '-1 day 09:00',
+      10,
+    ],
+    [
+      'Collected ideas for the summer program',
+      E::ts('Collected ideas for the summer program'),
+      'Ideen für das Sommerprogramm gesammelt',
+      'Meeting',
+      'Completed',
+      '-3 days 16:00',
+      45,
+    ],
+    [
+      'Sent the neighborhood invitation',
+      E::ts('Sent the neighborhood invitation'),
+      'Einladung an die Nachbarschaft verschickt',
+      'Email',
+      'Completed',
+      '-2 days 11:30',
+      15,
+    ],
   ];
   foreach ($activities as [$english, $subject, $legacy, $type, $status, $when, $duration]) {
     $activity = civicrm_api4('Activity', 'get', [
       'checkPermissions' => FALSE,
       'select' => ['id'],
       'where' => [
-        ['source_contact_id', '=', $source], ['subject', 'IN', [$subject, $english, $legacy]], ['is_deleted', '=', FALSE],
+        ['source_contact_id', '=', $source],
+        ['subject', 'IN', [$subject, $english, $legacy]],
+        ['is_deleted', '=', FALSE],
         ['is_current_revision', '=', TRUE],
       ],
     ]);
@@ -593,8 +661,10 @@ function seed_placeActivityDashlets(int $assignee): void {
   civicrm_api4('DashboardContact', 'update', [
     'checkPermissions' => FALSE,
     'where' => [
-      ['contact_id', '=', $assignee], ['dashboard_id.domain_id', '=', 'current_domain'],
-      ['dashboard_id.name', '=', 'blog'], ['is_active', '=', TRUE],
+      ['contact_id', '=', $assignee],
+      ['dashboard_id.domain_id', '=', 'current_domain'],
+      ['dashboard_id.name', '=', 'blog'],
+      ['is_active', '=', TRUE],
     ],
     'values' => ['is_active' => FALSE],
   ]);
@@ -613,7 +683,12 @@ function seed_placeActivityDashlets(int $assignee): void {
     // Upgrade the original seeded position while respecting subsequent drag-and-drop changes.
     if ($existing !== NULL) {
       $row = seed_row($existing);
-      if ($name !== 'berlinstreamsActivityFeed' || !$row['is_active'] || $row['column_no'] !== 1 || $row['weight'] !== -1) {
+      if (
+        $name !== 'berlinstreamsActivityFeed'
+        || !$row['is_active']
+        || $row['column_no'] !== 1
+        || $row['weight'] !== -1
+      ) {
         continue;
       }
     }
@@ -621,8 +696,11 @@ function seed_placeActivityDashlets(int $assignee): void {
       'checkPermissions' => FALSE,
       'match' => ['contact_id', 'dashboard_id'],
       'records' => [[
-        'contact_id' => $assignee, 'dashboard_id' => $dashlet, 'column_no' => $column,
-        'weight' => $weight, 'is_active' => TRUE,
+        'contact_id' => $assignee,
+        'dashboard_id' => $dashlet,
+        'column_no' => $column,
+        'weight' => $weight,
+        'is_active' => TRUE,
       ]],
     ]);
   }
@@ -633,36 +711,56 @@ function seed_feedMembership(int $member): void {
     'checkPermissions' => FALSE,
     'match' => ['external_identifier'],
     'records' => [[
-      'external_identifier' => 'berlinstreams-demo-association', 'contact_type' => 'Organization',
-      'organization_name' => E::ts('Civic Rights Forum (Demo)'), 'source' => SEED_SAMPLE_SOURCE,
+      'external_identifier' => 'berlinstreams-demo-association',
+      'contact_type' => 'Organization',
+      'organization_name' => E::ts('Civic Rights Forum (Demo)'),
+      'source' => SEED_SAMPLE_SOURCE,
     ]],
   ]);
   $organizationId = seed_id($organization->single());
   $name = E::ts('Supporting membership (Demo)');
   civicrm_api4('MembershipType', 'update', [
     'checkPermissions' => FALSE,
-    'where' => [['member_of_contact_id', '=', $organizationId], ['name', 'IN', ['Supporting membership (Demo)', 'Fördermitgliedschaft (Demo)']]],
+    'where' => [
+      ['member_of_contact_id', '=', $organizationId],
+      ['name', 'IN', ['Supporting membership (Demo)', 'Fördermitgliedschaft (Demo)']],
+    ],
     'values' => ['name' => $name],
   ]);
   $type = civicrm_api4('MembershipType', 'save', [
     'checkPermissions' => FALSE,
     'match' => ['member_of_contact_id', 'name'],
     'records' => [[
-      'member_of_contact_id' => $organizationId, 'name' => $name,
-      'financial_type_id:name' => 'Member Dues', 'duration_unit' => 'year', 'duration_interval' => 1,
-      'period_type' => 'rolling', 'minimum_fee' => 0, 'is_active' => TRUE,
+      'member_of_contact_id' => $organizationId,
+      'name' => $name,
+      'financial_type_id:name' => 'Member Dues',
+      'duration_unit' => 'year',
+      'duration_interval' => 1,
+      'period_type' => 'rolling',
+      'minimum_fee' => 0,
+      'is_active' => TRUE,
     ]],
   ]);
   $typeId = seed_id($type->single());
   $existing = civicrm_api4('Membership', 'get', [
-    'checkPermissions' => FALSE, 'select' => ['id'],
-    'where' => [['contact_id', '=', $member], ['membership_type_id', '=', $typeId], ['source', '=', SEED_SAMPLE_SOURCE]],
+    'checkPermissions' => FALSE,
+    'select' => ['id'],
+    'where' => [
+      ['contact_id', '=', $member],
+      ['membership_type_id', '=', $typeId],
+      ['source', '=', SEED_SAMPLE_SOURCE],
+    ],
   ]);
   if (count($existing) === 0) {
     civicrm_api4('Membership', 'create', [
       'checkPermissions' => FALSE,
-      'values' => ['contact_id' => $member, 'membership_type_id' => $typeId,
-        'start_date' => date('Y-m-d'), 'join_date' => date('Y-m-d'), 'source' => SEED_SAMPLE_SOURCE],
+      'values' => [
+        'contact_id' => $member,
+        'membership_type_id' => $typeId,
+        'start_date' => date('Y-m-d'),
+        'join_date' => date('Y-m-d'),
+        'source' => SEED_SAMPLE_SOURCE,
+      ],
     ]);
   }
 }
@@ -678,9 +776,18 @@ function seed_eventContent(): int {
     'where' => [['id', '=', $id]],
     'values' => [
       'summary' => E::ts('An evening for everyone who wants to help shape their neighborhood.'),
-      'description' => '<p>' . E::ts('Local groups will present their projects at the Mitte community center. Admission is free.') . '</p><ul>'
-        . '<li>' . E::ts('6:00 PM · Welcome and introductions') . '</li><li>' . E::ts('6:30 PM · Ideas for the neighborhood walk') . '</li>'
-        . '<li>' . E::ts('7:15 PM · Small group discussions') . '</li></ul>',
+      'description' =>
+        '<p>'
+          . E::ts('Local groups will present their projects at the Mitte community center. Admission is free.')
+          . '</p><ul>'
+          . '<li>'
+          . E::ts('6:00 PM · Welcome and introductions')
+          . '</li><li>'
+          . E::ts('6:30 PM · Ideas for the neighborhood walk')
+          . '</li>'
+          . '<li>'
+          . E::ts('7:15 PM · Small group discussions')
+          . '</li></ul>',
       'start_date' => $date . ' 18:00:00',
       'end_date' => $date . ' 20:00:00',
       'max_participants' => 36,
@@ -813,19 +920,24 @@ function seed_installContactDirectory(): void {
     'type' => 'search',
     'server_route' => 'civicrm/berlindistricts-searchkit',
     'permission' => ['access CiviCRM'],
-    'layout' => strtr(<<<'HTML'
-      <div af-fieldset="" class="berlin-contact-directory">
-        <div class="af-container af-layout-cols" af-title="Filter contacts">
-          <af-field name="sort_name" defn="{label: 'Name'}" />
-          <af-field name="address_primary.city" defn="{label: 'City'}" />
-          <af-field name="contact_type" defn="{label: 'Contact type', input_attrs: {placeholder: 'All contact types'}}" />
+    'layout' => strtr(
+      <<<'HTML'
+        <div af-fieldset="" class="berlin-contact-directory">
+          <div class="af-container af-layout-cols" af-title="Filter contacts">
+            <af-field name="sort_name" defn="{label: 'Name'}" />
+            <af-field name="address_primary.city" defn="{label: 'City'}" />
+            <af-field name="contact_type" defn="{label: 'Contact type', input_attrs: {placeholder: 'All contact types'}}" />
+          </div>
+          <crm-search-display-table search-name="berlinstreams_contacts" display-name="berlinstreams_contacts_table"></crm-search-display-table>
         </div>
-        <crm-search-display-table search-name="berlinstreams_contacts" display-name="berlinstreams_contacts_table"></crm-search-display-table>
-      </div>
-      HTML, [
-        'Filter contacts' => E::ts('Filter contacts'), 'City' => E::ts('City'),
-        'All contact types' => E::ts('All contact types'), 'Contact type' => E::ts('Contact type'),
-      ]),
+        HTML,
+      [
+        'Filter contacts' => E::ts('Filter contacts'),
+        'City' => E::ts('City'),
+        'All contact types' => E::ts('All contact types'),
+        'Contact type' => E::ts('Contact type'),
+      ],
+    ),
   ];
   civicrm_api4('Afform', 'save', [
     'checkPermissions' => FALSE,

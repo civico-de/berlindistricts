@@ -19,7 +19,9 @@ export default async function globalSetup(): Promise<void> {
     console.log('global-setup: authenticated session saved');
   } catch (e) {
     writeFileSync(STORAGE_STATE, JSON.stringify({ cookies: [], origins: [] }));
-    console.warn(`global-setup: no authenticated session (${errorSummary(e)}) — empty auth state written`);
+    console.warn(
+      `global-setup: no authenticated session (${errorSummary(e)}) — empty auth state written`,
+    );
   } finally {
     await browser.close();
   }

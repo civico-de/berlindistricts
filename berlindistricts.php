@@ -16,9 +16,14 @@ function berlindistricts_civicrm_preInstall(): void {
     throw new CRM_Core_Exception(E::ts('Berlin Districts requires CiviCRM Standalone.'));
   }
   $legacy = CRM_Utils_SQL_Select::from('civicrm_extension')
-    ->select('id')->where('full_name = @key', ['key' => 'berlinstreams'])->execute()->fetchValue();
+    ->select('id')
+    ->where('full_name = @key', ['key' => 'berlinstreams'])
+    ->execute()
+    ->fetchValue();
   if ($legacy) {
-    throw new CRM_Core_Exception(E::ts('A conflicting extension registration was found. Check it with %1 before installing Berlin Districts.', [1 => 'cv scr ext/berlindistricts/upgrade/migrate-extension-key.php check']));
+    throw new CRM_Core_Exception(E::ts('A conflicting extension registration was found. Check it with %1 before installing Berlin Districts.', [
+      1 => 'cv scr ext/berlindistricts/upgrade/migrate-extension-key.php check',
+    ]));
   }
 }
 
@@ -69,7 +74,10 @@ function berlindistricts_civicrm_coreResourceList(array &$list, string $region):
 
   /** @var \Civi\Core\Themes $themes */
   $themes = Civi::service('themes');
-  if (!$isFrontend && CRM_Core_Session::getLoggedInContactID() && is_string($themeKey)
+  if (
+    !$isFrontend
+    && CRM_Core_Session::getLoggedInContactID()
+    && is_string($themeKey)
     && ($themes->get($themeKey)['ext'] ?? NULL) === E::SHORT_NAME
   ) {
     Civi::resources()->addScriptFile(E::SHORT_NAME, 'js/breadcrumb.js', ['region' => $region]);
@@ -108,46 +116,52 @@ function berlindistricts_civicrm_alterAngular(\Civi\Angular\Manager $angular): v
       $buttons = $doc->find('button[ng-disabled="' . $disabled . '"]');
       $buttons->attr('ng-disabled', $disabled . ' || $ctrl.loadingAllRows');
     }));
-  $angular->add(\Civi\Angular\ChangeSet::create('berlindistricts-dashlet-height')
-    ->requires('crmDashboard', 'berlinDashletHeight')
-    ->alterHtml('~/crmDashboard/Dashboard.html', static function (\phpQueryObject $doc): void {
-      /** @var \phpQueryObject $dashboard */
-      $dashboard = $doc->find('#civicrm-dashboard');
-      /** @var \phpQueryObject $panel */
-      $panel = $dashboard->children('.crm-inactive-dashlet-fieldset');
-      $dashboard->append($panel);
-      /** @var \phpQueryObject $summary */
-      $summary = $panel->children('summary');
-      /** @var \phpQueryObject $body */
-      $body = $panel->children('.crm-accordion-body');
-      /** @var \phpQueryObject $filter */
-      $filter = $summary->find('input');
-      $filter->removeAttr('onclick');
-      $filter->attr('aria-label', E::ts('Filter available dashlets'));
-      $body->prepend($summary->children('span[ng-if="$ctrl.inactive"], input'));
-      $summary->attr('ng-attr-aria-disabled', '{{!$ctrl.inactive}}');
-      $summary->append(
-        '<span ng-if="!$ctrl.showInactive">' . E::ts('Edit dashboard') . '</span>'
-        . '<span ng-if="$ctrl.showInactive">' . E::ts('Finish editing') . '</span>',
-      );
-    })
-    ->alterHtml('~/crmDashboard/Dashlet.html', static function (\phpQueryObject $doc): void {
-      /** @var \phpQueryObject $title */
-      $title = $doc->find('.crm-dashlet-header h3');
-      /** @var \phpQueryObject $header */
-      $header = $doc->find('.crm-dashlet-header');
-      $header->before(<<<'HTML'
-        <h2 class="berlin-dashlet-title" ng-if="!$ctrl.isFullscreen">
-          <button type="button" ng-click="$ctrl.toggleCollapse()" ng-attr-aria-expanded="{{!$ctrl.collapsed}}"
-            title="{{ $ctrl.collapsed ? ts('Expand') : ts('Collapse') }}">
-            <i ng-if="$ctrl.collapsed" class="crm-i fa-caret-right" aria-hidden="true"></i> {{:: $ctrl.dashlet.label }}
-          </button>
-        </h2>
-        HTML);
-      $title->before(
-        '<berlin-dashlet-height dashlet="$ctrl.dashlet"></berlin-dashlet-height>',
-      );
-    }));
+  $angular->add(
+    \Civi\Angular\ChangeSet::create('berlindistricts-dashlet-height')
+      ->requires('crmDashboard', 'berlinDashletHeight')
+      ->alterHtml('~/crmDashboard/Dashboard.html', static function (\phpQueryObject $doc): void {
+        /** @var \phpQueryObject $dashboard */
+        $dashboard = $doc->find('#civicrm-dashboard');
+        /** @var \phpQueryObject $panel */
+        $panel = $dashboard->children('.crm-inactive-dashlet-fieldset');
+        $dashboard->append($panel);
+        /** @var \phpQueryObject $summary */
+        $summary = $panel->children('summary');
+        /** @var \phpQueryObject $body */
+        $body = $panel->children('.crm-accordion-body');
+        /** @var \phpQueryObject $filter */
+        $filter = $summary->find('input');
+        $filter->removeAttr('onclick');
+        $filter->attr('aria-label', E::ts('Filter available dashlets'));
+        $body->prepend($summary->children('span[ng-if="$ctrl.inactive"], input'));
+        $summary->attr('ng-attr-aria-disabled', '{{!$ctrl.inactive}}');
+        $summary->append(
+          '<span ng-if="!$ctrl.showInactive">'
+          . E::ts('Edit dashboard')
+          . '</span>'
+          . '<span ng-if="$ctrl.showInactive">'
+          . E::ts('Finish editing')
+          . '</span>',
+        );
+      })
+      ->alterHtml('~/crmDashboard/Dashlet.html', static function (\phpQueryObject $doc): void {
+        /** @var \phpQueryObject $title */
+        $title = $doc->find('.crm-dashlet-header h3');
+        /** @var \phpQueryObject $header */
+        $header = $doc->find('.crm-dashlet-header');
+        $header->before(<<<'HTML'
+          <h2 class="berlin-dashlet-title" ng-if="!$ctrl.isFullscreen">
+            <button type="button" ng-click="$ctrl.toggleCollapse()" ng-attr-aria-expanded="{{!$ctrl.collapsed}}"
+              title="{{ $ctrl.collapsed ? ts('Expand') : ts('Collapse') }}">
+              <i ng-if="$ctrl.collapsed" class="crm-i fa-caret-right" aria-hidden="true"></i> {{:: $ctrl.dashlet.label }}
+            </button>
+          </h2>
+          HTML);
+        $title->before(
+          '<berlin-dashlet-height dashlet="$ctrl.dashlet"></berlin-dashlet-height>',
+        );
+      }),
+  );
 }
 
 function _berlindistricts_add_sidebar_resources(): void {
@@ -221,8 +235,13 @@ function _berlindistricts_add_dark_asset(): void {
   $mode = \Civi\Berlindistricts\ColorResources::currentColorMode();
   $media = \Civi\Berlindistricts\ColorResources::MEDIA[$mode];
   Civi::resources()->addMarkup(
-    '<link rel="stylesheet" id="berlinnav-dark" href="' . htmlspecialchars($url)
-      . '" media="' . $media . '" data-color-mode="' . $mode . '">',
+    '<link rel="stylesheet" id="berlinnav-dark" href="'
+    . htmlspecialchars($url)
+    . '" media="'
+    . $media
+    . '" data-color-mode="'
+    . $mode
+    . '">',
     ['region' => 'html-header', 'weight' => 210],
   );
 }

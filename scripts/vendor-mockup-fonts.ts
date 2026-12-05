@@ -90,7 +90,9 @@ function packageVersion(file: string): string {
 const work = mkdtempSync(join(homedir(), '.vendor-mockup-fonts-'));
 try {
   writeFileSync(join(work, 'package.json'), '{"name":"fontgrab","private":true}\n');
-  const specs = Object.entries(FAMILIES).map(([slug, f]) => `${pkgName(slug, f.variable)}@${FONTSOURCE_VERSION}`);
+  const specs = Object.entries(FAMILIES).map(
+    ([slug, f]) => `${pkgName(slug, f.variable)}@${FONTSOURCE_VERSION}`,
+  );
   const install = spawnSync('bun', ['add', '--exact', ...specs], { cwd: work, encoding: 'utf8' });
   if (install.status !== 0) throw new Error(`bun add failed: ${install.stderr}`);
 
@@ -132,7 +134,9 @@ try {
           `}`,
       );
       if (css === wanted[0].css) {
-        const license = readdirSync(dir).find((name) => /^(?:licen[cs]e|ofl)(?:\.(?:txt|md))?$/i.test(name));
+        const license = readdirSync(dir).find((name) =>
+          /^(?:licen[cs]e|ofl)(?:\.(?:txt|md))?$/i.test(name),
+        );
         if (!license) throw new Error(`missing licence in ${pkg}@${version}`);
         const licenseText = readFileSync(join(dir, license), 'utf8');
         const kind = /SIL OPEN FONT LICENSE/i.test(licenseText)
