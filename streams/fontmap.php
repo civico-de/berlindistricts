@@ -6,10 +6,10 @@ declare(strict_types = 1);
 // Maps stream name => font CSS file loaded by the coreResourceList hook.
 
 return [
-  'neukoelln' => 'streams/neukoelln/fonts.css',
-  'neukoelln-club' => 'streams/neukoelln/fonts.css',
-  'neukoelln-digital' => 'streams/neukoelln/fonts.css',
   'prenzlauerberg' => 'streams/prenzlauerberg/fonts.css',
   'prenzlauerberg-atelier' => 'streams/prenzlauerberg/fonts.css',
   'prenzlauerberg-nordic' => 'streams/prenzlauerberg/fonts.css',
+  'neukoelln' => 'streams/neukoelln/fonts.css',
+  'neukoelln-club' => 'streams/neukoelln/fonts.css',
+  'neukoelln-digital' => 'streams/neukoelln/fonts.css',
 ];

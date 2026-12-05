@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Berlin Districts\n"
+"PO-Revision-Date: 2026-12-05 00:00+0100\n"
+"Last-Translator: civico GmbH\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Account"
+msgstr "Konto"
+
+msgid "Color mode"
+msgstr "Farbmodus"
+
+msgid "System"
+msgstr "System"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "Backend color mode"
+msgstr "Farbmodus im Backend"
+
+msgid "Could not save your color mode."
+msgstr "Der Farbmodus konnte nicht gespeichert werden."
+
+msgid "Expand menu"
+msgstr "Menü ausklappen"
+
+msgid "Collapse menu"
+msgstr "Menü einklappen"
+
+msgid "A signed-in account is required."
+msgstr "Für diese Aktion musst du angemeldet sein."
+
+msgid "Choose auto, light or dark."
+msgstr "Wähle System, Hell oder Dunkel."
+
+msgid "Search contacts"
+msgstr "Kontakte suchen"
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "Berlin Districts requires CiviCRM Standalone."
+msgstr "Berlin Districts benötigt CiviCRM Standalone."
+
+msgid "Migrate the installed Berlin Streams extension using the steps in docs/migration.md."
+msgstr "Migriere die installierte Erweiterung Berlin Streams wie in docs/migration.md beschrieben."
+
+msgid "Mitte · Navy"
+msgstr "Mitte · Navy"
+
+msgid "The Mitte theme in navy, with light and dark modes."
+msgstr "Das Theme Mitte in Marineblau mit hellem und dunklem Modus."
+
+msgid "Mitte · Red"
+msgstr "Mitte · Red"
+
+msgid "The Mitte theme in red, with light and dark modes."
+msgstr "Das Theme Mitte in Rot mit hellem und dunklem Modus."
+
+msgid "Mitte · Sage"
+msgstr "Mitte · Sage"
+
+msgid "The Mitte theme in sage, with light and dark modes."
+msgstr "Das Theme Mitte in Salbeigrün mit hellem und dunklem Modus."
+
+msgid "Prenzlauer Berg · Emerald"
+msgstr "Prenzlauer Berg · Emerald"
+
+msgid "The Prenzlauer Berg theme in emerald, with light and dark modes."
+msgstr "Das Theme Prenzlauer Berg in Smaragdgrün mit hellem und dunklem Modus."
+
+msgid "Prenzlauer Berg · Violet"
+msgstr "Prenzlauer Berg · Violet"
+
+msgid "The Prenzlauer Berg theme in violet, with light and dark modes."
+msgstr "Das Theme Prenzlauer Berg in Violett mit hellem und dunklem Modus."
+
+msgid "Prenzlauer Berg · Blue"
+msgstr "Prenzlauer Berg · Blue"
+
+msgid "The Prenzlauer Berg theme in blue, with light and dark modes."
+msgstr "Das Theme Prenzlauer Berg in Blau mit hellem und dunklem Modus."
+
+msgid "Neukölln · Orange"
+msgstr "Neukölln · Orange"
+
+msgid "The Neukölln theme in orange, with light and dark modes."
+msgstr "Das Theme Neukölln in Orange mit hellem und dunklem Modus."
+
+msgid "Neukölln · Magenta"
+msgstr "Neukölln · Magenta"
+
+msgid "The Neukölln theme in magenta, with light and dark modes."
+msgstr "Das Theme Neukölln in Magenta mit hellem und dunklem Modus."
+
+msgid "Neukölln · Lime"
+msgstr "Neukölln · Lime"
+
+msgid "The Neukölln theme in lime, with light and dark modes."
+msgstr "Das Theme Neukölln in Limettengrün mit hellem und dunklem Modus."

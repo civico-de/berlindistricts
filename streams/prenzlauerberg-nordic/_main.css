@@ -35,11 +35,9 @@
   --crm-text-dark-color: #374151;
   --crm-link-color: #1d4ed8;
   --crm-link-hover-color: #1e40af;
-  --crm-link-decoration-hover: underline;
   --crm-focus-color: #1d4ed8;
   --crm-page-bg-color: #f9fafb;
   --crm-container-bg-color: rgba(255,255,255,0.85);
-  --crm-drag-bg-color: var(--crm-layer2-bg-color);
   --crm-code-bg-color: var(--crm-layer2-bg-color);
 
 /* EMPHASIS COLOURS */
@@ -70,19 +68,13 @@
 
 /* SIZES */
   --crm-l-radius: 12px;
-  --crm-padding-inset: var(--crm-padding-medium);
-  --crm-page-padding: var(--crm-l-large-1);
 
 /* TYPOGRAPHY */
   --crm-font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --crm-font: "Geist", "Inter", var(--crm-font-system);
   --crm-heading-radius: 12px;
 
-/* BORDERS */
-  --crm-border: 1px solid var(--crm-border-color);
-
 /* BUTTONS */
-  --crm-btn-txt-transform: inherit;
   --crm-btn-border: 1px solid transparent;
   --crm-btn-padding-block: var(--crm-l-medium);
   --crm-btn-padding-inline: var(--crm-l-reg-2);
@@ -90,18 +82,13 @@
   --crm-btn-height: 36px;
 
 /* TABLES */
-  --crm-table-outside-border: var(--crm-border);
-  --crm-table-row-border: var(--crm-border);
-  --crm-table-column-border: 0 solid transparent;
-  --crm-table-header-border-bottom: 2px solid var(--crm-border-color);
+  --crm-table-header-border-bottom: 2px solid var(--crm-primary-color);
   --crm-table-sort-color: var(--crm-c-gray-500);
 
 /* PANELS */
 
 /* ACCORDIONS */
   --crm-accordion-radius: 12px;
-  --crm-accordion-border: var(--crm-border);
-  --crm-accordion-body-box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04);
 
 /* ALERTS */
   --crm-alert-border-width: 0 0 0 3px;
@@ -125,19 +112,10 @@
 /* TABS */
   --crm-tabs-border: var(--crm-border);
   --crm-tabs-radius: 12px;
-  --crm-tab-bg-active: var(--crm-container-bg-color);
-  --crm-tab-hang: 0;
 
 /* CONTACT DASHBOARD */
   --crm-contact-radius: 12px;
-  --crm-contact-direction: flex;
-  --crm-contact-side-tabs-width: unset;
-  --crm-contact-tabs-flow: row;
-  --crm-contact-tab-hang: 0;
-  --crm-contact-box-shadow: var(--crm-shadow-block);
-  --crm-contact-image-size: 100px;
   --crm-contact-image-radius: 9999px;
-  --crm-contact-image-border: 0;
 
 /* DIALOG */
   --crm-dialog-radius: 12px;
@@ -160,26 +138,25 @@
 
 /* WIZARD */
   --crm-wizard-radius: 9999px;
-  --crm-wizard-angle: 0px;
 
 /* FRONTEND */
   --crm-f-fieldset-padding: var(--crm-padding-reg);
   --crm-f-fieldset-bg-color: var(--crm-container-bg-color);
-  --crm-f-legend-size: var(--crm-l-reg-2);
   --crm-f-label-position: unset;
   --crm-f-label-align: left;
-  --crm-f-label-margin: 0;
   --crm-f-label-width: unset;
 
 /* FAMILY DESIGN (extraVars) */
+  --crm-accordion-body-box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.04);
+  --crm-input-label-weight: 500;
+  --crm-contact-box-shadow: var(--crm-shadow-block);
+  --crm-wizard-active-bg-color: var(--crm-primary-color);
   --crm-menubar-bg: var(--crm-c-teal-dark);
   --crm-menubar-ink: #ffffff;
   --crm-menubar-accent: #1d4ed8;
   --crm-menubar-dropdown-bg: var(--crm-c-teal-dark);
   --crm-text-light-color: #ffffff;
-  --crm-text-color: var(--crm-text-dark-color);
   --crm-paper: #ffffff;
-  --crm-border-color: var(--crm-c-gray-300);
   --crm-primary-hover-text-color: #ffffff;
   --crm-primary-ink-color: #1d4ed8;
   --crm-secondary-hover-color: #1f2937;
@@ -189,8 +166,6 @@
   --crm-shadow-bottom: 0 2px 8px rgba(0, 0, 0, 0.06);
   --crm-heading-bg-color: var(--crm-c-blue-light);
   --crm-heading-color: var(--crm-primary-ink-color);
-  --crm-heading-padding: var(--crm-l-small-1) var(--crm-l-medium-1);
-  --crm-heading-margin: var(--crm-l-medium) 0;
   --crm-btn-radius: 9999px;
   --crm-btn-font: "Geist", "Inter", var(--crm-font-system);
   --crm-table-header-bg-color: var(--crm-c-gray-050);
@@ -198,96 +173,32 @@
   --crm-table-row-alternate-mix: 3%;
   --crm-table-row-hover-color: var(--crm-c-blue-light);
   --crm-table-sort-active-color: var(--crm-primary-color);
-  --crm-table-nested-padding: var(--crm-l-reg) var(--crm-l-medium);
-  --crm-table-nested-border: var(--crm-border);
   --crm-panel-head-margin: 0;
-  --crm-panel-head-height: 37px;
-  --crm-accordion-icon: "\f0da";
-  --crm-accordion-icon-color: inherit;
-  --crm-accordion-icon-spacing: var(--crm-l-medium);
-  --crm-accordion-gap: var(--crm-l-xsmall-2) 0 0;
-  --crm-accordion-header-bg-color: var(--crm-secondary-color);
   --crm-accordion-header-bg-active-color: var(--crm-c-gray-800);
-  --crm-accordion-header-color: var(--crm-secondary-text-color);
-  --crm-accordion-header-padding: var(--crm-l-small) var(--crm-l-medium);
-  --crm-accordion-border-width: 0 1px 1px 1px;
-  --crm-accordion-body-bg-color: unset;
-  --crm-accordion2-header-bg-color: unset;
-  --crm-accordion2-header-bg-active-color: unset;
-  --crm-accordion2-header-weight: normal;
-  --crm-accordion2-header-color: var(--crm-text-color);
-  --crm-accordion2-header-padding: var(--crm-l-small) var(--crm-l-medium);
-  --crm-accordion2-border: unset;
-  --crm-accordion2-body-bg-color: unset;
-  --crm-accordion2-body-padding: var(--crm-l-small);
-  --crm-alert-padding: var(--crm-l-medium) var(--crm-l-medium-2);
   --crm-alert-success-border-color: var(--crm-success-color);
   --crm-alert-warning-border-color: var(--crm-warning-color);
   --crm-alert-warning-text-color: var(--crm-warning-ink-color);
   --crm-alert-info-border-color: var(--crm-info-color);
   --crm-alert-danger-border-color: var(--crm-danger-color);
-  --crm-form-block-padding: var(--crm-l-medium);
   --crm-form-fieldset-border-color: var(--crm-c-gray-300);
-  --crm-form-fieldset-border-width: 1px 0 0 0;
-  --crm-form-fieldset-padding: var(--crm-padding-reg) var(--crm-padding-small);
   --crm-form-checkbox-list-bg-color: var(--crm-c-blue-light);
-  --crm-input-bg-color: var(--crm-paper);
   --crm-input-border-radius: 8px;
-  --crm-input-label-weight: 500;
   --crm-input-toggle-enabled-bg: var(--crm-primary-color);
   --crm-tabs-bg-color: var(--crm-c-gray-100);
-  --crm-tabs-padding: var(--crm-l-small);
   --crm-tab-hover-bg-color: color-mix(in srgb, var(--crm-layer1-bg-color) 75%, #000 25%);
   --crm-tab-padding: var(--crm-l-small-3) var(--crm-l-medium) var(--crm-l-small) var(--crm-l-medium);
   --crm-tab-weight: 500;
   --crm-tab-count-bg-color: var(--crm-primary-color);
   --crm-tab-count-color: #ffffff;
   --crm-tab-radius: 9999px;
-  --crm-tab-active-border: 0 solid transparent;
   --crm-contact-border: var(--crm-border);
-  --crm-contact-tabs-gap: var(--crm-tabs-gap);
-  --crm-contact-tabs-bg-color: var(--crm-tabs-bg-color);
-  --crm-contact-tabs-padding: var(--crm-tabs-padding);
-  --crm-contact-tab-bg-color: var(--crm-tab-bg-color);
-  --crm-contact-tab-hover-bg-color: var(--crm-tab-hover-bg-color);
-  --crm-contact-tab-padding: var(--crm-l-small-3) var(--crm-l-medium-2);
-  --crm-contact-tab-border: 0 solid transparent;
-  --crm-contact-tab-hover-border: 0 solid transparent;
   --crm-contact-tab-count-bg-color: rgba(0, 0, 0, 0.1);
-  --crm-contact-tab-count-color: var(--crm-text-color);
   --crm-contact-tab-width: auto;
   --crm-contact-tab-radius: 9999px;
-  --crm-contact-icon-size: var(--crm-l-reg);
-  --crm-contact-panel-padding: var(--crm-l-medium);
-  --crm-contact-edit-border: 1px dashed var(--crm-border-color);
-  --crm-contact-block-padding: 0;
-  --crm-contact-block-bg-color: unset;
-  --crm-contact-label-bg-color: var(--crm-layer1-bg-color);
-  --crm-contact-header-bg-color: var(--crm-paper);
-  --crm-contact-header2-bg-color: transparent;
-  --crm-contact-header-color: var(--crm-text-color);
-  --crm-contact-header-size: var(--crm-l-reg-3);
-  --crm-contact-header-padding: 0 0 var(--crm-l-reg) 0;
-  --crm-contact-image-right: var(--crm-contact-panel-padding);
-  --crm-contact-image-top: unset;
-  --crm-dialog-bg-color: var(--crm-paper);
-  --crm-dialog-padding: var(--crm-l-small);
-  --crm-dialog-header-bg-color: var(--crm-secondary-color);
-  --crm-dialog-header-color: var(--crm-secondary-text-color);
   --crm-dialog-header-border-color: transparent;
-  --crm-dashlet-padding: var(--crm-l-small-2);
   --crm-dashlet-box-shadow: var(--crm-shadow-block);
   --crm-dashlet-dashlets-bg-color: var(--crm-page-bg-color);
   --crm-dashlet-header-color: var(--crm-secondary-text-color);
-  --crm-dashlet-header-padding: var(--crm-l-small);
-  --crm-dashlet-tabs-border: 0;
-  --crm-wizard-width: fit-content;
-  --crm-wizard-margin: 0.5rem auto;
-  --crm-wizard-height: 30px;
-  --crm-wizard-arrow-thickness: 1px;
-  --crm-wizard-active-color: var(--crm-text-light-color);
-  --crm-wizard-active-bg-color: var(--crm-primary-color);
-  --crm-wizard-border: var(--crm-border);
   --crm-wizard-box-shadow: var(--crm-shadow-block);
   --crm-filter-bg-color: var(--crm-c-blue-light);
   --crm-filter-item-bg-color: var(--crm-layer1-bg-color);
@@ -360,14 +271,14 @@ td,
 
 /* Standalone and Afform supply their own page titles. */
 #crm-container :is(h1.crm-page-title, h1[crm-page-title]) {
-  font-size: clamp(1.75rem, 2.8vw, 2.65rem);
+  font-size: 2rem;
   line-height: 1.12;
   letter-spacing: -0.025em;
   margin-block: 0.55em 0.6em;
   overflow-wrap: anywhere;
-  font-weight: 650;
-  border-inline-start: 0.14em solid var(--crm-focus-color);
-  padding-inline-start: 0.42em;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  font-optical-sizing: auto;
 }
 #crm-container .af-markup > .help {
   color: var(--crm-text-color);
@@ -390,6 +301,41 @@ td,
   max-width: 62rem;
   margin-inline: auto;
   padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Horizontal tabs use their content width and wrap in reading order. */
+#crm-container :is(.ui-tabs:not(.ui-tabs-collapsible) > .ui-tabs-nav, .nav.nav-tabs)[role="tablist"]:where(:not(#ContributionCharts *)) {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+}
+#crm-container :is(.ui-tabs:not(.ui-tabs-collapsible) > .ui-tabs-nav, .nav.nav-tabs)[role="tablist"]:where(:not(#ContributionCharts *)) > li {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+#crm-container .nav.nav-tabs[role="tablist"]::before,
+#crm-container .nav.nav-tabs[role="tablist"]::after {
+  content: none;
+}
+#crm-container :is(.ui-tabs-nav, .nav-tabs)[role="tablist"] > li > a {
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#crm-container .crm-contact-page #mainTabContainer .crm-contact-tabs-list li .ui-tabs-anchor {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  float: none;
+}
+#crm-container .crm-contact-page #mainTabContainer .crm-contact-tabs-list li .ui-tabs-anchor > span {
+  display: block;
+  text-align: start;
 }
 
 /* Standalone outputs an ordered breadcrumb trail above the page title. */
@@ -590,7 +536,15 @@ td,
   padding: var(--crm-l-medium-2) var(--crm-l-medium-1);
   line-height: 1.35;
   vertical-align: middle;
-  box-shadow: inset 0 -2px color-mix(in srgb, var(--crm-table-header-color) 25%, var(--crm-table-header-bg-color));
+  border-bottom: var(--crm-table-header-border-bottom);
+  box-shadow: none;
+}
+
+/* Riverlea exposes the sort color; inline placement keeps the arrow inside its column. */
+#bootstrap-theme .crm-search-display-table > table.table > thead > tr > th i.crm-search-table-column-sort-icon {
+  position: static;
+  margin: 0;
+  margin-inline-end: .25em;
 }
 
 /* Keep SearchKit's split selection button together and aligned with the row checkboxes. */
@@ -679,6 +633,25 @@ td,
   inline-size: min(100%, 44ch);
 }
 
+/* Keep the contact's eight-column activity table within its panel, including beside the open sidebar. */
+#mainTabContainer .crm-activity-selector-activity .dataTables_wrapper {
+  overflow-x: auto;
+}
+#mainTabContainer .crm-activity-selector-activity table.dataTable {
+  display: table;
+}
+#mainTabContainer .crm-activity-selector-activity :is(.crm-datatable-pager-top, .crm-datatable-pager-bottom) {
+  position: sticky;
+  inset-inline-start: 0;
+  flex-wrap: wrap;
+  gap: var(--crm-l-small);
+}
+#mainTabContainer .activity-search-options > .crm-inline-edit-field,
+#mainTabContainer .activity-search-options .select2-container {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+}
+
 /* Keep wide results locally scrollable when the desktop sidebar styles are inactive. */
 @media (width < 768px) {
   #bootstrap-theme .crm-search-display-table:has(> table.table) {
@@ -694,6 +667,21 @@ td,
   }
 }
 
+
+/* Data tables share a flat surface; menus and dialogs retain their elevation. */
+.crm-container table,
+#bootstrap-theme .crm-search-display-table {
+  --crm-shadow-block: none;
+}
+#bootstrap-theme .crm-search-display-table,
+#bootstrap-theme .crm-search-display-table > table.table {
+  border-radius: 4px;
+}
+
+/* Give primary actions a distinct shape alongside pill-shaped filters. */
+#crm-container :is(.btn-primary, .crm-button-type-upload, .crm-button-type-next, [type="submit"]) {
+  --crm-btn-radius: 6px;
+}
 
 /* Glassmorphism: backdrop blur on key surfaces */
 .crm-container .panel,
@@ -711,6 +699,10 @@ td,
 .crm-container .ui-tabs ul.ui-tabs-nav li.ui-tabs-active a.ui-tabs-anchor,
 .crm-container .ui-tabs-active a * {
   color: #ffffff;
+}
+/* Riverlea uses link ink on the shaded surface while a contact tab has keyboard or pointer focus. */
+.crm-contact-page #mainTabContainer .crm-contact-tabs-list li:not(.ui-tabs-active):is(:focus, :hover) > a {
+  color: var(--crm-text-color);
 }
 /* Active contact tab: Riverlea paints its anchor with --crm-contact-tab-hover-bg-color,
    which would cover the accent under the white text. */
@@ -769,19 +761,7 @@ html.berlinnav-vertical #berlinnav-toggle {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* Drupal Claro: neutralize green focus ring on CiviCRM, own ring for keyboard focus */
-.page-wrapper .crm-container *:focus,
-.page-wrapper #crm-main-content-wrapper *:focus {
-  box-shadow: none !important;
-  outline: none !important;
-}
-.page-wrapper .crm-container *:focus-visible,
-.page-wrapper #crm-main-content-wrapper *:focus-visible {
-  outline: 2px solid var(--crm-focus-color) !important;
-  outline-offset: 2px;
-}
-/* Input focus border in the primary color, which differs from --crm-focus-color
-   (the accent); !important outranks Claro's input focus rules. */
+/* Use the primary color for form borders and --crm-focus-color for keyboard focus rings. */
 .crm-container input:focus,
 .crm-container textarea:focus,
 .crm-container select:focus {

@@ -1,18 +1,19 @@
-# berlinstreams dev stack — CiviCRM (civikitchen standalone) + MariaDB + maildev
+# berlindistricts dev stack — CiviCRM (civikitchen standalone) + MariaDB + maildev
 # + phpMyAdmin.
 #
-# Usage:
+# Existing berlinstreams.localhost demo: follow docs/local-demo-move.md before starting.
+# New demo:
 #   cd .docker && docker compose up -d        # first boot: auto-install + provisioning
 #
-# URLs:  CiviCRM http://berlinstreams.localhost (admin/admin)
-#        maildev http://mail.berlinstreams.localhost · phpMyAdmin http://pma.berlinstreams.localhost
+# URLs:  CiviCRM http://berlindistricts.localhost (admin/admin)
+#        maildev http://mail.berlindistricts.localhost · phpMyAdmin http://pma.berlindistricts.localhost
 #        (routed by civikitchen's ckup proxy; no host port is published)
 #
 # Re-provision from scratch (re-seeds the profile, re-runs init.d hooks): docker compose down -v && up -d
 
 # Explicit project name — unnamed .docker/ stacks all become one project
 # called "docker" and share volumes across checkouts.
-name: berlinstreams
+name: berlindistricts
 
 # maildev, phpMyAdmin and the browser; civikitchen keeps their versions.
 include:
@@ -50,10 +51,11 @@ services:
       # Outbound mail lands in maildev.
       CIVIKITCHEN_SMTP_HOST: maildev
       CIVIKITCHEN_SMTP_PORT: "1025"
-      CIVIKITCHEN_ENABLE_EXTENSIONS: "riverlea,civicrm_admin_ui,berlinnav,berlinstreams"
+      CIVIKITCHEN_ENABLE_EXTENSIONS: "riverlea,civicrm_admin_ui,berlindistricts"
     volumes:
-      - ../../berlinnav:/var/www/html/ext/berlinnav:ro
-      - ..:/var/www/html/ext/berlinstreams
+      - app-private:/var/www/html/private
+      - app-public:/var/www/html/public
+      - ..:/var/www/html/ext/berlindistricts
       - ./profiles:/civikitchen-profiles:ro
       # Sibling extension example (mount + add to CIVIKITCHEN_ENABLE_EXTENSIONS):
       # - ../../othersibling:/var/www/html/ext/othersibling
@@ -78,4 +80,6 @@ services:
       retries: 10
 
 volumes:
+  app-private:
+  app-public:
   db-data:

@@ -7,7 +7,7 @@
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { resolve } from 'path';
-import { extractVars, extractVarsFromFile, listStreams, readStream } from './lib/css-vars';
+import { extractVars, extractRootVarsFromFile, referencedVars, listStreams, readStream } from './lib/css-vars';
 import { civicrmVersionFor, findRiverleaSource, SNAPSHOTS_DIR } from './lib/paths';
 import { finding, type CheckResult, type Finding } from './lib/report';
 
@@ -50,8 +50,8 @@ function parseSnapshot(json: string): Snapshot {
 
 function currentInventory(riverlea: string): { light: string[]; dark: string[] } {
   return {
-    light: [...extractVarsFromFile(resolve(riverlea, 'core/css/_variables.css')).keys()].sort(),
-    dark: [...extractVarsFromFile(resolve(riverlea, 'core/css/_dark.css')).keys()].sort(),
+    light: [...extractRootVarsFromFile(resolve(riverlea, 'core/css/_variables.css')).keys()].sort(),
+    dark: [...extractRootVarsFromFile(resolve(riverlea, 'core/css/_dark.css')).keys()].sort(),
   };
 }
 
@@ -127,8 +127,8 @@ export function run(opts: { update?: boolean } = {}): CheckResult {
       for (const name of extractVars(css).keys()) {
         note(name, id);
       }
-      for (const m of css.matchAll(/var\(\s*(--crm-[a-z0-9-]+)/g)) {
-        note(m[1], id);
+      for (const name of referencedVars(css)) {
+        note(name, id);
       }
     }
   }

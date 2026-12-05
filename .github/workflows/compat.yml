@@ -13,11 +13,7 @@ jobs:
   compat:
     uses: civico-de/civikitchen/.github/workflows/extension-ci.yml@v1
     with:
-      key: berlinstreams
+      key: berlindistricts
       playwright: true       # runs `bun run test:e2e`
       bun: true
       check_template: false  # ci.yml already checks drift on every push
-      composer_app_repositories: berlinnav
-    secrets:
-      composer_app_id: ${{ vars.CIVICO_APP_CLIENT_ID }}
-      composer_app_private_key: ${{ secrets.CIVICO_APP_KEY }}

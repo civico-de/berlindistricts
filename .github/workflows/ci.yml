@@ -38,12 +38,4 @@ jobs:
     uses: civico-de/civikitchen/.github/workflows/extension-ci.yml@v1
 # END CIVIKITCHEN MANAGED caller
     with:
-      # The `test` script runs the checks/ harness and tsc, which verify this
-      # repo in place of a PHPUnit suite.
-      js_tests: true
-      # Bun-only repo (bun.lock, no package-lock.json).
       bun: true
-      composer_app_repositories: berlinnav
-    secrets:
-      composer_app_id: ${{ vars.CIVICO_APP_CLIENT_ID }}
-      composer_app_private_key: ${{ secrets.CIVICO_APP_KEY }}

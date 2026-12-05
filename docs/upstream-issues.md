@@ -126,7 +126,7 @@ aussieht.
 **Vorschlag upstream:** `filemtime()` der Stream-Dateien in die
 Asset-Params einbeziehen (wie AssetBuilder-üblich).
 **Workaround:** `npm run flush` (scripts/flush.ts) bumpt zusätzlich die
-`modified_date` aller Streams; berlinnav bustet sein Dark-Asset selbst
+`modified_date` aller Streams; Berlin Districts versioniert sein Dark-Asset selbst
 per filemtime.
 
 ## 10. Riverlea `GetWithFileContent`: `where`-Klausel wird still ignoriert
@@ -143,7 +143,7 @@ Gefunden auf Riverlea 6.17.2. Praktische Folge: berlinnav lieferte über
 **Vorschlag upstream:** geerbte Parameter durchreichen (oder
 `DAOGetAction::_run()` aufrufen und die Datei-Felder danach anreichern);
 alternativ nicht unterstützte Parameter ablehnen statt ignorieren.
-**Workaround:** berlinnav liest den Stream über `RiverleaStream::get` und
+**Workaround:** Berlin Districts liest den Stream über `RiverleaStream::get` und
 holt den Dateiinhalt über den öffentlichen Helper
 `GetWithFileContent::getFileContent()`.
 Tracking: civico-de/berlinnav#2

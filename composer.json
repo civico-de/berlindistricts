@@ -1,7 +1,7 @@
 {
-  "name": "civico/berlinstreams",
+  "name": "civico/berlindistricts",
   "type": "civicrm-ext",
-  "license": "proprietary",
+  "license": "AGPL-3.0-or-later",
   "require": {
     "php": ">=8.3"
   },
@@ -9,5 +9,6 @@
     "platform": {
       "php": "8.3.0"
     }
-  }
+  },
+  "version": "0.1.0-alpha5"
 }

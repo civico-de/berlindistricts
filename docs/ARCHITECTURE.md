@@ -1,6 +1,6 @@
 # Berlin Districts architecture reference
 
-Berlin Districts provides three Riverlea themes for CiviCRM Standalone 6.20.x. It requires AdminUI (`civicrm_admin_ui`), Riverlea (`riverlea`) and Berlin Nav (`berlinnav`).
+Berlin Districts provides three Riverlea themes for CiviCRM Standalone 6.20.x. It uses the bundled AdminUI (`civicrm_admin_ui`) and Riverlea (`riverlea`) extensions. Berlin Districts supplies the sidebar, account menu and appearance setting.
 
 ## Quick Start
 
@@ -22,11 +22,11 @@ npm run fixtures
 npm run extract
 
 # 5. Generate standalone design pages
-npm run design              # default: neukoelln
+npm run design              # default: mitte-galerie
 npm run design -- mitte     # or any other stream
 
 # 6. Open the design pages through the dev stack
-open http://berlinstreams.localhost/ext/berlinstreams/design/neukoelln/index.html
+open http://berlindistricts.localhost/ext/berlindistricts/design/mitte-galerie/index.html
 ```
 
 Tooling is TypeScript, executed directly with Bun (`bun <script>.ts`); Playwright specs run on the official Playwright runner. `npm run typecheck` runs `tsc --noEmit`.
@@ -35,22 +35,24 @@ Tooling is TypeScript, executed directly with Bun (`bun <script>.ts`); Playwrigh
 
 ### Riverlea Theming System
 
-CiviCRM uses the **Riverlea** theme framework. Each "stream" is a CSS file that overrides Riverlea's CSS custom properties (variables; the current inventory is the committed snapshot `checks/snapshots/riverlea-vars.json`). No custom CSS needed — variables control everything.
+CiviCRM uses the **Riverlea** theme framework. Each "stream" is a CSS file that overrides Riverlea's CSS custom properties (variables; the current inventory is the committed snapshot `checks/snapshots/riverlea-vars.json`). The themes add CSS for components whose layout or behavior Riverlea does not expose through variables.
 
 ```
 Riverlea Core (_variables.css)     → default variable values
   ↓ overridden by
 Stream CSS (_main.css)             → stream-specific values
   ↓ overridden by
-Stream Dark Mode (_dark.css)       → color overrides for dark mode
+Riverlea Core (_dark.css)          → dark defaults
+  ↓ overridden by
+Stream Dark Mode (_dark.css)       → palette-specific dark values
 ```
 
-**Key insight:** Define ALL variables. Do NOT write custom CSS with `!important` — the exceptions are the documented upstream workarounds (see `docs/upstream-issues.md`).
+Keep Riverlea defaults when they already give the intended result. Set a variable on the component when only that component needs it. See [upstream issues](upstream-issues.md) for selectors that require a workaround.
 
 ### File Structure
 
 ```
-berlinstreams/
+berlindistricts/
 ├── streams/                    # CiviCRM stream themes (mostly GENERATED, see below)
 │   ├── neukoelln/              # Each stream has:
 │   │   ├── _main.css           #   CSS variables + custom CSS (light mode)
@@ -80,18 +82,18 @@ berlinstreams/
 ├── design/                     # (gitignored) Standalone design pages
 ├── preview/                    # Preview system (iframe-based)
 ├── screenshots/                # Visual regression screenshots
-├── berlinstreams.php           # Extension entry point (font loading hook)
+├── berlindistricts.php           # Extension entry point (font loading hook)
 ├── info.xml                    # CiviCRM extension metadata
 └── .docker/docker-compose.yml  # CiviKitchen development stack
 ```
 
-Berlin Districts is one CiviCRM extension. Each of its three themes has three color choices. Riverlea lists each combination as a stream, using a label such as `Mitte · Red`. The extension key `berlinstreams` and the following stream names identify existing installations and saved selections.
+Berlin Districts is one CiviCRM extension. Each of its three themes has three color choices. Riverlea lists each combination as a stream, using a label such as `Mitte · Red`. The extension key `berlindistricts` and the following stream names identify existing installations and saved selections.
 
 | Theme | Riverlea color and stream name |
 | --- | --- |
-| Neukölln | Orange (`neukoelln`), Magenta (`neukoelln-club`), Lime (`neukoelln-digital`) |
+| Mitte | Sage (`mitte-galerie`), Navy (`mitte`), Red (`mitte-bauhaus`) |
 | Prenzlauer Berg | Emerald (`prenzlauerberg`), Violet (`prenzlauerberg-atelier`), Blue (`prenzlauerberg-nordic`) |
-| Mitte | Navy (`mitte`), Red (`mitte-bauhaus`), Sage (`mitte-galerie`) |
+| Neukölln | Orange (`neukoelln`), Magenta (`neukoelln-club`), Lime (`neukoelln-digital`) |
 
 Edit `scripts/lib/stream-definitions.ts` and run `npm run build` to regenerate `streams/` and `managed/`. Each theme base owns its typography, layout, and effects. Each palette supplies light and dark colors.
 
@@ -103,14 +105,14 @@ Edit `scripts/lib/stream-definitions.ts` and run `npm run build` to regenerate `
 # Check which variables Riverlea has and what your stream covers
 bun scripts/dump-all-variables.ts neukoelln
 
-# Audit all streams for redundant !important overrides / missing coverage
+# Audit all streams for redundant CSS and critical variables in the light and dark cascades
 npm run check:custom-css
 npm run check:coverage
 ```
 
 ### 2. Extract CiviCRM HTML for design reference
 
-Requires the dev stack at `http://berlinstreams.localhost` (see “Docker Setup”).
+Requires the dev stack at `http://berlindistricts.localhost` (see “Docker Setup”).
 
 ```bash
 # Install fixtures once (Afform demo, contribution page + price set,
@@ -129,11 +131,11 @@ npm run extract
 Creates standalone HTML files with real CiviCRM markup + your stream CSS. Open in browser for visual design work.
 
 ```bash
-npm run design              # generates design/neukoelln/
+npm run design              # generates design/mitte-galerie/
 npm run design -- mitte     # generates design/mitte/
 
 # The dev stack serves the generated HTML, CSS and fonts.
-open http://berlinstreams.localhost/ext/berlinstreams/design/neukoelln/index.html
+open http://berlindistricts.localhost/ext/berlindistricts/design/mitte-galerie/index.html
 ```
 
 Each design page has:
@@ -156,7 +158,7 @@ npm run flush
 
 # Set the active backend stream
 ../../core/civikitchen/scaffold/ckx cv ev 'Civi::settings()->set("theme_backend", "neukoelln");'
-open 'http://berlinstreams.localhost/civicrm/dashboard?reset=1'
+open 'http://berlindistricts.localhost/civicrm/dashboard?reset=1'
 ```
 
 ### 5. Run checks & tests
@@ -176,9 +178,9 @@ severities **error** (breaks `check`, exit 1), **warn** and **info**.
 
 | Check | What it finds |
 |-------|---------------|
-| `check:consistency` | definitions ↔ streams/ ↔ managed/ ↔ `$fontMap` in berlinstreams.php out of sync |
-| `check:coverage` | too few Riverlea variables overridden (benchmark: core + Walbrook), missing critical/dark vars, missing font files |
-| `check:references` | `var(--crm-…)` referenced but defined neither in stream nor upstream (typos, removed vars) |
+| `check:consistency` | definitions ↔ streams/ ↔ managed/ ↔ `$fontMap` in berlindistricts.php out of sync |
+| `check:coverage` | reports explicit and inherited Core values in both modes, checks critical variables and font files |
+| `check:references` | reports missing required variables and flags component references whose inheritance depends on the DOM or a conditional rule |
 | `check:contrast` | WCAG 2.1 contrast of declared token pairs (text/page, buttons, status colors, focus) per stream × light/dark, computed over the effective cascade incl. Riverlea core; a pair that does not resolve to a colour in a stream and mode is an error |
 | `check:custom-css` | custom CSS after `:root` without an explaining comment; declarations Riverlea drives through a variable on the same selector (unless the group comment names that variable) |
 | `check:stylelint` | standard CSS validation via stylelint (syntax, unknown properties/values, duplicates); rules in `.stylelintrc.json` — stylistic rules are off, only error-finders on |
@@ -214,11 +216,11 @@ back to the checkouts listed in `checks/lib/paths.ts`.
 
 ## Docker Setup
 
-`.docker/docker-compose.yml` mounts this repository and the sibling `../berlinnav`. It enables Riverlea, AdminUI, Berlin Nav and Berlin Districts on CiviCRM Standalone 6.20.x. From the extension root, start the stack with CiviKitchen’s `scaffold/ckup`. The command also starts the shared proxy.
+`.docker/docker-compose.yml` mounts this repository. It enables Riverlea, AdminUI and Berlin Districts on CiviCRM Standalone 6.20.x. From the extension root, start the stack with CiviKitchen’s `scaffold/ckup`. The command also starts the shared proxy.
 
 ```bash
 ../../core/civikitchen/scaffold/ckup --wait --wait-timeout 900
-open http://berlinstreams.localhost/civicrm/login
+open http://berlindistricts.localhost/civicrm/login
 bun run fixtures
 ```
 
@@ -228,12 +230,12 @@ demo Afform, contribution page + price set, public event, profile exposure
 enriched demo contact (external_identifier `berlinstreams-demo` — the
 visual spec resolves it for the contact-summary page), and a SearchKit
 saved search + table display + Afform route at
-`/civicrm/berlinstreams-searchkit`.
+`/civicrm/berlindistricts-searchkit`.
 
 `cv` inside the container runs as www-data automatically. All scripts and
 specs talk to the instance via `scripts/lib/civi.ts` — overridable with
 `BASE_URL`, `CK_COMPOSE_PROJECT`, `CIVI_ADMIN_USER`/`CIVI_ADMIN_PASS`.
-Berlin Nav places the backend menu in a collapsible left sidebar from 768 px. Smaller
+Berlin Districts places the backend menu in a collapsible left sidebar from 768 px. Smaller
 screens use the mobile drawer. The Account menu groups My Account, Log out and the System, Light and Dark
 appearance options. The choice follows the account across browsers. System follows
 the device color scheme. The sidebar width preference stays in the browser. Run `bun run test:sidebar`
@@ -252,7 +254,7 @@ zurückbauen und den Eintrag als erledigt markieren.
 
 ## Stream CSS Variables
 
-Each stream defines all Riverlea CSS variables. Key categories:
+The palettes inherit their starting values from Riverlea. These are the most frequently customized categories.
 
 | Category | Examples |
 |----------|---------|
@@ -280,7 +282,7 @@ curl -sL -o fonts/my-font-latin-400-normal.woff2 \
 
 The `fonts.css` uses `@font-face` with `local()` fallbacks (same pattern as Riverlea core `_fonts.css`).
 
-Fonts are loaded via the `hook_civicrm_coreResourceList` hook in `berlinstreams.php`.
+Fonts are loaded via the `hook_civicrm_coreResourceList` hook in `berlindistricts.php`.
 
 ## Lessons Learned (Neukölln Theme)
 

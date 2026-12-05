@@ -6,7 +6,7 @@
  * Prerequisites: the CiviKitchen dev stack used for extraction
  *
  * Usage: node scripts/generate-design-pages.js [stream-name]
- *   Default: neukoelln
+ *   Default: mitte-galerie
  *
  * Output: design/{stream-name}/{page-name}.html
  */
@@ -21,7 +21,7 @@ import { BASE_URL } from './lib/civi.ts';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const streamName = process.argv[2] || 'neukoelln';
+const streamName = process.argv[2] || 'mitte-galerie';
 const HTML_DIR = resolve(__dirname, '../extracted/html');
 const STREAM_DIR = resolve(__dirname, `../streams/${streamName}`);
 const OUT_DIR = resolve(__dirname, `../design/${streamName}`);
@@ -39,15 +39,15 @@ function main() {
     process.exit(1);
   }
 
-  const { label } = VARIANTS[streamName];
+  const { label, base } = VARIANTS[streamName];
   mkdirSync(OUT_DIR, { recursive: true });
 
   const streamCss = readFileSync(resolve(STREAM_DIR, '_main.css'), 'utf-8');
   const darkCss = existsSync(resolve(STREAM_DIR, '_dark.css'))
     ? readFileSync(resolve(STREAM_DIR, '_dark.css'), 'utf-8')
     : '';
-  const fontLink = existsSync(resolve(STREAM_DIR, 'fonts.css'))
-    ? `<link rel="stylesheet" href="../../streams/${streamName}/fonts.css">`
+  const fontLink = existsSync(resolve(__dirname, '../streams', base, 'fonts.css'))
+    ? `<link rel="stylesheet" href="../../streams/${base}/fonts.css">`
     : '';
 
   const htmlFiles = readdirSync(HTML_DIR).filter((f) => f.endsWith('.html'));
@@ -66,6 +66,7 @@ function main() {
   <style id="stream-css">
 ${streamCss}
   </style>
+  <link id="dark-mode-core" rel="stylesheet" href="${BASE_URL}/core/ext/riverlea/core/css/_dark.css" media="not all">
   <style id="dark-mode-stream" media="not all">
 ${darkCss}
   </style>
@@ -110,8 +111,9 @@ ${darkCss}
     let isDark = false;
     function toggleDark() {
       isDark = !isDark;
-      const ds = document.getElementById('dark-mode-stream');
-      if (ds) ds.media = isDark ? 'all' : 'not all';
+      for (const id of ['dark-mode-core', 'dark-mode-stream']) {
+        document.getElementById(id).media = isDark ? 'all' : 'not all';
+      }
       const btn = document.getElementById('darkToggle');
       btn.classList.toggle('active', isDark);
       btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
@@ -161,7 +163,7 @@ ${darkCss}
 
   writeFileSync(resolve(OUT_DIR, 'index.html'), indexHtml);
   console.log(`\n  index.html`);
-  console.log(`\nDone. Open: ${BASE_URL}/ext/berlinstreams/design/${streamName}/index.html`);
+  console.log(`\nDone. Open: ${BASE_URL}/ext/berlindistricts/design/${streamName}/index.html`);
 }
 
 main();

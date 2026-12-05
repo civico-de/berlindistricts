@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="crm-standalone berlinnav-vertical">
+<head>
+  <meta charset="utf-8">
+  <title>Membership types</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: 240px 1fr; background: var(--crm-page-bg-color); color: var(--crm-text-color); font: 16px/1.5 var(--crm-font); }
+    nav { padding: 32px 16px; background: var(--crm-menubar-bg); color: var(--crm-menubar-ink); }
+    nav strong { display: block; margin: 0 12px 30px; font-size: 24px; letter-spacing: -.04em; }
+    nav ul { list-style: none; padding: 0; margin: 0; }
+    nav li { margin-block: 4px; }
+    nav a { text-decoration: none; color: inherit; }
+    nav label { display: block; padding-block-end: 4px; font-size: 13px; font-weight: 600; }
+    nav input { width: 100%; }
+    #crm-qsearch { margin: 0 12px 20px; }
+    nav li[data-name="berlinnavAccount"] { margin-top: 30px; border-top: 1px solid currentColor; padding-top: 8px; }
+    nav a[aria-current] { border-radius: var(--crm-btn-radius); background: var(--crm-menubar-accent); color: white; font-weight: 600; }
+    main { padding: 38px 44px; min-width: 0; }
+    .path { font-size: 14px; margin: 0 0 22px; }
+    h1 { font-size: 36px; line-height: 1.18; letter-spacing: -.03em; margin: 0 0 28px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 24px; }
+    h2 { font-size: 20px; margin: 0; }
+    section { overflow: hidden; border: var(--crm-border); border-radius: var(--crm-form-block-border-radius); background: var(--crm-container-bg-color); box-shadow: var(--crm-shadow-block); }
+    button { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; background: var(--crm-primary-color); color: var(--crm-primary-text-color); border: var(--crm-btn-border); border-radius: var(--crm-btn-radius); text-transform: var(--crm-btn-txt-transform); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 15px 20px; text-align: left; }
+    th { background: var(--crm-table-header-bg-color); color: var(--crm-table-header-color); border-bottom: var(--crm-table-header-border-bottom); font-size: 14px; }
+    td { border-top: var(--crm-table-row-border); border-inline-end: var(--crm-table-column-border); }
+    td:first-child { color: var(--crm-link-color); font-weight: 600; }
+    td:last-child, th:last-child { border-inline-end: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <nav id="civicrm-menu-nav" aria-label="Main"><strong>CiviCRM</strong>
+    <ul id="civicrm-menu" class="sm-vertical">
+      <li id="crm-qsearch"><label for="crm-qsearch-input">Quick search</label><input id="crm-qsearch-input" type="search"></li>
+      <li data-name="Home"><a href="/civicrm/dashboard">Home</a></li>
+      <li data-name="Search"><a href="/civicrm/contact/search">Search</a></li>
+      <li><a href="/civicrm/contact/search">Contacts</a></li>
+      <li><a href="/civicrm/contribute/search">Contributions</a></li>
+      <li><a href="/civicrm/event/manage">Events</a></li>
+      <li><a href="/civicrm/member/search">Memberships</a></li>
+      <li><a aria-current="true" href="/civicrm/admin">Administer</a></li>
+      <li data-name="berlinnavAccount"><a href="/civicrm/my-account">Account</a></li>
+    </ul>
+  </nav>
+  <main id="crm-container">
+    <p class="path">Administer &nbsp; / &nbsp; CiviMember</p>
+    <h1 class="crm-page-title">Membership types</h1>
+    <div id="bootstrap-theme"><section class="crm-search-display crm-search-display-table" aria-labelledby="membership-title">
+      <header><h2 id="membership-title">Membership fees</h2><button class="btn-primary" type="button">Add membership type</button></header>
+      <table class="table">
+        <thead><tr><th scope="col">Membership</th><th scope="col">Duration</th><th scope="col">Visibility</th><th scope="col">Minimum Fee</th></tr></thead>
+        <tbody>
+          <tr><td>Individual</td><td>1 year</td><td>Public</td><td>€48.00</td></tr>
+          <tr><td>Household</td><td>1 year</td><td>Public</td><td>€72.00</td></tr>
+          <tr><td>Supporting</td><td>1 year</td><td>Public</td><td>€120.00</td></tr>
+          <tr><td>Organisation</td><td>1 year</td><td>Public</td><td>€240.00</td></tr>
+          <tr><td>Honorary</td><td>Lifetime</td><td>Admin</td><td>€0.00</td></tr>
+        </tbody>
+      </table>
+    </section></div>
+  </main>
+</body>
+</html>

@@ -3,8 +3,9 @@
  * of the build. streams/ is a pure function of stream-definitions.ts.
  */
 
-import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'fs';
+import { mkdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
+import { extractRootVars } from '../../checks/lib/css-vars';
 import { MANAGED_DIR, STREAMS_DIR } from '../../checks/lib/paths';
 import {
   generateDarkCSS,
@@ -14,7 +15,7 @@ import {
 } from './generate-css';
 import { THEME_BASES, VARIANTS } from './stream-definitions';
 
-/** streams/fontmap.php — consumed by berlinstreams.php's font hook. */
+/** streams/fontmap.php — consumed by berlindistricts.php's font hook. */
 function generateFontMap(): string {
   const lines = Object.entries(VARIANTS)
     .filter(([, variant]) => THEME_BASES[variant.base].fontFaces.length > 0)
@@ -37,24 +38,8 @@ export function writeStreams(): void {
 
   for (const [variantId, variant] of Object.entries(VARIANTS)) {
     const streamDir = join(STREAMS_DIR, variantId);
-    const fontsDir = join(streamDir, 'fonts');
 
     mkdirSync(streamDir, { recursive: true });
-
-    const base = THEME_BASES[variant.base];
-    if (base.fontFaces.length > 0) {
-      mkdirSync(fontsDir, { recursive: true });
-      const baseStreamDir = join(STREAMS_DIR, variant.base, 'fonts');
-      if (existsSync(baseStreamDir)) {
-        for (const ff of base.fontFaces) {
-          const src = join(baseStreamDir, ff.file);
-          const dst = join(fontsDir, ff.file);
-          if (existsSync(src) && !existsSync(dst)) {
-            copyFileSync(src, dst);
-          }
-        }
-      }
-    }
 
     const mainCSS = generateMainCSS(variant);
     const darkCSS = generateDarkCSS(variant);
@@ -66,11 +51,19 @@ export function writeStreams(): void {
     writeFileSync(join(MANAGED_DIR, `RiverleaStream_${managedClassName(variantId)}.mgd.php`), mgd);
 
     generated++;
-    const mainVarCount = (mainCSS.match(/--crm-/g) ?? []).length;
-    const darkVarCount = (darkCSS.match(/--crm-/g) ?? []).length;
-    console.log(`✅ ${variantId}: ${mainVarCount} light vars, ${darkVarCount} dark vars`);
+    const mainVarCount = extractRootVars(mainCSS).size;
+    const darkVarCount = extractRootVars(darkCSS).size;
+    console.log(`✅ ${variantId}: ${mainVarCount} light and ${darkVarCount} dark :root variables`);
   }
 
+  const paletteIds = Object.keys(VARIANTS).map((id) => `  '${id}',`);
+  writeFileSync(join(STREAMS_DIR, 'palette-order.php'), `<?php
+
+// Generated from stream-definitions.ts. The first palette is the installation default.
+return [
+${paletteIds.join('\n')}
+];
+`);
   writeFileSync(join(STREAMS_DIR, 'fontmap.php'), generateFontMap());
   console.log(`✅ streams/fontmap.php`);
   console.log(`\nGenerated ${generated} streams`);

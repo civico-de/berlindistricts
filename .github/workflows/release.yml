@@ -25,8 +25,3 @@ jobs:
       contents: write        # a called workflow can only narrow this
     uses: civico-de/civikitchen/.github/workflows/extension-release.yml@v1
 # END CIVIKITCHEN MANAGED caller
-    with:
-      composer_app_repositories: berlinnav
-    secrets:
-      composer_app_id: ${{ vars.CIVICO_APP_CLIENT_ID }}
-      composer_app_private_key: ${{ secrets.CIVICO_APP_KEY }}

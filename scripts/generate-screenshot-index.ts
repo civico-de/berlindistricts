@@ -12,12 +12,10 @@ import { DARK_MODES, FAMILIES, PAGES } from './lib/catalog';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-/** Returns the written index path, or null when screenshots/ is missing. */
-export function generateIndex(): string | null {
+/** Build the catalog from the screenshots present on disk. */
+export function generateIndex(): string {
   const screenshotsDir = path.resolve(__dirname, '../screenshots');
-  if (!fs.existsSync(screenshotsDir)) {
-    return null;
-  }
+  let imageCount = 0;
 
   let html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Berlin Districts — Theme Catalog</title>
@@ -43,7 +41,7 @@ export function generateIndex(): string | null {
 </style></head><body><main>
 <h1>Berlin Districts — Theme Catalog</h1>
 <label for="theme-choice">Theme</label> <select id="theme-choice"><option value="">All themes</option>${FAMILIES.map((f) => `<option value="${f.id}">${f.label}</option>`).join('')}</select>
-<dialog aria-labelledby="preview-title"><header><strong id="preview-title"></strong><a id="original">Full-size image</a><button type="button" autofocus>Close</button></header><img alt="" id="fullImg"></dialog>\n`;
+<dialog aria-labelledby="preview-title"><header><strong id="preview-title"></strong><time id="image-updated"></time><a id="original">Full-size image</a><button type="button" autofocus>Close</button></header><img alt="" id="fullImg"></dialog>\n`;
 
   for (const family of FAMILIES) {
     html += `<section class="stream-section" id="${family.id}"><h2>${family.label}</h2>
@@ -55,8 +53,10 @@ export function generateIndex(): string | null {
         html += `<div class="mode-row"><h4>${mode}</h4><div class="screenshots">\n`;
         for (const p of PAGES) {
           const imgPath = `${stream.id}/${mode}/${p.name}.png`;
-          if (fs.existsSync(path.join(screenshotsDir, imgPath))) {
-            html += `<button type="button" class="screenshot" aria-label="${stream.label}, ${mode}, ${p.name}"><img src="${imgPath}" loading="lazy" alt=""><span>${p.name}</span></button>\n`;
+          const image = fs.statSync(path.join(screenshotsDir, imgPath), { throwIfNoEntry: false });
+          if (image?.isFile()) {
+            imageCount++;
+            html += `<button type="button" class="screenshot" data-updated="${image.mtime.toISOString()}" aria-label="${stream.label}, ${mode}, ${p.name}"><img src="${imgPath}?v=${Math.trunc(image.mtimeMs)}" loading="lazy" alt=""><span>${p.name}</span></button>\n`;
           }
         }
         html += `</div></div>\n`;
@@ -87,6 +87,9 @@ export function generateIndex(): string | null {
         document.querySelector('#fullImg').src = src;
         document.querySelector('#original').href = src;
         document.querySelector('#preview-title').textContent = button.getAttribute('aria-label');
+        const updated = document.querySelector('#image-updated');
+        updated.dateTime = button.dataset.updated;
+        updated.textContent = 'Image updated ' + new Date(updated.dateTime).toLocaleString();
         dialog.showModal();
       }
     });
@@ -97,12 +100,12 @@ export function generateIndex(): string | null {
           event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
     });
   </script></body></html>`;
+  if (!imageCount) throw new Error('No catalog screenshots found. Run bun run test:visual first.');
   const out = path.join(screenshotsDir, 'index.html');
   fs.writeFileSync(out, html);
   return out;
 }
 
 if (import.meta.main) {
-  const out = generateIndex();
-  console.log(out ? `✅ ${out}` : 'No screenshots/ directory — nothing to index.');
+  console.log(generateIndex());
 }

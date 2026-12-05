@@ -4,7 +4,7 @@
  * URLs on it, so file edits alone leave browsers on the cached river.css
  * (docs/upstream-issues.md #9).
  *
- * Usage: npm run flush   (other instance: CK_COMPOSE_PROJECT=berlinnav npm run flush)
+ * Usage: npm run flush   (other instance: CK_COMPOSE_PROJECT=my-demo npm run flush)
  */
 
 import { assertInstanceUp, cv, flush } from './lib/civi';

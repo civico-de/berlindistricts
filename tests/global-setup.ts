@@ -11,15 +11,16 @@ import { errorSummary } from '../scripts/lib/errors';
 
 export default async function globalSetup(): Promise<void> {
   mkdirSync(dirname(STORAGE_STATE), { recursive: true });
+  const browser = await chromium.launch();
   try {
-    const browser = await chromium.launch();
     const page = await browser.newPage();
     await login(page);
     await page.context().storageState({ path: STORAGE_STATE });
-    await browser.close();
     console.log('global-setup: authenticated session saved');
   } catch (e) {
     writeFileSync(STORAGE_STATE, JSON.stringify({ cookies: [], origins: [] }));
-    console.warn(`global-setup: no live instance (${errorSummary(e)}) — empty auth state written`);
+    console.warn(`global-setup: no authenticated session (${errorSummary(e)}) — empty auth state written`);
+  } finally {
+    await browser.close();
   }
 }

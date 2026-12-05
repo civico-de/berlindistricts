@@ -1,20 +1,57 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'fs';
 import { join } from 'path';
+import { parse, type Rule } from 'postcss';
+import { transform } from 'lightningcss';
 import { STREAMS_DIR } from './paths';
 
-/** Extract all `--crm-*: value;` declarations from a CSS string. */
-export function extractVars(css: string): Map<string, string> {
-  const vars = new Map<string, string>();
-  const regex = /^\s*(--crm-[a-z0-9-]+)\s*:\s*(.+?)\s*;/gm;
-  let match: RegExpExecArray | null;
-  while ((match = regex.exec(css)) !== null) {
-    vars.set(match[1], match[2]);
-  }
-  return vars;
+/** Global theme defaults live in unconditional, top-level :root rules. */
+export function rootRules(css: string): Rule[] {
+  return parse(css).nodes.filter(
+    (node): node is Rule => node.type === 'rule' && node.selectors.includes(':root'),
+  );
 }
 
-export function extractVarsFromFile(path: string): Map<string, string> {
-  return extractVars(readFileSync(path, 'utf8'));
+export function extractRootVars(css: string): Map<string, string> {
+  const values = new Map<string, string>();
+  for (const rule of rootRules(css)) {
+    for (const node of rule.nodes) {
+      if (node.type === 'decl' && node.prop.startsWith('--crm-')) values.set(node.prop, node.value);
+    }
+  }
+  return values;
+}
+
+export function extractRootVarsFromFile(path: string): Map<string, string> {
+  return extractRootVars(readFileSync(path, 'utf8'));
+}
+
+/** Inventory all declarations, including component-local and conditional values. */
+export function extractVars(css: string): Map<string, string> {
+  const values = new Map<string, string>();
+  parse(css).walkDecls(/^--crm-/, (decl) => { values.set(decl.prop, decl.value); });
+  return values;
+}
+
+export function countOverrides(core: Map<string, string>, theme: Map<string, string>): number {
+  return [...core.keys()].filter(name => theme.has(name)).length;
+}
+
+/** With a set of available names, follow fallbacks and return only unresolved references. */
+export function referencedVars(css: string, available?: ReadonlySet<string>): Set<string> {
+  const names = new Set<string>();
+  transform({
+    filename: 'stream.css',
+    code: Buffer.from(css),
+    visitor: {
+      Variable(variable) {
+        const name = variable.name.ident;
+        // A defined variable consumes the value, so its fallback is never evaluated.
+        if (available?.has(name)) return { raw: '0' };
+        if (name.startsWith('--crm-') && (!available || variable.fallback == null)) names.add(name);
+      },
+    },
+  });
+  return names;
 }
 
 export function countFontFaces(css: string): number {

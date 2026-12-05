@@ -388,13 +388,13 @@ function reportDressCode(): void {
 
 function main(): void {
   assertInstanceUp();
-  cv('scr ext/berlinstreams/demo/seed.php check');
+  cv('scr ext/berlindistricts/demo/seed.php check');
   ensureContributionPage();
   ensureEvent();
   ensureProfilePage();
   ensureSampleData();
-  console.log(cv('scr ext/berlinstreams/demo/seed.php content').trim());
-  console.log(cv('scr ext/berlinstreams/demo/seed.php pages').trim());
+  console.log(cv('scr ext/berlindistricts/demo/seed.php content').trim());
+  console.log(cv('scr ext/berlindistricts/demo/seed.php pages').trim());
   reportDressCode();
   cv('flush');
   console.log('\nFixtures done. Re-run "npm run extract" / "npm run test:visual" to include them.');

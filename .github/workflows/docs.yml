@@ -1,0 +1,27 @@
+name: Docs
+on:
+  push:
+    branches: [main]
+    paths: ['docs/handbook/**', 'info.xml']
+  pull_request:
+    paths: ['docs/handbook/**', 'info.xml']
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish the handbook to GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    uses: civico-de/civikitchen/.github/workflows/extension-docs.yml@v1
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    with:
+      languages: en
+      deploy: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy }}

@@ -6,7 +6,7 @@
 import { compositeOver, formatRgba, parseColor } from '../../checks/lib/color';
 import { navigationDesign } from './navigation-design';
 import { formTableDesign } from './form-table-design';
-import { THEME_BASES, type StreamVariant, type ThemeBase } from './stream-definitions';
+import { TAB_LIST_SELECTOR, THEME_BASES, type StreamVariant, type ThemeBase } from './stream-definitions';
 
 /** `share` of `color` over `base`, as an opaque hex the contrast check can read. */
 function tint(color: string, base: string, share: number): string {
@@ -25,7 +25,7 @@ export function generateMainCSS(variant: StreamVariant): string {
   const base = THEME_BASES[variant.base];
   const c = variant.light;
 
-  // Font faces are loaded via separate fonts.css (see berlinstreams.php hook)
+  // Font faces are loaded via separate fonts.css (see berlindistricts.php hook)
   // NOT included in _main.css because river.css is served via AssetBuilder
   // and relative font URLs don't resolve from that context.
 
@@ -67,16 +67,12 @@ ${opt(c.yellowLight, '--crm-c-yellow-light')}  --crm-c-teal: ${c.accent};
   --crm-c-teal-dark: ${c.accentHover};
 
 /* PRACTICAL COLOURS */
-  --crm-text-color: ${c.textColor};
   --crm-text-dark-color: ${c.textColor};
   --crm-link-color: ${c.accent};
   --crm-link-hover-color: ${c.accentHover};
-  --crm-link-decoration-hover: ${base.linkDecorationHover};
   --crm-focus-color: ${c.accent};
   --crm-page-bg-color: ${c.pageBg};
   --crm-container-bg-color: ${c.containerBg};
-  --crm-border-color: ${c.borderColor};
-  --crm-drag-bg-color: var(--crm-layer2-bg-color);
   --crm-code-bg-color: var(--crm-layer2-bg-color);
 
 /* EMPHASIS COLOURS */
@@ -109,23 +105,15 @@ ${opt(c.yellowLight, '--crm-c-yellow-light')}  --crm-c-teal: ${c.accent};
 
 /* SIZES */
   --crm-l-radius: ${base.radius};
-  --crm-padding-inset: ${base.paddingInset};
-  --crm-page-padding: ${base.pagePadding};
 
 /* TYPOGRAPHY */
   --crm-font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --crm-font: ${base.font};
   --crm-heading-bg-color: var(--crm-layer2-bg-color);
   --crm-heading-color: var(--crm-text-dark-color);
-  --crm-heading-padding: var(--crm-l-medium-2) var(--crm-l-medium);
-  --crm-heading-margin: 0;
   --crm-heading-radius: ${base.headingRadius};
 
-/* BORDERS */
-  --crm-border: ${base.border};
-
 /* BUTTONS */
-  --crm-btn-txt-transform: ${base.btnTransform};
   --crm-btn-radius: ${base.radius};
   --crm-btn-border: ${base.btnBorder};
   --crm-btn-padding-block: var(--crm-l-medium);
@@ -134,46 +122,20 @@ ${opt(c.yellowLight, '--crm-c-yellow-light')}  --crm-c-teal: ${c.accent};
   --crm-btn-height: 36px;
 
 /* TABLES */
-  --crm-table-outside-border: ${base.tableOutsideBorder};
-  --crm-table-row-border: ${base.tableRowBorder};
-  --crm-table-column-border: ${base.tableColumnBorder};
   --crm-table-header-border-bottom: ${base.tableHeaderBorder};
   --crm-table-row-bg-color: var(--crm-container-bg-color);
   --crm-table-row-hover-color: var(--crm-c-gray-100);
   --crm-table-sort-color: var(--crm-c-gray-500);
-  --crm-table-nested-padding: 0 0 var(--crm-l-reg) 0;
-  --crm-table-nested-border: 0 solid transparent;
 
 /* PANELS */
   --crm-panel-head-margin: var(--crm-l-medium-2);
-  --crm-panel-head-height: 44px;
 
 /* ACCORDIONS */
-  --crm-accordion-icon: "\\f105";
-  --crm-accordion-icon-color: unset;
-  --crm-accordion-icon-spacing: var(--crm-l-medium-3);
-  --crm-accordion-gap: 0;
   --crm-accordion-radius: ${base.radius};
-  --crm-accordion-header-bg-color: var(--crm-layer1-bg-color);
   --crm-accordion-header-bg-active-color: var(--crm-layer2-bg-color);
-  --crm-accordion-header-color: var(--crm-text-color);
-  --crm-accordion-header-padding: var(--crm-l-medium-2) var(--crm-l-medium-3);
-  --crm-accordion-border: var(--crm-border);
-  --crm-accordion-border-width: unset;
-  --crm-accordion-body-bg-color: transparent;
-  --crm-accordion-body-box-shadow: ${base.accordionBodyShadow};
-  --crm-accordion2-header-bg-color: var(--crm-primary-color);
-  --crm-accordion2-header-bg-active-color: var(--crm-primary-hover-color);
-  --crm-accordion2-header-weight: bold;
-  --crm-accordion2-header-color: var(--crm-primary-text-color);
-  --crm-accordion2-header-padding: var(--crm-accordion-header-padding);
-  --crm-accordion2-border: 0;
-  --crm-accordion2-body-bg-color: transparent;
-  --crm-accordion2-body-padding: 0;
 
 /* ALERTS */
   --crm-alert-border-width: ${base.alertBorderWidth};
-  --crm-alert-padding: var(--crm-l-reg) var(--crm-l-reg-2);
   --crm-alert-success-text-color: var(--crm-success-ink-color);
   --crm-alert-danger-text-color: var(--crm-danger-ink-color);
   --crm-alert-info-text-color: var(--crm-info-ink-color);
@@ -185,86 +147,40 @@ ${(['success', 'warning', 'danger', 'info'] as const)
   )
   .join('')}
 /* FORM */
-  --crm-form-block-padding: var(--crm-l-reg);
   --crm-form-block-border-radius: ${base.radius};
-  --crm-input-bg-color: var(--crm-container-bg-color);
   --crm-input-border-color: var(--crm-c-gray-300);
   --crm-input-border-radius: ${base.radius};
   --crm-input-box-shadow: ${base.inputBoxShadow};
   --crm-input-padding: var(--crm-l-xsmall-1) var(--crm-l-medium-1);
-  --crm-input-label-weight: bold;
   --crm-input-radio-color: var(--crm-primary-color);
   --crm-input-placeholder-color: color-mix(in srgb, var(--crm-text-color) 75%, var(--crm-input-bg-color));
   --crm-form-fieldset-border-color: unset;
-  --crm-form-fieldset-border-width: 0;
-  --crm-form-fieldset-padding: 0;
 
 /* TABS */
   --crm-tabs-bg-color: var(--crm-layer1-bg-color);
-  --crm-tabs-padding: var(--crm-l-medium) var(--crm-l-medium) 0 var(--crm-l-medium);
   --crm-tabs-border: var(--crm-border);
   --crm-tabs-radius: ${base.radius};
   --crm-tab-radius: ${base.radius};
   --crm-tab-hover-bg-color: var(--crm-paper);
-  --crm-tab-bg-active: var(--crm-container-bg-color);
-  --crm-tab-hang: 0;
-  --crm-tab-padding: var(--crm-l-medium-2) var(--crm-l-reg-1) var(--crm-l-medium);
   --crm-tab-weight: bold;
   --crm-tab-count-bg-color: transparent;
   --crm-tab-count-color: var(--crm-text-color);
-  --crm-tab-active-border: var(--crm-border);
 
 /* CONTACT DASHBOARD */
   --crm-contact-border: 0 solid transparent;
   --crm-contact-radius: ${base.radius};
-  --crm-contact-direction: ${base.contactDirection};
-  --crm-contact-side-tabs-width: ${base.contactSideTabsWidth};
-  --crm-contact-tabs-flow: ${base.contactTabsFlow};
-  --crm-contact-tabs-gap: 0;
-  --crm-contact-tabs-bg-color: var(--crm-container-bg-color);
-  --crm-contact-tabs-padding: unset;
-  --crm-contact-tab-bg-color: transparent;
-  --crm-contact-tab-hover-bg-color: var(--crm-layer2-bg-color);
-  --crm-contact-tab-padding: var(--crm-l-reg) var(--crm-l-reg-1);
-  --crm-contact-tab-border: var(--crm-contact-border);
-  --crm-contact-tab-hover-border: unset;
   --crm-contact-tab-count-bg-color: var(--crm-primary-color);
-  --crm-contact-tab-count-color: var(--crm-text-light-color);
-  --crm-contact-tab-hang: 0;
-  --crm-contact-icon-size: var(--crm-l-medium-2);
-  --crm-contact-box-shadow: ${base.contactBoxShadow};
-  --crm-contact-panel-padding: var(--crm-l-reg-2);
-  --crm-contact-edit-border: 1px dashed var(--crm-c-gray-900);
-  --crm-contact-block-padding: var(--crm-l-medium-2);
-  --crm-contact-block-bg-color: var(--crm-container-bg-color);
-  --crm-contact-label-bg-color: var(--crm-container-bg-color);
-  --crm-contact-header-bg-color: ${c.gray900};
-  --crm-contact-header2-bg-color: ${c.gray800};
-  --crm-contact-header-color: var(--crm-text-light-color);
-  --crm-contact-header-size: var(--crm-l-large);
-  --crm-contact-header-padding: var(--crm-l-reg) var(--crm-l-reg-1);
-  --crm-contact-image-size: 100px;
   --crm-contact-image-radius: ${base.contactImageRadius};
-  --crm-contact-image-right: 30px;
-  --crm-contact-image-top: 30px;
-  --crm-contact-image-border: ${base.contactImageBorder};
 
 /* DIALOG */
-  --crm-dialog-bg-color: var(--crm-container-bg-color);
-  --crm-dialog-padding: 0;
   --crm-dialog-radius: ${base.radius};
   --crm-dialog-footer-border: var(--crm-border);
-  --crm-dialog-header-bg-color: var(--crm-layer2-bg-color);
-  --crm-dialog-header-color: var(--crm-text-color);
 
 /* DASHLET */
   --crm-dashlet-border: var(--crm-border);
   --crm-dashlet-bg-color: var(--crm-container-bg-color);
-  --crm-dashlet-padding: 0;
   --crm-dashlet-header-bg-color: var(--crm-secondary-color);
   --crm-dashlet-header-color: var(--crm-secondary-text-color);
-  --crm-dashlet-header-padding: var(--crm-padding-reg);
-  --crm-dashlet-tabs-border: var(--crm-tabs-border);
 
 /* NOTIFICATIONS */
   --crm-notify-bg-color: var(--crm-paper);
@@ -277,23 +193,13 @@ ${(['success', 'warning', 'danger', 'info'] as const)
   --crm-notify-info-color: ${c.info};
 
 /* WIZARD */
-  --crm-wizard-width: auto;
-  --crm-wizard-margin: calc(-1 * var(--crm-form-block-padding)) calc(-1 * var(--crm-form-block-padding)) 0;
-  --crm-wizard-height: 50px;
   --crm-wizard-radius: ${base.wizardRadius};
-  --crm-wizard-angle: ${base.wizardAngle};
-  --crm-wizard-arrow-thickness: 2px;
-  --crm-wizard-active-color: var(--crm-link-color);
-  --crm-wizard-active-bg-color: var(--crm-page-bg-color);
-  --crm-wizard-border: 1px solid var(--crm-page-bg-color);
 
 /* FRONTEND */
   --crm-f-fieldset-padding: var(--crm-padding-reg);
   --crm-f-fieldset-bg-color: var(--crm-container-bg-color);
-  --crm-f-legend-size: var(--crm-l-reg-2);
   --crm-f-label-position: unset;
   --crm-f-label-align: left;
-  --crm-f-label-margin: 0;
   --crm-f-label-width: unset;
 ${extraVarLines(base, variant)}}
 
@@ -355,7 +261,7 @@ td,
 
 /* Standalone and Afform supply their own page titles. */
 #crm-container :is(h1.crm-page-title, h1[crm-page-title]) {
-  font-size: clamp(1.75rem, 2.8vw, 2.65rem);
+  font-size: ${base.pageTitleSize ?? 'clamp(1.75rem, 2.8vw, 2.65rem)'};
   line-height: 1.12;
   letter-spacing: -0.025em;
   margin-block: 0.55em 0.6em;
@@ -383,6 +289,41 @@ td,
   max-width: 62rem;
   margin-inline: auto;
   padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Horizontal tabs use their content width and wrap in reading order. */
+${TAB_LIST_SELECTOR} {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+}
+${TAB_LIST_SELECTOR} > li {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+#crm-container .nav.nav-tabs[role="tablist"]::before,
+#crm-container .nav.nav-tabs[role="tablist"]::after {
+  content: none;
+}
+#crm-container :is(.ui-tabs-nav, .nav-tabs)[role="tablist"] > li > a {
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#crm-container .crm-contact-page #mainTabContainer .crm-contact-tabs-list li .ui-tabs-anchor {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  float: none;
+}
+#crm-container .crm-contact-page #mainTabContainer .crm-contact-tabs-list li .ui-tabs-anchor > span {
+  display: block;
+  text-align: start;
 }
 
 /* Standalone outputs an ordered breadcrumb trail above the page title. */
@@ -511,7 +452,7 @@ ${(['success', 'warning', 'danger', 'info'] as const)
 :where(.berlinnav-vertical) #civicrm-menu ul {
   --crm-menubar-item-color: var(--crm-menubar-dropdown-bg);
 }
-${formTableDesign}
+${formTableDesign(base.searchTableHeadingStyle)}
 ${base.customCSS ? `\n${base.customCSS(variant.light).trim()}\n` : ''}
 ${navigationDesign}`);
 }
@@ -620,7 +561,6 @@ ${(['success', 'warning', 'danger', 'info'] as const)
   --crm-heading-bg-color: var(--crm-c-gray-800);
 
 /* FORM */
-  --crm-form-block-bg-color: var(--crm-container-bg-color);
   --crm-input-border-color: var(--crm-c-gray-700);
   --crm-form-checkbox-list-bg-color: var(--crm-table-row-hover-color);
   --crm-filter-bg-color: var(--crm-heading-bg-color);
@@ -644,11 +584,9 @@ ${(['success', 'warning', 'danger', 'info'] as const)
   --crm-contact-tab-hover-bg-color: var(--crm-c-gray-700);
 
 /* DIALOG */
-  --crm-dialog-body-bg-color: var(--crm-container-bg-color);
   --crm-dialog-header-bg-color: var(--crm-c-gray-800);
 
 /* DASHLET */
-  --crm-dashlet-bg-color: var(--crm-container-bg-color);
   --crm-dashlet-header-bg-color: var(--crm-c-gray-800);
   --crm-dashlet-header-color: ${d.textColor};
 
@@ -684,7 +622,7 @@ export function generateManagedEntity(variantId: string, variant: StreamVariant)
 
 declare(strict_types = 1);
 
-use CRM_Berlinstreams_ExtensionUtil as E;
+use CRM_Berlindistricts_ExtensionUtil as E;
 
 return [
   [

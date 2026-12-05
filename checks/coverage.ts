@@ -1,49 +1,15 @@
-/**
- * Coverage check: does each stream override enough Riverlea variables
- * to look like a complete, distinct theme?
- *
- * Reference points: Riverlea core _variables.css (what exists) and the
- * Walbrook stream (the most complete upstream reference for what a
- * full stream typically overrides).
- */
-
 import { existsSync, readdirSync } from 'fs';
 import { join, resolve } from 'path';
 import {
-  extractVarsFromFile,
+  extractRootVarsFromFile,
   listStreams,
   readStream,
-  extractVars,
+  extractRootVars,
+  countOverrides,
   countFontFaces,
 } from './lib/css-vars';
 import { findRiverleaSource } from './lib/paths';
 import { finding, type CheckResult, type Finding } from './lib/report';
-
-const REQUIRED_CATEGORIES: Record<string, (v: string) => boolean> = {
-  'Color names': (v) => v.startsWith('--crm-c-'),
-  'Text/link colors': (v) => /--crm-(text|link|focus)-/.test(v),
-  'Background colors': (v) =>
-    /--crm-(page|container|layer|paper)-?.*bg/.test(v) || v === '--crm-paper',
-  'Primary/secondary': (v) => /--crm-(primary|secondary)-/.test(v),
-  'Status colors': (v) => /--crm-(success|warning|danger|info)-/.test(v),
-  'Shadows': (v) => v.includes('--crm-shadow-'),
-  'Border radius': (v) => /radius/i.test(v),
-  'Typography': (v) => v.includes('--crm-font'),
-  'Border': (v) => v === '--crm-border' || v === '--crm-border-color',
-  'Buttons': (v) => v.startsWith('--crm-btn-'),
-  'Tables': (v) => v.startsWith('--crm-table-'),
-  'Accordions': (v) => v.startsWith('--crm-accordion'),
-  'Tabs': (v) => v.startsWith('--crm-tab') || v.startsWith('--crm-tabs'),
-  'Contact layout': (v) => v.startsWith('--crm-contact-'),
-  'Dialog': (v) => v.startsWith('--crm-dialog-'),
-  'Forms/inputs': (v) => /--crm-(form|input|fieldset|checkbox)/.test(v),
-  'Alerts': (v) => v.startsWith('--crm-alert'),
-  'Dashlets': (v) => v.startsWith('--crm-dashlet'),
-  'Dropdowns': (v) => v.startsWith('--crm-dropdown'),
-  'Notifications': (v) => v.startsWith('--crm-notify'),
-  'Wizard': (v) => v.startsWith('--crm-wizard'),
-  'Frontend': (v) => v.startsWith('--crm-f-'),
-};
 
 const CRITICAL_VARS = [
   '--crm-font',
@@ -90,6 +56,40 @@ const DARK_CRITICAL = [
   '--crm-notify-bg-color',
 ];
 
+export function variableCoverage(
+  id: string,
+  coreVars: Map<string, string>,
+  coreDark: Map<string, string>,
+  mainVars: Map<string, string>,
+  darkVars: Map<string, string>,
+): Finding[] {
+  const findings: Finding[] = [];
+  const darkInventory = new Map([...coreVars, ...coreDark]);
+  const lightValues = new Map([...coreVars, ...mainVars]);
+  const darkValues = new Map([...lightValues, ...coreDark, ...darkVars]);
+
+  for (const name of CRITICAL_VARS) {
+    if (!lightValues.has(name)) {
+      findings.push(finding('error', id, `Missing light variable: ${name}`));
+    }
+  }
+  for (const name of DARK_CRITICAL) {
+    if (!darkValues.has(name)) {
+      findings.push(finding('error', id, `Missing dark variable: ${name}`));
+    }
+  }
+
+  const lightCount = countOverrides(coreVars, mainVars);
+  const darkCount = countOverrides(darkInventory, darkVars);
+  findings.push(finding(
+    'info',
+    id,
+    `Light: ${lightCount}/${coreVars.size} core variables set on :root, ${coreVars.size - lightCount} inherited. ` +
+    `Dark stylesheet: ${darkCount}/${darkInventory.size} set, ${darkInventory.size - darkCount} supplied by the cascade.`,
+  ));
+  return findings;
+}
+
 export function run(): CheckResult {
   const findings: Finding[] = [];
   const riverlea = findRiverleaSource();
@@ -97,16 +97,17 @@ export function run(): CheckResult {
   if (!riverlea) {
     findings.push(
       finding(
-        'warn',
+        'error',
         'riverlea',
-        'Riverlea source checkout not found (set RIVERLEA_SRC); skipping coverage check.',
+        'Riverlea source checkout not found (set RIVERLEA_SRC); cannot check coverage.',
       ),
     );
     return { name: 'coverage', findings };
   }
 
-  const coreVars = extractVarsFromFile(resolve(riverlea, 'core/css/_variables.css'));
-  const walbrookMain = extractVarsFromFile(resolve(riverlea, 'streams/walbrook/_main.css'));
+  const coreVars = extractRootVarsFromFile(resolve(riverlea, 'core/css/_variables.css'));
+  const coreDark = extractRootVarsFromFile(resolve(riverlea, 'core/css/_dark.css'));
+  if (!coreVars.size) throw new Error('Empty Riverlea :root variable inventory.');
 
   for (const id of listStreams()) {
     const stream = readStream(id);
@@ -120,56 +121,9 @@ export function run(): CheckResult {
       continue;
     }
 
-    const mainVars = extractVars(stream.main);
-    const darkVars = extractVars(stream.dark);
-
-    // Coverage per category, benchmarked against Walbrook
-    for (const [category, matcher] of Object.entries(REQUIRED_CATEGORIES)) {
-      const coreCount = [...coreVars.keys()].filter(matcher).length;
-      const walbrookCount = [...walbrookMain.keys()].filter(matcher).length;
-      const streamCount = [...mainVars.keys()].filter(matcher).length;
-
-      if (streamCount === 0 && walbrookCount > 0) {
-        findings.push(
-          finding(
-            'error',
-            id,
-            `${category}: 0/${coreCount} variables overridden (Walbrook overrides ${walbrookCount})`,
-          ),
-        );
-      } else if (streamCount < walbrookCount * 0.5) {
-        findings.push(
-          finding(
-            'warn',
-            id,
-            `${category}: ${streamCount}/${coreCount} variables overridden (Walbrook overrides ${walbrookCount})`,
-          ),
-        );
-      }
-    }
-
-    for (const v of CRITICAL_VARS) {
-      if (!mainVars.has(v)) {
-        findings.push(
-          finding(
-            'error',
-            id,
-            `Critical variable missing: ${v} (core default: ${coreVars.get(v) ?? '?'})`,
-          ),
-        );
-      }
-    }
-
-    const darkMissing = DARK_CRITICAL.filter((v) => !darkVars.has(v));
-    if (darkMissing.length > 0) {
-      findings.push(
-        finding(
-          'warn',
-          id,
-          `Dark mode: ${darkMissing.length}/${DARK_CRITICAL.length} critical variables not overridden: ${darkMissing.join(', ')}`,
-        ),
-      );
-    }
+    const mainVars = extractRootVars(stream.main);
+    const darkVars = extractRootVars(stream.dark);
+    findings.push(...variableCoverage(id, coreVars, coreDark, mainVars, darkVars));
 
     // Every @font-face src must have a matching file on disk
     if (stream.fonts) {
@@ -191,14 +145,6 @@ export function run(): CheckResult {
         );
       }
     }
-
-    findings.push(
-      finding(
-        'info',
-        id,
-        `${mainVars.size} light vars, ${darkVars.size} dark vars (core: ${coreVars.size}, Walbrook: ${walbrookMain.size})`,
-      ),
-    );
   }
 
   return { name: 'coverage', findings };

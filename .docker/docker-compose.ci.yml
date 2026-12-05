@@ -5,7 +5,7 @@
 #
 #   docker compose -f .docker/docker-compose.ci.yml up -d --wait
 #   docker compose -f .docker/docker-compose.ci.yml exec -T -u www-data app bash -c \
-#     'cd /var/www/html/ext/berlinstreams && CIVICRM_UF=UnitTests phpunit --coverage-text tests/phpunit && phpstan analyse'
+#     'cd /var/www/html/ext/berlindistricts && CIVICRM_UF=UnitTests phpunit --coverage-text tests/phpunit && phpstan analyse'
 #
 # Keep image tag and db version in sync with docker-compose.yml.
 #
@@ -21,7 +21,7 @@
 # between them the repo adds what only it needs, e.g. a sibling mount:
 #       - ../../sibling:/var/www/html/ext/sibling:ro
 # BEGIN CIVIKITCHEN MANAGED app
-name: berlinstreams-ci
+name: berlindistricts-ci
 
 services:
   app:
@@ -41,7 +41,7 @@ services:
       CIVIKITCHEN_TRUST_EXTERNAL_PROFILES: "1"
     volumes:
       # Mounted under ext/ → enabled on first boot, <requires> resolved.
-      - ..:/var/www/html/ext/berlinstreams
+      - ..:/var/www/html/ext/berlindistricts
       - ./profiles:/civikitchen-profiles:ro
       - ./init.d:/civikitchen-init.d:ro
 # END CIVIKITCHEN MANAGED app

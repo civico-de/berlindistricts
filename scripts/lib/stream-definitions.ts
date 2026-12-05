@@ -12,34 +12,21 @@ export interface FontFace {
 
 export interface ThemeBase {
   pageTitleStyle: string;
+  pageTitleSize?: string;
   font: string;
   fontFaces: FontFace[];
   radius: string;
-  border: string;
   shadowBlock: string;
   shadowPopup: string;
   darkShadowPopup: string;
   inputBoxShadow: string;
-  contactBoxShadow: string;
-  btnTransform: string;
   btnBorder: string;
-  tableOutsideBorder: string;
-  tableRowBorder: string;
-  tableColumnBorder: string;
   tableHeaderBorder: string;
+  searchTableHeadingStyle?: string;
   contactImageRadius: string;
-  contactDirection: string;
-  contactSideTabsWidth: string;
-  contactTabsFlow: string;
   alertBorderWidth: string;
-  accordionBodyShadow: string;
-  linkDecorationHover: string;
-  pagePadding: string;
-  paddingInset: string;
   headingRadius: string;
-  contactImageBorder: string;
   wizardRadius: string;
-  wizardAngle: string;
   /** Family design vars appended at the end of :root (later wins). */
   extraVars?: (c: LightPalette) => Record<string, string>;
   /** Scoped custom CSS after :root — only for what variables cannot do. */
@@ -118,6 +105,60 @@ export interface StreamVariant {
 // THEME BASES — structural design tokens shared across variants
 // ======================================================================
 
+export const TAB_LIST_SELECTOR = '#crm-container :is(.ui-tabs:not(.ui-tabs-collapsible) > .ui-tabs-nav, .nav.nav-tabs)[role="tablist"]:where(:not(#ContributionCharts *))';
+
+// Shared component styles for Mitte and Neukölln.
+const compactComponentVars = {
+  '--crm-heading-padding': 'var(--crm-l-medium-2) var(--crm-l-medium)',
+  '--crm-heading-margin': '0',
+  '--crm-table-nested-padding': '0 0 var(--crm-l-reg) 0',
+  '--crm-table-nested-border': '0 solid transparent',
+  '--crm-panel-head-height': '44px',
+  '--crm-accordion-icon': '"\\f105"',
+  '--crm-accordion-icon-color': 'unset',
+  '--crm-accordion-icon-spacing': 'var(--crm-l-medium-3)',
+  '--crm-accordion-gap': '0',
+  '--crm-accordion-header-padding': 'var(--crm-l-medium-2) var(--crm-l-medium-3)',
+  '--crm-accordion-border-width': 'unset',
+  '--crm-accordion-body-bg-color': 'transparent',
+  '--crm-accordion2-header-bg-color': 'var(--crm-primary-color)',
+  '--crm-accordion2-header-bg-active-color': 'var(--crm-primary-hover-color)',
+  '--crm-accordion2-header-weight': 'bold',
+  '--crm-accordion2-header-color': 'var(--crm-primary-text-color)',
+  '--crm-accordion2-header-padding': 'var(--crm-accordion-header-padding)',
+  '--crm-accordion2-border': '0',
+  '--crm-accordion2-body-bg-color': 'transparent',
+  '--crm-accordion2-body-padding': '0',
+  '--crm-alert-padding': 'var(--crm-l-reg) var(--crm-l-reg-2)',
+  '--crm-form-block-padding': 'var(--crm-l-reg)',
+  '--crm-form-fieldset-border-width': '0',
+  '--crm-form-fieldset-padding': '0',
+  '--crm-input-bg-color': 'var(--crm-container-bg-color)',
+  '--crm-tab-padding': 'var(--crm-l-medium-2) var(--crm-l-reg-1) var(--crm-l-medium)',
+  '--crm-tab-active-border': 'var(--crm-border)',
+  '--crm-contact-tab-bg-color': 'transparent',
+  '--crm-contact-icon-size': 'var(--crm-l-medium-2)',
+  '--crm-contact-panel-padding': 'var(--crm-l-reg-2)',
+  '--crm-contact-edit-border': '1px dashed var(--crm-c-gray-900)',
+  '--crm-contact-block-padding': 'var(--crm-l-medium-2)',
+  '--crm-contact-block-bg-color': 'var(--crm-container-bg-color)',
+  '--crm-contact-label-bg-color': 'var(--crm-container-bg-color)',
+  '--crm-contact-header-size': 'var(--crm-l-large)',
+  '--crm-contact-header-padding': 'var(--crm-l-reg) var(--crm-l-reg-1)',
+  '--crm-contact-image-right': '30px',
+  '--crm-contact-image-top': '30px',
+  '--crm-dialog-bg-color': 'var(--crm-container-bg-color)',
+  '--crm-dialog-padding': '0',
+  '--crm-dashlet-padding': '0',
+  '--crm-dashlet-header-padding': 'var(--crm-padding-reg)',
+  '--crm-dashlet-tabs-border': 'var(--crm-tabs-border)',
+  '--crm-wizard-width': 'auto',
+  '--crm-wizard-margin': 'calc(-1 * var(--crm-form-block-padding)) calc(-1 * var(--crm-form-block-padding)) 0',
+  '--crm-wizard-height': '50px',
+  '--crm-wizard-arrow-thickness': '2px',
+  '--crm-wizard-border': '1px solid var(--crm-page-bg-color)',
+};
+
 export const THEME_BASES: Record<string, ThemeBase> = {
   neukoelln: {
     pageTitleStyle: `font-weight: 750;
@@ -125,41 +166,51 @@ export const THEME_BASES: Record<string, ThemeBase> = {
   padding-block-end: 0.3em;`,
     font: '"IBM Plex Sans", var(--crm-font-system)',
     fontFaces: [
-      { family: 'IBM Plex Sans', weight: 400, file: 'IBMPlexSans-Regular.woff2' },
-      { family: 'IBM Plex Sans', weight: 500, file: 'IBMPlexSans-Medium.woff2' },
-      { family: 'IBM Plex Sans', weight: 600, file: 'IBMPlexSans-SemiBold.woff2' },
-      { family: 'IBM Plex Sans', weight: 700, file: 'IBMPlexSans-Bold.woff2' },
-      { family: 'IBM Plex Mono', weight: 400, file: 'IBMPlexMono-Regular.woff2' },
-      { family: 'IBM Plex Mono', weight: 500, file: 'IBMPlexMono-Medium.woff2' },
+      { family: 'IBM Plex Sans', weight: 400, file: 'ibm-plex-sans-latin-regular-normal.woff2' },
+      { family: 'IBM Plex Sans', weight: 500, file: 'ibm-plex-sans-latin-500-normal.woff2' },
+      { family: 'IBM Plex Sans', weight: 600, file: 'ibm-plex-sans-latin-600-normal.woff2' },
+      { family: 'IBM Plex Sans', weight: 700, file: 'ibm-plex-sans-latin-700-normal.woff2' },
+      { family: 'IBM Plex Mono', weight: 400, file: 'ibm-plex-mono-latin-regular-normal.woff2' },
+      { family: 'IBM Plex Mono', weight: 500, file: 'ibm-plex-mono-latin-500-normal.woff2' },
     ],
     // Structural: sharp brutalist
     radius: '0px',
-    border: '2px solid var(--crm-border-color)',
     shadowBlock: 'none',
     shadowPopup: '4px 4px 0 var(--crm-c-gray-900)',
     darkShadowPopup: '4px 4px 0 var(--crm-primary-color)',
     inputBoxShadow: 'none',
-    contactBoxShadow: '0',
-    btnTransform: 'uppercase',
     btnBorder: '2px solid var(--crm-border-color)',
-    tableOutsideBorder: '2px solid var(--crm-border-color)',
-    tableRowBorder: '2px solid var(--crm-border-color)',
-    tableColumnBorder: '2px solid var(--crm-border-color)',
     tableHeaderBorder: '3px solid var(--crm-border-color)',
     contactImageRadius: '0px',
-    contactDirection: 'flex',
-    contactSideTabsWidth: 'unset',
-    contactTabsFlow: 'row',
     alertBorderWidth: '0 0 0 6px',
-    accordionBodyShadow: 'none',
-    linkDecorationHover: 'underline',
-    pagePadding: '0',
-    paddingInset: '0',
     headingRadius: '0',
-    contactImageBorder: '3px solid var(--crm-border-color)',
     wizardRadius: '0',
-    wizardAngle: '20px',
     extraVars: (c) => ({
+      ...compactComponentVars,
+      '--crm-border-color': c.borderColor,
+      '--crm-border': '2px solid var(--crm-border-color)',
+      '--crm-padding-inset': '0',
+      '--crm-page-padding': '0',
+      '--crm-btn-txt-transform': 'uppercase',
+      '--crm-table-outside-border': '2px solid var(--crm-border-color)',
+      '--crm-table-row-border': '2px solid var(--crm-border-color)',
+      '--crm-table-column-border': '2px solid var(--crm-border-color)',
+      '--crm-accordion-header-bg-color': 'var(--crm-c-gray-900)',
+      '--crm-accordion-header-color': '#ffffff',
+      '--crm-accordion-body-box-shadow': 'none',
+      '--crm-tabs-padding': 'var(--crm-l-medium) var(--crm-l-medium) 0 var(--crm-l-medium)',
+      '--crm-contact-tabs-gap': '0',
+      '--crm-contact-tabs-bg-color': 'var(--crm-c-gray-900)',
+      '--crm-contact-tabs-padding': '0',
+      '--crm-contact-tab-hover-bg-color': 'var(--crm-c-gray-800)',
+      '--crm-contact-tab-padding': 'var(--crm-l-medium-2) var(--crm-l-reg)',
+      '--crm-contact-tab-count-color': '#ffffff',
+      '--crm-contact-header2-bg-color': 'var(--crm-paper)',
+      '--crm-contact-image-size': '56px',
+      '--crm-contact-image-border': '3px solid var(--crm-border-color)',
+      '--crm-dialog-header-bg-color': 'var(--crm-c-gray-900)',
+      '--crm-dialog-header-color': '#ffffff',
+      '--crm-wizard-angle': '20px',
       // Menubar — own vars, Riverlea has none (docs/upstream-issues.md #2);
       // the dark template overrides them so the menubar follows dark mode.
       '--crm-menubar-bg': c.darkest ?? c.gray900,
@@ -167,7 +218,6 @@ export const THEME_BASES: Record<string, ThemeBase> = {
       '--crm-menubar-accent': 'var(--crm-primary-color)',
       '--crm-menubar-dropdown-bg': 'var(--crm-c-gray-900)',
       '--crm-text-light-color': '#ffffff',
-      '--crm-text-color': 'var(--crm-text-dark-color)',
       '--crm-paper': '#ffffff',
       '--crm-inverse-bg-color': 'var(--crm-c-gray-900)',
       '--crm-primary-hover-text-color': '#ffffff',
@@ -184,9 +234,7 @@ export const THEME_BASES: Record<string, ThemeBase> = {
       '--crm-table-sort-color': '#ffffff',
       '--crm-table-sort-active-color': 'var(--crm-primary-color)',
       '--crm-panel-shadow': 'none',
-      '--crm-accordion-header-bg-color': 'var(--crm-c-gray-900)',
       '--crm-accordion-header-bg-active-color': 'var(--crm-c-gray-800)',
-      '--crm-accordion-header-color': '#ffffff',
       '--crm-accordion-header-border-width': '0 0 2px 0',
       '--crm-accordion2-header-border': '0',
       '--crm-accordion2-header-border-width': '0',
@@ -203,26 +251,13 @@ export const THEME_BASES: Record<string, ThemeBase> = {
       '--crm-input-toggle-enabled-bg': 'var(--crm-primary-color)',
       '--crm-tabs-gap': '0',
       '--crm-contact-border': 'var(--crm-border)',
-      '--crm-contact-tabs-bg-color': 'var(--crm-c-gray-900)',
-      '--crm-contact-tabs-padding': '0',
       '--crm-contact-tabs-radius': '0',
-      '--crm-contact-tab-hover-bg-color': 'var(--crm-c-gray-800)',
-      '--crm-contact-tab-padding': 'var(--crm-l-medium-2) var(--crm-l-reg)',
-      '--crm-contact-tab-border': '0 solid transparent',
-      '--crm-contact-tab-hover-border': '0 solid transparent',
-      '--crm-contact-tab-count-color': '#ffffff',
       '--crm-contact-tab-width': 'auto',
       '--crm-contact-tab-radius': '0px',
       '--crm-contact-panel-border': 'var(--crm-border)',
       '--crm-contact-panel-radius': '0',
       '--crm-contact-block-radius': '0px',
-      '--crm-contact-header-bg-color': 'var(--crm-paper)',
-      '--crm-contact-header2-bg-color': 'var(--crm-paper)',
-      '--crm-contact-header-color': 'var(--crm-text-color)',
-      '--crm-contact-image-size': '56px',
       '--crm-dialog-inner-shadow': 'none',
-      '--crm-dialog-header-bg-color': 'var(--crm-c-gray-900)',
-      '--crm-dialog-header-color': '#ffffff',
       '--crm-dialog-header-radius': '0px',
       '--crm-dialog-header-border-color': 'transparent',
       '--crm-dashlet-box-shadow': 'none',
@@ -244,8 +279,6 @@ export const THEME_BASES: Record<string, ThemeBase> = {
       '--crm-notify-warning-color': '#ffb74d',
       '--crm-notify-success-color': '#81c784',
       '--crm-notify-info-color': '#64b5f6',
-      '--crm-wizard-active-color': 'var(--crm-text-light-color)',
-      '--crm-wizard-active-bg-color': 'var(--crm-link-color)',
       '--crm-wizard-bg-color': 'var(--crm-page-bg-color)',
       '--crm-wizard-box-shadow': 'none',
       '--crm-filter-bg-color': 'var(--crm-c-gray-100)',
@@ -379,21 +412,7 @@ html.berlinnav-vertical #berlinnav-toggle {
   border-top: 2px solid var(--crm-menubar-accent);
 }
 
-/* Drupal Claro applies green focus via .page-wrapper *:focus { box-shadow: var(--focus-box-shadow) }
-   We neutralize it on CiviCRM pages and draw our own ring for keyboard focus.
-   Riverlea's own focus handling (border-color change on inputs) still works. */
-.page-wrapper .crm-container *:focus,
-.page-wrapper #crm-main-content-wrapper *:focus {
-  box-shadow: none !important;
-  outline: none !important;
-}
-.page-wrapper .crm-container *:focus-visible,
-.page-wrapper #crm-main-content-wrapper *:focus-visible {
-  outline: 2px solid var(--crm-focus-color) !important;
-  outline-offset: 2px;
-}
-/* Input focus border in the primary color, which differs from --crm-focus-color
-   (the accent); !important outranks Claro's input focus rules. */
+/* Use the primary color for form borders and --crm-focus-color for keyboard focus rings. */
 .crm-container input:focus,
 .crm-container textarea:focus,
 .crm-container select:focus {
@@ -427,11 +446,13 @@ html.berlinnav-vertical #berlinnav-toggle {
 }`,
   },
   prenzlauerberg: {
-    pageTitleStyle: `font-weight: 650;
-  border-inline-start: 0.14em solid var(--crm-focus-color);
-  padding-inline-start: 0.42em;`,
+    pageTitleSize: '2rem',
+    pageTitleStyle: `font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  font-optical-sizing: auto;`,
     font: '"Geist", "Inter", var(--crm-font-system)',
     fontFaces: [
+      { family: 'Source Serif 4', weight: 600, file: 'source-serif-4-latin-standard-normal.woff2' },
       { family: 'Geist', weight: 400, file: 'Geist-Regular.woff2' },
       { family: 'Geist', weight: 500, file: 'Geist-Medium.woff2' },
       { family: 'Geist', weight: 600, file: 'Geist-SemiBold.woff2' },
@@ -441,42 +462,30 @@ html.berlinnav-vertical #berlinnav-toggle {
     ],
     // Structural: soft glassmorphism
     radius: '12px',
-    border: '1px solid var(--crm-border-color)',
     shadowBlock: '0 4px 24px rgba(0,0,0,0.06)',
     shadowPopup: '0 8px 32px rgba(0,0,0,0.12)',
     darkShadowPopup: '0 8px 32px rgb(0 0 0 / 40%)',
     inputBoxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
-    contactBoxShadow: 'var(--crm-shadow-block)',
-    btnTransform: 'inherit',
     // Invisible normally; forced-colors mode paints it, so buttons keep a boundary.
     btnBorder: '1px solid transparent',
-    tableOutsideBorder: 'var(--crm-border)',
-    tableRowBorder: 'var(--crm-border)',
-    tableColumnBorder: '0 solid transparent',
-    tableHeaderBorder: '2px solid var(--crm-border-color)',
+    tableHeaderBorder: '2px solid var(--crm-primary-color)',
+    searchTableHeadingStyle: 'border-bottom: var(--crm-table-header-border-bottom);\n  box-shadow: none;',
     contactImageRadius: '9999px',
-    contactDirection: 'flex',
-    contactSideTabsWidth: 'unset',
-    contactTabsFlow: 'row',
     alertBorderWidth: '0 0 0 3px',
-    accordionBodyShadow: 'inset 0 2px 6px rgba(0, 0, 0, 0.04)',
-    linkDecorationHover: 'underline',
-    pagePadding: 'var(--crm-l-large-1)',
-    paddingInset: 'var(--crm-padding-medium)',
     headingRadius: '12px',
-    contactImageBorder: '0',
     wizardRadius: '9999px',
-    wizardAngle: '0px',
     extraVars: (c) => ({
+      '--crm-accordion-body-box-shadow': 'inset 0 2px 6px rgba(0, 0, 0, 0.04)',
+      '--crm-input-label-weight': '500',
+      '--crm-contact-box-shadow': 'var(--crm-shadow-block)',
+      '--crm-wizard-active-bg-color': 'var(--crm-primary-color)',
       // Menubar vars (dark template overrides them, see neukoelln note)
       '--crm-menubar-bg': 'var(--crm-c-teal-dark)',
       '--crm-menubar-ink': '#ffffff',
       '--crm-menubar-accent': c.menubarAccent ?? c.accent,
       '--crm-menubar-dropdown-bg': 'var(--crm-c-teal-dark)',
       '--crm-text-light-color': '#ffffff',
-      '--crm-text-color': 'var(--crm-text-dark-color)',
       '--crm-paper': '#ffffff',
-      '--crm-border-color': 'var(--crm-c-gray-300)',
       '--crm-primary-hover-text-color': '#ffffff',
       '--crm-primary-ink-color': c.accent,
       '--crm-secondary-hover-color': c.gray900,
@@ -486,8 +495,6 @@ html.berlinnav-vertical #berlinnav-toggle {
       '--crm-shadow-bottom': '0 2px 8px rgba(0, 0, 0, 0.06)',
       '--crm-heading-bg-color': 'var(--crm-c-blue-light)',
       '--crm-heading-color': 'var(--crm-primary-ink-color)',
-      '--crm-heading-padding': 'var(--crm-l-small-1) var(--crm-l-medium-1)',
-      '--crm-heading-margin': 'var(--crm-l-medium) 0',
       '--crm-btn-radius': '9999px',
       '--crm-btn-font': '"Geist", "Inter", var(--crm-font-system)',
       '--crm-table-header-bg-color': 'var(--crm-c-gray-050)',
@@ -495,45 +502,18 @@ html.berlinnav-vertical #berlinnav-toggle {
       '--crm-table-row-alternate-mix': '3%',
       '--crm-table-row-hover-color': 'var(--crm-c-blue-light)',
       '--crm-table-sort-active-color': 'var(--crm-primary-color)',
-      '--crm-table-nested-padding': 'var(--crm-l-reg) var(--crm-l-medium)',
-      '--crm-table-nested-border': 'var(--crm-border)',
       '--crm-panel-head-margin': '0',
-      '--crm-panel-head-height': '37px',
-      '--crm-accordion-icon': '"\\f0da"',
-      '--crm-accordion-icon-color': 'inherit',
-      '--crm-accordion-icon-spacing': 'var(--crm-l-medium)',
-      '--crm-accordion-gap': 'var(--crm-l-xsmall-2) 0 0',
-      '--crm-accordion-header-bg-color': 'var(--crm-secondary-color)',
       '--crm-accordion-header-bg-active-color': 'var(--crm-c-gray-800)',
-      '--crm-accordion-header-color': 'var(--crm-secondary-text-color)',
-      '--crm-accordion-header-padding': 'var(--crm-l-small) var(--crm-l-medium)',
-      '--crm-accordion-border-width': '0 1px 1px 1px',
-      '--crm-accordion-body-bg-color': 'unset',
-      '--crm-accordion2-header-bg-color': 'unset',
-      '--crm-accordion2-header-bg-active-color': 'unset',
-      '--crm-accordion2-header-weight': 'normal',
-      '--crm-accordion2-header-color': 'var(--crm-text-color)',
-      '--crm-accordion2-header-padding': 'var(--crm-l-small) var(--crm-l-medium)',
-      '--crm-accordion2-border': 'unset',
-      '--crm-accordion2-body-bg-color': 'unset',
-      '--crm-accordion2-body-padding': 'var(--crm-l-small)',
-      '--crm-alert-padding': 'var(--crm-l-medium) var(--crm-l-medium-2)',
       '--crm-alert-success-border-color': 'var(--crm-success-color)',
       '--crm-alert-warning-border-color': 'var(--crm-warning-color)',
       '--crm-alert-warning-text-color': 'var(--crm-warning-ink-color)',
       '--crm-alert-info-border-color': 'var(--crm-info-color)',
       '--crm-alert-danger-border-color': 'var(--crm-danger-color)',
-      '--crm-form-block-padding': 'var(--crm-l-medium)',
       '--crm-form-fieldset-border-color': 'var(--crm-c-gray-300)',
-      '--crm-form-fieldset-border-width': '1px 0 0 0',
-      '--crm-form-fieldset-padding': 'var(--crm-padding-reg) var(--crm-padding-small)',
       '--crm-form-checkbox-list-bg-color': 'var(--crm-c-blue-light)',
-      '--crm-input-bg-color': 'var(--crm-paper)',
       '--crm-input-border-radius': '8px',
-      '--crm-input-label-weight': '500',
       '--crm-input-toggle-enabled-bg': 'var(--crm-primary-color)',
       '--crm-tabs-bg-color': 'var(--crm-c-gray-100)',
-      '--crm-tabs-padding': 'var(--crm-l-small)',
       '--crm-tab-hover-bg-color': 'color-mix(in srgb, var(--crm-layer1-bg-color) 75%, #000 25%)',
       '--crm-tab-padding':
         'var(--crm-l-small-3) var(--crm-l-medium) var(--crm-l-small) var(--crm-l-medium)',
@@ -541,51 +521,14 @@ html.berlinnav-vertical #berlinnav-toggle {
       '--crm-tab-count-bg-color': 'var(--crm-primary-color)',
       '--crm-tab-count-color': '#ffffff',
       '--crm-tab-radius': '9999px',
-      '--crm-tab-active-border': '0 solid transparent',
       '--crm-contact-border': 'var(--crm-border)',
-      '--crm-contact-tabs-gap': 'var(--crm-tabs-gap)',
-      '--crm-contact-tabs-bg-color': 'var(--crm-tabs-bg-color)',
-      '--crm-contact-tabs-padding': 'var(--crm-tabs-padding)',
-      '--crm-contact-tab-bg-color': 'var(--crm-tab-bg-color)',
-      '--crm-contact-tab-hover-bg-color': 'var(--crm-tab-hover-bg-color)',
-      '--crm-contact-tab-padding': 'var(--crm-l-small-3) var(--crm-l-medium-2)',
-      '--crm-contact-tab-border': '0 solid transparent',
-      '--crm-contact-tab-hover-border': '0 solid transparent',
       '--crm-contact-tab-count-bg-color': 'rgba(0, 0, 0, 0.1)',
-      '--crm-contact-tab-count-color': 'var(--crm-text-color)',
       '--crm-contact-tab-width': 'auto',
       '--crm-contact-tab-radius': '9999px',
-      '--crm-contact-icon-size': 'var(--crm-l-reg)',
-      '--crm-contact-panel-padding': 'var(--crm-l-medium)',
-      '--crm-contact-edit-border': '1px dashed var(--crm-border-color)',
-      '--crm-contact-block-padding': '0',
-      '--crm-contact-block-bg-color': 'unset',
-      '--crm-contact-label-bg-color': 'var(--crm-layer1-bg-color)',
-      '--crm-contact-header-bg-color': 'var(--crm-paper)',
-      '--crm-contact-header2-bg-color': 'transparent',
-      '--crm-contact-header-color': 'var(--crm-text-color)',
-      '--crm-contact-header-size': 'var(--crm-l-reg-3)',
-      '--crm-contact-header-padding': '0 0 var(--crm-l-reg) 0',
-      '--crm-contact-image-right': 'var(--crm-contact-panel-padding)',
-      '--crm-contact-image-top': 'unset',
-      '--crm-dialog-bg-color': 'var(--crm-paper)',
-      '--crm-dialog-padding': 'var(--crm-l-small)',
-      '--crm-dialog-header-bg-color': 'var(--crm-secondary-color)',
-      '--crm-dialog-header-color': 'var(--crm-secondary-text-color)',
       '--crm-dialog-header-border-color': 'transparent',
-      '--crm-dashlet-padding': 'var(--crm-l-small-2)',
       '--crm-dashlet-box-shadow': 'var(--crm-shadow-block)',
       '--crm-dashlet-dashlets-bg-color': 'var(--crm-page-bg-color)',
       '--crm-dashlet-header-color': 'var(--crm-secondary-text-color)',
-      '--crm-dashlet-header-padding': 'var(--crm-l-small)',
-      '--crm-dashlet-tabs-border': '0',
-      '--crm-wizard-width': 'fit-content',
-      '--crm-wizard-margin': '0.5rem auto',
-      '--crm-wizard-height': '30px',
-      '--crm-wizard-arrow-thickness': '1px',
-      '--crm-wizard-active-color': 'var(--crm-text-light-color)',
-      '--crm-wizard-active-bg-color': 'var(--crm-primary-color)',
-      '--crm-wizard-border': 'var(--crm-border)',
       '--crm-wizard-box-shadow': 'var(--crm-shadow-block)',
       '--crm-filter-bg-color': 'var(--crm-c-blue-light)',
       '--crm-filter-item-bg-color': 'var(--crm-layer1-bg-color)',
@@ -600,6 +543,21 @@ html.berlinnav-vertical #berlinnav-toggle {
       '--crm-f-form-error-border-width': '0 0 0 3px',
     }),
     customCSS: () => `
+/* Data tables share a flat surface; menus and dialogs retain their elevation. */
+.crm-container table,
+#bootstrap-theme .crm-search-display-table {
+  --crm-shadow-block: none;
+}
+#bootstrap-theme .crm-search-display-table,
+#bootstrap-theme .crm-search-display-table > table.table {
+  border-radius: 4px;
+}
+
+/* Give primary actions a distinct shape alongside pill-shaped filters. */
+#crm-container :is(.btn-primary, .crm-button-type-upload, .crm-button-type-next, [type="submit"]) {
+  --crm-btn-radius: 6px;
+}
+
 /* Glassmorphism: backdrop blur on key surfaces */
 .crm-container .panel,
 .crm-container .crm-form-block,
@@ -616,6 +574,10 @@ html.berlinnav-vertical #berlinnav-toggle {
 .crm-container .ui-tabs ul.ui-tabs-nav li.ui-tabs-active a.ui-tabs-anchor,
 .crm-container .ui-tabs-active a * {
   color: #ffffff;
+}
+/* Riverlea uses link ink on the shaded surface while a contact tab has keyboard or pointer focus. */
+.crm-contact-page #mainTabContainer .crm-contact-tabs-list li:not(.ui-tabs-active):is(:focus, :hover) > a {
+  color: var(--crm-text-color);
 }
 /* Active contact tab: Riverlea paints its anchor with --crm-contact-tab-hover-bg-color,
    which would cover the accent under the white text. */
@@ -674,19 +636,7 @@ html.berlinnav-vertical #berlinnav-toggle {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* Drupal Claro: neutralize green focus ring on CiviCRM, own ring for keyboard focus */
-.page-wrapper .crm-container *:focus,
-.page-wrapper #crm-main-content-wrapper *:focus {
-  box-shadow: none !important;
-  outline: none !important;
-}
-.page-wrapper .crm-container *:focus-visible,
-.page-wrapper #crm-main-content-wrapper *:focus-visible {
-  outline: 2px solid var(--crm-focus-color) !important;
-  outline-offset: 2px;
-}
-/* Input focus border in the primary color, which differs from --crm-focus-color
-   (the accent); !important outranks Claro's input focus rules. */
+/* Use the primary color for form borders and --crm-focus-color for keyboard focus rings. */
 .crm-container input:focus,
 .crm-container textarea:focus,
 .crm-container select:focus {
@@ -710,31 +660,82 @@ html.berlinnav-vertical #berlinnav-toggle {
     fontFaces: [], // uses core Inter
     // Structural: Swiss clean
     radius: '4px',
-    border: '1px solid var(--crm-border-color)',
     shadowBlock: 'none',
     shadowPopup: '0 2px 12px rgba(0,0,0,0.08)',
     darkShadowPopup: '0 4px 20px rgb(0 0 0 / 25%)',
     inputBoxShadow: 'none',
-    contactBoxShadow: '0',
-    btnTransform: 'inherit',
     btnBorder: '1px solid',
-    tableOutsideBorder: '0 solid transparent',
-    tableRowBorder: 'var(--crm-border)',
-    tableColumnBorder: '0 solid transparent',
     tableHeaderBorder: '1px solid var(--crm-border-color)',
     contactImageRadius: '4px',
-    contactDirection: 'flex',
-    contactSideTabsWidth: 'unset',
-    contactTabsFlow: 'row',
     alertBorderWidth: '0 0 0 3px',
-    accordionBodyShadow: 'unset',
-    linkDecorationHover: 'none',
-    pagePadding: 'var(--crm-l-large-1)',
-    paddingInset: 'var(--crm-padding-medium)',
     headingRadius: '4px',
-    contactImageBorder: '0',
     wizardRadius: '4px',
-    wizardAngle: '0px',
+    extraVars: (c) => ({
+      ...compactComponentVars,
+      '--crm-text-color': c.textColor,
+      '--crm-border-color': c.borderColor,
+      '--crm-link-decoration-hover': 'none',
+      '--crm-table-outside-border': '0 solid transparent',
+      '--crm-accordion-header-bg-color': 'var(--crm-layer1-bg-color)',
+      '--crm-accordion-header-color': 'var(--crm-text-color)',
+      '--crm-tabs-padding': '0.375rem',
+      '--crm-contact-tab-hover-bg-color': 'var(--crm-layer2-bg-color)',
+      '--crm-contact-tab-padding': '0.5rem 0.625rem',
+      '--crm-contact-tab-border': '0',
+      '--crm-contact-tab-hover-border': 'unset',
+      '--crm-contact-tab-count-color': 'var(--crm-text-light-color)',
+      '--crm-contact-header-bg-color': c.gray900,
+      '--crm-contact-header2-bg-color': c.gray800,
+      '--crm-contact-header-color': 'var(--crm-text-light-color)',
+      '--crm-dialog-header-bg-color': 'var(--crm-layer2-bg-color)',
+      '--crm-dialog-header-color': 'var(--crm-text-color)',
+      '--crm-wizard-active-color': 'var(--crm-link-color)',
+      '--crm-wizard-active-bg-color': 'var(--crm-page-bg-color)',
+      '--crm-tabs-gap': '0.25rem',
+      '--crm-tab-weight': '500',
+    }),
+    customCSS: () => `
+/* Tab labels and counts share a leading edge across wrapped rows. */
+${TAB_LIST_SELECTOR} > li > a {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.5rem;
+  height: 100%;
+  margin: 0;
+  padding: var(--crm-contact-tab-padding);
+  border: 0;
+  border-radius: var(--crm-tab-radius);
+  background: transparent;
+  color: var(--crm-text-color);
+  font-size: 0.9375rem;
+  line-height: 1.25;
+}
+${TAB_LIST_SELECTOR} > li:is(:hover, :focus-within) > a {
+  background: var(--crm-layer2-bg-color);
+}
+${TAB_LIST_SELECTOR} > li:is(.ui-tabs-active, .active) > a {
+  background: var(--crm-primary-color);
+  color: var(--crm-primary-text-color);
+  font-weight: 650;
+}
+${TAB_LIST_SELECTOR} > li:focus-visible,
+${TAB_LIST_SELECTOR} > li > a:focus-visible {
+  outline: 2px solid var(--crm-focus-color);
+  outline-offset: 1px;
+}
+${TAB_LIST_SELECTOR} > li > a :is(em, .badge):not(:empty) {
+  flex: none;
+  padding-inline: 0.35em;
+  min-inline-size: 1.5em;
+  background: color-mix(in srgb, currentcolor 10%, transparent);
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+`,
   },
 };
 
@@ -743,135 +744,137 @@ html.berlinnav-vertical #berlinnav-toggle {
 // ======================================================================
 
 export const VARIANTS: Record<string, StreamVariant> = {
-  // Neukölln variants
-  'neukoelln': {
-    base: 'neukoelln',
-    label: 'Neukölln · Orange',
-    description: 'The Neukölln theme in orange, with light and dark modes.',
+  // Mitte variants
+  'mitte-galerie': {
+    base: 'mitte',
+    label: 'Mitte · Sage',
+    description: 'The Mitte theme in sage, with light and dark modes.',
     light: {
-      accent: '#BF360C',
-      accentHover: '#A62F0A',
-      accentLight: '#FBE9E7',
-      pageBg: '#f0f0f0',
+      accent: '#3D5242',
+      accentHover: '#2e4032',
+      accentLight: '#E8F0E9',
+      pageBg: '#faf9f7',
       containerBg: '#ffffff',
-      textColor: '#1a1a1a',
-      textMuted: '#6b6b6b',
-      borderColor: '#1a1a1a',
-      gray900: '#1a1a1a',
-      gray800: '#2d2d2d',
-      gray700: '#4a4a4a',
-      gray500: '#8a8a8a',
-      gray400: '#a0a0a0',
-      gray025: '#f5f5f5',
-      darkest: '#0a0a0a',
-      secondary: '#1a1a1a',
-      success: '#2d5a35',
+      textColor: '#2e2e2e',
+      textMuted: '#696058',
+      borderColor: '#e8e4de',
+      gray900: '#2e2e2e',
+      gray800: '#444444',
+      gray700: '#666666',
+      secondary: '#8d6e63',
+      success: '#3D5242',
       warning: '#7a5010',
-      danger: '#991b1b',
-      info: '#1a1a1a',
-      green: '#4a7a5a',
-      greenLight: '#e8efe8',
-      yellowLight: '#fff8e1',
+      danger: '#7a2020',
+      info: '#3a5f80',
     },
     dark: {
-      accent: '#BF360C',
-      accentFg: '#FF8A65',
-      accentLight: '#2e1508',
-      pageBg: '#0f0f0f',
-      containerBg: '#1f1f1f',
-      paper: '#141414',
-      textColor: '#ececec',
-      linkColor: '#FF8A65',
-      borderColor: '#BF360C',
-      gray900: '#141414',
-      gray800: '#1f1f1f',
-      gray700: '#2d2d2d',
-      success: '#66bb6a',
-      warning: '#ffb74d',
-      danger: '#ef9a9a',
-      info: '#64b5f6',
-    },
-  },
-  'neukoelln-club': {
-    base: 'neukoelln',
-    label: 'Neukölln · Magenta',
-    description: 'The Neukölln theme in magenta, with light and dark modes.',
-    light: {
-      accent: '#AD1457',
-      accentHover: '#880E4F',
-      accentLight: '#FCE4EC',
-      pageBg: '#f5f0f0',
-      containerBg: '#ffffff',
-      textColor: '#2a2a2a',
-      textMuted: '#666666',
-      borderColor: '#2a2a2a',
-      gray900: '#2a2a2a',
-      gray800: '#3a3a3a',
-      gray700: '#5a5a5a',
-      secondary: '#2a2a2a',
-      success: '#1b5e20',
-      warning: '#7a5010',
-      danger: '#880E4F',
-      info: '#0d47a1',
-    },
-    dark: {
-      accent: '#AD1457',
-      accentFg: '#F48FB1',
-      accentLight: '#2e1420',
-      pageBg: '#0f0f0f',
-      containerBg: '#241e24',
-      paper: '#171216',
-      textColor: '#f0e6ee',
-      linkColor: '#F48FB1',
-      borderColor: '#AD1457',
-      gray900: '#171216',
-      gray800: '#241e24',
-      gray700: '#352a34',
-      success: '#66bb6a',
-      warning: '#ffb74d',
-      danger: '#ef9a9a',
-      info: '#64b5f6',
-    },
-  },
-  'neukoelln-digital': {
-    base: 'neukoelln',
-    label: 'Neukölln · Lime',
-    description: 'The Neukölln theme in lime, with light and dark modes.',
-    light: {
-      accent: '#456f00',
-      accentHover: '#3a5f00',
-      accentLight: '#F4FFE0',
-      pageBg: '#e8e8e0',
-      containerBg: '#f5f5f0',
-      textColor: '#1a1a2e',
-      textMuted: '#5a5a6e',
-      borderColor: '#1a1a2e',
-      gray900: '#1a1a2e',
-      gray800: '#2a2a3e',
-      gray700: '#4a4a5e',
-      secondary: '#1a1a2e',
-      success: '#2e7d32',
-      warning: '#7a5010',
-      danger: '#991b1b',
-      info: '#0d47a1',
-    },
-    dark: {
-      accent: '#3d6800',
-      accentFg: '#CCFF44',
-      accentLight: '#1a2208',
-      pageBg: '#0f0f0f',
-      containerBg: '#1a1a28',
-      paper: '#111118',
-      textColor: '#e8e8ff',
-      linkColor: '#CCFF44',
-      borderColor: '#AAFF00',
-      gray900: '#111118',
-      gray800: '#1a1a28',
-      gray700: '#2a2a3a',
-      success: '#69f0ae',
+      accent: '#2e7d32',
+      accentFg: '#a5d6a7',
+      accentLight: '#1a2a1a',
+      pageBg: '#0e0e0c',
+      containerBg: '#1f1f1c',
+      paper: '#141412',
+      textColor: '#e6e4de',
+      linkColor: '#a5d6a7',
+      borderColor: '#323028',
+      gray900: '#141412',
+      gray800: '#1f1f1c',
+      gray700: '#2e2e28',
+      success: '#a5d6a7',
       warning: '#ffcc80',
       danger: '#ef9a9a',
       info: '#90caf9',
+      secondary: '#a09080',
+      secondaryText: '#141412',
+    },
+  },
+  'mitte': {
+    base: 'mitte',
+    label: 'Mitte · Navy',
+    description: 'The Mitte theme in navy, with light and dark modes.',
+    light: {
+      accent: '#1a237e',
+      accentHover: '#0d1551',
+      accentLight: '#E8EAF6',
+      pageBg: '#fafafa',
+      containerBg: '#ffffff',
+      textColor: '#212121',
+      textMuted: '#686868',
+      borderColor: '#e0e0e0',
+      gray900: '#212121',
+      gray800: '#333333',
+      gray700: '#555555',
+      secondary: '#546e7a',
+      success: '#1b5e20',
+      warning: '#7a5010',
+      danger: '#991b1b',
+      info: '#0d47a1',
+    },
+    dark: {
+      accent: '#3949ab',
+      accentFg: '#9fa8da',
+      accentLight: '#1a1a30',
+      pageBg: '#0e0e14',
+      containerBg: '#1e1e2a',
+      paper: '#121212',
+      textColor: '#e2e2f0',
+      linkColor: '#9fa8da',
+      borderColor: '#2e2e42',
+      gray900: '#121212',
+      gray800: '#1e1e2a',
+      gray700: '#2a2a3e',
+      success: '#81c784',
+      warning: '#ffcc80',
+      danger: '#ef9a9a',
+      info: '#90caf9',
+      secondary: '#78909c',
+      secondaryText: '#121212',
+    },
+  },
+  'mitte-bauhaus': {
+    base: 'mitte',
+    label: 'Mitte · Red',
+    description: 'The Mitte theme in red, with light and dark modes.',
+    light: {
+      accent: '#c62828',
+      accentHover: '#b71c1c',
+      accentLight: '#FFEBEE',
+      pageBg: '#fafafa',
+      containerBg: '#ffffff',
+      textColor: '#212121',
+      textMuted: '#686868',
+      borderColor: '#e0e0e0',
+      gray900: '#212121',
+      gray800: '#333333',
+      gray700: '#555555',
+      secondary: '#f57f17',
+      secondaryText: '#000000',
+      secondaryHoverText: '#000000',
+      success: '#1b5e20',
+      warning: '#7a5010',
+      danger: '#991b1b',
+      info: '#0d47a1',
+    },
+    dark: {
+      accent: '#c62828',
+      accentFg: '#ef9a9a',
+      accentLight: '#2e1010',
+      pageBg: '#0e0e0e',
+      containerBg: '#1f1f1f',
+      paper: '#141414',
+      textColor: '#eaeaea',
+      linkColor: '#ef9a9a',
+      borderColor: '#363636',
+      gray900: '#141414',
+      gray800: '#1f1f1f',
+      gray700: '#2a2a2a',
+      success: '#81c784',
+      warning: '#ffcc80',
+      danger: '#ef9a9a',
+      info: '#90caf9',
+      secondary: '#fdd835',
+      secondaryText: '#141414',
+      secondaryHoverText: '#141414',
     },
   },
 
@@ -1016,137 +1019,135 @@ export const VARIANTS: Record<string, StreamVariant> = {
     },
   },
 
-  // Mitte variants
-  'mitte': {
-    base: 'mitte',
-    label: 'Mitte · Navy',
-    description: 'The Mitte theme in navy, with light and dark modes.',
+  // Neukölln variants
+  'neukoelln': {
+    base: 'neukoelln',
+    label: 'Neukölln · Orange',
+    description: 'The Neukölln theme in orange, with light and dark modes.',
     light: {
-      accent: '#1a237e',
-      accentHover: '#0d1551',
-      accentLight: '#E8EAF6',
-      pageBg: '#fafafa',
+      accent: '#BF360C',
+      accentHover: '#A62F0A',
+      accentLight: '#FBE9E7',
+      pageBg: '#f0f0f0',
       containerBg: '#ffffff',
-      textColor: '#212121',
-      textMuted: '#686868',
-      borderColor: '#e0e0e0',
-      gray900: '#212121',
-      gray800: '#333333',
-      gray700: '#555555',
-      secondary: '#546e7a',
-      success: '#1b5e20',
+      textColor: '#1a1a1a',
+      textMuted: '#6b6b6b',
+      borderColor: '#1a1a1a',
+      gray900: '#1a1a1a',
+      gray800: '#2d2d2d',
+      gray700: '#4a4a4a',
+      gray500: '#8a8a8a',
+      gray400: '#a0a0a0',
+      gray025: '#f5f5f5',
+      darkest: '#0a0a0a',
+      secondary: '#1a1a1a',
+      success: '#2d5a35',
       warning: '#7a5010',
       danger: '#991b1b',
-      info: '#0d47a1',
+      info: '#1a1a1a',
+      green: '#4a7a5a',
+      greenLight: '#e8efe8',
+      yellowLight: '#fff8e1',
     },
     dark: {
-      accent: '#3949ab',
-      accentFg: '#9fa8da',
-      accentLight: '#1a1a30',
-      pageBg: '#0e0e14',
-      containerBg: '#1e1e2a',
-      paper: '#121212',
-      textColor: '#e2e2f0',
-      linkColor: '#9fa8da',
-      borderColor: '#2e2e42',
-      gray900: '#121212',
-      gray800: '#1e1e2a',
-      gray700: '#2a2a3e',
-      success: '#81c784',
-      warning: '#ffcc80',
-      danger: '#ef9a9a',
-      info: '#90caf9',
-      secondary: '#78909c',
-      secondaryText: '#121212',
-    },
-  },
-  'mitte-bauhaus': {
-    base: 'mitte',
-    label: 'Mitte · Red',
-    description: 'The Mitte theme in red, with light and dark modes.',
-    light: {
-      accent: '#c62828',
-      accentHover: '#b71c1c',
-      accentLight: '#FFEBEE',
-      pageBg: '#fafafa',
-      containerBg: '#ffffff',
-      textColor: '#212121',
-      textMuted: '#686868',
-      borderColor: '#e0e0e0',
-      gray900: '#212121',
-      gray800: '#333333',
-      gray700: '#555555',
-      secondary: '#f57f17',
-      secondaryText: '#000000',
-      secondaryHoverText: '#000000',
-      success: '#1b5e20',
-      warning: '#7a5010',
-      danger: '#991b1b',
-      info: '#0d47a1',
-    },
-    dark: {
-      accent: '#c62828',
-      accentFg: '#ef9a9a',
-      accentLight: '#2e1010',
-      pageBg: '#0e0e0e',
+      accent: '#BF360C',
+      accentFg: '#FF8A65',
+      accentLight: '#2e1508',
+      pageBg: '#0f0f0f',
       containerBg: '#1f1f1f',
       paper: '#141414',
-      textColor: '#eaeaea',
-      linkColor: '#ef9a9a',
-      borderColor: '#363636',
+      textColor: '#ececec',
+      linkColor: '#FF8A65',
+      borderColor: '#BF360C',
       gray900: '#141414',
       gray800: '#1f1f1f',
-      gray700: '#2a2a2a',
-      success: '#81c784',
-      warning: '#ffcc80',
+      gray700: '#2d2d2d',
+      success: '#66bb6a',
+      warning: '#ffb74d',
       danger: '#ef9a9a',
-      info: '#90caf9',
-      secondary: '#fdd835',
-      secondaryText: '#141414',
-      secondaryHoverText: '#141414',
+      info: '#64b5f6',
     },
   },
-  'mitte-galerie': {
-    base: 'mitte',
-    label: 'Mitte · Sage',
-    description: 'The Mitte theme in sage, with light and dark modes.',
+  'neukoelln-club': {
+    base: 'neukoelln',
+    label: 'Neukölln · Magenta',
+    description: 'The Neukölln theme in magenta, with light and dark modes.',
     light: {
-      accent: '#3D5242',
-      accentHover: '#2e4032',
-      accentLight: '#E8F0E9',
-      pageBg: '#faf9f7',
+      accent: '#AD1457',
+      accentHover: '#880E4F',
+      accentLight: '#FCE4EC',
+      pageBg: '#f5f0f0',
       containerBg: '#ffffff',
-      textColor: '#2e2e2e',
-      textMuted: '#696058',
-      borderColor: '#e8e4de',
-      gray900: '#2e2e2e',
-      gray800: '#444444',
-      gray700: '#666666',
-      secondary: '#8d6e63',
-      success: '#3D5242',
+      textColor: '#2a2a2a',
+      textMuted: '#666666',
+      borderColor: '#2a2a2a',
+      gray900: '#2a2a2a',
+      gray800: '#3a3a3a',
+      gray700: '#5a5a5a',
+      secondary: '#2a2a2a',
+      success: '#1b5e20',
       warning: '#7a5010',
-      danger: '#7a2020',
-      info: '#3a5f80',
+      danger: '#880E4F',
+      info: '#0d47a1',
     },
     dark: {
-      accent: '#2e7d32',
-      accentFg: '#a5d6a7',
-      accentLight: '#1a2a1a',
-      pageBg: '#0e0e0c',
-      containerBg: '#1f1f1c',
-      paper: '#141412',
-      textColor: '#e6e4de',
-      linkColor: '#a5d6a7',
-      borderColor: '#323028',
-      gray900: '#141412',
-      gray800: '#1f1f1c',
-      gray700: '#2e2e28',
-      success: '#a5d6a7',
+      accent: '#AD1457',
+      accentFg: '#F48FB1',
+      accentLight: '#2e1420',
+      pageBg: '#0f0f0f',
+      containerBg: '#241e24',
+      paper: '#171216',
+      textColor: '#f0e6ee',
+      linkColor: '#F48FB1',
+      borderColor: '#AD1457',
+      gray900: '#171216',
+      gray800: '#241e24',
+      gray700: '#352a34',
+      success: '#66bb6a',
+      warning: '#ffb74d',
+      danger: '#ef9a9a',
+      info: '#64b5f6',
+    },
+  },
+  'neukoelln-digital': {
+    base: 'neukoelln',
+    label: 'Neukölln · Lime',
+    description: 'The Neukölln theme in lime, with light and dark modes.',
+    light: {
+      accent: '#456f00',
+      accentHover: '#3a5f00',
+      accentLight: '#F4FFE0',
+      pageBg: '#e8e8e0',
+      containerBg: '#f5f5f0',
+      textColor: '#1a1a2e',
+      textMuted: '#5a5a6e',
+      borderColor: '#1a1a2e',
+      gray900: '#1a1a2e',
+      gray800: '#2a2a3e',
+      gray700: '#4a4a5e',
+      secondary: '#1a1a2e',
+      success: '#2e7d32',
+      warning: '#7a5010',
+      danger: '#991b1b',
+      info: '#0d47a1',
+    },
+    dark: {
+      accent: '#3d6800',
+      accentFg: '#CCFF44',
+      accentLight: '#1a2208',
+      pageBg: '#0f0f0f',
+      containerBg: '#1a1a28',
+      paper: '#111118',
+      textColor: '#e8e8ff',
+      linkColor: '#CCFF44',
+      borderColor: '#AAFF00',
+      gray900: '#111118',
+      gray800: '#1a1a28',
+      gray700: '#2a2a3a',
+      success: '#69f0ae',
       warning: '#ffcc80',
       danger: '#ef9a9a',
       info: '#90caf9',
-      secondary: '#a09080',
-      secondaryText: '#141412',
     },
   },
 };

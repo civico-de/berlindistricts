@@ -2,7 +2,7 @@
 
 declare(strict_types = 1);
 
-use CRM_Berlinstreams_ExtensionUtil as E;
+use CRM_Berlindistricts_ExtensionUtil as E;
 
 return [
   [

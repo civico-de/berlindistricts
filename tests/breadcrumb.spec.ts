@@ -1,13 +1,11 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { readFileSync } from 'node:fs';
+import { addFixtureStyles } from '../scripts/lib/fixture-styles';
 import { VARIANTS } from '../scripts/lib/stream-definitions';
 
 for (const stream of Object.keys(VARIANTS)) {
   test(`breadcrumb wraps and keeps a visible focus ring in ${stream}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    const main = readFileSync(`streams/${stream}/_main.css`, 'utf8');
-    const dark = readFileSync(`streams/${stream}/_dark.css`, 'utf8');
     const pageTitle = 'Veranstaltungsanmeldungsbenachrichtigungseinstellungen';
     await page.route('http://breadcrumb.test/**', route => route.fulfill({
       contentType: 'text/html',
@@ -22,7 +20,8 @@ for (const stream of Object.keys(VARIANTS)) {
         </div></body></html>`,
     }));
     await page.goto('http://breadcrumb.test/civicrm/view?reset=1&id=1');
-    await page.addStyleTag({ content: main + '\nbody { background:var(--crm-page-bg-color) }' });
+    await addFixtureStyles(page, stream, 'light', process.env.CIVICRM_BASE_URL);
+    await page.addStyleTag({ content: 'body { background:var(--crm-page-bg-color) }' });
     await page.addScriptTag({ path: 'js/breadcrumb.js' });
     const nav = page.getByRole('navigation');
     const current = nav.locator('[aria-current="page"]');
@@ -39,7 +38,7 @@ for (const stream of Object.keys(VARIANTS)) {
     await expect(first).toBeFocused();
     for (const mode of ['light', 'dark']) {
       if (mode === 'dark') {
-        await page.addStyleTag({content: dark});
+        await addFixtureStyles(page, stream, 'dark', process.env.CIVICRM_BASE_URL);
       }
       await expect(first).toHaveCSS('outline-style', 'solid');
       const results = await new AxeBuilder({page}).include('nav').withRules(['color-contrast']).analyze();

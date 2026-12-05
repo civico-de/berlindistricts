@@ -5,34 +5,23 @@ policy:
   civicrm_floor_reasons:
     - version: '6.20'
       reason: The themes and their Riverlea color tokens are maintained against CiviCRM 6.20.
-  extension_sources:
-    - key: berlinnav
-      version: '0.1.0-alpha3'
-      release:
-        repository: civico-de/berlinnav
-        tag: v0.1.0-alpha3
-        asset: berlinnav-0.1.0-alpha3.zip
-      sha256: 78ca3c333db09f04353a64779264541e0bba9f532f14524968e79e34bec30379
-      reason: private repository, no registry serves it
-  # Expected values for ckconform (the checker lives in the public civikitchen
-  # image; these values are ours and stay in this private repo).
-  license: Proprietary
-  npm_license: UNLICENSED
+  license: AGPL-3.0-or-later
+  npm_license: AGPL-3.0-or-later
   copyright: 'civico GmbH'
   renovate_preset: github>civico-de/renovate
-  tests:
-    mode: optional
-    reason: 'Theme checks run in Bun. Playwright covers the dashboard, feed API and navigation on Standalone.'
+  coverage:
+    minimum: 58
+
+  dist:
+    exclude:
+      - mockups/
+      - preview/
+      - CLAUDE.md
+      - .stylelintrc.json
+      - .oxfmtrc.json
 
   # The CI runner cannot reach the Tailwind CDN, so the mockups load the Play
   # CDN build from mockups/assets/; npm does not publish that build.
   bundles:
     mode: committed
     reason: 'Tailwind Play CDN build for the static mockups, not available from npm'
-
-  # Template files this repo deliberately does not have: there is no PHPUnit
-  # suite to configure.
-  template_custom:
-    paths:
-      - phpunit.xml.dist
-    reason: 'generator-driven theme repo: no PHPUnit suite, so no phpunit config to carry'

@@ -10,10 +10,11 @@ parameters:
 	paths:
 		- Civi
 		- managed
-		- berlinstreams.php
+		- berlindistricts.php
 		- demo/seed.php
+		- upgrade/migrate-extension-key.php
 	scanFiles:
-		- berlinstreams.civix.php
+		- berlindistricts.civix.php
 	scanDirectories:
 		# APIv4 entities of bundled extensions (Contribution in civi_contribute,
 		# MailingJob in civi_mail); without them every fluent chain degrades to mixed.

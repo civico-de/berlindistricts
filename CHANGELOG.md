@@ -6,12 +6,18 @@ All notable changes to this extension are documented in this file. The format fo
 
 ## [Unreleased]
 
+## [0.1.0-alpha5] - 2026-12-05
+
 ### Changed
+
+- Fresh installations select Mitte · Sage. The gallery groups palettes under Mitte, Prenzlauer Berg and Neukölln.
+- The extension key is `berlindistricts`. Existing installations must [migrate their registration](docs/migration.md) before enabling the new package.
+- Berlin Districts is available under AGPL-3.0-or-later.
 
 - Renamed the extension to Berlin Districts. The nine choices use district and color names and retain their existing Riverlea IDs.
 - Page titles reflect each theme family. SearchKit headings, Afform fields and public registration forms have distinct spacing for labels, values and actions.
 - The sidebar uses the active stream palette, with aligned icons, a visible Home label and keyboard focus rings. Dark-mode switches distinguish the thumb in both states.
-- Berlin Districts supports CiviCRM Standalone 6.20.x with PHP 8.3 or later. All nine streams use Berlin Nav’s desktop sidebar and the mobile drawer. The Account menu groups the account and logout links. Signed-in users can save their light, dark or automatic mode across browsers.
+- Berlin Districts supports CiviCRM Standalone 6.20.x with PHP 8.3 or later. All nine streams include the desktop sidebar and mobile drawer in the Berlin Districts package. Existing Berlin Nav installations can [transfer their appearance settings](docs/migration.md). The Account menu groups the account and logout links. Signed-in users can save their light, dark or automatic mode across browsers.
 - Berlin Districts requires AdminUI (`civicrm_admin_ui`). The visual catalog and accessibility suite cover its Membership Types screen in every stream and color mode.
 
 ### Fixed
@@ -57,7 +63,8 @@ All notable changes to this extension are documented in this file. The format fo
 - The menubar follows dark mode, and the streams style the vertical sidebar of the Berlin Nav
   extension.
 
-[Unreleased]: https://github.com/civico-de/berlinstreams/compare/v0.1.0-alpha4...HEAD
+[Unreleased]: https://github.com/civico-de/berlinstreams/compare/v0.1.0-alpha5...HEAD
+[0.1.0-alpha5]: https://github.com/civico-de/berlinstreams/compare/v0.1.0-alpha4...v0.1.0-alpha5
 [0.1.0-alpha4]: https://github.com/civico-de/berlinstreams/compare/v0.1.0-alpha3...v0.1.0-alpha4
 [0.1.0-alpha3]: https://github.com/civico-de/berlinstreams/compare/v0.1.0-alpha2...v0.1.0-alpha3
 [0.1.0-alpha2]: https://github.com/civico-de/berlinstreams/compare/v0.1.0-alpha1...v0.1.0-alpha2

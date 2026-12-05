@@ -4,7 +4,7 @@
  * scripts/generate-screenshot-index.ts (the catalog viewer).
  */
 
-import { THEME_BASES, VARIANTS } from './stream-definitions';
+import { VARIANTS } from './stream-definitions';
 
 export const STREAMS = Object.keys(VARIANTS);
 
@@ -24,7 +24,7 @@ export const STREAM_META: StreamMeta[] = STREAMS.map((id) => {
   return { id, label, family, color, accent: light.accent };
 });
 
-export const FAMILIES = Object.keys(THEME_BASES).map((id) => {
+export const FAMILIES = [...new Set(STREAMS.map((id) => VARIANTS[id].base))].map((id) => {
   const streams = STREAM_META.filter((stream) => VARIANTS[stream.id].base === id);
   return { id, label: streams[0].family, streams };
 });
@@ -36,22 +36,26 @@ export interface PageDef {
   /** Skip (instead of fail) when the route/fixture is missing. */
   optional?: boolean;
   publicSelector?: string;
+  /** Content that must be visible in the seeded demo before capture. */
+  readySelector?: string;
 }
+
+export const MEMBERSHIP_TYPES_TABLE =
+  '[search-name="Administer_Membership_Types"][display-name="Membership_Types_Table"] table';
 
 export const MEMBERSHIP_TYPES: PageDef = {
   name: 'admin-membership-types',
   path: '/civicrm/admin/member/membershipType?reset=1',
   desc: 'Membership types (AdminUI SearchKit display)',
+  readySelector: `${MEMBERSHIP_TYPES_TABLE} tr[data-entity-id] td[data-field-name]`,
 };
 
 export const ACCOUNT_MENU: PageDef = {
   name: 'account-menu',
   path: MEMBERSHIP_TYPES.path,
   desc: 'Personal account menu and appearance setting',
+  readySelector: MEMBERSHIP_TYPES.readySelector,
 };
-
-export const MEMBERSHIP_TYPES_TABLE =
-  '[search-name="Administer_Membership_Types"][display-name="Membership_Types_Table"] table';
 
 // CiviCRM pages to screenshot — chosen to exercise the most CSS variables.
 // {demoContact} is resolved at runtime to the seeded demo contact
@@ -59,7 +63,10 @@ export const MEMBERSHIP_TYPES_TABLE =
 export const PAGES: PageDef[] = [
   MEMBERSHIP_TYPES,
   ACCOUNT_MENU,
-  { name: 'dashboard', path: '/civicrm/dashboard?reset=1', desc: 'Dashboard with dashlets' },
+  {
+    name: 'dashboard', path: '/civicrm/dashboard?reset=1', desc: 'Dashboard with dashlets',
+    readySelector: '#civicrm-dashboard:has(.berlin-feed-card) .crm-activity-selector-dashlet tbody tr.crm-entity',
+  },
   {
     name: 'contact',
     path: '/civicrm/contact/view?reset=1&cid={demoContact}',
@@ -100,25 +107,32 @@ export const PAGES: PageDef[] = [
   // SearchKit / FormBuilder / Afform
   {
     name: 'searchkit-table',
-    path: '/civicrm/berlinstreams-searchkit',
+    path: '/civicrm/berlindistricts-searchkit',
     desc: 'SearchKit table display with data (fixture)',
+    readySelector: 'crm-search-display-table tr[data-entity-id] td[data-field-name]',
     optional: true,
   },
   {
     name: 'searchkit-admin',
     path: '/civicrm/admin/search',
     desc: 'SearchKit admin listing (Angular)',
+    readySelector: 'crm-search-admin-search-listing tbody :is(tr[data-entity-id] td[data-field-name], p.alert-info)',
   },
   {
     name: 'searchkit-create',
     path: '/civicrm/admin/search#/create/Contact',
     desc: 'SearchKit builder (Angular)',
+    readySelector: 'crm-search-admin-results-table thead th[ng-repeat] span.crm-draggable',
   },
-  { name: 'formbuilder', path: '/civicrm/admin/afform', desc: 'FormBuilder listing (Angular)' },
+  {
+    name: 'formbuilder', path: '/civicrm/admin/afform', desc: 'FormBuilder listing (Angular)',
+    readySelector: 'af-admin-form-list crm-search-display-table tr[data-entity-id] td[data-field-name]',
+  },
   {
     name: 'afform-demo',
-    path: '/civicrm/berlinstreams-demo',
+    path: '/civicrm/berlindistricts-demo',
     desc: 'Afform fixture with common field types',
+    readySelector: 'af-form .af-button.btn-primary',
     optional: true,
   },
   // Component gallery

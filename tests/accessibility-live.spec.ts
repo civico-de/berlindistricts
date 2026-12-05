@@ -27,7 +27,7 @@ import { compositeOver, contrastRatio, parseColor } from '../checks/lib/color';
 
 const ICON_PAGES = [
   '/civicrm/dashboard?reset=1',
-  '/civicrm/berlinstreams-searchkit',
+  '/civicrm/berlindistricts-searchkit',
   '/civicrm/contribute/search?reset=1&force=1',
   '/civicrm/contact/add?reset=1&ct=Individual',
 ];
@@ -39,7 +39,7 @@ const PAGES = [
   { name: 'new-contact', path: '/civicrm/contact/add?reset=1&ct=Individual' },
   { name: 'contact-view', path: '/civicrm/contact/view?reset=1&cid=2' },
   { name: 'contribution-search', path: '/civicrm/contribute/search?reset=1&force=1' },
-  { name: 'afform-demo', path: '/civicrm/berlinstreams-demo', optional: true },
+  { name: 'afform-demo', path: '/civicrm/berlindistricts-demo', optional: true },
   {
     name: 'public-contribution',
     path: '/civicrm/contribute/transact?reset=1&id={demoContribution}',
@@ -286,7 +286,7 @@ for (const stream of STREAMS) {
         let checked = 0;
         for (const path of [
           '/civicrm/contact/add?reset=1&ct=Individual',
-          '/civicrm/berlinstreams-searchkit',
+          '/civicrm/berlindistricts-searchkit',
         ]) {
           await gotoAuthed(page, path);
           await waitForCiviCRM(page);
@@ -350,6 +350,106 @@ for (const stream of STREAMS) {
           v.nodes.map((n) => `${n.target.join(' ')}: ${n.any[0]?.message ?? v.help}`),
         );
         expect(nodes, 'contrast violations in the open datepicker').toEqual([]);
+      });
+
+      test('contact activity results scroll inside the panel and keep the filters and pager in view', async ({ page }) => {
+        await gotoAuthed(page, '/civicrm/contact/view?reset=1&cid=3');
+        await page.locator('#tab_activity > a').click();
+        const activity = page.locator('#mainTabContainer .crm-activity-selector-activity');
+        const table = activity.locator('table.dataTable');
+        await expect(table.locator('tbody tr').first()).toBeVisible();
+        const results = activity.locator('.dataTables_wrapper');
+        await activity.locator('#activity_date_time_relative').selectOption('0', { force: true });
+        for (const width of [1440, 1024, 768, 390, 320]) {
+          await page.setViewportSize({ width, height: 900 });
+          const fits = await activity.evaluate(el => {
+            const panel = el.closest('.ui-tabs-panel')!;
+            const filters = el.querySelector('.activity-search-options')!;
+            return [document.documentElement, panel, filters].every(n => n.scrollWidth <= n.clientWidth + 1);
+          });
+          expect(fits).toBe(true);
+        }
+        const scrolled = await results.evaluate(el => {
+          el.scrollLeft = el.scrollWidth;
+          const area = el.getBoundingClientRect();
+          const last = el.querySelector('thead th:last-child')!.getBoundingClientRect();
+          const pagers = [...el.querySelectorAll('.crm-datatable-pager-top, .crm-datatable-pager-bottom')];
+          return {
+            moved: el.scrollLeft > 0,
+            lastColumnVisible: last.left >= area.left - 1 && last.right <= area.right + 2,
+            pagersFit: pagers.length === 2 && pagers.every(n => {
+              const box = n.getBoundingClientRect();
+              return box.left >= area.left - 1 && box.right <= area.right + 1 && n.scrollWidth <= n.clientWidth + 1;
+            }),
+          };
+        });
+        expect(scrolled).toEqual({ moved: true, lastColumnVisible: true, pagersFit: true });
+      });
+
+      test('tab bars size to their labels, wrap and preserve contact keyboard navigation', async ({ page }) => {
+        for (const [path, selector] of [
+          ['/civicrm/contact/view?reset=1&cid=2', '#mainTabContainer > .crm-contact-tabs-list'],
+          ['/civicrm/admin/afform', '.nav.nav-tabs.crm-tab-list'],
+        ]) {
+          await gotoAuthed(page, path);
+          await page.locator('#berlinnav-dark').evaluate((link: HTMLLinkElement, mode) => {
+            link.media = mode === 'dark' ? 'all' : 'not all';
+          }, darkMode);
+          const list = page.locator(selector).first();
+          await expect(list).toHaveCSS('display', 'flex');
+          const firstTab = list.locator(':scope > li').first();
+          const label = firstTab.locator('a').first();
+          const changeLabel = (text: string) => label.evaluate((link, value) => {
+            const parent = link.querySelector('span:not(.badge)') ?? link;
+            const node = [...parent.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.textContent?.trim());
+            if (!node) throw new Error('Missing tab label');
+            const original = node.textContent!;
+            node.textContent = value;
+            return original;
+          }, text);
+          await page.setViewportSize({ width: 1440, height: 900 });
+          const original = await changeLabel('Kurz');
+          const tabWidth = () => firstTab.evaluate(tab => tab.getBoundingClientRect().width);
+          const shortWidth = await tabWidth();
+          await changeLabel('Kurze Liste');
+          const mediumWidth = await tabWidth();
+          expect(mediumWidth).toBeGreaterThan(shortWidth);
+          expect(mediumWidth).toBeLessThan(2 * shortWidth);
+          await changeLabel('Veranstaltungsteilnahmen und Mitgliedschaftsanträge im Überblick');
+          expect(await tabWidth()).toBeGreaterThan(2 * shortWidth);
+
+          for (const width of [320, 390, 1440]) {
+            await page.setViewportSize({ width, height: 900 });
+            await expect.poll(() => list.evaluate(el => {
+              const items = [...el.querySelectorAll(':scope > li')].filter(tab => tab.getClientRects().length);
+              const style = getComputedStyle(el);
+              const gap = parseFloat(style.columnGap) || 0;
+              const boxes = items.map(tab => tab.getBoundingClientRect());
+              return {
+                aligned: boxes.every((box, i) => !i || box.top !== boxes[i - 1].top ||
+                  Math.abs(box.left - boxes[i - 1].right - gap) < 1),
+                inOrder: boxes.every((box, i) => !i || box.top > boxes[i - 1].top ||
+                  (box.top === boxes[i - 1].top && box.left > boxes[i - 1].left)),
+                wraps: innerWidth !== 320 || boxes.at(-1)!.top > boxes[0].top,
+                fits: el.scrollWidth <= el.clientWidth + 1 && boxes.every(box => box.right <= innerWidth + 1)
+                  && items.every(tab => tab.scrollWidth <= tab.clientWidth + 1),
+              };
+            })).toEqual({ aligned: true, inOrder: true, wraps: true, fits: true });
+          }
+          await changeLabel('Kurz');
+          await expect.poll(tabWidth).toBeCloseTo(shortWidth, 0);
+          await changeLabel(original);
+          await page.setViewportSize({ width: 390, height: 900 });
+          if (path.includes('/contact/')) {
+            const tabs = list.getByRole('tab');
+            for (const tab of await tabs.all()) await expect(tab.locator('a > span')).toBeVisible();
+            await tabs.first().press('ArrowRight');
+            await expect(tabs.nth(1)).toBeFocused();
+            await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+          }
+          const results = await new AxeBuilder({ page }).include(selector).withRules(['color-contrast']).analyze();
+          expect(results.violations.map(v => v.nodes.map(n => n.target))).toEqual([]);
+        }
       });
 
       // axe skips tab counts as too short to judge; measure the badge on the

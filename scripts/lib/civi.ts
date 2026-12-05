@@ -11,13 +11,14 @@ import type { Page } from 'playwright-core';
 
 declare global {
   interface Window {
+    CRM?: { config?: { cid?: number | string } };
     angular?: {
       getTestability?: (el: Element) => { whenStable: (cb: () => void) => void };
     };
   }
 }
 
-export const COMPOSE_PROJECT = process.env.CK_COMPOSE_PROJECT ?? process.env.COMPOSE_PROJECT_NAME ?? 'berlinstreams';
+export const COMPOSE_PROJECT = process.env.CK_COMPOSE_PROJECT ?? process.env.COMPOSE_PROJECT_NAME ?? 'berlindistricts';
 export const BASE_URL =
   process.env.BASE_URL ??
   process.env.CIVICRM_BASE_URL ??
@@ -71,8 +72,29 @@ export function findDemoRecord(entity: keyof typeof DEMO_TITLES): { id: number; 
   return { id: row.id, title: row.title };
 }
 
+let demoCid: number | undefined;
+function demoContactId(): string {
+  if (demoCid === undefined) {
+    // This external identifier is shared with installations upgraded from Berlin Streams.
+    const rows = JSON.parse(cv('api4 Contact.get --in=json', {
+      input: JSON.stringify({
+        select: ['id'],
+        where: [['external_identifier', '=', 'berlinstreams-demo']],
+        limit: 1,
+      }),
+    }));
+    const id = Array.isArray(rows) ? rows[0]?.id : undefined;
+    if (typeof id !== 'number' || !Number.isSafeInteger(id) || id < 1) {
+      throw new Error('Demo contact is missing. Run bun run fixtures before capturing contacts.');
+    }
+    demoCid = id;
+  }
+  return String(demoCid);
+}
+
 /** Resolve fixture IDs in catalog URLs against the active demo installation. */
 export function resolveFixturePath(path: string): string | undefined {
+  if (path.includes('{demoContact}')) return path.replace('{demoContact}', demoContactId());
   for (const [token, entity] of [
     ['{demoContribution}', 'ContributionPage'],
     ['{demoEvent}', 'Event'],
@@ -94,13 +116,41 @@ export function assertInstanceUp(): void {
   }
 }
 
+export function preserveThemeSettings() {
+  const keys = ['theme_backend', 'theme_frontend', 'riverlea_dark_mode_frontend'];
+  const values: unknown = JSON.parse(cv(
+    `ev 'echo json_encode(array_map([Civi::settings(), "getExplicit"], ${JSON.stringify(keys)}));'`,
+  ));
+  if (!Array.isArray(values) || values.length !== keys.length ||
+      !values.every(value => value === null || typeof value === 'string')) {
+    throw new Error('Cannot read site theme settings before capture.');
+  }
+  return () => {
+    const errors: unknown[] = [];
+    for (const [i, name] of keys.entries()) {
+      try {
+        if (values[i] === null) {
+          cv(`ev 'Civi::settings()->revert("${name}");'`);
+        } else {
+          cv(`ev 'Civi::settings()->set("${name}", json_decode(file_get_contents("php://stdin")));'`, {
+            input: JSON.stringify(values[i]),
+          });
+        }
+      } catch (error) {
+        errors.push(error);
+      }
+    }
+    if (errors.length) throw new AggregateError(errors, 'Could not restore all site theme settings.');
+  };
+}
+
 export function setTheme(streamName: string): void {
   cv(
     `ev 'Civi::settings()->set("theme_backend", "${streamName}"); Civi::settings()->set("theme_frontend", "${streamName}");'`,
   );
 }
 
-/** Berlin Nav follows the browser color scheme. Public forms use Riverlea's setting. */
+/** The personal appearance setting can follow the browser color scheme. Public forms use Riverlea's setting. */
 export function setFrontendDarkMode(mode: 'light' | 'dark'): void {
   cv(`ev 'Civi::settings()->set("riverlea_dark_mode_frontend", "${mode}");'`);
 }
@@ -116,7 +166,10 @@ export async function login(page: Page): Promise<void> {
   await page.locator('form input[type="text"], form input[type="email"]').first().fill(ADMIN_USER);
   await page.locator('form input[type="password"]').first().fill(ADMIN_PASS);
   await page.locator('form button[type="submit"], form input[type="submit"]').first().click();
-  await page.waitForLoadState('networkidle');
+  await page.waitForFunction(
+    () => Number(window.CRM?.config?.cid) > 0 && !document.querySelector('form input[type="password"]'),
+    undefined, { timeout: 15000 },
+  );
 }
 
 /** Where global-setup stores the authenticated session for reuse. */
@@ -138,6 +191,9 @@ export async function gotoAuthed(page: Page, path: string): Promise<void> {
     await login(page);
     await page.goto(`${BASE_URL}${path}`);
     await page.waitForLoadState('networkidle');
+    if (await page.locator('form input[type="password"]').first().isVisible()) {
+      throw new Error('The requested page still requires login after authentication.');
+    }
   }
 }
 

@@ -1,34 +1,13 @@
 # Mockup assets
 
-`tailwind.min.js` is the Tailwind Play CDN build 3.4.17, taken verbatim from
-`https://cdn.tailwindcss.com`. Tailwind CSS is MIT licensed, © Tailwind Labs
-Inc. The mockups load it from here because the CI runner has no route to that
-CDN: without the utility classes the pages render unstyled, and the
-accessibility specs then measure colours the design never uses.
-
-Refresh by downloading the same URL again and noting the new version here.
+The mockups load Tailwind and web fonts locally so they also render offline. `tailwind.min.js` contains Tailwind Play CDN 3.4.17. Its MIT license accompanies the script. [Tailwind 3.4.17](https://cdn.tailwindcss.com/3.4.17) · [License](tailwind-license.txt)
 
 ## Fonts
 
-`fonts/` holds the web fonts the mockups declare, for the same reason: the
-pages must render in their real typefaces without a route to a font CDN. Every
-mockup links `fonts/fonts.css`; the browser downloads only the faces a page
-actually uses.
+`fonts/fonts.css` declares the Latin WOFF2 faces used by the mockups. The font inventory records each family, package, version and license. Each family has a copy of the copyright notice and license shipped with that package. [Inventory](fonts/PROVENANCE.md) · [Font licenses](fonts/licenses/)
 
-The files come from the [fontsource](https://fontsource.org/) packages —
-variable latin woff2 where the family has a variable release, otherwise the
-individual static weights. `fonts/PROVENANCE.md` lists package, version and
-license per family and is written by the same script that copies the files.
+To regenerate the files from the pinned Fontsource packages, run this command from the extension root.
 
-Regenerate after a font change with:
-
-```bash
+```sh
 bun scripts/vendor-mockup-fonts.ts
 ```
-
-The script installs the packages into a temporary directory, copies the latin
-woff2 into `fonts/`, and derives `fonts.css` from each package's own
-`@font-face` metadata — weight ranges and unicode ranges are never hand-written.
-It declares each family under its plain name (`Inter`, not `Inter Variable`), so
-the `font-family` declarations in the mockups need no translation. Families and
-the axis to ship are listed at the top of the script.

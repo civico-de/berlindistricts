@@ -25,6 +25,7 @@ const PAGE_CSS = {
 
 previewFrame.src = 'frame.html';
 previewFrame.addEventListener('load', () => {
+  loadStream(streamPicker.value);
   loadPage(pagePicker.value);
 });
 
@@ -117,17 +118,19 @@ function loadStream(streamName) {
 
   if (!streamName) {
     // Default Riverlea — no stream overlay
-    if (streamLink) streamLink.href = '';
-    if (fontsLink) fontsLink.href = '';
+    streamLink?.removeAttribute('href');
+    fontsLink?.removeAttribute('href');
     if (darkLink) {
-      darkLink.href = '';
+      darkLink.removeAttribute('href');
       darkLink.disabled = true;
     }
     setStatus('Riverlea default');
   } else {
     const base = `../streams/${streamName}/`;
     if (streamLink) streamLink.href = `${base}_main.css`;
-    if (fontsLink) fontsLink.href = `${base}fonts.css`;
+    const fontDistrict = streamPicker.selectedOptions[0].parentElement.dataset.fonts;
+    if (fontsLink && fontDistrict) fontsLink.href = `../streams/${fontDistrict}/fonts.css`;
+    else fontsLink?.removeAttribute('href');
     if (darkLink) {
       darkLink.href = `${base}_dark.css`;
       darkLink.disabled = !isDark;

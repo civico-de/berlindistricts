@@ -13,7 +13,7 @@ import {
   parseColor,
   type RGBA,
 } from './lib/color';
-import { extractVars, extractVarsFromFile, listStreams, readStream } from './lib/css-vars';
+import { extractRootVars, extractRootVarsFromFile, listStreams, readStream } from './lib/css-vars';
 import { findRiverleaSource } from './lib/paths';
 import { finding, type CheckResult, type Finding } from './lib/report';
 
@@ -299,15 +299,15 @@ export function run(): CheckResult {
     return { name: 'contrast', findings };
   }
 
-  const coreLight = extractVarsFromFile(resolve(riverlea, 'core/css/_variables.css'));
-  const coreDark = extractVarsFromFile(resolve(riverlea, 'core/css/_dark.css'));
+  const coreLight = extractRootVarsFromFile(resolve(riverlea, 'core/css/_variables.css'));
+  const coreDark = extractRootVarsFromFile(resolve(riverlea, 'core/css/_dark.css'));
 
   for (const id of listStreams()) {
     const stream = readStream(id);
     if (!stream.main || !stream.dark) continue;
 
-    const streamLight = extractVars(stream.main);
-    const streamDark = extractVars(stream.dark);
+    const streamLight = extractRootVars(stream.main);
+    const streamDark = extractRootVars(stream.dark);
 
     const modes: Array<[string, VarMap]> = [
       ['light', overlay(coreLight, streamLight)],

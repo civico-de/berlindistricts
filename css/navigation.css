@@ -1,0 +1,205 @@
+/**
+ * Layout only, keyed on html.berlinnav-vertical / html.berlinnav-collapsed
+ * (set pre-paint by berlindistricts.php). Colors stay with the themes, which style
+ * #civicrm-menu directly.
+ */
+
+:root {
+  --berlinnav-width: 240px;
+  --berlinnav-width-collapsed: 52px;
+}
+
+/* The contact search label sits above the active search field in both menu layouts. */
+#civicrm-menu #crm-qsearch label[for="crm-qsearch-input"] {
+  display: block;
+  margin: 0 4px 0.25rem;
+  color: inherit;
+  font: inherit;
+  line-height: 1.25;
+}
+
+/* Keep the account preference aligned with the native menu actions. */
+#civicrm-menu #berlinnav-colormode {
+  box-sizing: border-box;
+  padding: 0.5rem 1rem;
+  color: var(--crm-menubar-ink, var(--crm-menubar-text-color));
+  background-color: var(--crm-menubar-dropdown-bg, var(--crm-menubar-item-color));
+}
+
+#civicrm-menu #berlinnav-colormode label {
+  display: block;
+  margin: 0 0 0.25rem;
+  color: inherit;
+  font: inherit;
+}
+
+#civicrm-menu #berlinnav-color-mode {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 7rem;
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+  color: var(--crm-input-color);
+  background-color: var(--crm-input-bg-color);
+  border: 1px solid var(--crm-input-border-color);
+  border-radius: var(--crm-input-border-radius);
+}
+
+/* The collapse toggle only exists in the desktop sidebar. */
+@media (width < 768px) {
+  #berlinnav-toggle,
+  #berlinnav-status {
+    display: none;
+  }
+}
+
+@media (width >= 768px) {
+  html.berlinnav-vertical body {
+    padding-left: var(--berlinnav-width);
+    box-sizing: border-box;
+  }
+
+  /* A side column needs no top offset. --crm-menubar-bottom drives Riverlea's
+     sticky offsets; core JS sets it inline, hence !important. */
+  html.berlinnav-vertical body.crm-menubar-over-cms-menu,
+  html.berlinnav-vertical body.crm-menubar-over-cms-menu.crm-menubar-wrapped {
+    margin-top: 0;
+  }
+
+  html.berlinnav-vertical {
+    --crm-menubar-bottom: 0px !important;
+  }
+
+  /* Riverlea Standalone's 3vw gutters read oversized next to a docked column;
+     themes can still override the same custom property. */
+  html.berlinnav-vertical.crm-standalone {
+    --crm-page-padding: 1px 1.5rem 1rem;
+  }
+
+  /* The drawer opener only occupies space in the mobile layout. */
+  html.berlinnav-vertical #civicrm-menu-nav > :is(#crm-menubar-state, .crm-menubar-toggle-btn) {
+    display: none;
+  }
+
+  html.berlinnav-vertical #civicrm-menu-nav {
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--berlinnav-width);
+    z-index: 900;
+    /* Submenus fly out to the right of the column; clipping them with
+       overflow would break SmartMenus' absolute positioning. */
+    overflow: visible;
+  }
+
+  /* A tall sidebar scrolls with the document so its flyouts can extend beyond the column. */
+  html.berlinnav-vertical #civicrm-menu-nav.berlinnav-tall {
+    position: absolute;
+    bottom: auto;
+  }
+
+  /* Core pins the ul fixed at full width with specificity 1,1,1; the extra
+     body outranks it. overflow stays visible so submenus can fly out right. */
+  html.berlinnav-vertical body #civicrm-menu {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  html.berlinnav-vertical #civicrm-menu > li {
+    float: none;
+    width: 100%;
+  }
+
+  html.berlinnav-vertical #civicrm-menu > li > a {
+    display: block;
+  }
+
+  /* The system status link is also available in the sidebar. */
+  html.berlinnav-vertical #civicrm-footer:has(.status a) {
+    display: none;
+  }
+
+  #berlinnav-status.crm-ok i {
+    color: var(--crm-success-color, #4caf50);
+  }
+
+  #berlinnav-status.crm-warning i,
+  #berlinnav-status.crm-alert i {
+    color: var(--crm-warning-color, #ff9800);
+  }
+
+  #berlinnav-status.crm-error i {
+    color: var(--crm-danger-color, #f44336);
+  }
+
+  html.berlinnav-vertical #civicrm-menu > [data-name="berlinnavAccount"],
+  html.berlinnav-vertical #civicrm-menu:not(:has(> [data-name="berlinnavAccount"])) > #berlinnav-toggle {
+    margin-top: auto;
+  }
+
+  /* Quicksearch sits at the top of the column, full width. */
+  html.berlinnav-vertical #crm-qsearch {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  html.berlinnav-vertical #crm-qsearch input[name="qfKey"],
+  html.berlinnav-vertical #crm-qsearch .crm-quickSearchField {
+    max-width: 100%;
+  }
+
+  /* Full column width minus the input's own 4px side margins. */
+  html.berlinnav-vertical input#crm-qsearch-input {
+    width: calc(100% - 8px) !important;
+    box-sizing: border-box;
+  }
+
+  /* Wide tables scroll in their own container instead of dragging the page
+     under the sidebar. Trade-off: Riverlea's sticky table headers no longer pin. */
+  html.berlinnav-vertical .crm-search-listing {
+    min-width: 0;
+  }
+
+  html.berlinnav-vertical .crm-search-results,
+  html.berlinnav-vertical .crm-manage-events .dataTables_wrapper,
+  html.berlinnav-vertical .crm-search-display-table {
+    overflow-x: auto;
+  }
+
+  /* The settings form places three sortable lists side by side in a nested table. */
+  html.berlinnav-vertical .crm-preferences-display-form-block-contact_edit_options table > tbody > tr {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* The collapsed sidebar keeps its destinations on a narrow icon rail. */
+  html.berlinnav-vertical.berlinnav-collapsed body {
+    padding-left: var(--berlinnav-width-collapsed);
+  }
+
+  html.berlinnav-vertical.berlinnav-collapsed #civicrm-menu-nav {
+    width: var(--berlinnav-width-collapsed);
+  }
+
+  html.berlinnav-vertical.berlinnav-collapsed #civicrm-menu > #crm-qsearch {
+    display: none;
+  }
+
+  html.berlinnav-vertical.berlinnav-collapsed #civicrm-menu > li > a > span {
+    display: none;
+  }
+
+  html.berlinnav-vertical.berlinnav-collapsed #civicrm-menu > li > a {
+    text-align: center;
+  }
+
+  html.berlinnav-vertical.berlinnav-collapsed #civicrm-menu > li > a i {
+    margin-right: 0;
+  }
+}

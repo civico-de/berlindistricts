@@ -1,5 +1,8 @@
 /** Shared layouts for SearchKit headings, stacked Afform fields and public inputs. */
-export const formTableDesign = `
+export function formTableDesign(
+  headingStyle = 'box-shadow: inset 0 -2px color-mix(in srgb, var(--crm-table-header-color) 25%, var(--crm-table-header-bg-color));',
+): string {
+  return `
 /* The contact directory groups its filters above the native SearchKit toolbar. */
 #bootstrap-theme .berlin-contact-directory > .af-container {
   background: var(--crm-container-bg-color);
@@ -57,7 +60,14 @@ export const formTableDesign = `
   padding: var(--crm-l-medium-2) var(--crm-l-medium-1);
   line-height: 1.35;
   vertical-align: middle;
-  box-shadow: inset 0 -2px color-mix(in srgb, var(--crm-table-header-color) 25%, var(--crm-table-header-bg-color));
+  ${headingStyle}
+}
+
+/* Riverlea exposes the sort color; inline placement keeps the arrow inside its column. */
+#bootstrap-theme .crm-search-display-table > table.table > thead > tr > th i.crm-search-table-column-sort-icon {
+  position: static;
+  margin: 0;
+  margin-inline-end: .25em;
 }
 
 /* Keep SearchKit's split selection button together and aligned with the row checkboxes. */
@@ -146,6 +156,25 @@ export const formTableDesign = `
   inline-size: min(100%, 44ch);
 }
 
+/* Keep the contact's eight-column activity table within its panel, including beside the open sidebar. */
+#mainTabContainer .crm-activity-selector-activity .dataTables_wrapper {
+  overflow-x: auto;
+}
+#mainTabContainer .crm-activity-selector-activity table.dataTable {
+  display: table;
+}
+#mainTabContainer .crm-activity-selector-activity :is(.crm-datatable-pager-top, .crm-datatable-pager-bottom) {
+  position: sticky;
+  inset-inline-start: 0;
+  flex-wrap: wrap;
+  gap: var(--crm-l-small);
+}
+#mainTabContainer .activity-search-options > .crm-inline-edit-field,
+#mainTabContainer .activity-search-options .select2-container {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+}
+
 /* Keep wide results locally scrollable when the desktop sidebar styles are inactive. */
 @media (width < 768px) {
   #bootstrap-theme .crm-search-display-table:has(> table.table) {
@@ -161,3 +190,4 @@ export const formTableDesign = `
   }
 }
 `;
+}

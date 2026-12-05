@@ -92,14 +92,14 @@ function seed_installAfform(): void {
         'title' => 'Demo-Kontakt anlegen',
         'navigation' => ['parent' => 'Contacts', 'label' => 'Demo-Kontakt anlegen'],
         'type' => 'form',
-        'server_route' => 'civicrm/berlinstreams-demo',
+        'server_route' => 'civicrm/berlindistricts-demo',
         'permission' => ['*always allow*'],
         'layout' => SEED_AFFORM_LAYOUT,
       ],
     ],
     'layoutFormat' => 'html',
   ]);
-  echo "Afform fixture \"berlinstreams-demo\" installed\n";
+  echo "Afform fixture \"berlindistricts-demo\" installed\n";
 }
 
 function seed_existingDemoId(string $entity, string $title): ?int {
@@ -519,7 +519,7 @@ function seed_ensureActivityFeed(): void {
       'title' => 'Was ist neu?',
       'type' => 'search',
       'permission' => ['access CiviCRM'],
-      'server_route' => 'civicrm/berlinstreams-feed',
+      'server_route' => 'civicrm/berlindistricts-feed',
       'placement' => ['dashboard_dashlet'],
       'requires' => ['berlinActivityFeed'],
       'layout' => '<div af-fieldset=""><berlin-activity-feed></berlin-activity-feed></div>',
@@ -572,9 +572,9 @@ function seed_updateProfileAsDemoUser(int $assignee): void {
  * Assign the demo work to the configured Standalone login's contact.
  */
 function seed_dashboardContent(int $source): void {
-  $login = getenv('BERLINSTREAMS_DEMO_USER') ?: getenv('CIVIKITCHEN_DEMO_USER');
+  $login = getenv('BERLINDISTRICTS_DEMO_USER') ?: getenv('CIVIKITCHEN_DEMO_USER');
   if (!$login) {
-    echo "Dashboard tasks skipped. After creating the demo login, set BERLINSTREAMS_DEMO_USER and rerun the seed.\n";
+    echo "Dashboard tasks skipped. After creating the demo login, set BERLINDISTRICTS_DEMO_USER and rerun the seed.\n";
     return;
   }
   $users = civicrm_api4('User', 'get', [
@@ -631,6 +631,15 @@ function seed_dashboardContent(int $source): void {
 
 function seed_placeActivityDashlets(int $assignee): void {
   civicrm_api4('DashboardContact', 'initialize', ['checkPermissions' => FALSE, 'contactId' => $assignee]);
+  // The local demo uses its seeded activity feed and works offline.
+  civicrm_api4('DashboardContact', 'update', [
+    'checkPermissions' => FALSE,
+    'where' => [
+      ['contact_id', '=', $assignee], ['dashboard_id.domain_id', '=', 'current_domain'],
+      ['dashboard_id.name', '=', 'blog'], ['is_active', '=', TRUE],
+    ],
+    'values' => ['is_active' => FALSE],
+  ]);
   // Core renders column 2 above its two side-by-side dashboard columns.
   foreach (['berlinstreamsActivityFeed' => [2, -1], 'activity' => [1, 0]] as $name => [$column, $weight]) {
     $dashlet = seed_id(civicrm_api4('Dashboard', 'get', [
@@ -761,7 +770,7 @@ function seed_feedContent(): void {
 }
 
 /**
- * Saved search + table display + Afform route at /civicrm/berlinstreams-searchkit.
+ * Saved search + table display + Afform route at /civicrm/berlindistricts-searchkit.
  */
 function seed_ensureSearchkitDemo(): void {
   $savedSearch = [
@@ -800,7 +809,7 @@ function seed_ensureSearchkitDemo(): void {
         'text' => 'Demo-Kontakt anlegen',
         'icon' => 'fa-plus',
         'style' => 'primary',
-        'path' => 'civicrm/berlinstreams-demo',
+        'path' => 'civicrm/berlindistricts-demo',
       ]],
       'limit' => 15,
       'classes' => ['table', 'table-striped'],
@@ -832,7 +841,7 @@ function seed_ensureSearchkitDemo(): void {
     'title' => 'Demo-Kontakte',
     'navigation' => ['parent' => 'Contacts', 'label' => 'Demo-Kontakte'],
     'type' => 'search',
-    'server_route' => 'civicrm/berlinstreams-searchkit',
+    'server_route' => 'civicrm/berlindistricts-searchkit',
     'permission' => ['access CiviCRM'],
     'layout' => <<<'HTML'
       <div af-fieldset="" class="berlin-contact-directory">
@@ -850,16 +859,16 @@ function seed_ensureSearchkitDemo(): void {
     'records' => [$searchAfform],
     'layoutFormat' => 'html',
   ]);
-  echo "SearchKit fixture installed (/civicrm/berlinstreams-searchkit)\n";
+  echo "SearchKit fixture installed (/civicrm/berlindistricts-searchkit)\n";
 }
 
 /**
  * Refuse to run outside a demo/dev install: the seed opens public routes and
  * grants anonymous a profile permission. No environment marker counts as
- * production; BERLINSTREAMS_DEMO=1 overrides for demos left on "Production".
+ * production; BERLINDISTRICTS_DEMO=1 overrides for demos left on "Production".
  */
 function seed_assertDemoEnvironment(): void {
-  if (getenv('BERLINSTREAMS_DEMO') === '1') {
+  if (getenv('BERLINDISTRICTS_DEMO') === '1') {
     return;
   }
   $environment = Civi::settings()->get('environment');
@@ -869,7 +878,7 @@ function seed_assertDemoEnvironment(): void {
   throw new RuntimeException(
     'Refusing to seed: this install is not marked as a demo (CiviCRM environment "'
     . (is_string($environment) ? $environment : 'Production')
-    . '"). Set the environment to Development/Staging, or run with BERLINSTREAMS_DEMO=1.',
+    . '"). Set the environment to Development/Staging, or run with BERLINDISTRICTS_DEMO=1.',
   );
 }
 

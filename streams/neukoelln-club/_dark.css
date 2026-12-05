@@ -57,7 +57,6 @@
   --crm-heading-bg-color: var(--crm-c-gray-800);
 
 /* FORM */
-  --crm-form-block-bg-color: var(--crm-container-bg-color);
   --crm-input-border-color: var(--crm-c-gray-700);
   --crm-form-checkbox-list-bg-color: var(--crm-table-row-hover-color);
   --crm-filter-bg-color: var(--crm-heading-bg-color);
@@ -81,11 +80,9 @@
   --crm-contact-tab-hover-bg-color: var(--crm-c-gray-700);
 
 /* DIALOG */
-  --crm-dialog-body-bg-color: var(--crm-container-bg-color);
   --crm-dialog-header-bg-color: var(--crm-c-gray-800);
 
 /* DASHLET */
-  --crm-dashlet-bg-color: var(--crm-container-bg-color);
   --crm-dashlet-header-bg-color: var(--crm-c-gray-800);
   --crm-dashlet-header-color: #f0e6ee;
 

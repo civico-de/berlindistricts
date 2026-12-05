@@ -4,7 +4,7 @@
  * Docker instance for offline CSS work. Public pages (frontend: true) are
  * captured in an anonymous browser context so the markup matches visitors' view.
  *
- * Prerequisites: dev stack up, Riverlea + berlinstreams enabled, optionally npm run fixtures.
+ * Prerequisites: dev stack up, Riverlea + berlindistricts enabled, optionally npm run fixtures.
  *
  * Usage: npm run extract
  * Output: extracted/html/
@@ -14,7 +14,6 @@ import { mkdirSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { chromium, type Page } from 'playwright';
-import { errorMessage } from './lib/errors';
 import {
   assertInstanceUp,
   BASE_URL,
@@ -23,6 +22,7 @@ import {
   login,
   resolveFixturePath,
   setTheme,
+  preserveThemeSettings,
   waitForCiviCRM,
 } from './lib/civi';
 
@@ -41,7 +41,7 @@ interface PageDef {
 const PAGES: PageDef[] = [
   // Core pages
   { name: 'dashboard', path: '/civicrm/dashboard?reset=1' },
-  { name: 'contact', path: '/civicrm/contact/view?reset=1&cid=1' },
+  { name: 'contact', path: '/civicrm/contact/view?reset=1&cid={demoContact}' },
   { name: 'search', path: '/civicrm/contact/search?reset=1' },
   { name: 'contributions', path: '/civicrm/contribute/search?reset=1' },
   { name: 'admin', path: '/civicrm/admin?reset=1' },
@@ -60,7 +60,7 @@ const PAGES: PageDef[] = [
   { name: 'searchkit-admin', path: '/civicrm/admin/search' },
   { name: 'searchkit-create', path: '/civicrm/admin/search#/create/Contact' },
   { name: 'formbuilder', path: '/civicrm/admin/afform' },
-  { name: 'afform-demo', path: '/civicrm/berlinstreams-demo', optional: true },
+  { name: 'afform-demo', path: '/civicrm/berlindistricts-demo', optional: true },
   // Component gallery (DressCode extension, if installed)
   { name: 'dresscode', path: '/civicrm/dresscode', optional: true },
   // Public-facing pages — captured anonymously
@@ -90,7 +90,7 @@ const PAGES: PageDef[] = [
   },
   {
     name: 'public-afform-demo',
-    path: '/civicrm/berlinstreams-demo',
+    path: '/civicrm/berlindistricts-demo',
     frontend: true,
     optional: true,
   },
@@ -121,13 +121,6 @@ async function extractPage(page: Page, p: PageDef): Promise<boolean> {
     clone.querySelectorAll('script').forEach((s) => {
       s.remove();
     });
-
-    // Remove Drupal toolbar (admin UI noise)
-    clone
-      .querySelectorAll('#toolbar-administration, [data-drupal-selector="toolbar-administration"]')
-      .forEach((el) => {
-        el.remove();
-      });
 
     clone
       .querySelectorAll('input[name*="token"], input[name*="qf"], input[name="crm_csrf_token"]')
@@ -173,38 +166,37 @@ async function main(): Promise<void> {
   console.log('Checking Docker...');
   assertInstanceUp();
 
-  // Set theme to default (no stream) to get bare Riverlea HTML
-  console.log('Setting theme to default...');
+  const restoreTheme = preserveThemeSettings();
+  mkdirSync(OUT_DIR, { recursive: true });
+  const browser = await chromium.launch();
   try {
     setTheme('default');
     flush();
-  } catch (e) {
-    console.warn('Could not reset theme:', errorMessage(e));
-  }
+    const viewport = { width: 1440, height: 900 };
 
-  mkdirSync(OUT_DIR, { recursive: true });
+    const adminContext = await browser.newContext({ viewport });
+    const adminPage = await adminContext.newPage();
+    console.log('Logging in...');
+    await login(adminPage);
 
-  const browser = await chromium.launch();
-  const viewport = { width: 1440, height: 900 };
+    const anonContext = await browser.newContext({ viewport });
+    const anonPage = await anonContext.newPage();
 
-  const adminContext = await browser.newContext({ viewport });
-  const adminPage = await adminContext.newPage();
-  console.log('Logging in...');
-  await login(adminPage);
-
-  const anonContext = await browser.newContext({ viewport });
-  const anonPage = await anonContext.newPage();
-
-  let extracted = 0;
-  for (const p of PAGES) {
-    console.log(`Extracting: ${p.name} (${p.path})${p.frontend ? ' [anonymous]' : ''}`);
-    if (await extractPage(p.frontend ? anonPage : adminPage, p)) {
-      extracted++;
+    let extracted = 0;
+    for (const p of PAGES) {
+      console.log(`Extracting: ${p.name} (${p.path})${p.frontend ? ' [anonymous]' : ''}`);
+      if (await extractPage(p.frontend ? anonPage : adminPage, p)) {
+        extracted++;
+      }
+    }
+    console.log(`\nDone. ${extracted}/${PAGES.length} pages extracted to ${OUT_DIR}`);
+  } finally {
+    try {
+      restoreTheme();
+    } finally {
+      await browser.close();
     }
   }
-
-  await browser.close();
-  console.log(`\nDone. ${extracted}/${PAGES.length} pages extracted to ${OUT_DIR}`);
 }
 
 main().catch((e: unknown) => {

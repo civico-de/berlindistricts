@@ -47,7 +47,7 @@ final class Get extends AbstractAction {
       ORDER BY changes.modified_date DESC, changes.id DESC
       LIMIT %1 OFFSET %2";
     /** @var \CRM_Core_DAO $dao */
-    $dao = \CRM_Core_DAO::executeQuery($sql, $params);
+    $dao = \CRM_Core_DAO::executeQuery($sql, $params); // ckconform-ignore raw-sql -- APIv4 cannot page a UNION of history sources with shared contact ACLs.
     /** @var list<array{id: string, modified_date: string, actor_id: string|int|null, contact_id: string|int|null, kind: string, action: string}> $rows */
     $rows = $dao->fetchAll();
     foreach ($rows as $row) {

@@ -1,10 +1,10 @@
 {
-  "name": "berlinstreams",
-  "version": "1.0.0",
+  "name": "berlindistricts",
+  "version": "0.1.0-alpha5",
   "type": "module",
   "private": true,
-  "description": "Berlin Districts — Riverlea theme streams for CiviCRM, with generator, checks and browser tests",
-  "license": "UNLICENSED",
+  "description": "Berlin Districts themes for CiviCRM Standalone",
+  "license": "AGPL-3.0-or-later",
   "scripts": {
     "build": "bun scripts/build.ts",
     "generate": "bun scripts/build.ts",
@@ -24,7 +24,7 @@
     "test:a11y": "bun playwright test tests/accessibility.spec.js tests/mockup-fonts.spec.js tests/breadcrumb.spec.ts",
     "test:sidebar": "playwright test tests/sidebar.spec.ts",
     "test:visual": "playwright test tests/visual-regression.spec.ts",
-    "screenshots": "playwright test tests/visual-regression.spec.ts && open screenshots/index.html",
+    "screenshots": "playwright test tests/visual-regression.spec.ts",
     "screenshots:index": "bun scripts/generate-screenshot-index.ts",
     "flush": "bun scripts/flush.ts",
     "fixtures": "bun scripts/setup-fixtures.ts",
@@ -32,7 +32,8 @@
     "extract": "bun scripts/extract-html.ts",
     "extract:css": "bun scripts/extract-css.ts",
     "design": "node scripts/generate-design-pages.js",
-    "preview": "python3 -m http.server 8788"
+    "preview": "python3 -m http.server 8788",
+    "screenshots:gallery": "bun scripts/capture-gallery.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.1",
@@ -40,6 +41,7 @@
     "@types/node": "^26.1.1",
     "browserslist": "^4.28.9",
     "lightningcss": "^1.32.0",
+    "postcss": "^8.5.23",
     "stylelint": "^17.14.0",
     "stylelint-config-standard": "^40.0.0",
     "typescript": "^7.0.2"

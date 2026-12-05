@@ -73,7 +73,7 @@ export function run(): CheckResult {
       }
     }
 
-    // Fonts: base with fontFaces ⇒ fonts.css + entry in berlinstreams.php $fontMap
+    // Fonts: base with fontFaces ⇒ fonts.css + entry in berlindistricts.php $fontMap
     const base = THEME_BASES[variant.base];
     if (!base) {
       findings.push(finding('error', id, `Unknown base "${variant.base}"`));
