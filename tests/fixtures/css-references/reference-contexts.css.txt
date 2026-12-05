@@ -1,0 +1,7 @@
+:root { --crm-dark: var(--crm-from-light, var(--crm-unused)); }
+.panel {
+  --crm-optional-value: var(--crm-optional, #789);
+  color: var(--crm-local);
+  content: "var(--crm-literal)";
+}
+/* var(--crm-comment) */

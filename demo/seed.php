@@ -140,8 +140,7 @@ function seed_existingDemoId(string $entity, string $title): ?int {
  *
  * @param array<int, array<int, mixed>> $where
  */
-function seed_translateValue(string $entity, array $where, string $field, string $english, string $german): void {
-  $value = E::ts($english);
+function seed_translateValue(string $entity, array $where, string $field, string $english, string $german, string $value): void {
   $where[] = [$field, 'IN', [$english, $german]];
   $where[] = [$field, '!=', $value];
   civicrm_api4($entity, 'update', [
@@ -262,24 +261,24 @@ function seed_slug(string $s): string {
 function seed_translateSampleData(): void {
   $sample = [['source', '=', SEED_SAMPLE_SOURCE]];
   foreach ([
-    'Neukölln Community Center' => 'Kiezbüro Neukölln e.V.',
-    'Mitte Arts Center' => 'Kulturhaus Mitte gGmbH',
-    'Pankow Community Garden' => 'Nachbarschaftsgarten Pankow',
-    'Wedding Neighborhood Association' => 'Stadtteilinitiative Wedding',
-  ] as $english => $german) {
-    seed_translateValue('Contact', $sample, 'organization_name', $english, $german);
+    ['Neukölln Community Center', 'Kiezbüro Neukölln e.V.', E::ts('Neukölln Community Center')],
+    ['Mitte Arts Center', 'Kulturhaus Mitte gGmbH', E::ts('Mitte Arts Center')],
+    ['Pankow Community Garden', 'Nachbarschaftsgarten Pankow', E::ts('Pankow Community Garden')],
+    ['Wedding Neighborhood Association', 'Stadtteilinitiative Wedding', E::ts('Wedding Neighborhood Association')],
+  ] as [$english, $german, $value]) {
+    seed_translateValue('Contact', $sample, 'organization_name', $english, $german, $value);
   }
   $contact = [...$sample, ['external_identifier', '=', 'berlinstreams-demo']];
-  seed_translateValue('Contact', $contact, 'job_title', 'Community manager', 'Quartiersmanagerin');
+  seed_translateValue('Contact', $contact, 'job_title', 'Community manager', 'Quartiersmanagerin', E::ts('Community manager'));
   $id = seed_id(civicrm_api4('Contact', 'get', [
     'checkPermissions' => FALSE, 'select' => ['id'], 'where' => $contact,
   ])->single());
   foreach ([
-    'Meet the community center team' => 'Kennenlernen im Kiezbüro',
-    'Follow up on a donation receipt' => 'Rückruf wegen Spendenquittung',
-    'Sent the summer festival invitation' => 'Einladung Sommerfest verschickt',
-  ] as $english => $german) {
-    seed_translateValue('Activity', [['source_contact_id', '=', $id]], 'subject', $english, $german);
+    ['Meet the community center team', 'Kennenlernen im Kiezbüro', E::ts('Meet the community center team')],
+    ['Follow up on a donation receipt', 'Rückruf wegen Spendenquittung', E::ts('Follow up on a donation receipt')],
+    ['Sent the summer festival invitation', 'Einladung Sommerfest verschickt', E::ts('Sent the summer festival invitation')],
+  ] as [$english, $german, $value]) {
+    seed_translateValue('Activity', [['source_contact_id', '=', $id]], 'subject', $english, $german, $value);
   }
 }
 
@@ -547,14 +546,13 @@ function seed_dashboardContent(int $source): void {
   }
   $today = new DateTimeImmutable('today');
   $activities = [
-    ['Confirm the room and equipment for community night', 'Raum und Technik für den Kiezabend abstimmen', 'Phone Call', 'Scheduled', '+2 days 10:00', 20],
-    ['Discuss the neighborhood walk program', 'Programm für den Kiezrundgang besprechen', 'Meeting', 'Scheduled', '+5 days 14:00', 45],
-    ['Confirmed the meeting point for the neighborhood walk', 'Treffpunkt für den Kiezrundgang bestätigt', 'Phone Call', 'Completed', '-1 day 09:00', 10],
-    ['Collected ideas for the summer program', 'Ideen für das Sommerprogramm gesammelt', 'Meeting', 'Completed', '-3 days 16:00', 45],
-    ['Sent the neighborhood invitation', 'Einladung an die Nachbarschaft verschickt', 'Email', 'Completed', '-2 days 11:30', 15],
+    ['Confirm the room and equipment for community night', E::ts('Confirm the room and equipment for community night'), 'Raum und Technik für den Kiezabend abstimmen', 'Phone Call', 'Scheduled', '+2 days 10:00', 20],
+    ['Discuss the neighborhood walk program', E::ts('Discuss the neighborhood walk program'), 'Programm für den Kiezrundgang besprechen', 'Meeting', 'Scheduled', '+5 days 14:00', 45],
+    ['Confirmed the meeting point for the neighborhood walk', E::ts('Confirmed the meeting point for the neighborhood walk'), 'Treffpunkt für den Kiezrundgang bestätigt', 'Phone Call', 'Completed', '-1 day 09:00', 10],
+    ['Collected ideas for the summer program', E::ts('Collected ideas for the summer program'), 'Ideen für das Sommerprogramm gesammelt', 'Meeting', 'Completed', '-3 days 16:00', 45],
+    ['Sent the neighborhood invitation', E::ts('Sent the neighborhood invitation'), 'Einladung an die Nachbarschaft verschickt', 'Email', 'Completed', '-2 days 11:30', 15],
   ];
-  foreach ($activities as [$english, $legacy, $type, $status, $when, $duration]) {
-    $subject = E::ts($english);
+  foreach ($activities as [$english, $subject, $legacy, $type, $status, $when, $duration]) {
     $activity = civicrm_api4('Activity', 'get', [
       'checkPermissions' => FALSE,
       'select' => ['id'],

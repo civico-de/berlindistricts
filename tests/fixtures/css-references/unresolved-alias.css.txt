@@ -1,0 +1,2 @@
+:root { --crm-ink: var(--crm-panel-ink); }
+.panel { --crm-panel-ink: black; color: var(--crm-optional, var(--crm-typo)); }

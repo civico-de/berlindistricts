@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { countOverrides, extractRootVars, extractVars, referencedVars } from './css-vars';
 import snapshot from '../snapshots/riverlea-vars.json';
@@ -26,15 +27,7 @@ describe('Riverlea variable inventory', () => {
 
   test('allows inherited light tokens, component tokens and optional fallbacks in dark CSS', () => {
     const globals = new Set(['--crm-from-light']);
-    const css = `
-      :root { --crm-dark: var(--crm-from-light, var(--crm-unused)); }
-      .panel {
-        --crm-optional-value: var(--crm-optional, #789);
-        color: var(--crm-local);
-        content: "var(--crm-literal)";
-      }
-      /* var(--crm-comment) */
-    `;
+    const css = readFileSync(new URL('../../tests/fixtures/css-references/reference-contexts.css.txt', import.meta.url), 'utf8');
     assert.deepEqual(checkReferences(css, globals, '.panel { --crm-local: black; }'), []);
     assert.deepEqual(referencedVars(css), new Set([
       '--crm-from-light', '--crm-unused', '--crm-optional', '--crm-local',
@@ -63,10 +56,7 @@ describe('Riverlea variable inventory', () => {
   });
 
   test('reports an unresolved global alias even when a component sets that name', () => {
-    const css = `
-      :root { --crm-ink: var(--crm-panel-ink); }
-      .panel { --crm-panel-ink: black; color: var(--crm-optional, var(--crm-typo)); }
-    `;
+    const css = readFileSync(new URL('../../tests/fixtures/css-references/unresolved-alias.css.txt', import.meta.url), 'utf8');
     const issues = checkReferences(css, new Set());
     assert.deepEqual(issues.map(issue => [issue.subject, issue.severity]), [[':root', 'error'], ['.panel', 'error']]);
     assert.match(issues[0].message, /--crm-panel-ink/);
