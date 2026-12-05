@@ -1,12 +1,14 @@
 ---
-title: Berlin Districts handbook
+title: Theme overview
 ---
 
-# Berlin Districts handbook
+# Three modern themes for CiviCRM Standalone
+
+<a id="berlin-districts-handbook"></a>
 
 ![Berlin Districts with the TV Tower and samples of Mitte, Prenzlauer Berg and Neukölln](images/cover.png)
 
-Berlin Districts brings three modern themes to CiviCRM Standalone in one extension. Choose Mitte, Prenzlauer Berg or Neukölln for its typography and layout, then pick one of its three color palettes. Every palette works in light and dark mode.
+Berlin Districts includes Mitte, Prenzlauer Berg and Neukölln in one extension. Each theme has its own typography and layout, with three color palettes that work in light and dark mode. All three share a [collapsible sidebar](sidebar.md) with contact search and an account menu.
 
 <a id="contact-directory-in-mitte-sage"></a>
 
@@ -63,8 +65,8 @@ Browse the [screenshot gallery](gallery/index.md) to compare all nine palettes o
 ## Use Berlin Districts
 
 - **Setting up a site?** [Install Berlin Districts on CiviCRM Standalone](installation.md).
-- **Choosing a theme for staff or the public?** [Compare palettes and change the site theme](appearance.md#choose-the-site-theme).
-- **Looking for dark mode or a contact?** [Use the account menu and sidebar search](appearance.md#choose-your-color-mode).
+- **Choosing a theme for staff or the public?** [Compare palettes and change the site theme](appearance.md).
+- **Looking for a contact or a menu item?** [Use the sidebar on desktop or mobile](sidebar.md).
 - **Want more room for a dashboard widget?** [Adjust a dashlet or follow recent activity](dashboard.md).
 
 <link rel="stylesheet" href="viewer/tour.css">

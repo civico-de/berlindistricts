@@ -16,4 +16,4 @@ Berlin Districts is one extension for **CiviCRM Standalone 6.20.x**, with PHP **
    cv ext:enable berlindistricts
    ```
 
-Open **Theme Settings** at `civicrm/admin/theme` to check the selected staff and public themes. Sites using the Standalone default start with **Mitte · Sage**. Open a staff page to check the vertical sidebar and a public event or donation page to check its palette. See [Appearance and navigation](appearance.md) to change either selection.
+Open **Theme Settings** at `civicrm/admin/theme` to check the selected staff and public themes. Sites using the Standalone default start with **Mitte · Sage**. Open a staff page to check the vertical sidebar and a public event or donation page to check its palette. To change either selection, [choose a theme and palette](appearance.md#set-the-theme-for-staff-or-public-pages).

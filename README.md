@@ -1,6 +1,6 @@
 # Berlin Districts
 
-Berlin Districts brings three modern themes to CiviCRM Standalone in one extension. Choose a theme for its typography, spacing and borders, then pick a color palette. All nine palettes support light and dark mode. **Mitte · Sage** is the default for a fresh Standalone site.
+Berlin Districts brings three modern themes to CiviCRM Standalone in one extension. Choose a theme for its typography, spacing and borders, then pick a color palette. All nine palettes support light and dark mode. **Mitte · Sage** is the default for a fresh Standalone site. The [collapsible sidebar](docs/handbook/sidebar.md) keeps contact search and account controls within reach while you work.
 
 ![Mitte, Prenzlauer Berg and Neukölln in CiviCRM Standalone](docs/handbook/images/cover.png)
 
@@ -60,7 +60,7 @@ Berlin Districts requires **CiviCRM Standalone 6.20.x with PHP 8.3 or 8.4**.
    cv ext:enable berlindistricts
    ```
 
-Open **Theme Settings** at `civicrm/admin/theme` to choose a palette for staff pages and one for public pages. Installation selects Mitte · Sage wherever the site still uses the Standalone default. On staff pages, each signed-in user can choose **System**, **Light** or **Dark** in the sidebar’s account menu.
+Open **Theme Settings** at `civicrm/admin/theme` to choose a palette for staff pages and one for public pages. Installation selects Mitte · Sage wherever the site still uses the Standalone default. On staff pages, each signed-in user can choose **System**, **Light** or **Dark** in the [sidebar’s account menu](docs/handbook/sidebar.md#open-your-account).
 
 ## Using Berlin Districts
 
@@ -68,7 +68,8 @@ Open **Theme Settings** at `civicrm/admin/theme` to choose a palette for staff p
 | --- | --- |
 | Install Berlin Districts | [Installation](docs/handbook/installation.md) |
 | Get oriented in the themed interface | [User handbook](docs/handbook/index.md) |
-| Pick a site palette, change my color mode or use the collapsed sidebar | [Appearance and navigation](docs/handbook/appearance.md) |
+| Find a contact or menu item, collapse the menu or navigate on a phone | [Sidebar navigation](docs/handbook/sidebar.md) |
+| Choose a theme and palette for staff or public pages | [Themes and palettes](docs/handbook/appearance.md) |
 | Arrange dashboard widgets, change their height or explore the demo feed | [Dashboard](docs/handbook/dashboard.md) |
 
 ## Development
