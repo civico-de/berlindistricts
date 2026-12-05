@@ -58,7 +58,7 @@
   --crm-heading-bg-color: var(--crm-c-gray-800);
 
 /* FORM */
-  --crm-input-border-color: var(--crm-c-gray-700);
+  --crm-input-border-color: #858a95;
   --crm-form-checkbox-list-bg-color: var(--crm-table-row-hover-color);
   --crm-filter-bg-color: var(--crm-heading-bg-color);
 

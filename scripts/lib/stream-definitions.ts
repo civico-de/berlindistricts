@@ -728,7 +728,8 @@ ${TAB_LIST_SELECTOR} > li > a :is(em, .badge):not(:empty) {
   flex: none;
   padding-inline: 0.35em;
   min-inline-size: 1.5em;
-  background: color-mix(in srgb, currentcolor 10%, transparent);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentcolor 35%, transparent);
   color: inherit;
   font-size: 0.75rem;
   font-weight: 600;

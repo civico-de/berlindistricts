@@ -148,7 +148,7 @@ ${(['success', 'warning', 'danger', 'info'] as const)
   .join('')}
 /* FORM */
   --crm-form-block-border-radius: ${base.radius};
-  --crm-input-border-color: var(--crm-c-gray-300);
+  --crm-input-border-color: ${tint(c.textColor, c.pageBg, 0.60)};
   --crm-input-border-radius: ${base.radius};
   --crm-input-box-shadow: ${base.inputBoxShadow};
   --crm-input-padding: var(--crm-l-xsmall-1) var(--crm-l-medium-1);
@@ -561,7 +561,7 @@ ${(['success', 'warning', 'danger', 'info'] as const)
   --crm-heading-bg-color: var(--crm-c-gray-800);
 
 /* FORM */
-  --crm-input-border-color: var(--crm-c-gray-700);
+  --crm-input-border-color: ${tint(d.textColor, d.pageBg, 0.55)};
   --crm-form-checkbox-list-bg-color: var(--crm-table-row-hover-color);
   --crm-filter-bg-color: var(--crm-heading-bg-color);
 

@@ -19,14 +19,16 @@ require_once __DIR__ . '/contribution-page.php';
 const SEED_AFFORM_LAYOUT = <<<'HTML'
   <af-form ctrl="afform">
     <af-entity data="{contact_type: 'Individual', source: 'berlinstreams-demo'}" type="Contact" name="Individual1" label="Individual 1" actions="{create: true, update: false}" security="RBAC" />
-    <fieldset af-fieldset="Individual1" class="af-container" af-title="Contact details">
-      <af-field name="first_name" />
-      <af-field name="last_name" />
-      <af-field name="email_primary.email" defn="{required: true}" />
-      <af-field name="gender_id" />
-      <af-field name="birth_date" />
-      <af-field name="do_not_email" />
-      <af-field name="preferred_communication_method" />
+    <fieldset af-fieldset="Individual1" class="af-container berlin-contact-form" af-title="Contact details">
+      <div class="berlin-contact-fields">
+        <af-field name="first_name" />
+        <af-field name="last_name" />
+        <af-field name="email_primary.email" defn="{required: true}" />
+        <af-field name="gender_id" />
+        <af-field name="birth_date" />
+        <af-field name="preferred_communication_method" />
+        <af-field name="do_not_email" />
+      </div>
     </fieldset>
     <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()">Create contact</button>
   </af-form>

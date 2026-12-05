@@ -12,6 +12,12 @@ export function formTableDesign(
   margin-block-end: var(--crm-l-reg);
 }
 
+#bootstrap-theme .berlin-contact-directory > .af-layout-cols > af-field {
+  --crm-input-width: 100%;
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+}
+
 /* Select2 sets an inline width on the replacement control. */
 #bootstrap-theme .berlin-contact-directory .crm-af-field :is(input.form-control, .select2-container) {
   inline-size: 100%;
@@ -141,6 +147,27 @@ export function formTableDesign(
 }
 #bootstrap-theme fieldset[af-fieldset] .crm-af-field > input.form-control[type="email"] {
   inline-size: min(100%, 44ch);
+}
+
+/* Keep the contact fields in reading order as the form changes from two columns to one. */
+#bootstrap-theme .berlin-contact-form {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 48rem;
+}
+#bootstrap-theme .berlin-contact-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--crm-l-reg);
+}
+#bootstrap-theme .berlin-contact-fields > af-field {
+  --crm-input-width: 100%;
+  min-inline-size: 0;
+}
+#bootstrap-theme .berlin-contact-form .berlin-contact-fields .crm-af-field :is(input.form-control:not([type="checkbox"], [type="radio"]), select.form-control, .crm-form-date-wrapper, .select2-container) {
+  box-sizing: border-box;
+  min-inline-size: 100%;
+  max-inline-size: 100%;
 }
 
 /* Public profile controls use --crm-input-width even for email and combine fixed heights with block padding. */
